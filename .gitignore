@@ -5,3 +5,5 @@ desktop/app/index.html
 release/*.zip
 *.log
 .DS_Store
+SteelFrontierData/
+.sf_gh_token

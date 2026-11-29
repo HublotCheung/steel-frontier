@@ -1,0 +1,33 @@
+STEEL FRONTIER / 钢铁前线
+END USER LICENSE AGREEMENT (EULA)
+
+Copyright © 2026 Hublot Cheung. All rights reserved.
+
+This software, including its source code, compiled code, artwork, audio, game
+design, text, branding and all related intellectual property, is the exclusive
+property of Hublot Cheung.
+
+1. LICENSE
+You are granted a limited, non-exclusive, non-transferable license to install
+and play this software for personal, non-commercial entertainment.
+
+2. RESTRICTIONS
+You may not:
+- copy, redistribute, sell, rent, lease or sublicense this software;
+- modify, adapt, translate, decompile, disassemble or reverse engineer it;
+- extract, reuse or redistribute its code, artwork, audio or other assets;
+- create derivative works from this software;
+- remove or alter any copyright, watermark or attribution notices.
+
+3. OWNERSHIP
+All rights, title and interest in and to the software remain with Hublot Cheung.
+
+4. NO WARRANTY
+The software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to fitness for a particular purpose.
+
+5. CONTACT
+For licensing, commercial use or other inquiries:
+hublot_zhang@163.com
+
+By installing or playing this software, you agree to the terms above.

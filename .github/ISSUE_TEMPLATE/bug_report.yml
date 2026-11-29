@@ -1,0 +1,48 @@
+name: 问题报告
+description: 报告游戏、桌面运行或构建中的可复现问题
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本 / 提交
+      placeholder: "例如：v1.2.0 Windows Release，或 main 的提交 SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 填写操作系统、浏览器版本或桌面版；构建问题请附 Node.js / npm 版本。
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: 战斗上下文
+      placeholder: "例如：正常，第 5 波；持有复活协议；核心重建倒计时中"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动游戏或执行构建开始，描述操作顺序和出现频率。
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望表现
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际表现
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图、视频或错误日志
+      description: 可拖入附件。请移除 token、个人资料和敏感路径，不上传完整用户数据目录。

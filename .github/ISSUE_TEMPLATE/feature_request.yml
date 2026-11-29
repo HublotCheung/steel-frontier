@@ -1,0 +1,28 @@
+name: 功能与平衡建议
+description: 提出玩法、体验、平衡或维护建议
+title: "[建议] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决的体验问题
+      description: 描述玩家在什么场景遇到什么问题；平衡问题请写明难度和波次。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议行为
+      description: 描述变化后的体验，可附示例或草图。
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 影响与取舍
+      description: 对难度、操作、现有改装、生存机制或桌面运行有什么影响？有何替代方案？
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 如何判断建议达成
+      description: 给出具体可观察的结果，避免只写“更好玩”。

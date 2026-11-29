@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 游戏反馈邮箱
+    url: mailto:hublot_zhang@163.com
+    about: 无法使用仓库 Issue 时，也可通过邮箱或游戏内反馈入口联系作者。
