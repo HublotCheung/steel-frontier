@@ -2,7 +2,7 @@
   "name": "steel-frontier-leaderboard",
   "version": "1.0.0",
   "private": true,
-  "description": "Steel Frontier / 钢铁前线 线上排行榜服务（Express + SQLite）",
+  "description": "钢铁前线线上排行榜服务（Express + SQLite）。| Steel Frontier online leaderboard service (Express + SQLite). © 2026 Hublot Cheung. 仅限非商业用途 / Noncommercial use only.",
   "author": "Hublot Cheung",
   "license": "PolyForm-Noncommercial-1.0.0",
   "copyright": "Copyright © 2026 Hublot Cheung. All rights reserved. Noncommercial use only.",

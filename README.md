@@ -1,5 +1,7 @@
 <div align="center">
 
+**简体中文** · [English](README.en.md)
+
 # 钢铁前线 · Steel Frontier
 
 **驾驶专属战车，守住指挥核心。**
@@ -10,7 +12,7 @@
 
 [在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.5.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.5.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.5.0 主菜单/封面：未来战争视觉、十语切换、双列战备配置、五种模式、段位、签名与非商业许可](docs/media/menu.png)
+![钢铁前线主菜单：v2.4 实机截图，展示 v2.5 沿用的未来战争视觉、双列战备配置、五种模式与段位](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -20,7 +22,9 @@ Designed & developed by **Hublot Cheung**
 
 本作品源码公开以便学习、审阅与社区协作，但**严禁任何商业用途**，全部版权与署名归 **Hublot Cheung** 所有。许可条款见 [LICENSE.txt](LICENSE.txt) 与 [EULA.md](EULA.md)。
 
-浏览器版的页面、样式与游戏逻辑都在一个 `index.html` 中；桌面版使用 Electron 封装。排行榜后端位于 `server/`，基于 Express + SQLite，可独立部署，也可与游戏同域托管。游戏内不包含任何预置或伪造的排行榜成绩。
+浏览器版的页面、样式与游戏逻辑集中在 `index.html` 中，多语言数据位于 `i18n-data.js`，分享二维码库位于 `vendor/qrcode.js`；桌面版使用 Electron 封装。排行榜后端位于 `server/`，基于 Express + SQLite，可独立部署，也可与游戏同域托管。游戏内不包含任何预置或伪造的排行榜成绩。
+
+本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
 ## 开始游戏
 
@@ -61,6 +65,8 @@ npm start
 
 打开 **http://localhost:8080/** 即可同时游玩并提交真实成绩。详细部署方式（Docker、Render、Railway、Fly.io、VPS、Nginx、持久化卷、限流与安全边界）见 [排行榜部署文档](server/README.md)。
 
+GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如需排行榜，请在排行榜面板配置已部署的 API 地址。“本地双人”使用同一设备，不是网络联机；“排位赛”也不是在线匹配。
+
 ## 一局战斗如何进行
 
 **选择游戏模式、难度与座驾 → 核心战役三路推进 / 团队战击杀对抗 / 排位冲分 / 足球攻门 / 占点守卫 → 人形机甲与战术联动 → 结算与段位。**
@@ -95,7 +101,7 @@ npm start
 
 ![v2.4 占点突围模式：中心 HOT ZONE、守卫进度、玻璃 HUD 与双方防御塔](docs/media/hot-zone.png)
 
-素材来自当前源码的真实浏览器游玩。为清楚展示机甲、战术与联动，截图/动图脚本固定了少量敌我位置并给予展示用改装；未合成角色、添加自制贴图或伪造界面。GIF 无音轨。
+现有素材采集于 v2.4.0，展示 v2.5.0 沿用的视觉与玩法；主菜单截图尚未展示 v2.5 的语言选择和分享入口。为清楚展示机甲、战术与联动，截图/动图脚本固定了少量敌我位置、足球位置或占点状态，并给予展示用改装；未合成角色、添加自制贴图或伪造界面。GIF 无音轨。详见 [素材说明](docs/media/README.md)。
 
 </details>
 
@@ -128,7 +134,7 @@ npm start
 - 所有界面、菜单、模式、难度、座驾、技能、改装、组合技、HUD、提示、结算、排行榜、反馈与分享文案都通过统一 `tr()` 层；Canvas 文本与 DOM 节点均被覆盖。
 - 中文源文本作为翻译键；`i18n-data.js` 保存十语词典、简繁映射与动态数字模板。
 - 阿拉伯语会设置 `dir="rtl"`，菜单面板、按钮行、表单与文本对齐自动镜像；Canvas 文本使用 RTL 绘制方向。
-- 缺失词条会回退英文，不会显示中文硬编码。欢迎在 [CONTRIBUTING.md](CONTRIBUTING.md) 的“翻译贡献”一节补充或修正译文。
+- 非中文语言缺少完整词条时，会尝试动态短语翻译及英文回退；未覆盖的内容仍可能保留原文。欢迎在 [CONTRIBUTING.md](CONTRIBUTING.md) 的“翻译贡献”一节补充或修正译文。
 
 ### 分享传播
 
@@ -359,6 +365,8 @@ steel-frontier/
 ├── docs/                      # 玩法手册、开发指南、媒体素材
 ├── release/                   # 发布包校验文件（ZIP 不进入 Git）
 ├── .github/                   # Issue / PR 模板
+├── README.md                  # 中文项目介绍
+├── README.en.md               # 完整英文项目介绍
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── EULA.md                    # 最终用户许可协议
