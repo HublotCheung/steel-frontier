@@ -1,6 +1,6 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.1.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.2.0**
 
 ## 技术边界
 
@@ -43,7 +43,8 @@ npm test         # Node 内置测试，使用临时数据库
 | --- | --- |
 | `VERSION` / `SAVE_KEY` | 版本号与存档键 `sf.save.v2` |
 | `DIFFICULTIES` | 四档难度参数、玩家核心重建次数与敌方核心耐久 |
-| `PLAYER_CLASSES` / `SKILL_COMBOS` / `ENEMY_FORMS` | 座驾职业、主动技能、变形、技能联动与敌方变形 |
+| `PLAYER_CLASSES` / `TACTICAL_SKILLS` / `SKILL_COMBOS` / `TACTICAL_COMBOS` | 座驾职业、主动技能、战术技能、人形机甲、技能/战术联动与敌方机甲 |
+| `ENEMY_FORMS` / `AI_TUNING` | 敌方机甲形态、持续时间与四档 AI 反应/闪避/协同参数 |
 | `THEMES` / `themeForWave` | 主题配色、地面陈设与轮换 |
 | `UPGRADES` / `COMBOS` / `defaultMods` | 改装、组合技、上限与生效逻辑 |
 | `WEAPON` / `ENEMY_TYPES` / `POWERUPS` | 武器、敌人和补给配置 |
@@ -52,9 +53,12 @@ npm test         # Node 内置测试，使用临时数据库
 | `Input` | 键盘、P1/P2、指针和触屏输入 |
 | `generateMap` | 地图生成 |
 | `startWave` / `makeQueue` / `resetPlayers` / `freePointNear` | 波次、敌军编排、玩家出生与安全落点 |
-| `useSkill` / `useTransform` / `deployTurret` | 玩家技能、变形、哨戒塔与地形改造 |
+| `useSkill` / `useTransform` / `useTactical` / `deployTurret` | 玩家技能、机甲、战术技能、哨戒塔与地形改造 |
+| `updateTactical` / `spawnMissile` / `airBombImpact` / `drawTacticalFields` | 导弹、磁场、空袭及其渲染 |
+| `drawMecha` | 玩家/敌方人形机甲骨架、步行动画、职业与兵种差异 |
 | `damageEnemyBase` / `repairEnemyRing` / `win` | 敌方核心攻防、重建与胜利 |
-| `updateEnemies` / `useEnemySkill` / `transformEnemy` | 敌方技能与变形 |
+| `updateEnemies` / `useEnemySkill` / `transformEnemy` / `revertEnemyForm` | 敌方技能、机甲变形与限时解体 |
+| `rebuildFlows` / `buildFlow` / `chooseEnemyDir` / `tryEnemyDodge` | 三路流场、核心推进、走位闪避与协同 |
 | `killPlayer` / `rollPowerupType` | 双人死亡、复活与掉落条件 |
 | `damageBase` / `repairBaseRing` | 核心重建次数与基地砖环 |
 | `saveGame` / `restoreSave` / `readSave` | 自动存档、继续与损坏检测 |
@@ -101,8 +105,9 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 ## 存档与排行榜开发约束
 
 - 修改存档字段时提升 `v` 或保持向后兼容；提交前必须测试“保存 → 刷新 → 继续”。损坏存档必须被 `readSave()` 拒绝，不能让页面白屏。
-- v2.1.0 保持 `sf.save.v2` 键并扩展可选字段；读取 v2.0 旧档时会补齐座驾职业、技能冷却、敌方核心与哨戒塔，并在地图顶部重建敌方核心结构。不要删除这段迁移逻辑。
-- 不把临时炮弹、粒子和 UI 状态写入存档；双方核心耐久/次数、玩家职业与技能、敌军变形、哨戒塔、波次队列和改装必须完整。
+- v2.2.0 保持 `sf.save.v2` 键并扩展可选字段；读取 v2.1 / v2.0 旧档时会补齐战术冷却、人形机甲时限、敌方 AI 编队、敌方机甲剩余时间、敌方核心与哨戒塔。不要删除这段迁移逻辑。
+- 不把临时导弹、炸弹、空袭标记、炮弹、粒子和 UI 状态写入存档；双方核心耐久/次数、玩家职业与技能、战术冷却、机甲剩余时间、敌军变形与时限、哨戒塔、波次队列和改装必须完整。
+- 战术技能持续效果不随存档恢复，只保留冷却；继续游戏时从当前局势重新开始。
 - 排行榜客户端不得内置假数据；服务器不可达时显示失败状态，而不是演示榜单。
 - API 地址读取顺序：`window.SF_LEADERBOARD_API_BASE` → `window.SF_API_BASE` → `localStorage.sf.apiBase` → 同源。
 - 服务端契约见 `server/README.md`；修改字段时同步更新客户端、校验、测试与文档。
@@ -114,12 +119,14 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 | 范围 | 建议检查 |
 | --- | --- |
 | 基础输入 | 名字、涂装、四档难度、单人/双人；移动、持续开火、暂停/继续、静音、全屏 |
-| 座驾 / 技能 | 三种职业的被动、主动技能、变形、冷却、技能联动与 HUD 提示 |
-| 双人 | 两名玩家同时移动开火、共享生命、队友阵亡后继续、复活、补给拾取、职业/HUD |
+| 座驾 / 技能 | 三种职业的被动、主动技能、战术技能、人形机甲、冷却/时限、技能与战术联动、HUD 提示 |
+| 机甲 | 三职业机甲外观差异、8–9 秒时限、38–40 秒冷却、机甲中 E 联动、死亡中断、存档恢复 |
+| 双人 | 两名玩家同时移动开火、共享生命、队友阵亡后继续、复活倒计时、补给拾取、职业/HUD |
 | 敌方核心 | 敌核耐久/重建次数、砖环、敌方炮弹不误伤己核、胜利结算与排行榜提交 |
-| 敌方技能 | 五类敌军技能、重装护盾、低耐久变形、召唤上限与变形提示 |
+| 敌方 AI | 三路流场攻核、走位闪避、集火/回防、技能与限时机甲、四档难度差异、避免聚团 |
+| 战术技能 | 导弹锁敌/攻核、磁场减速/牵引/消弹、空袭标记/炸弹、磁轨导弹/引力空袭/饱和打击 |
 | 生命周期 | 返回菜单、重新开局、自动暂停、结算后重试 |
-| 存档 | 10 秒自动保存、暂停保存退出、继续位置/波次/改装/职业/技能/炮塔/敌核、清波阶段保存、损坏存档、v2.0 旧档迁移、失败/胜利后清档 |
+| 存档 | 10 秒自动保存、暂停保存退出、继续位置/波次/改装/职业/技能/战术冷却/机甲时限/炮塔/敌核/AI 编队、清波阶段保存、损坏存档、v2.1 与 v2.0 旧档迁移、失败/胜利后清档 |
 | 波次 | 清波奖励、三选一改装、组合技激活、图鉴、下一波地图和主题、每 5 波首领 |
 | 生存规则 | 普通死亡与主炮降级、复活协议、核心维修、双方核心次数、按次数自动重建、次数耗尽后失败/胜利 |
 | 既有机制 | 半砖方向、炮弹互抵、树林视野、树林内敌军可命中 |

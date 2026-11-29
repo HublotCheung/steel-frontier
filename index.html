@@ -401,17 +401,17 @@
         <div class="eyebrow"><span class="dot"></span>BATTLE CITY · REIMAGINED · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.1.0 · © 2026</div>
-        <p class="lead">夜幕落下，炮火点亮前线。<br>驾驶<b>三种座驾</b>，守住己方核心，摧毁敌方核心。<br>用<b>主动技能、变形与组合技</b>撕开钢铁洪流。</p>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.2.0 · © 2026</div>
+        <p class="lead">夜幕落下，炮火点亮前线。<br>驾驶<b>三种座驾</b>，守住己方核心，摧毁敌方核心。<br>敌军<b>三路推进、优先攻核</b>；以<b>人形机甲与战术联动</b>反击。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
-          <div class="feature"><b>13</b><span>联动组合</span></div>
+          <div class="feature"><b>19</b><span>联动组合</span></div>
           <div class="feature"><b>03</b><span>座驾职业</span></div>
           <div class="feature"><b>2P</b><span>本地双人</span></div>
         </div>
         <div class="keys">
-          <span><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>SPACE</kbd> + <kbd>Q</kbd>技能 <kbd>R</kbd>变形</span>
-          <span><kbd>P2</kbd> 方向键 + <kbd>ENTER</kbd> + <kbd>/</kbd>技能 <kbd>.</kbd>变形</span>
+          <span><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>SPACE</kbd> + <kbd>Q</kbd>技能 <kbd>R</kbd>机甲 <kbd>E</kbd>战术</span>
+          <span><kbd>P2</kbd> 方向键 + <kbd>ENTER</kbd> + <kbd>/</kbd>技能 <kbd>.</kbd>机甲 <kbd>,</kbd>战术</span>
           <span><kbd>P</kbd> 暂停存档</span>
           <span><kbd>M</kbd> 静音</span>
         </div>
@@ -441,7 +441,7 @@
             <button class="class-btn" data-class="amphibious" style="--c:#5ce1ff"><b>潜</b>两栖型</button>
           </div>
         </div>
-        <div class="class-note" id="classNote">突击型：高速冲刺，可撞毁砖墙</div>
+        <div class="class-note" id="classNote">突击型：猛虎机甲 · 战术 导弹巢</div>
         <label class="field-label">战场难度</label>
         <div class="diff-row" id="diffRow">
           <button class="diff-btn" data-diff="easy" style="--c:#7dff9e">简单<small>EASY</small></button>
@@ -600,7 +600,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -631,6 +631,7 @@
   ];
   const TOUCH_SKILL_POS = { x: FIELD.x + FIELD.w - 56, y: FIELD.y + FIELD.h - 158 };
   const TOUCH_ULT_POS = { x: FIELD.x + FIELD.w - 56, y: FIELD.y + FIELD.h - 228 };
+  const TOUCH_TAC_POS = { x: FIELD.x + FIELD.w - 56, y: FIELD.y + FIELD.h - 298 };
 
   const COLORS = {
     bg:'#05090f', field:'#08111c', line:'rgba(96,190,210,.16)',
@@ -842,40 +843,65 @@
       id:'assault', name:'突击型', en:'ASSAULT', color:'#ff9a5c', icon:'突',
       passive:'移动速度 +6%，冲刺可撞毁砖墙',
       skill:{ name:'等离子冲刺', icon:'冲', cd:8, desc:'向车头方向高速冲刺，撞毁砖墙并伤害沿途敌军' },
-      ult:{ name:'猛虎形态', icon:'虎', cd:38, duration:8, desc:'双联重炮、加速与贯穿，冲刺升级为烈焰突进' },
-      combo:{ name:'烈焰突进', desc:'变形中冲刺伤害翻倍并留下灼烧尾迹' }
+      tactical:{ id:'missile', name:'导弹巢', icon:'导', color:'#ff9a5c', cd:20, duration:4.6, desc:'自动锁定敌军或敌方核心，连续发射追踪导弹' },
+      ult:{ name:'猛虎机甲', icon:'虎', cd:38, duration:8, desc:'人形机甲展开双联重炮与臂刃，加速、贯穿并强化冲刺' },
+      combo:{ name:'烈焰突进', desc:'机甲中冲刺伤害翻倍并留下灼烧尾迹' }
     },
     engineer: {
       id:'engineer', name:'工程型', en:'ENGINEER', color:'#ffd166', icon:'工',
       passive:'哨戒塔持续 +3 秒，技能冷却 -10%',
       skill:{ name:'部署哨戒塔', icon:'哨', cd:13, desc:'部署一座自动索敌的哨戒塔，持续 15 秒' },
-      ult:{ name:'堡垒形态', icon:'堡', cd:40, duration:9, desc:'护盾强化、自动副炮，并将前方地形改造为钢墙' },
-      combo:{ name:'双联哨戒', desc:'变形中部署两座强化哨戒塔' }
+      tactical:{ id:'magnet', name:'磁场领域', icon:'磁', color:'#7ae8ff', cd:22, duration:4.2, desc:'展开磁场，减速并牵引敌军，同时瓦解敌方炮弹' },
+      ult:{ name:'堡垒机甲', icon:'堡', cd:40, duration:9, desc:'重装人形机甲获得护盾、自动副炮，并把前方地形改为钢墙' },
+      combo:{ name:'双联哨戒', desc:'机甲中部署两座强化哨戒塔' }
     },
     amphibious: {
       id:'amphibious', name:'两栖型', en:'AMPHIBIOUS', color:'#5ce1ff', icon:'潜',
       passive:'可永久穿越水域，潜航可穿越钢墙',
       skill:{ name:'相位潜航', icon:'潜', cd:11, desc:'5 秒内穿越钢墙与水域，移动加速并留下潮汐轨迹' },
-      ult:{ name:'深渊形态', icon:'渊', cd:40, duration:8, desc:'鱼雷齐射、潮汐冲击，并保持相位潜航' },
-      combo:{ name:'深渊潮汐', desc:'变形中潜航延长并释放范围潮汐冲击' }
+      tactical:{ id:'air', name:'空中支援', icon:'空', color:'#c8a2ff', cd:26, duration:1.6, desc:'标记敌军密集区或敌方核心，呼叫六枚航空炸弹' },
+      ult:{ name:'深渊机甲', icon:'渊', cd:40, duration:8, desc:'流线型人形机甲发射鱼雷、释放潮汐冲击并持续潜航' },
+      combo:{ name:'深渊潮汐', desc:'机甲中潜航延长并释放范围潮汐冲击' }
     }
   };
 
   const SKILL_COMBOS = [
-    { id:'blaze', name:'烈焰突进', cls:'assault', color:'#ff7b54', reqText:'突击型 · 变形中冲刺', desc:'冲刺伤害翻倍，沿途留下灼烧火焰。' },
-    { id:'twin', name:'双联哨戒', cls:'engineer', color:'#ffd166', reqText:'工程型 · 变形中部署', desc:'同时部署两座哨戒塔，持续时间延长。' },
-    { id:'abyss', name:'深渊潮汐', cls:'amphibious', color:'#5ce1ff', reqText:'两栖型 · 变形中潜航', desc:'潜航延长并释放范围潮汐冲击。' },
+    { id:'blaze', name:'烈焰突进', cls:'assault', color:'#ff7b54', reqText:'突击型 · 机甲中冲刺', desc:'冲刺伤害翻倍，沿途留下灼烧火焰。' },
+    { id:'twin', name:'双联哨戒', cls:'engineer', color:'#ffd166', reqText:'工程型 · 机甲中部署', desc:'同时部署两座哨戒塔，持续时间延长。' },
+    { id:'abyss', name:'深渊潮汐', cls:'amphibious', color:'#5ce1ff', reqText:'两栖型 · 机甲中潜航', desc:'潜航延长并释放范围潮汐冲击。' },
     { id:'frost', name:'寒霜哨戒', cls:'engineer', color:'#9fd0ff', reqText:'工程型 + 冷冻弹 Lv.1', desc:'哨戒塔炮弹必定冻结命中的敌军。' },
     { id:'ram', name:'震荡冲锋', cls:'assault', color:'#c8a2ff', reqText:'突击型 + 反应尖刺 Lv.1', desc:'冲刺结束时释放尖刺冲击波。' },
     { id:'swarmSub', name:'潜航蜂群', cls:'amphibious', color:'#7ae8ff', reqText:'两栖型 + 僚机无人机 Lv.1', desc:'潜航期间无人机伤害 +1 并提高射速。' }
   ];
 
+  const TACTICAL_SKILLS = {
+    missile: { id:'missile', name:'导弹巢', icon:'导', color:'#ff9a5c', cd:20, duration:4.6, desc:'机甲肩部导弹巢自动锁定敌军或敌方核心，持续发射追踪导弹。' },
+    magnet:  { id:'magnet', name:'磁场领域', icon:'磁', color:'#7ae8ff', cd:22, duration:4.2, desc:'展开磁场，减速并牵引敌军，瓦解进入范围的敌方炮弹。' },
+    air:     { id:'air', name:'空中支援', icon:'空', color:'#c8a2ff', cd:26, duration:1.6, desc:'标记敌军密集区或敌方核心，连续投下六枚航空炸弹。' }
+  };
+
+  const TACTICAL_COMBOS = [
+    { id:'tigerMissile', name:'虎啸导弹', cls:'assault', color:'#ff7b54', reqText:'突击型 · 机甲中发射导弹巢', desc:'导弹伤害 +1、齐射数量提升，并附加爆炸。' },
+    { id:'magnetFortress', name:'磁暴壁垒', cls:'engineer', color:'#ffd166', reqText:'工程型 · 机甲中展开磁场', desc:'磁场持续电击敌军，并为全队补充护盾。' },
+    { id:'abyssAirstrike', name:'深渊空袭', cls:'amphibious', color:'#5ce1ff', reqText:'两栖型 · 机甲中呼叫空中支援', desc:'炸弹冻结敌军，并在落点引发潮汐冲击。' },
+    { id:'railMissile', name:'磁轨导弹', color:'#7ae8ff', reqText:'导弹巢 + 任意磁场领域', desc:'导弹速度与伤害提升，磁场内的导弹获得磁轨加速。' },
+    { id:'gravityStrike', name:'引力空袭', color:'#c8a2ff', reqText:'空中支援 + 任意磁场领域', desc:'炸弹半径扩大，并把敌军拽向爆心。' },
+    { id:'saturation', name:'饱和打击', color:'#ffb648', reqText:'导弹巢 + 空中支援同时生效', desc:'额外发射导弹与炸弹，形成覆盖轰炸。' }
+  ];
+
   const ENEMY_FORMS = {
-    grunt:  { name:'狂战兵',   color:'#ff9a5c', threshold:0.45, speedMul:1.25, note:'冲锋更频繁' },
-    scout:  { name:'幽灵侦察', color:'#ffd166', threshold:0.45, speedMul:1.35, note:'超载疾驰更久' },
-    gunner: { name:'重炮手',   color:'#ff7bb0', threshold:0.45, speedMul:1.10, note:'齐射变为五连发' },
-    heavy:  { name:'攻城重装', color:'#c8a2ff', threshold:0.45, speedMul:0.92, note:'护盾更强、装甲回复' },
-    boss:   { name:'指挥巨像', color:'#ff4d6d', threshold:0.50, speedMul:1.12, note:'召唤援军与毁灭齐射' }
+    grunt:  { name:'赤刃机甲', color:'#ff9a5c', threshold:0.45, speedMul:1.25, duration:7,   note:'人形臂刃，冲锋更频繁' },
+    scout:  { name:'疾影机甲', color:'#ffd166', threshold:0.45, speedMul:1.35, duration:6.5, note:'轻量机翼，超载疾驰更久' },
+    gunner: { name:'炮击机甲', color:'#ff7bb0', threshold:0.45, speedMul:1.10, duration:8,   note:'双肩重炮，齐射变为五连发' },
+    heavy:  { name:'攻城机甲', color:'#c8a2ff', threshold:0.45, speedMul:0.92, duration:8,   note:'重装盾臂，护盾更强并回复装甲' },
+    boss:   { name:'指挥巨像', color:'#ff4d6d', threshold:0.50, speedMul:1.12, duration:10,  note:'巨像机甲，召唤援军与毁灭齐射' }
+  };
+
+  const AI_TUNING = {
+    easy:   { reaction:[0.42,0.72], dodge:0.14, aim:0.38, skill:1.35, coord:0.25, lane:0.35, hunt:0.12 },
+    normal: { reaction:[0.28,0.52], dodge:0.38, aim:0.62, skill:1.00, coord:0.58, lane:0.62, hunt:0.28 },
+    hard:   { reaction:[0.18,0.36], dodge:0.64, aim:0.82, skill:0.84, coord:0.82, lane:0.84, hunt:0.48 },
+    hell:   { reaction:[0.10,0.24], dodge:0.86, aim:0.96, skill:0.70, coord:0.96, lane:0.96, hunt:0.66 }
   };
 
   const FONT_UI = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif';
@@ -1193,10 +1219,14 @@
           game.useSkill(0);
         } else if(e.code === 'KeyR'){
           game.useTransform(0);
+        } else if(e.code === 'KeyE'){
+          game.useTactical(0);
         } else if(e.code === 'Slash'){
           game.useSkill(1);
         } else if(e.code === 'Period'){
           game.useTransform(1);
+        } else if(e.code === 'Comma'){
+          game.useTactical(1);
         } else if(e.code === 'KeyP' || e.code === 'Escape'){
           game.togglePause();
         } else if(e.code === 'KeyM'){
@@ -1246,6 +1276,10 @@
         if(game.state !== 'playing') return;
         e.preventDefault();
         try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+        if(Math.hypot(p.x - TOUCH_TAC_POS.x, p.y - TOUCH_TAC_POS.y) < 30){
+          game.useTactical(0);
+          return;
+        }
         if(Math.hypot(p.x - TOUCH_ULT_POS.x, p.y - TOUCH_ULT_POS.y) < 30){
           game.useTransform(0);
           return;
@@ -2106,6 +2140,424 @@
     ctx.restore();
   }
 
+  function drawMecha(ctx,t,clock){
+    const S = TANK_UNIT;
+    const player = t.team === 'player';
+    const boss = !!t.boss;
+    const cls = t.classId;
+    const form = t.type;
+    const cfg = t.classCfg;
+    const accent = player ? (cfg ? cfg.color : '#ffd166') : t.light;
+    const main = t.main;
+    const light = player ? lighten(t.main, .38) : t.light;
+    const dark = player ? darken(t.main, .62) : t.dark;
+    const scale = (player ? 1.16 : (t.formScale || 1.1)) * (boss ? 1.08 : 1);
+    const unfold = 1 - clamp((t.transformT || 0) / 0.5, 0, 1);
+    const phase = (t.track || 0) * 0.17 + (t.playerIndex || 0) * 1.7;
+    const move = t.moving ? 1 : 0.32;
+    const step = Math.sin(phase) * 3.4 * move;
+    const bob = Math.sin(phase * 2) * 0.9 * move;
+    const spread = 0.55 + 0.45 * unfold;
+
+    ctx.save();
+    ctx.translate(t.x, t.y);
+
+    const sg = ctx.createRadialGradient(0, 8, 4, 0, 8, 34 * scale);
+    sg.addColorStop(0, 'rgba(0,0,0,.55)');
+    sg.addColorStop(0.65, 'rgba(0,0,0,.3)');
+    sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.ellipse(0, 9, 24 * scale, 15 * scale, 0, 0, TAU);
+    ctx.fill();
+
+    if(player){
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const pg = ctx.createRadialGradient(0, 0, 3, 0, 0, 42);
+      pg.addColorStop(0, hexA(accent, .2));
+      pg.addColorStop(.55, hexA(accent, .07));
+      pg.addColorStop(1, hexA(accent, 0));
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.arc(0, 0, 42, 0, TAU); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = hexA(accent, .42 + Math.sin(clock * 4) * .1);
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath(); ctx.arc(0, 0, 30 * scale, clock * .9, clock * .9 + TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      if(t.phaseTime > 0){
+        ctx.strokeStyle = 'rgba(92,225,255,.6)';
+        ctx.setLineDash([2,4]);
+        ctx.beginPath(); ctx.arc(0, 0, 24, -clock*2.2, -clock*2.2+TAU); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }else{
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const eg = ctx.createRadialGradient(0, 0, 3, 0, 0, boss ? 46 : 36);
+      eg.addColorStop(0, hexA(t.light, boss ? .22 : .13));
+      eg.addColorStop(1, hexA(t.light, 0));
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(0, 0, boss ? 46 : 36, 0, TAU); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = hexA(t.light, .38);
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, 29, clock * 1.2, clock * 1.2 + TAU); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.rotate(t.dir * Math.PI / 2);
+    ctx.scale(scale, scale * (0.78 + 0.22 * unfold));
+    ctx.translate(0, bob);
+
+    const plate = (x,y,w,h,r,fill,stroke) => {
+      roundRect(ctx,x,y,w,h,r);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if(stroke){
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    };
+
+    // 背包 / 推进器
+    ctx.save();
+    if(cls === 'assault'){
+      ctx.fillStyle = dark;
+      plate(-8, -9, 5, 15, 1.6, dark, hexA(light,.25));
+      plate(3, -9, 5, 15, 1.6, dark, hexA(light,.25));
+      ctx.fillStyle = hexA(accent, .8);
+      for(const sx of [-6.5, 6.5]){
+        ctx.beginPath();
+        ctx.moveTo(sx, 5); ctx.lineTo(sx-2.6, 13); ctx.lineTo(sx+2.6, 13);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = hexA('#ffb648', .5 + Math.sin(clock*12)*.2);
+      for(const sx of [-6.5, 6.5]) ctx.fillRect(sx-1.4, 12, 2.8, 4);
+    }else if(cls === 'engineer'){
+      plate(-11, -8, 22, 8, 2, dark, hexA(light,.3));
+      ctx.fillStyle = hexA(accent, .35);
+      for(let i=0;i<4;i++) ctx.fillRect(-7.5 + i*5, 1.5, 3, 2);
+    }else if(cls === 'amphibious'){
+      ctx.fillStyle = hexA(dark, .9);
+      ctx.beginPath();
+      ctx.moveTo(-13, -2); ctx.lineTo(-20, 10); ctx.lineTo(-8, 9);
+      ctx.lineTo(0, 16); ctx.lineTo(8, 9); ctx.lineTo(20, 10); ctx.lineTo(13, -2);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = hexA(t.light, .45);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }else if(form === 'scout'){
+      ctx.fillStyle = hexA(dark, .92);
+      ctx.beginPath();
+      ctx.moveTo(-9, -4); ctx.lineTo(-18, 8); ctx.lineTo(-5, 5);
+      ctx.moveTo(9, -4); ctx.lineTo(18, 8); ctx.lineTo(5, 5);
+      ctx.fill();
+    }else if(form === 'boss'){
+      ctx.fillStyle = dark;
+      ctx.beginPath();
+      ctx.moveTo(-12, -3); ctx.lineTo(-19, 16); ctx.lineTo(-4, 10);
+      ctx.lineTo(0, 20); ctx.lineTo(4, 10); ctx.lineTo(19, 16); ctx.lineTo(12, -3);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,206,110,.45)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 腿部
+    const drawLeg = (side, lift) => {
+      const lx = side * (cls === 'engineer' ? 6.6 : 5.8);
+      ctx.save();
+      ctx.translate(lx, 4 - lift * .5);
+      plate(-3.2, 0, 6.4, cls === 'engineer' ? 9 : 8.2, 1.8, dark, hexA(light,.18));
+      ctx.fillStyle = hexA(light, .35);
+      ctx.fillRect(-2.2, 1.4, 1.1, 5.4);
+      ctx.fillStyle = darken(main, .35);
+      ctx.beginPath(); ctx.arc(0, 8, 2.9, 0, TAU); ctx.fill();
+      ctx.strokeStyle = hexA(accent, .55);
+      ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.arc(0, 8, 2.9, 0, TAU); ctx.stroke();
+      plate(-2.5, 8.2, 5, 8, 1.4, main, 'rgba(0,0,0,.4)');
+      ctx.fillStyle = hexA(light, .5);
+      ctx.fillRect(-1.6, 9.2, .9, 5.6);
+      const fw = cls === 'engineer' ? 10 : (cls === 'amphibious' ? 8.6 : 8);
+      plate(-fw/2, 15.2 - lift*.2, fw, 3.8, 1.4, dark, hexA(light,.25));
+      ctx.fillStyle = hexA(accent, .5);
+      ctx.fillRect(-fw/2 + 1, 16.2 - lift*.2, fw - 2, .9);
+      ctx.restore();
+    };
+    drawLeg(-1, step);
+    drawLeg(1, -step);
+
+    // 手臂
+    const drawArm = (side) => {
+      const ax = side * (11.5 * scale);
+      ctx.save();
+      ctx.translate(side * 10.4 * spread, -7);
+      ctx.rotate(side * (0.12 + 0.28 * (1 - unfold)));
+      plate(-2.5, -1, 5, 10, 1.7, dark, hexA(light,.2));
+      ctx.fillStyle = hexA(light, .34);
+      ctx.fillRect(-1.5, .6, .9, 6);
+      ctx.fillStyle = darken(main,.25);
+      ctx.beginPath(); ctx.arc(0, 9, 2.7, 0, TAU); ctx.fill();
+      plate(-2.3, 9, 4.6, 8, 1.5, main, 'rgba(0,0,0,.45)');
+      ctx.fillStyle = hexA(light, .45);
+      ctx.fillRect(-1.4, 10.2, .9, 5);
+      // 手部 / 武器
+      if(cls === 'assault' && player){
+        ctx.fillStyle = hexA(accent, .82);
+        ctx.beginPath();
+        ctx.moveTo(-1.6, 16); ctx.lineTo(0, 25); ctx.lineTo(1.6, 15);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = hexA('#fff1d0', .65);
+        ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.moveTo(0, 16.5); ctx.lineTo(0, 23.5); ctx.stroke();
+      }else if(cls === 'engineer' && player){
+        ctx.fillStyle = dark;
+        plate(-3, 15, 6, 6, 1.4, dark, hexA(accent,.6));
+        ctx.fillStyle = hexA(accent, .7);
+        ctx.fillRect(-1.6, 17, 3.2, 1.2);
+      }else if(cls === 'amphibious' && player){
+        ctx.fillStyle = hexA(accent, .65);
+        ctx.beginPath();
+        ctx.moveTo(-2, 15); ctx.lineTo(0, 24); ctx.lineTo(2, 15);
+        ctx.closePath(); ctx.fill();
+      }else if(form === 'grunt'){
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.moveTo(-1.2, 15); ctx.lineTo(-3.2, 24); ctx.lineTo(2.4, 17);
+        ctx.closePath(); ctx.fill();
+      }else if(form === 'gunner' || form === 'heavy' || form === 'boss'){
+        ctx.fillStyle = dark;
+        plate(-2.6, 14, 5.2, 5, 1.2, dark, hexA(light,.35));
+        ctx.fillStyle = hexA(light, .7);
+        ctx.fillRect(-1.4, 15, 2.8, 1.1);
+      }
+      ctx.restore();
+      return ax;
+    };
+    drawArm(-1);
+    drawArm(1);
+
+    // 躯干
+    const chest = ctx.createLinearGradient(-10, -16, 10, 8);
+    chest.addColorStop(0, light);
+    chest.addColorStop(.45, main);
+    chest.addColorStop(1, dark);
+    ctx.fillStyle = chest;
+    roundRect(ctx, -9.4, -15, 18.8, 19, 3.2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.5)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.strokeStyle = hexA(light, .35);
+    ctx.lineWidth = .8;
+    ctx.beginPath();
+    ctx.moveTo(-7.4, -11.8); ctx.lineTo(7.4, -11.8);
+    ctx.moveTo(-6.2, -2.2); ctx.lineTo(6.2, -2.2);
+    ctx.moveTo(-4.4, 1.8); ctx.lineTo(4.4, 1.8);
+    ctx.stroke();
+
+    // 腰
+    plate(-5.6, 3.2, 11.2, 5.2, 1.6, dark, hexA(light,.2));
+    ctx.fillStyle = hexA(accent, .45);
+    ctx.fillRect(-3, 4.3, 6, .9);
+
+    // 驾驶舱 / 核心
+    const corePulse = .5 + Math.sin(clock * 5) * .18;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const cg = ctx.createRadialGradient(0, -5, 1, 0, -5, 9);
+    cg.addColorStop(0, hexA(accent, .85));
+    cg.addColorStop(.5, hexA(accent, .28));
+    cg.addColorStop(1, hexA(accent, 0));
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(0, -5, 9, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = hexA(accent, corePulse);
+    ctx.beginPath(); ctx.arc(0, -5, 2.5, 0, TAU); ctx.fill();
+    ctx.strokeStyle = hexA('#ffffff', .55);
+    ctx.lineWidth = .7;
+    ctx.beginPath(); ctx.arc(0, -5, 3.6, 0, TAU); ctx.stroke();
+
+    // 肩甲
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.translate(side * 11.2 * spread, -11);
+      ctx.rotate(side * .12);
+      const pw = cls === 'engineer' ? 8.4 : (cls === 'amphibious' ? 6.4 : 7.2);
+      plate(-pw/2, -4, pw, 8.4, 2, dark, hexA(accent, .55));
+      ctx.fillStyle = hexA(accent, .55);
+      ctx.fillRect(-pw/2 + 1.2, -2.6, pw - 2.4, 1.2);
+      ctx.fillStyle = hexA(light, .4);
+      ctx.fillRect(-pw/2 + 1.2, 1.6, pw - 2.4, .8);
+      if(cls === 'engineer' && player && side < 0){
+        ctx.fillStyle = hexA(accent, .22);
+        plate(-5.2, -7, 10.4, 14, 2, hexA(accent,.18), hexA(accent,.75));
+        ctx.fillStyle = hexA(accent, .7);
+        ctx.fillRect(-3.8, -4.4, 7.6, 1.1);
+      }
+      ctx.restore();
+    }
+
+    // 头部
+    const headY = -21 - 2 * unfold;
+    ctx.fillStyle = dark;
+    roundRect(ctx, -4.8, headY, 9.6, 8.4, 2.2);
+    ctx.fill();
+    ctx.strokeStyle = hexA(light, .5);
+    ctx.lineWidth = .8;
+    ctx.stroke();
+    ctx.fillStyle = '#071018';
+    roundRect(ctx, -3.8, headY + 2.2, 7.6, 3.4, 1);
+    ctx.fill();
+    ctx.fillStyle = hexA(accent, .9);
+    ctx.fillRect(-3.2, headY + 3.2, 6.4, 1.2);
+    ctx.fillStyle = hexA('#ffffff', .7);
+    ctx.fillRect(-2.8, headY + 3.4, 1.5, .5);
+    // 头冠 / 天线
+    if(cls === 'assault'){
+      ctx.fillStyle = hexA(accent, .9);
+      ctx.beginPath();
+      ctx.moveTo(0, headY - 1); ctx.lineTo(1.8, headY + 3); ctx.lineTo(-1.8, headY + 3);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = hexA(accent, .65);
+      ctx.beginPath(); ctx.moveTo(-3, headY + .5); ctx.lineTo(-6, headY - 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(3, headY + .5); ctx.lineTo(6, headY - 4); ctx.stroke();
+    }else if(cls === 'engineer'){
+      ctx.fillStyle = hexA(accent, .8);
+      ctx.fillRect(-4.8, headY - 1.4, 9.6, 1.6);
+      ctx.fillRect(-1, headY - 3, 2, 2);
+    }else if(cls === 'amphibious'){
+      ctx.fillStyle = hexA(accent, .75);
+      ctx.beginPath();
+      ctx.moveTo(0, headY - 4); ctx.lineTo(3.8, headY + 2); ctx.lineTo(-3.8, headY + 2);
+      ctx.closePath(); ctx.fill();
+    }else if(form === 'boss'){
+      ctx.fillStyle = '#ffce6e';
+      ctx.beginPath();
+      ctx.moveTo(-4.8, headY); ctx.lineTo(-7, headY - 5); ctx.lineTo(-2.4, headY - 2);
+      ctx.lineTo(0, headY - 7); ctx.lineTo(2.4, headY - 2); ctx.lineTo(7, headY - 5);
+      ctx.lineTo(4.8, headY);
+      ctx.closePath(); ctx.fill();
+    }else if(form === 'scout'){
+      ctx.strokeStyle = hexA(accent, .8);
+      ctx.beginPath(); ctx.moveTo(-3, headY + 1); ctx.lineTo(-7, headY - 3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(3, headY + 1); ctx.lineTo(7, headY - 3); ctx.stroke();
+    }
+
+    // 肩炮 / 专属武装
+    if(cls === 'assault' && player){
+      for(const side of [-1,1]){
+        ctx.save();
+        ctx.translate(side * 8.4, -14);
+        plate(-2.2, -13, 4.4, 15, 1.2, dark, hexA(accent,.5));
+        ctx.fillStyle = hexA(accent, .85);
+        ctx.fillRect(-1.4, -13.5, 2.8, 2.2);
+        ctx.fillStyle = hexA(light, .6);
+        ctx.fillRect(-.5, -10, 1, 8);
+        ctx.restore();
+      }
+    }else if(cls === 'engineer' && player){
+      ctx.save();
+      ctx.translate(8.2, -14);
+      plate(-3, -11, 6, 14, 1.4, dark, hexA(accent,.55));
+      ctx.fillStyle = hexA(accent, .75);
+      ctx.fillRect(-2, -11.5, 4, 2.4);
+      ctx.fillStyle = hexA(light, .5);
+      ctx.fillRect(-1, -8, 2, 6);
+      ctx.restore();
+    }else if(cls === 'amphibious' && player){
+      for(const side of [-1,1]){
+        ctx.save();
+        ctx.translate(side * 11, -6);
+        plate(-2.8, -9, 5.6, 11, 1.8, dark, hexA(accent,.55));
+        ctx.fillStyle = hexA(accent, .65);
+        ctx.beginPath();
+        ctx.ellipse(0, -4, 1.8, 3.4, 0, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+      }
+    }else if(form === 'grunt' || form === 'heavy'){
+      for(const side of [-1,1]){
+        ctx.save();
+        ctx.translate(side * 10.6, -4);
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.moveTo(0, -4); ctx.lineTo(side * 7, 2); ctx.lineTo(side * 4, 9);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = hexA(light, .55);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+      if(form === 'heavy'){
+        ctx.fillStyle = hexA(light, .18);
+        plate(-7, -10, 14, 4, 1.4, hexA(light,.15), hexA(light,.5));
+      }
+    }else if(form === 'gunner' || form === 'boss'){
+      const n = boss ? 4 : 2;
+      for(let i=0;i<n;i++){
+        const sx = (i - (n-1)/2) * 5;
+        ctx.fillStyle = dark;
+        plate(sx - 1.8, -26, 3.6, 14, 1, dark, hexA(light,.45));
+        ctx.fillStyle = hexA(light, .8);
+        ctx.fillRect(sx - 1, -26, 2, 2);
+      }
+    }
+
+    // 受击白闪
+    if(t.flash > 0){
+      ctx.globalAlpha = clamp(t.flash * 1.5, 0, .7);
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, -12, -25, 24, 44, 6);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    // 名称 / 护盾 / 冻结
+    if(player){
+      ctx.save();
+      ctx.font = '800 7px ' + FONT_NUM;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = cfg ? hexA(cfg.color, .95) : hexA(t.main, .9);
+      ctx.shadowColor = 'rgba(0,0,0,.85)';
+      ctx.shadowBlur = 3;
+      const formName = cfg ? cfg.ult.name.replace('机甲', '') : '';
+      ctx.fillText('P' + ((t.playerIndex || 0) + 1) + ' · ' + formName + '机甲 ' + (t.ultTime || 0).toFixed(1) + 's', t.x, t.y - (38 + (boss ? 6 : 0)));
+      ctx.restore();
+    }else{
+      ctx.save();
+      ctx.font = '800 7px ' + FONT_UI;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = hexA(t.light, .95);
+      ctx.shadowColor = 'rgba(0,0,0,.85)';
+      ctx.shadowBlur = 3;
+      ctx.fillText(t.formName + ' ' + (t.formTime || 0).toFixed(1) + 's', t.x, t.y - 40);
+      ctx.restore();
+    }
+    if(t.shield > 0) drawShieldRing(ctx, t, clock);
+    if(t.frozen > 0){
+      ctx.save();
+      ctx.translate(t.x, t.y);
+      ctx.fillStyle = 'rgba(120,210,255,.22)';
+      roundRect(ctx, -18, -24, 36, 46, 5); ctx.fill();
+      ctx.strokeStyle = 'rgba(190,240,255,.65)';
+      ctx.lineWidth = 1;
+      for(let i=0;i<3;i++){
+        ctx.beginPath();
+        ctx.moveTo(-12 + i*9, -24);
+        ctx.lineTo(-6 + i*9, 22);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
   function drawShieldRing(ctx,t,clock){
     const color = t.team === 'player' ? '#7bfff0' : '#ffd27a';
     const r = 18 + Math.sin(clock*4)*1.4;
@@ -2128,6 +2580,10 @@
   function drawTank(ctx,t,clock){
     if(t.spawnTimer > 0){
       drawPortal(ctx,t,clock);
+      return;
+    }
+    if((t.team === 'player' && t.ultActive) || (t.team === 'enemy' && t.transformed)){
+      drawMecha(ctx,t,clock);
       return;
     }
     const isBoss = t.type === 'boss';
@@ -2734,14 +3190,16 @@
         this.light = lighten(cfg.color, 0.32);
         this.dark = darken(cfg.color, 0.55);
         this.spawnMax = this.boss ? 1.35 : 0.85;
-        this.targetMode = this.boss ? 'base' : (Math.random() < 0.55 ? 'base' : 'player');
+        this.targetMode = 'base';
         this.offsetX = rnd(-52,52);
         this.offsetY = rnd(-36,36);
         this.cd = rnd(0.5,1.3);
         this.skillName = cfg.skill || '';
-        this.skillCd = rnd(3.5, 6.5);
+        this.skillCd = rnd(2.5, 5);
         this.skillMax = cfg.skillCd || 8;
         this.transformed = false;
+        this.transformedOnce = false;
+        this.formTime = 0;
         this.formName = '';
         this.shieldHits = 0;
         this.hasteTime = 0;
@@ -2749,6 +3207,22 @@
         this.chargeX = 0;
         this.chargeY = 0;
         this.formScale = 1;
+        this.role = type === 'scout' ? 'hunter' : (type === 'gunner' ? 'support' : (type === 'heavy' ? 'vanguard' : 'press'));
+        const laneCount = [0,0,0];
+        for(const o of game.enemies){
+          if(o && o.alive && !o.boss) laneCount[clamp(o.lane || 0,0,2)]++;
+        }
+        if(type === 'heavy' || type === 'boss') this.lane = 1;
+        else if(type === 'scout') this.lane = laneCount[0] <= laneCount[2] ? 0 : 2;
+        else if(type === 'gunner') this.lane = 1;
+        else this.lane = laneCount.indexOf(Math.min(laneCount[0], laneCount[1], laneCount[2]));
+        this.dodgeCd = rnd(.2,.8);
+        this.dodgeTime = 0;
+        this.dodgeDir = this.dir;
+        this.transformT = 0;
+        const ai = AI_TUNING[game.difficultyId] || AI_TUNING.normal;
+        this.huntBias = Math.random() < ai.hunt;
+        this.aiJitter = rnd(-.16,.16);
       }
       this.spawnTimer = this.spawnMax;
     }
@@ -2809,6 +3283,17 @@
       this.turrets = [];
       this.particles = [];
       this.texts = [];
+      this.missiles = [];
+      this.bombs = [];
+      this.strikes = [];
+      this.mapVersion = 1;
+      this.flowCache = {};
+      this.flowTimer = 0;
+      this.flowDists = null;
+      this.flowDirty = true;
+      this.flowCooldown = 0;
+      this.aiFocus = null;
+      this.aiFocusTimer = 0;
 
       this.spawnQueue = [];
       this.spawnTimer = 0;
@@ -3003,6 +3488,11 @@
       this.theme = themeForWave(n);
       const gen = generateMap((Math.random() * 1e9) | 0, this.theme);
       this.map = gen.map; this.mask = gen.mask;
+      this.mapVersion++;
+      this.flowCache = {};
+      this.flowDists = null;
+      this.flowDirty = true;
+      this.missiles = []; this.bombs = []; this.strikes = [];
       this.brickHp = makeBrickHp(this.map);
       this.brickSide = makeBrickSide(this.map);
       this.baseHp = this.baseMax;
@@ -3022,8 +3512,8 @@
       if(this.mode === 'coop' && this.lives <= 0) this.lives = 1;
       this.resetPlayers();
       this.banner = n % 5 === 0
-        ? { main:'警告 · 指挥坦克', sub:this.theme.name + ' · 首领单位正在接近', t:0, dur:2.8, danger:true }
-        : { main:'第 ' + n + ' 波', sub:this.theme.name + (this.mode === 'coop' ? ' · 双人协同 · 守住指挥核心' : ' · 敌军来袭 · 守住指挥核心'), t:0, dur:2.1, danger:false };
+        ? { main:'警告 · 指挥机甲', sub:this.theme.name + ' · 首领单位正在推进敌方核心', t:0, dur:2.8, danger:true }
+        : { main:'第 ' + n + ' 波', sub:this.theme.name + ' · 核心攻防 · 优先摧毁敌方核心', t:0, dur:2.1, danger:false };
       this.shake = 0;
       if(n % 5 === 0) Sound.bossWarn(); else Sound.waveStart();
       this.saveGame();
@@ -3087,6 +3577,15 @@
       p.ultCd = 0;
       p.ultTime = 0;
       p.ultActive = false;
+      p.tacCd = 0;
+      p.tacTime = 0;
+      p.tacActive = false;
+      p.tacFlash = 0;
+      p.tacId = p.classCfg.tactical.id;
+      p.missileCd = 0;
+      p.magnetTick = 0;
+      p.lastTacCombo = '';
+      p.transformT = 0;
       p.dashTime = 0;
       p.dashDir = p.dir;
       p.dashHits = new Set();
@@ -3225,6 +3724,14 @@
       }
 
       this.updatePlayer(dt);
+      this.updateAiFocus(dt);
+      this.flowCooldown = Math.max(0, this.flowCooldown - dt);
+      if(this.flowDirty && this.flowCooldown <= 0){
+        this.rebuildFlows();
+        this.flowDirty = false;
+        this.flowCooldown = .35;
+      }
+      this.updateTactical(dt);
       this.updateEnemies(dt);
       this.updateBullets(dt);
       if(this.state !== 'playing'){
@@ -3310,11 +3817,14 @@
     updatePlayerSkills(p, dt, index){
       p.skillCd = Math.max(0, p.skillCd - dt);
       p.ultCd = Math.max(0, p.ultCd - dt);
+      p.tacCd = Math.max(0, (p.tacCd || 0) - dt);
       p.invuln = Math.max(0, p.invuln - dt);
       p.phaseTime = Math.max(0, p.phaseTime - dt);
       if(p.phaseTime <= 0 && this.playerInSteel(p)) p.phaseTime = 0.22;
       p.skillFlash = Math.max(0, p.skillFlash - dt);
       p.ultFlash = Math.max(0, p.ultFlash - dt);
+      p.tacFlash = Math.max(0, (p.tacFlash || 0) - dt);
+      p.transformT = Math.max(0, (p.transformT || 0) - dt);
       if(p.ultActive){
         p.ultTime = Math.max(0, p.ultTime - dt);
         if(p.classId === 'engineer'){
@@ -3452,6 +3962,395 @@
       return true;
     }
 
+    useTactical(index){
+      if(this.state !== 'playing') return false;
+      const p = this.players[index || 0];
+      if(!p || !p.alive || p.spawnTimer > 0 || (p.tacCd || 0) > 0 || p.tacActive) return false;
+      const sk = p.classCfg.tactical;
+      const cdMul = (1 - (this.mods.skillCd || 0)) * (p.classId === 'engineer' ? 0.9 : 1);
+      p.tacId = sk.id;
+      p.tacCd = sk.cd * cdMul;
+      p.tacFlash = 0.7;
+      p.lastTacCombo = '';
+      const combo = this.tacticalComboFor(p);
+      this.activateTactical(p, combo);
+      if(combo) this.showTacticalCombo(combo, p);
+      this.saveGame(true);
+      return true;
+    }
+
+    tacticalComboFor(p){
+      if(!p || !p.classCfg) return null;
+      if(p.ultActive){
+        if(p.classId === 'assault') return TACTICAL_COMBOS.find(c => c.id === 'tigerMissile');
+        if(p.classId === 'engineer') return TACTICAL_COMBOS.find(c => c.id === 'magnetFortress');
+        if(p.classId === 'amphibious') return TACTICAL_COMBOS.find(c => c.id === 'abyssAirstrike');
+      }
+      const hasMagnet = this.players.some(x => x && x.alive && x.tacActive && x.tacId === 'magnet');
+      const hasMissile = this.players.some(x => x && x.alive && x.tacActive && x.tacId === 'missile');
+      const hasAir = this.players.some(x => x && x.alive && (x.tacActive && x.tacId === 'air' || this.strikes.some(s => s.owner === x)));
+      if(p.tacId === 'missile'){
+        if(hasMagnet) return TACTICAL_COMBOS.find(c => c.id === 'railMissile');
+        if(hasAir) return TACTICAL_COMBOS.find(c => c.id === 'saturation');
+      }else if(p.tacId === 'magnet'){
+        if(hasMissile) return TACTICAL_COMBOS.find(c => c.id === 'railMissile');
+        if(hasAir) return TACTICAL_COMBOS.find(c => c.id === 'gravityStrike');
+      }else if(p.tacId === 'air'){
+        if(hasMagnet) return TACTICAL_COMBOS.find(c => c.id === 'gravityStrike');
+        if(hasMissile) return TACTICAL_COMBOS.find(c => c.id === 'saturation');
+      }
+      if(hasMagnet && hasMissile) return TACTICAL_COMBOS.find(c => c.id === 'railMissile');
+      return null;
+    }
+
+    activateTactical(p, combo){
+      const sk = p.classCfg.tactical;
+      p.tacActive = true;
+      p.tacTime = sk.duration;
+      if(sk.id === 'missile'){
+        p.missileCd = 0;
+        p.missileBoost = combo && combo.id === 'tigerMissile' ? 1 : 0;
+        this.addText(p.x, p.y - 34, '导弹巢 · 锁定', '#ff9a5c', 11);
+        this.spark(p.x, p.y, '#ff9a5c', 12, 130);
+        Sound.tone(360, 0.16, { type:'sawtooth', vol:.09, slide:260 });
+      }else if(sk.id === 'magnet'){
+        p.magnetTick = 0;
+        p.shield = Math.max(p.shield, 2.2);
+        this.addText(p.x, p.y - 34, '磁场领域 · 展开', '#7ae8ff', 11);
+        for(let i=0;i<3;i++){
+          this.addParticle({ type:'ring', x:p.x, y:p.y, vx:0, vy:0, life:.45 + i*.12, r:8, maxR:70 + i*20, color:'#7ae8ff', size:0 });
+        }
+        Sound.tone(220, 0.3, { type:'sine', vol:.08, slide:120 });
+      }else if(sk.id === 'air'){
+        const tgt = this.airStrikeTarget(p);
+        const gravity = combo && combo.id === 'gravityStrike';
+        const abyss = combo && combo.id === 'abyssAirstrike';
+        const sat = combo && combo.id === 'saturation';
+        this.strikes.push({
+          x:tgt.x, y:tgt.y, t:0, duration:1.2 + (sat ? .25 : 0), interval:.15,
+          spawned:0, count:sat ? 8 : 6, owner:p,
+          radius:gravity ? 62 : (abyss ? 56 : 46),
+          freeze:abyss, gravity, core:tgt.core
+        });
+        this.addText(p.x, p.y - 34, tgt.core ? '空中支援 · 敌方核心' : '空中支援 · 敌军集群', '#c8a2ff', 11);
+        this.spark(tgt.x, tgt.y, '#c8a2ff', 18, 150);
+        Sound.tone(540, 0.22, { type:'triangle', vol:.08, slide:-180 });
+      }
+      this.shake = Math.max(this.shake, 2);
+    }
+
+    showTacticalCombo(combo, p){
+      if(!combo || p.lastTacCombo === combo.id) return;
+      p.lastTacCombo = combo.id;
+      this.score += 500;
+      this.addText(p.x, p.y - 44, combo.name + ' +500', combo.color, 12);
+      this.spark(p.x, p.y, combo.color, 22, 170);
+      this.banner = {
+        main:combo.name,
+        sub:combo.reqText + ' · ' + combo.desc,
+        label:'TACTICAL SYNERGY / 战术联动',
+        t:0, dur:2.4, danger:false
+      };
+      Sound.banner();
+    }
+
+    magnetAt(x, y, pad){
+      for(const p of this.players){
+        if(!p || !p.alive || !p.tacActive || p.tacId !== 'magnet') continue;
+        const r = (p.ultActive ? 112 : 94) + (pad || 0);
+        if(dist(x, y, p.x, p.y) <= r) return p;
+      }
+      return null;
+    }
+
+    missileTarget(p){
+      let best = null, bd = Infinity;
+      for(const e of this.enemies){
+        if(!e.alive || e.spawnTimer > 0) continue;
+        const d = dist(p.x, p.y, e.x, e.y);
+        if(d < bd){ bd = d; best = e; }
+      }
+      if(best && bd < 420) return best;
+      if(this.enemyBaseHp > 0 && (!best || p.y < FIELD.y + FIELD.h * 0.5)){
+        return { x:ENEMY_BASE_CENTER.x, y:ENEMY_BASE_CENTER.y, core:true, alive:true };
+      }
+      return best;
+    }
+
+    airStrikeTarget(p){
+      if(p.y < FIELD.y + FIELD.h * 0.42 && this.enemyBaseHp > 0){
+        return { x:ENEMY_BASE_CENTER.x, y:ENEMY_BASE_CENTER.y, core:true };
+      }
+      let best = null, bestScore = 0;
+      for(const e of this.enemies){
+        if(!e.alive || e.spawnTimer > 0) continue;
+        let n = 0;
+        for(const o of this.enemies){
+          if(o.alive && dist(e.x, e.y, o.x, o.y) < 64) n++;
+        }
+        const score = n + (e.boss ? 2 : 0) - dist(p.x, p.y, e.x, e.y) / 900;
+        if(score > bestScore){ bestScore = score; best = e; }
+      }
+      if(best) return { x:best.x, y:best.y, core:false };
+      if(this.enemyBaseHp > 0) return { x:ENEMY_BASE_CENTER.x, y:ENEMY_BASE_CENTER.y, core:true };
+      return { x:p.x, y:p.y - 80, core:false };
+    }
+
+    spawnMissile(p, target, combo){
+      const rail = !!(combo && combo.id === 'railMissile') || !!this.magnetAt(p.x, p.y, 30);
+      const sat = !!(combo && combo.id === 'saturation');
+      const dmg = 2 + (p.ultActive ? 1 : 0) + (rail ? 1 : 0) + (sat ? 1 : 0);
+      this.missiles.push({
+        x:p.x, y:p.y - 6, vx:0, vy:-160, speed:rail ? 380 : 300,
+        target, dmg, splash:p.ultActive ? 28 : 20, owner:p,
+        color:rail ? '#7ae8ff' : '#ffb648', dead:false, t:0,
+        rail, sat
+      });
+      this.muzzle(p.x, p.y - 10, 0, rail ? '#7ae8ff' : '#ffb648');
+      Sound.tone(rail ? 620 : 480, 0.08, { type:'square', vol:.05, slide:-120 });
+    }
+
+    updateTactical(dt){
+      for(const p of this.players){
+        if(!p || !p.alive) continue;
+        if(!p.tacActive) continue;
+        p.tacTime = Math.max(0, (p.tacTime || 0) - dt);
+        if(p.tacId === 'missile'){
+          p.missileCd = Math.max(0, (p.missileCd || 0) - dt);
+          if(p.missileCd <= 0){
+            const tgt = this.missileTarget(p);
+            if(tgt){
+              const combo = this.tacticalComboFor(p);
+              this.spawnMissile(p, tgt, combo);
+              const extra = p.missileBoost ? 1 : 0;
+              for(let i=0;i<extra;i++){
+                const t2 = this.missileTarget(p);
+                if(t2) this.spawnMissile(p, t2, combo);
+              }
+              p.missileCd = p.ultActive ? .46 : .62;
+            }else{
+              p.missileCd = .2;
+            }
+          }
+        }else if(p.tacId === 'magnet'){
+          const radius = p.ultActive ? 112 : 94;
+          for(const e of this.enemies){
+            if(!e.alive || e.spawnTimer > 0) continue;
+            const d = dist(p.x, p.y, e.x, e.y);
+            if(d > radius || d < 4) continue;
+            const pull = (p.ultActive ? 1.5 : 1.05) * dt * 34;
+            const nx = e.x + (p.x - e.x) / d * pull;
+            const ny = e.y + (p.y - e.y) / d * pull;
+            if(this.tankFits(e, nx, ny)){ e.x = nx; e.y = ny; }
+          }
+          for(const b of this.bullets){
+            if(b.dead || b.team !== 'enemy') continue;
+            if(dist(b.x, b.y, p.x, p.y) <= radius){
+              this.spark(b.x, b.y, '#7ae8ff', 7, 120);
+              this.killBullet(b);
+            }
+          }
+          if(p.ultActive){
+            p.magnetTick = Math.max(0, (p.magnetTick || 0) - dt);
+            if(p.magnetTick <= 0){
+              p.magnetTick = .55;
+              for(const e of this.enemies){
+                if(e.alive && dist(p.x, p.y, e.x, e.y) <= radius) this.damageEnemy(e, 1);
+              }
+              for(const pl of this.players){
+                if(pl && pl.alive) pl.shield = Math.max(pl.shield, 1.2);
+              }
+              this.addParticle({ type:'ring', x:p.x, y:p.y, vx:0, vy:0, life:.35, r:10, maxR:radius, color:'#7ae8ff', size:0 });
+            }
+          }
+        }
+        if(p.tacTime <= 0){
+          p.tacActive = false;
+          p.missileBoost = 0;
+        }
+      }
+
+      for(const m of this.missiles){
+        if(m.dead) continue;
+        m.t += dt;
+        if(!m.target || !m.target.alive || (m.target.core && this.enemyBaseHp <= 0)){
+          m.target = this.missileTarget(m.owner || {x:m.x,y:m.y}) || null;
+          if(!m.target){ m.dead = true; continue; }
+        }
+        const dx = m.target.x - m.x, dy = m.target.y - m.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        const desiredX = dx / d * m.speed, desiredY = dy / d * m.speed;
+        m.vx += (desiredX - m.vx) * Math.min(1, dt * 5.5);
+        m.vy += (desiredY - m.vy) * Math.min(1, dt * 5.5);
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        if(m.t > .035){
+          m.t = 0;
+          this.addParticle({ type:'spark', x:m.x, y:m.y, vx:rnd(-12,12), vy:rnd(2,22), life:.24, size:1.7, color:m.color, drag:.92 });
+        }
+        if(d < (m.target.core ? 22 : 15)){
+          m.dead = true;
+          this.explode(m.target.x, m.target.y, 1, m.color);
+          this.spark(m.target.x, m.target.y, m.color, 10, 130);
+          if(m.target.core){
+            this.damageEnemyBase(m.dmg, m.target.x, m.target.y);
+          }else{
+            this.damageEnemy(m.target, m.dmg);
+            for(const e of this.enemies){
+              if(e.alive && e !== m.target && dist(m.x, m.y, e.x, e.y) < m.splash){
+                this.damageEnemy(e, 1);
+              }
+            }
+          }
+          if(m.splash) this.addParticle({ type:'ring', x:m.target.x, y:m.target.y, vx:0, vy:0, life:.3, r:6, maxR:m.splash, color:m.color, size:0 });
+        }
+        if(m.x < FIELD.x - 40 || m.x > FIELD.x + FIELD.w + 40 || m.y < FIELD.y - 60 || m.y > FIELD.y + FIELD.h + 40) m.dead = true;
+      }
+      if(this.missiles.some(m => m.dead)) this.missiles = this.missiles.filter(m => !m.dead);
+
+      for(const s of this.strikes){
+        s.t += dt;
+        while(s.spawned < s.count && s.t >= s.spawned * s.interval){
+          const bx = s.x + rnd(-s.radius * .55, s.radius * .55);
+          const by = s.y + rnd(-s.radius * .55, s.radius * .55);
+          this.bombs.push({
+            x:bx, y:by, t:0, delay:.32 + s.spawned * .03, radius:s.radius,
+            owner:s.owner, freeze:s.freeze, gravity:s.gravity, dead:false
+          });
+          s.spawned++;
+        }
+      }
+      if(this.strikes.some(s => s.t > s.duration + .6)) this.strikes = this.strikes.filter(s => s.t <= s.duration + .6);
+
+      for(const b of this.bombs){
+        if(b.dead) continue;
+        b.t += dt;
+        if(b.t >= b.delay){
+          b.dead = true;
+          this.airBombImpact(b);
+        }
+      }
+      if(this.bombs.some(b => b.dead)) this.bombs = this.bombs.filter(b => !b.dead);
+    }
+
+    airBombImpact(b){
+      const radius = b.radius || 46;
+      this.explode(b.x, b.y, 1.2, '#c8a2ff');
+      for(let i=0;i<2;i++){
+        this.addParticle({ type:'ring', x:b.x, y:b.y, vx:0, vy:0, life:.32 + i*.1, r:6, maxR:radius + i*14, color:'#c8a2ff', size:0 });
+      }
+      for(const e of this.enemies){
+        if(!e.alive) continue;
+        if(dist(b.x, b.y, e.x, e.y) <= radius){
+          this.damageEnemy(e, e.boss ? 2 : 3);
+          if(b.freeze) e.frozen = Math.max(e.frozen || 0, 1.2);
+          if(b.gravity){
+            const dx = b.x - e.x, dy = b.y - e.y, d = Math.max(1, Math.hypot(dx,dy));
+            const nx = e.x + dx/d*18, ny = e.y + dy/d*18;
+            if(this.tankFits(e, nx, ny)){ e.x = nx; e.y = ny; }
+          }
+        }
+      }
+      if(this.enemyBaseHp > 0 && dist(b.x, b.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) <= radius + 12){
+        this.damageEnemyBase(1, b.x, b.y);
+      }
+      if(b.freeze) this.tidalBurst({ x:b.x, y:b.y }, 1);
+      this.shake = Math.max(this.shake, 3);
+    }
+
+    drawTacticalFields(ctx, clock){
+      for(const p of this.players){
+        if(!p || !p.alive || !p.tacActive || p.tacId !== 'magnet') continue;
+        const r = p.ultActive ? 112 : 94;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        const g = ctx.createRadialGradient(0,0,10,0,0,r);
+        g.addColorStop(0,'rgba(122,232,255,.05)');
+        g.addColorStop(.55,'rgba(122,232,255,.10)');
+        g.addColorStop(1,'rgba(122,232,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0,0,r,0,TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(122,232,255,.42)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([5,7]);
+        ctx.beginPath(); ctx.arc(0,0,r, clock*1.1, clock*1.1 + TAU); ctx.stroke();
+        ctx.setLineDash([]);
+        for(let i=0;i<3;i++){
+          const a0 = clock*1.7 + i*TAU/3;
+          ctx.strokeStyle = 'rgba(180,250,255,' + (.3 + .12*Math.sin(clock*4+i)) + ')';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(0,0,r*.62,a0,a0+1.1); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(122,232,255,.55)';
+        ctx.font = '700 7px ' + FONT_NUM;
+        ctx.textAlign = 'center';
+        ctx.fillText('MAGNETIC FIELD', 0, -r - 6);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      }
+      for(const s of this.strikes){
+        const a = clamp(1 - s.t/(s.duration+.4), 0, 1);
+        ctx.save();
+        ctx.globalAlpha = .45 + a*.45;
+        ctx.strokeStyle = s.core ? '#ff9a5c' : '#c8a2ff';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([6,5]);
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, -clock*2, -clock*2+TAU); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.radius - 6, s.y); ctx.lineTo(s.x - s.radius + 6, s.y);
+        ctx.moveTo(s.x + s.radius - 6, s.y); ctx.lineTo(s.x + s.radius + 6, s.y);
+        ctx.moveTo(s.x, s.y - s.radius - 6); ctx.lineTo(s.x, s.y - s.radius + 6);
+        ctx.moveTo(s.x, s.y + s.radius - 6); ctx.lineTo(s.x, s.y + s.radius + 6);
+        ctx.stroke();
+        ctx.fillStyle = s.core ? '#ff9a5c' : '#c8a2ff';
+        ctx.font = '700 8px ' + FONT_NUM;
+        ctx.textAlign = 'center';
+        ctx.fillText(s.core ? 'AIRSTRIKE · ENEMY CORE' : 'AIRSTRIKE', s.x, s.y + s.radius + 14);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      }
+    }
+
+    drawTacticalProjectiles(ctx, clock){
+      for(const m of this.missiles){
+        if(m.dead) continue;
+        const ang = Math.atan2(m.vy, m.vx);
+        ctx.save();
+        ctx.translate(m.x, m.y);
+        ctx.rotate(ang + Math.PI/2);
+        ctx.shadowColor = m.color;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.moveTo(0,-7); ctx.lineTo(3.2,4); ctx.lineTo(0,2); ctx.lineTo(-3.2,4);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fff6da';
+        ctx.fillRect(-1, -5, 2, 4);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = hexA(m.color, .35);
+        ctx.beginPath(); ctx.ellipse(0, 8, 2.2, 6, 0, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      for(const b of this.bombs){
+        if(b.dead) continue;
+        const fall = clamp(b.t / b.delay, 0, 1);
+        const y = b.y - (1 - fall) * 80;
+        const a = .35 + fall * .65;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = 'rgba(200,162,255,.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(b.x, y - 14); ctx.lineTo(b.x, y + 4); ctx.stroke();
+        ctx.fillStyle = '#2a1638';
+        ctx.beginPath(); ctx.ellipse(b.x, y, 3, 5.2, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#c8a2ff';
+        ctx.fillRect(b.x - 1, y - 3, 2, 3);
+        ctx.fillStyle = 'rgba(200,162,255,.18)';
+        ctx.beginPath(); ctx.ellipse(b.x, b.y, b.radius*.35, b.radius*.22, 0, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+    }
+
     useTransform(index){
       if(this.state !== 'playing') return false;
       const p = this.players[index || 0];
@@ -3462,20 +4361,21 @@
       p.ultTime = cfg.ult.duration + (this.mods.transformPlus || 0);
       p.ultCd = cfg.ult.cd * cdMul;
       p.ultFlash = 0.8;
+      p.transformT = 0.55;
       p.spawnTimer = 0;
       p.shield = Math.max(p.shield, 0.6);
       if(p.classId === 'assault'){
         p.invuln = Math.max(p.invuln, 0.5);
-        this.addText(p.x, p.y - 32, '猛虎形态', cfg.color, 13);
+        this.addText(p.x, p.y - 36, '机甲展开 · 猛虎', cfg.color, 13);
         this.spark(p.x,p.y,cfg.color,26,190);
       }else if(p.classId === 'engineer'){
         p.shield = Math.max(p.shield, 4);
         this.buildFortress(p);
-        this.addText(p.x, p.y - 32, '堡垒形态', cfg.color, 13);
+        this.addText(p.x, p.y - 36, '机甲展开 · 堡垒', cfg.color, 13);
         this.shake = Math.max(this.shake, 6);
       }else if(p.classId === 'amphibious'){
         p.phaseTime = Math.max(p.phaseTime, p.ultTime);
-        this.addText(p.x, p.y - 32, '深渊形态', cfg.color, 13);
+        this.addText(p.x, p.y - 36, '机甲展开 · 深渊', cfg.color, 13);
         this.tidalBurst(p, 2);
         Sound.freeze();
       }
@@ -3486,10 +4386,10 @@
         });
       }
       this.banner = {
-        main:'最终技能 · ' + cfg.ult.name,
-        sub:cfg.name + ' · 变形完成 · ' + cfg.ult.desc,
-        label:'TRANSFORMATION / 变形',
-        t:0, dur:2.3, danger:false
+        main:'机甲变形 · ' + cfg.ult.name,
+        sub:cfg.name + ' · 人形机甲展开 · ' + cfg.ult.desc,
+        label:'MECHA TRANSFORMATION / 机甲变形',
+        t:0, dur:2.4, danger:false
       };
       Sound.banner();
       this.saveGame(true);
@@ -3500,10 +4400,11 @@
       p.ultActive = false;
       p.ultTime = 0;
       p.autoCd = 0;
+      p.transformT = 0;
       if(!silent){
-        this.addText(p.x, p.y - 26, '变形结束', p.classCfg.color, 10);
+        this.addText(p.x, p.y - 30, '机甲分离', p.classCfg.color, 10);
       }else{
-        this.addText(p.x, p.y - 26, '变形结束', p.classCfg.color, 9);
+        this.addText(p.x, p.y - 30, '机甲分离', p.classCfg.color, 9);
       }
     }
 
@@ -3594,6 +4495,8 @@
           this.mask[ty][tx] = 0;
           this.brickHp[ty][tx] = 0;
           this.brickSide[ty][tx] = -1;
+          this.mapVersion++;
+          this.flowDirty = true;
           changed++;
           this.spark(FIELD.x + tx*TILE + 14, FIELD.y + ty*TILE + 14, '#ffd166', 5, 80);
         }
@@ -3762,23 +4665,30 @@
       for(const e of this.enemies){
         if(!e.alive) continue;
         e.flash = Math.max(0, e.flash - dt*5);
+        e.transformT = Math.max(0, (e.transformT || 0) - dt);
         if(e.frozen > 0) e.frozen = Math.max(0, e.frozen - dt);
         if(e.spawnTimer > 0){
           e.spawnTimer = Math.max(0, e.spawnTimer - dt);
           continue;
         }
         const form = ENEMY_FORMS[e.type];
-        if(!e.transformed && form && e.hp > 0 && e.hp <= e.maxHp * form.threshold){
+        if(!e.transformed && !e.transformedOnce && form && e.hp > 0 && e.hp <= e.maxHp * form.threshold){
           this.transformEnemy(e);
+        }
+        if(e.transformed){
+          e.formTime = Math.max(0, (e.formTime || 0) - dt);
+          if(e.formTime <= 0) this.revertEnemyForm(e);
         }
         e.skillCd = Math.max(0, (e.skillCd == null ? 4 : e.skillCd) - dt);
         e.hasteTime = Math.max(0, (e.hasteTime || 0) - dt);
         e.chargeTime = Math.max(0, (e.chargeTime || 0) - dt);
+        e.dodgeTime = Math.max(0, (e.dodgeTime || 0) - dt);
         if(e.shield > 0) e.shield = Math.max(0, e.shield - dt);
         if(this.freezeTimer > 0 || e.frozen > 0){
           continue;
         }
-        if(e.skillCd <= 0 && !e.chargeTime){
+        this.tryEnemyDodge(e, dt);
+        if(e.skillCd <= 0 && !e.chargeTime && this.shouldUseEnemySkill(e)){
           this.useEnemySkill(e);
         }
         e.cd = Math.max(0, e.cd - dt);
@@ -3789,7 +4699,8 @@
         if(e.transformed && form) speedScale *= form.speedMul;
         if(e.hasteTime > 0) speedScale *= 1.45;
         if(e.chargeTime > 0) speedScale *= 2.15;
-        const moved = this.moveTank(e, e.dir, dt, speedScale);
+        const moveDir = e.dodgeTime > 0 ? e.dodgeDir : e.dir;
+        const moved = this.moveTank(e, moveDir, dt, speedScale);
         if(!moved){
           e.stuck += dt;
           if(e.cd <= 0 && this.brickAhead(e)) this.enemyFire(e);
@@ -3807,8 +4718,97 @@
       }
     }
 
+    aiTuning(){
+      return AI_TUNING[this.difficultyId] || AI_TUNING.normal;
+    }
+
+    rebuildFlows(){
+      const goals = [[10,20],[12,20],[13,20]];
+      this.flowDists = goals.map(([x,y]) => this.buildFlow(x,y));
+    }
+
+    buildFlow(gx, gy){
+      const distGrid = Array.from({length:ROWS}, () => new Array(COLS).fill(Infinity));
+      if(gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return distGrid;
+      distGrid[gy][gx] = 0;
+      const heap = [[0,gx,gy]];
+      const push = (c,x,y) => {
+        heap.push([c,x,y]);
+        let i = heap.length - 1;
+        while(i > 0){
+          const p = (i - 1) >> 1;
+          if(heap[p][0] <= heap[i][0]) break;
+          const t = heap[p]; heap[p] = heap[i]; heap[i] = t;
+          i = p;
+        }
+      };
+      const pop = () => {
+        const top = heap[0];
+        const last = heap.pop();
+        if(heap.length){
+          heap[0] = last;
+          let i = 0;
+          for(;;){
+            const l = i*2 + 1, r = l + 1;
+            let s = i;
+            if(l < heap.length && heap[l][0] < heap[s][0]) s = l;
+            if(r < heap.length && heap[r][0] < heap[s][0]) s = r;
+            if(s === i) break;
+            const t = heap[s]; heap[s] = heap[i]; heap[i] = t;
+            i = s;
+          }
+        }
+        return top;
+      };
+      while(heap.length){
+        const [c,x,y] = pop();
+        if(c > distGrid[y][x]) continue;
+        for(const d of DIRS){
+          const nx = x + d.x, ny = y + d.y;
+          if(nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) continue;
+          const tile = this.map[ny][nx];
+          if(tile === STEEL || tile === WATER || tile === ENEMY_BASE) continue;
+          const cost = tile === BRICK ? 4 : 1;
+          const nc = c + cost;
+          if(nc < distGrid[ny][nx]){
+            distGrid[ny][nx] = nc;
+            push(nc, nx, ny);
+          }
+        }
+      }
+      return distGrid;
+    }
+
+    flowFor(lane){
+      if(!this.flowDists && !this.flowDirty) this.rebuildFlows();
+      if(!this.flowDists) this.rebuildFlows();
+      const i = clamp(lane || 0, 0, 2);
+      return this.flowDists[i];
+    }
+
+    updateAiFocus(dt){
+      this.aiFocusTimer -= dt;
+      if(this.aiFocusTimer > 0) return;
+      this.aiFocusTimer = .85;
+      let best = null, bestScore = Infinity;
+      for(const p of this.players){
+        if(!p || !p.alive) continue;
+        const score = dist(p.x, p.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) - (p.shield || 0) * 3;
+        if(score < bestScore){ bestScore = score; best = p; }
+      }
+      this.aiFocus = best;
+    }
+
+    enemyCoreUnderAttack(){
+      for(const p of this.players){
+        if(p && p.alive && dist(p.x, p.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) < 210) return true;
+      }
+      return false;
+    }
+
     targetPlayer(e){
-      let best = null, bd = Infinity;
+      let best = this.aiFocus && this.aiFocus.alive ? this.aiFocus : null;
+      let bd = best ? dist(e.x, e.y, best.x, best.y) : Infinity;
       for(const p of this.players){
         if(!p || !p.alive) continue;
         const d = dist(e.x, e.y, p.x, p.y);
@@ -3818,38 +4818,84 @@
     }
 
     enemySlow(e){
-      if((this.mods.slowAura || 0) <= 0) return 0;
-      for(const p of this.players){
-        if(!p || !p.alive) continue;
-        if(dist(e.x, e.y, p.x, p.y) < 96) return Math.min(0.4, 0.18 * this.mods.slowAura);
+      let slow = 0;
+      if((this.mods.slowAura || 0) > 0){
+        for(const p of this.players){
+          if(!p || !p.alive) continue;
+          if(dist(e.x, e.y, p.x, p.y) < 96){
+            slow = Math.max(slow, Math.min(0.4, 0.18 * this.mods.slowAura));
+          }
+        }
       }
-      return 0;
+      if(this.magnetAt(e.x, e.y, 0)) slow = Math.max(slow, 0.55);
+      return slow;
+    }
+
+    enemyAimPoint(e){
+      const focus = this.aiFocus;
+      const coreHot = this.enemyCoreUnderAttack();
+      if(focus && focus.alive){
+        if(coreHot && dist(e.x, e.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) < 340) return focus;
+        if(e.huntBias && dist(e.x, e.y, focus.x, focus.y) < 155) return focus;
+      }
+      return { x:BASE_CENTER.x, y:BASE_CENTER.y };
+    }
+
+    tileAhead(e, d){
+      const dv = DIRS[d];
+      const tx = Math.floor((e.x + dv.x*22 - FIELD.x) / TILE);
+      const ty = Math.floor((e.y + dv.y*22 - FIELD.y) / TILE);
+      if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return -1;
+      return this.map[ty][tx];
     }
 
     chooseEnemyDir(e, force){
-      const tgtP = this.targetPlayer(e);
-      const target = e.targetMode === 'base'
-        ? { x: BASE_CENTER.x + e.offsetX*0.4, y: BASE_CENTER.y }
-        : (tgtP ? { x: tgtP.x + e.offsetX, y: tgtP.y + e.offsetY } : BASE_CENTER);
-      const dx = target.x - e.x, dy = target.y - e.y;
-      const preferH = Math.abs(dx) > Math.abs(dy);
-      const primary = preferH ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
-      const secondary = preferH ? (dy > 0 ? 2 : 0) : (dx > 0 ? 1 : 3);
-      const reverse = (e.dir + 2) % 4;
-      const choices = [];
-      if(!force && Math.random() < 0.2) choices.push(reverse);
-      choices.push(primary);
-      if(Math.random() < 0.72) choices.push(secondary);
-      if(Math.random() < 0.42) choices.push(randInt(0,3));
-      choices.push(randInt(0,3));
-      for(const d of choices){
-        if(d === reverse && Math.random() < 0.82) continue;
-        if(this.canMoveDir(e, d, 22)){
-          e.dir = d;
-          break;
-        }
+      if(e.dodgeTime > 0){
+        e.dir = e.dodgeDir;
+        return;
       }
-      e.aiTimer = 0.35 + Math.random()*0.75;
+      const ai = this.aiTuning();
+      const focus = this.aiFocus && this.aiFocus.alive ? this.aiFocus : null;
+      const coreHot = this.enemyCoreUnderAttack();
+      let chase = null;
+      if(focus && (coreHot || (e.huntBias && ai.coord > .35))){
+        if(dist(e.x, e.y, focus.x, focus.y) < (coreHot ? 280 : 190)) chase = focus;
+      }
+      const flow = this.flowFor(e.lane);
+      const reverse = (e.dir + 2) % 4;
+      let bestDir = e.dir, bestScore = Infinity;
+      for(let d=0; d<4; d++){
+        const dv = DIRS[d];
+        const nx = e.x + dv.x*22, ny = e.y + dv.y*22;
+        const tx = Math.floor((nx - FIELD.x) / TILE);
+        const ty = Math.floor((ny - FIELD.y) / TILE);
+        if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) continue;
+        const tile = this.map[ty][tx];
+        if(tile === STEEL || tile === WATER || tile === ENEMY_BASE) continue;
+        let score;
+        if(chase){
+          score = dist(nx, ny, chase.x, chase.y) / 40;
+        }else{
+          const f = flow ? flow[ty][tx] : Infinity;
+          score = Number.isFinite(f) ? f : 60;
+          score += Math.abs(nx - BASE_CENTER.x) * .012 + Math.abs(ny - BASE_CENTER.y) * .004;
+        }
+        if(d === reverse) score += 1.8 + ai.coord * 1.2;
+        if(tile === BRICK) score += .85;
+        for(const o of this.enemies){
+          if(o === e || !o.alive || o.spawnTimer > 0) continue;
+          if(dist(nx, ny, o.x, o.y) < 29) score += 2.2;
+        }
+        for(const pl of this.players){
+          if(!pl || !pl.alive) continue;
+          if(dist(nx, ny, pl.x, pl.y) < 27) score += 1.4;
+        }
+        score += Math.random() * .45;
+        if(force) score += d === e.dir ? .3 : 0;
+        if(score < bestScore){ bestScore = score; bestDir = d; }
+      }
+      e.dir = bestDir;
+      e.aiTimer = Math.max(.08, ai.reaction[0] + Math.random() * (ai.reaction[1] - ai.reaction[0]) + e.aiJitter);
     }
 
     canMoveDir(t, dir, amount){
@@ -3857,15 +4903,75 @@
       return this.tankFits(t, t.x + d.x*amount, t.y + d.y*amount);
     }
 
+    threatDir(e){
+      for(const b of this.bullets){
+        if(b.dead || b.team !== 'player') continue;
+        const dv = DIRS[b.dir];
+        const dx = e.x - b.x, dy = e.y - b.y;
+        const ahead = dx*dv.x + dy*dv.y;
+        if(ahead < -8 || ahead > 96) continue;
+        const perp = Math.abs(dx*dv.y - dy*dv.x);
+        if(perp < 15) return b.dir;
+      }
+      return null;
+    }
+
+    tryEnemyDodge(e, dt){
+      e.dodgeCd = Math.max(0, (e.dodgeCd || 0) - (dt || 0.016));
+      if(e.dodgeTime > 0) return false;
+      const ai = this.aiTuning();
+      const threat = this.threatDir(e);
+      if(threat === null){
+        e.dodgeCd = Math.min(e.dodgeCd, .18);
+        return false;
+      }
+      if(e.dodgeCd > 0) return false;
+      e.dodgeCd = .55 - ai.dodge * .22;
+      if(Math.random() > ai.dodge) return false;
+      const options = [(threat + 1) % 4, (threat + 3) % 4];
+      const flow = this.flowFor(e.lane);
+      let best = null, bestScore = Infinity;
+      for(const d of options){
+        const dv = DIRS[d];
+        const nx = e.x + dv.x*18, ny = e.y + dv.y*18;
+        if(!this.tankFits(e, nx, ny)) continue;
+        const tx = Math.floor((nx - FIELD.x) / TILE), ty = Math.floor((ny - FIELD.y) / TILE);
+        let sc = flow && Number.isFinite(flow[ty][tx]) ? flow[ty][tx] : 30;
+        sc += Math.random() * .8;
+        if(sc < bestScore){ bestScore = sc; best = d; }
+      }
+      if(best === null) return false;
+      e.dodgeTime = .22 + Math.random() * .1;
+      e.dodgeDir = best;
+      return true;
+    }
+
+    shouldUseEnemySkill(e){
+      const focus = this.aiFocus;
+      const d = focus && focus.alive ? dist(e.x, e.y, focus.x, focus.y) : Infinity;
+      if(e.type === 'grunt') return d < 190 || this.brickAhead(e) || dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) < 150;
+      if(e.type === 'scout') return dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) > 120 || (focus && d < 240);
+      if(e.type === 'gunner'){
+        const aim = this.enemyAimPoint(e);
+        return Math.abs(e.x - aim.x) < 26 || Math.abs(e.y - aim.y) < 26;
+      }
+      if(e.type === 'heavy') return e.transformed || e.hp < e.maxHp * .78 || dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) < 210 || this.enemyCoreUnderAttack();
+      if(e.type === 'boss') return this.enemies.length < 8 || this.enemyCoreUnderAttack() || d < 260;
+      return false;
+    }
+
     enemyWantsFire(e){
-      if(e.boss) return true;
-      const tgt = e.targetMode === 'base' ? BASE_CENTER : this.targetPlayer(e);
-      if(!tgt) return false;
-      const aligned = Math.abs(e.x - tgt.x) < 24 || Math.abs(e.y - tgt.y) < 24;
+      const aim = this.enemyAimPoint(e);
+      if(!aim) return false;
       const d = DIRS[e.dir];
-      const facing = d.x*(tgt.x - e.x) + d.y*(tgt.y - e.y) > 0;
-      if(aligned && facing) return true;
-      return Math.random() < 0.24;
+      const facing = d.x*(aim.x - e.x) + d.y*(aim.y - e.y) > 0;
+      if(!facing) return false;
+      const aligned = Math.abs(e.x - aim.x) < 22 || Math.abs(e.y - aim.y) < 22;
+      if(aligned) return true;
+      if(this.brickAhead(e)) return true;
+      if(e.boss) return true;
+      const ai = this.aiTuning();
+      return Math.random() < .035 + ai.aim * .055;
     }
 
     brickAhead(e){
@@ -3880,8 +4986,11 @@
       const form = ENEMY_FORMS[e.type];
       if(!form || e.transformed) return;
       e.transformed = true;
+      e.transformedOnce = true;
+      e.formTime = form.duration || 8;
       e.formName = form.name;
-      e.formScale = e.boss ? 1.18 : 1.08;
+      e.formScale = e.boss ? 1.2 : 1.1;
+      e.transformT = 0.5;
       e.main = form.color;
       e.light = lighten(form.color, 0.35);
       e.dark = darken(form.color, 0.55);
@@ -3906,6 +5015,24 @@
         };
         this.shake = Math.max(this.shake, 10);
         Sound.bossWarn();
+      }
+    }
+
+    revertEnemyForm(e){
+      if(!e.transformed) return;
+      e.transformed = false;
+      e.formTime = 0;
+      e.formName = '';
+      e.formScale = 1;
+      const cfg = ENEMY_TYPES[e.type] || ENEMY_TYPES.grunt;
+      e.main = cfg.color;
+      e.light = lighten(cfg.color, 0.32);
+      e.dark = darken(cfg.color, 0.55);
+      e.skillCd = Math.max(1.2, e.skillMax * .7);
+      this.addText(e.x, e.y - 30, '机甲解体', '#9fb8c8', 9);
+      this.spark(e.x, e.y, e.light, 10, 110);
+      for(let i=0;i<2;i++){
+        this.addParticle({ type:'ring', x:e.x, y:e.y, vx:0, vy:0, life:.3 + i*.1, r:8, maxR:30 + i*12, color:e.light, size:0 });
       }
     }
 
@@ -3948,7 +5075,8 @@
         this.addText(e.x, e.y - 30, boosted ? '巨像召唤' : '召唤援军', '#ff4d6d', 11);
         this.spark(e.x, e.y, '#ff4d6d', 20, 160);
       }
-      e.skillCd = e.skillMax * (boosted ? 0.62 : 1) * rnd(0.9, 1.15);
+      const ai = this.aiTuning();
+      e.skillCd = e.skillMax * (boosted ? 0.62 : 1) * ai.skill * rnd(0.9, 1.15);
     }
 
     enemyFire(e){
@@ -4248,6 +5376,8 @@
       this.mask[ty][tx] = 0;
       this.brickHp[ty][tx] = 0;
       this.brickSide[ty][tx] = -1;
+      this.mapVersion++;
+      this.flowDirty = true;
       this.debris(tx,ty);
       this.debris(tx,ty);
     }
@@ -4321,6 +5451,9 @@
       p.respawnTimer = 0;
       p.dashTime = 0;
       p.phaseTime = 0;
+      p.tacActive = false;
+      p.tacTime = 0;
+      p.missileBoost = 0;
       if(p.ultActive) this.endTransform(p, true);
       this.lives--;
       this.combo = 0;
@@ -4428,6 +5561,8 @@
         this.brickSide[y][x] = -1;
         this.spark(FIELD.x + x*TILE + 14, FIELD.y + y*TILE + 14, '#ffd166', 4, 60);
       }
+      this.mapVersion++;
+      this.flowDirty = true;
     }
 
     damageEnemyBase(dmg, bx, by){
@@ -4481,6 +5616,8 @@
         this.brickSide[y][x] = -1;
         this.spark(FIELD.x + x*TILE + 14, FIELD.y + y*TILE + 14, '#ff8a6a', 4, 60);
       }
+      this.mapVersion++;
+      this.flowDirty = true;
     }
 
     win(){
@@ -5076,14 +6213,18 @@
             weapon:p.weapon, shield:p.shield, respawnTimer:p.respawnTimer, droneCd:p.droneCd,
             classId:p.classId, skillCd:p.skillCd, ultCd:p.ultCd, ultTime:p.ultTime,
             ultActive:!!p.ultActive, phaseTime:p.phaseTime, invuln:p.invuln, autoCd:p.autoCd,
+            tacCd:p.tacCd || 0, tacTime:p.tacTime || 0, tacActive:!!p.tacActive,
+            tacId:p.tacId || '', lastTacCombo:p.lastTacCombo || '',
             dashTime:p.dashTime, lastSkillCombo:p.lastSkillCombo || ''
           } : null),
           enemies:this.enemies.filter(e => e.alive).map(e => ({
             type:e.type, x:e.x, y:e.y, dir:e.dir, hp:e.hp, maxHp:e.maxHp,
             cd:e.cd, aiTimer:e.aiTimer, targetMode:e.targetMode,
             offsetX:e.offsetX, offsetY:e.offsetY, volley:e.volley, spawnTimer:e.spawnTimer,
-            skillCd:e.skillCd, transformed:!!e.transformed, hasteTime:e.hasteTime,
-            chargeTime:e.chargeTime, shield:e.shield, shieldHits:e.shieldHits
+            skillCd:e.skillCd, transformed:!!e.transformed, transformedOnce:!!e.transformedOnce,
+            formTime:e.formTime || 0, hasteTime:e.hasteTime,
+            chargeTime:e.chargeTime, shield:e.shield, shieldHits:e.shieldHits,
+            lane:e.lane, role:e.role, huntBias:!!e.huntBias
           })),
           spawnQueue:this.spawnQueue, spawnTimer:this.spawnTimer, spawnIndex:this.spawnIndex,
           waveCleared:this.waveCleared, waveTimer:this.waveTimer,
@@ -5121,6 +6262,11 @@
       this.wave = data.wave;
       this.theme = THEMES.find(t => t.id === data.themeId) || themeForWave(this.wave);
       this.map = data.map.map(row => row.slice());
+      this.mapVersion++;
+      this.flowCache = {};
+      this.flowDists = null;
+      this.flowDirty = true;
+      this.missiles = []; this.bombs = []; this.strikes = [];
       const hasEnemyCore = this.map.some(row => row.includes(ENEMY_BASE));
       const stampedEnemy = !hasEnemyCore || data.enemyBaseMax == null;
       if(stampedEnemy) stampEnemyBase(this.map);
@@ -5189,6 +6335,16 @@
           p.invuln = Math.max(0, sp.invuln || 0);
           p.autoCd = sp.autoCd == null ? 0.8 : sp.autoCd;
           p.lastSkillCombo = sp.lastSkillCombo || '';
+          p.tacCd = Math.max(0, sp.tacCd || 0);
+          p.tacTime = Math.max(0, sp.tacTime || 0);
+          p.tacId = TACTICAL_SKILLS[sp.tacId] ? sp.tacId : p.classCfg.tactical.id;
+          p.tacActive = false;
+          p.tacTime = 0;
+          p.lastTacCombo = sp.lastTacCombo || '';
+          p.missileCd = 0;
+          p.magnetTick = 0;
+          p.missileBoost = 0;
+          p.transformT = 0;
           p.dashTime = 0;
           p.dashHits = new Set();
           p.spawnTimer = 0;
@@ -5216,12 +6372,21 @@
         e.chargeTime = Math.max(0, se.chargeTime || 0);
         e.shield = Math.max(0, se.shield || 0);
         e.shieldHits = Math.max(0, se.shieldHits || 0);
+        e.lane = clamp(se.lane == null ? e.lane : se.lane, 0, 2);
+        e.role = se.role || e.role;
+        e.huntBias = se.huntBias == null ? e.huntBias : !!se.huntBias;
+        e.dodgeCd = .3;
+        e.dodgeTime = 0;
+        e.dodgeDir = e.dir;
+        e.transformT = 0;
         e.transformed = !!se.transformed;
+        e.transformedOnce = se.transformedOnce == null ? e.transformed : !!se.transformedOnce;
+        e.formTime = Math.max(0, se.formTime == null ? (e.transformed ? (ENEMY_FORMS[e.type] ? ENEMY_FORMS[e.type].duration : 8) : 0) : se.formTime);
         if(e.transformed){
           const form = ENEMY_FORMS[e.type];
           if(form){
             e.formName = form.name;
-            e.formScale = e.boss ? 1.18 : 1.08;
+            e.formScale = e.boss ? 1.2 : 1.1;
             e.main = form.color;
             e.light = lighten(form.color, 0.35);
             e.dark = darken(form.color, 0.55);
@@ -5817,6 +6982,7 @@
 
       drawBase(ctx, this, clock);
       drawEnemyBase(ctx, this, clock);
+      this.drawTacticalFields(ctx, clock);
 
       for(const pu of this.powerups) drawPowerup(ctx, pu, clock);
       this.drawTurrets(ctx, clock);
@@ -5827,10 +6993,24 @@
       for(const p of this.players){
         if(p && p.alive) drawTank(ctx, p, clock);
       }
+      for(let i=0;i<this.players.length;i++){
+        const p = this.players[i];
+        if(!p || p.alive) continue;
+        const spot = PLAYER_SPAWNS[i] || PLAYER_SPAWNS[0];
+        ctx.save();
+        ctx.font = '700 8px ' + FONT_NUM;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(143,216,255,.85)';
+        ctx.shadowColor = 'rgba(0,0,0,.8)';
+        ctx.shadowBlur = 3;
+        ctx.fillText('P' + (i+1) + ' 重构 ' + Math.max(0, p.respawnTimer).toFixed(1) + 's', spot.x, spot.y - 18);
+        ctx.restore();
+      }
 
       for(const b of this.bullets){
         if(!b.dead) drawBullet(ctx, b);
       }
+      this.drawTacticalProjectiles(ctx, clock);
 
       if(trees.length) this.drawTreeLayer(ctx, trees, clock);
       this.drawDrones(ctx, clock);
@@ -6268,7 +7448,7 @@
       let hasBuff = false;
       let maxShield = 0;
       for(const pl of this.players){ if(pl && pl.alive) maxShield = Math.max(maxShield, pl.shield || 0); }
-      if(maxShield > 0 || this.freezeTimer > 0){
+      if(maxShield > 0.05 || this.freezeTimer > 0){
         hasBuff = true;
         const shieldMode = maxShield > 0;
         const buffColor = shieldMode ? '#6ff6e4' : '#9fd0ff';
@@ -6293,19 +7473,23 @@
         ctx.fillText('战场系统 · 运行正常', x+26, buffY+8);
       }
 
-      // 主动技能 / 变形
-      const skillTop = y+546;
+      // 主动技能 / 机甲 / 战术
+      const skillTop = y+536;
       this.drawSkillRow(ctx, this.players[0], x, skillTop, 0);
-      if(this.mode === 'coop') this.drawSkillRow(ctx, this.players[1], x, skillTop+28, 1);
-      let comboHint = null;
+      if(this.mode === 'coop') this.drawSkillRow(ctx, this.players[1], x, skillTop+38, 1);
+      const comboHints = [];
       for(const p of this.players){
         const c = this.skillComboFor(p);
-        if(c){ comboHint = c; break; }
+        if(c && !comboHints.some(h => h.name === c.name)) comboHints.push({ name:c.name, color:c.color, kind:'技能' });
       }
-      if(comboHint){
-        ctx.fillStyle = comboHint.color;
+      for(const p of this.players){
+        const c = this.tacticalComboFor(p);
+        if(c && !comboHints.some(h => h.name === c.name)) comboHints.push({ name:c.name, color:c.color, kind:'战术' });
+      }
+      if(comboHints.length){
+        ctx.fillStyle = comboHints[0].color;
         ctx.font = '700 7.5px ' + FONT_UI;
-        ctx.fillText('技能联动 · ' + comboHint.name, x+26, y+606);
+        ctx.fillText(comboHints.slice(0,2).map(h => h.kind + '·' + h.name).join(' / '), x+26, y+610);
       }
 
       // 按钮
@@ -6336,28 +7520,34 @@
     drawSkillRow(ctx, p, x, rowY, index){
       if(!p || !p.classCfg) return;
       const cfg = p.classCfg;
+      const sk = cfg.tactical;
       const keyA = index === 0 ? 'Q' : '/';
       const keyB = index === 0 ? 'R' : '.';
+      const keyC = index === 0 ? 'E' : ',';
       ctx.fillStyle = 'rgba(127,152,173,.7)';
       ctx.font = '800 7px ' + FONT_NUM;
-      ctx.fillText('P' + (index + 1), x+26, rowY+10);
+      ctx.fillText('P' + (index + 1), x+26, rowY+9);
       ctx.fillStyle = p.alive ? hexA(cfg.color,.92) : 'rgba(127,152,173,.45)';
-      ctx.font = '600 7px ' + FONT_UI;
-      ctx.fillText(cfg.name, x+26, rowY+21);
+      ctx.font = '600 6.5px ' + FONT_UI;
+      ctx.fillText(cfg.name, x+26, rowY+20);
       const cdMul = (1 - (this.mods.skillCd || 0)) * (p.classId === 'engineer' ? 0.9 : 1);
-      this.drawAbilityIcon(ctx, x+84, rowY, 26, keyA, cfg.skill.icon, cfg.color,
+      this.drawAbilityIcon(ctx, x+70, rowY, 24, keyA, cfg.skill.icon, cfg.color,
         p.skillCd, cfg.skill.cd * cdMul, false, p.alive, p.skillFlash);
-      this.drawAbilityIcon(ctx, x+118, rowY, 26, keyB, cfg.ult.icon, cfg.color,
+      this.drawAbilityIcon(ctx, x+98, rowY, 24, keyB, cfg.ult.icon, cfg.color,
         p.ultActive ? p.ultTime : p.ultCd, cfg.ult.cd * cdMul, p.ultActive, p.alive, p.ultFlash);
+      this.drawAbilityIcon(ctx, x+126, rowY, 24, keyC, sk.icon, sk.color,
+        p.tacActive ? p.tacTime : (p.tacCd || 0), sk.cd * cdMul, p.tacActive, p.alive, p.tacFlash);
       ctx.fillStyle = p.alive ? 'rgba(207,232,240,.85)' : 'rgba(127,152,173,.45)';
       ctx.font = '600 7px ' + FONT_UI;
-      ctx.fillText(cfg.skill.name, x+150, rowY+10);
-      ctx.fillText(cfg.ult.name, x+150, rowY+21);
+      ctx.fillText(cfg.skill.name, x+158, rowY+9);
+      ctx.fillText(cfg.ult.name, x+158, rowY+20);
+      ctx.fillStyle = p.alive ? hexA(sk.color,.9) : 'rgba(127,152,173,.45)';
+      ctx.fillText(sk.name, x+158, rowY+31);
       if(p.ultActive){
-        ctx.fillStyle = hexA(cfg.color,.9);
-        ctx.font = '700 6.5px ' + FONT_NUM;
+        ctx.fillStyle = hexA(cfg.color,.95);
+        ctx.font = '700 6px ' + FONT_NUM;
         ctx.textAlign = 'right';
-        ctx.fillText(p.ultTime.toFixed(1) + 's', x+238, rowY+21);
+        ctx.fillText(p.ultTime.toFixed(1) + 's', x+238, rowY+20);
         ctx.textAlign = 'left';
       }
     },
@@ -6577,7 +7767,8 @@
       if(p0 && p0.classCfg){
         const buttons = [
           { pos: TOUCH_SKILL_POS, icon: p0.classCfg.skill.icon, cd: p0.skillCd, color: p0.classCfg.color, label:'Q' },
-          { pos: TOUCH_ULT_POS, icon: p0.classCfg.ult.icon, cd: p0.ultActive ? p0.ultTime : p0.ultCd, color:'#ffd166', label:'R' }
+          { pos: TOUCH_ULT_POS, icon: p0.classCfg.ult.icon, cd: p0.ultActive ? p0.ultTime : p0.ultCd, color:'#ffd166', label:'R' },
+          { pos: TOUCH_TAC_POS, icon: p0.classCfg.tactical.icon, cd: p0.tacActive ? p0.tacTime : (p0.tacCd || 0), color: p0.classCfg.tactical.color, label:'E' }
         ];
         for(const b of buttons){
           ctx.save();
@@ -6933,8 +8124,8 @@
       const a = PLAYER_CLASSES[this.selectedClass1] || PLAYER_CLASSES.assault;
       const b = PLAYER_CLASSES[this.selectedClass2] || PLAYER_CLASSES.engineer;
       this.classNote.textContent = this.selectedMode === 'coop'
-        ? 'P1 ' + a.name + '：' + a.passive + ' · P2 ' + b.name + '：' + b.passive
-        : a.name + '：' + a.passive;
+        ? 'P1 ' + a.name + '：' + a.ult.name + ' / ' + a.tactical.name + ' · P2 ' + b.name + '：' + b.ult.name + ' / ' + b.tactical.name
+        : a.name + '：' + a.ult.name + ' · 战术 ' + a.tactical.name + ' · ' + a.passive;
     },
 
     continueGame(){
@@ -6991,10 +8182,12 @@
       const combos = COMBOS.filter(c => this.game.comboFlags && this.game.comboFlags[c.id]).map(c => c.name);
       const classes = this.game.players.map((p, i) => p && p.classCfg ? ('P' + (i+1) + ' ' + p.classCfg.name) : '').filter(Boolean);
       const skillCombos = this.game.players.map(p => { const c = this.game.skillComboFor(p); return c ? c.name : ''; }).filter(Boolean);
+      const tacCombos = this.game.players.map(p => { const c = this.game.tacticalComboFor(p); return c ? c.name : ''; }).filter(Boolean);
       this.modsSummary.textContent = (classes.length ? '座驾：' + classes.join(' · ') + '\n' : '') +
         '改装：' + this.game.modSummary() +
         '\n组合技：' + (combos.length ? combos.join(' · ') : '尚未激活') +
-        '\n技能联动：' + (skillCombos.length ? skillCombos.join(' · ') : '尚未满足条件');
+        '\n技能联动：' + (skillCombos.length ? skillCombos.join(' · ') : '尚未满足条件') +
+        '\n战术联动：' + (tacCombos.length ? tacCombos.join(' · ') : '尚未满足条件');
     },
 
     hidePause(){
@@ -7119,7 +8312,8 @@
               '<div class="cc-name">' + c.name + ' · ' + c.en + '</div>' +
               '<div class="cc-req">被动：' + c.passive + '</div>' +
               '<div class="cc-desc"><b>Q ' + c.skill.name + '</b>（' + c.skill.cd + 's）<br>' + c.skill.desc +
-              '<br><b>R ' + c.ult.name + '</b>（' + c.ult.cd + 's / ' + c.ult.duration + 's）<br>' + c.ult.desc + '</div>' +
+              '<br><b>R ' + c.ult.name + '</b>（' + c.ult.cd + 's / ' + c.ult.duration + 's）<br>' + c.ult.desc +
+              '<br><b>E ' + c.tactical.name + '</b>（' + c.tactical.cd + 's / 战术）<br>' + c.tactical.desc + '</div>' +
             '</div>';
           }).join('') + '</div>' +
           '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">技能联动</div>' +
@@ -7130,14 +8324,22 @@
               '<div class="cc-desc">' + c.desc + '</div>' +
             '</div>'
           ).join('') + '</div>' +
-          '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">敌方变形</div>' +
+          '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">战术联动</div>' +
+          '<div class="codex-grid">' + TACTICAL_COMBOS.map(c =>
+            '<div class="combo-card" style="--c:' + c.color + '">' +
+              '<div class="cc-name">' + c.name + '</div>' +
+              '<div class="cc-req">' + c.reqText + '</div>' +
+              '<div class="cc-desc">' + c.desc + '</div>' +
+            '</div>'
+          ).join('') + '</div>' +
+          '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">敌方机甲变形</div>' +
           '<div class="codex-grid">' + Object.keys(ENEMY_FORMS).map(id => {
             const f = ENEMY_FORMS[id];
             const e = ENEMY_TYPES[id];
             return '<div class="codex-item" style="--c:' + f.color + '">' +
               '<div class="ci-icon">' + e.name.slice(0,1) + '</div>' +
               '<div><div class="ci-name">' + e.name + ' → ' + f.name + '</div>' +
-              '<div class="ci-meta">耐久 45% 触发 · ' + e.skill + '</div>' +
+              '<div class="ci-meta">耐久 ' + Math.round(f.threshold * 100) + '% 触发 · 机甲 ' + f.duration + 's · ' + e.skill + '</div>' +
               '<div class="ci-desc">' + f.note + '</div></div>' +
             '</div>';
           }).join('') + '</div>';
@@ -7341,7 +8543,7 @@
 
   window.__STEEL = game;
   window.__SF_UI = UI;
-  window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES };
+  window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS };
 
   let last = performance.now();
   function loop(now){
