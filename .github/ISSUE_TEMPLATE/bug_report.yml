@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: 游戏版本 / 提交
-      placeholder: "例如：v1.2.0 Windows Release，或 main 的提交 SHA"
+      placeholder: "例如：v2.0.0 Windows Release，或 main 的提交 SHA"
     validations:
       required: true
   - type: textarea

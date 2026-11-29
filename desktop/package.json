@@ -1,14 +1,14 @@
 {
   "name": "steel-frontier-desktop",
   "productName": "Steel Frontier",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Steel Frontier portable desktop wrapper",
   "author": {
     "name": "Hublot Cheung",
     "email": "hublot_zhang@163.com"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "app/main.js",
   "scripts": {
     "build:app": "node scripts/build-app.js",
@@ -23,7 +23,7 @@
   "build": {
     "appId": "com.hublotcheung.steelfrontier",
     "productName": "Steel Frontier",
-    "copyright": "Copyright © 2026 Hublot Cheung. All rights reserved.",
+    "copyright": "Copyright © 2026 Hublot Cheung. MIT License.",
     "asar": true,
     "compression": "maximum",
     "npmRebuild": false,
