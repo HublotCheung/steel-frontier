@@ -151,6 +151,35 @@
   .diff-desc{margin-top:7px;font-size:9px;line-height:1.6;color:#6f899b;min-height:15px;}
   .record-note{margin-top:5px;text-align:right;font-size:8px;letter-spacing:.12em;color:#5f7c8e;}
   .mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .game-mode-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+  .gm-btn{
+    height:36px;border:1px solid rgba(120,200,210,.16);background:rgba(6,14,23,.8);color:#9fb8c8;
+    cursor:pointer;font-family:var(--font-ui);font-size:9px;font-weight:700;letter-spacing:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.16s;padding:0;
+  }
+  .gm-btn small{font-family:var(--font-num);font-size:6px;letter-spacing:.05em;color:#5f7c8e;font-weight:600;}
+  .gm-btn:hover{border-color:var(--c);color:#eaffff;}
+  .gm-btn.active{border-color:var(--c);color:var(--c);background:rgba(18,38,50,.9);box-shadow:inset 0 -2px 0 var(--c);}
+  .gm-btn.active small{color:var(--c);opacity:.8;}
+  .mode-note{margin-top:5px;font-size:8px;line-height:1.5;color:#6f899b;min-height:13px;}
+  .rank-badge{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:7px 9px;
+    border:1px solid rgba(120,200,210,.14);background:rgba(6,14,23,.66);
+    font-size:9px;color:#9fb8c8;letter-spacing:.04em;
+  }
+  .rank-badge b{font-family:var(--font-num);font-size:11px;color:var(--rank,#c7d3df);letter-spacing:.02em;}
+  .rank-badge em{font-family:var(--font-num);font-style:normal;font-size:8px;color:#667f90;letter-spacing:.08em;}
+  .rank-badge.rank-focus{border-color:rgba(200,162,255,.5);box-shadow:0 0 14px rgba(200,162,255,.14);}
+  .rank-change{
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;
+    margin:14px 0 2px;padding:10px 12px;border:1px solid rgba(200,162,255,.26);
+    background:linear-gradient(90deg,rgba(60,38,92,.48),rgba(20,16,34,.28));
+    font-size:10px;color:#d9c8ff;letter-spacing:.04em;
+  }
+  .rank-change b{font-family:var(--font-num);font-size:14px;color:#f4ecff;}
+  .rank-change .up{color:#8ee85a;font-family:var(--font-num);font-weight:700;}
+  .rank-change .down{color:#ff7b86;font-family:var(--font-num);font-weight:700;}
+  .rank-change .same{color:#b9c6d4;font-family:var(--font-num);font-weight:700;}
   .mode-btn{
     height:42px;border:1px solid rgba(120,200,210,.18);background:rgba(6,14,23,.8);color:#9fb8c8;
     cursor:pointer;font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.06em;
@@ -401,7 +430,7 @@
         <div class="eyebrow"><span class="dot"></span>BATTLE CITY · REIMAGINED · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.2.0 · © 2026</div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.3.0 · © 2026</div>
         <p class="lead">夜幕落下，炮火点亮前线。<br>驾驶<b>三种座驾</b>，守住己方核心，摧毁敌方核心。<br>敌军<b>三路推进、优先攻核</b>；以<b>人形机甲与战术联动</b>反击。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -450,9 +479,19 @@
           <button class="diff-btn" data-diff="hell" style="--c:#ff5d68">地狱<small>HELL</small></button>
         </div>
         <div class="diff-desc" id="diffDesc">标准战场配置，敌军与补给节奏均衡</div>
-        <label class="field-label">作战模式</label>
+        <label class="field-label">游戏模式</label>
+        <div class="game-mode-row" id="gameModeRow">
+          <button class="gm-btn active" data-gamemode="campaign" style="--c:#45e6d0">核心战役<small>CAMPAIGN</small></button>
+          <button class="gm-btn" data-gamemode="team" style="--c:#ffcf5c">团队战<small>TEAM</small></button>
+          <button class="gm-btn" data-gamemode="ranked" style="--c:#c8a2ff">排位赛<small>RANKED</small></button>
+          <button class="gm-btn" data-gamemode="football" style="--c:#8ee85a">绿茵足球<small>BALL</small></button>
+          <button class="gm-btn" data-gamemode="zone" style="--c:#ff9a5c">占点突围<small>ZONE</small></button>
+        </div>
+        <div class="mode-note" id="gameModeNote">三路推进 · 摧毁敌方核心 · 清波改装</div>
+        <div class="rank-badge" id="rankBadge"><span>排位段位</span><b>青铜 III</b><em>0 RP</em></div>
+        <label class="field-label">玩家人数</label>
         <div class="mode-row" id="modeRow">
-          <button class="mode-btn active" data-mode="solo">单人战役<small>SOLO</small></button>
+          <button class="mode-btn active" data-mode="solo">单人<small>SOLO</small></button>
           <button class="mode-btn" data-mode="coop">本地双人<small>CO-OP · 2P</small></button>
         </div>
         <div class="record">
@@ -526,13 +565,14 @@
       <h2 id="overTitle" class="fail">防线失守</h2>
       <p id="overSub">指挥核心被摧毁</p>
       <div class="over-stats">
-        <div><span>得分</span><b id="statScore">0</b></div>
-        <div><span>波次</span><b id="statWave">0</b></div>
-        <div><span>击毁</span><b id="statKills">0</b></div>
-        <div><span>命中率</span><b id="statAcc">0%</b></div>
+        <div><span id="statLabel1">得分</span><b id="statScore">0</b></div>
+        <div><span id="statLabel2">波次</span><b id="statWave">0</b></div>
+        <div><span id="statLabel3">击毁</span><b id="statKills">0</b></div>
+        <div><span id="statLabel4">命中率</span><b id="statAcc">0%</b></div>
       </div>
+      <div id="overRank" class="rank-change hidden"></div>
       <div id="newRecord" class="record-badge hidden">新纪录 · NEW RECORD</div>
-      <div class="over-submit">
+      <div class="over-submit" id="overSubmit">
         <button id="submitScoreBtn" class="btn-ghost">上传到线上排行榜</button>
         <div id="submitStatus" class="sub-status">连接真实排行榜服务器后可提交本局成绩</div>
       </div>
@@ -600,7 +640,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.2.0';
+  const VERSION = '2.3.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -661,21 +701,21 @@
       desc:'标准战场配置，敌军与补给节奏均衡',
       lives:3, baseHp:2, shieldBonus:0,
       enemyBase:8, enemyStep:2, maxAlive:4, spawnBase:1.65, spawnStep:0.05,
-      hpBonus:0, speedMul:1, cdMul:1, drop:0.13, bossHpMul:1, scoreMul:1, reviveDrop:0.045, coreCharges:2
+      hpBonus:0, speedMul:1, cdMul:1, drop:0.13, bossHpMul:1, scoreMul:1, reviveDrop:0.045, coreCharges:4
     },
     hard: {
       id:'hard', name:'困难', en:'HARD', color:'#ff9a5c',
       desc:'敌军更多、更硬、更快，护盾时间缩短',
       lives:2, baseHp:2, shieldBonus:-0.5,
       enemyBase:10, enemyStep:2.5, maxAlive:5, spawnBase:1.35, spawnStep:0.06,
-      hpBonus:1, speedMul:1.08, cdMul:0.88, drop:0.10, bossHpMul:1.3, scoreMul:1.25, reviveDrop:0.055, coreCharges:1
+      hpBonus:1, speedMul:1.08, cdMul:0.88, drop:0.10, bossHpMul:1.3, scoreMul:1.25, reviveDrop:0.055, coreCharges:5
     },
     hell: {
       id:'hell', name:'地狱', en:'HELL', color:'#ff5d68',
       desc:'钢铁洪流，仅有一条生命；每波都是硬仗',
       lives:1, baseHp:1, shieldBonus:-1,
       enemyBase:12, enemyStep:3, maxAlive:6, spawnBase:1.1, spawnStep:0.07,
-      hpBonus:1, speedMul:1.18, cdMul:0.75, drop:0.08, bossHpMul:1.6, scoreMul:1.6, reviveDrop:0.065, coreCharges:1
+      hpBonus:1, speedMul:1.18, cdMul:0.75, drop:0.08, bossHpMul:1.6, scoreMul:1.6, reviveDrop:0.065, coreCharges:6
     }
   };
 
@@ -778,8 +818,8 @@
       apply(g){ g.lives = Math.min(9, g.lives + 1); } },
     { id:'repair', name:'核心加固', icon:'核', desc:'修复核心并提升 1 点上限', max:2, weight:2.4, color:'#ffc95c', rarity:'稀有',
       apply(g){ g.baseMax = Math.min(4, g.baseMax + 1); g.baseHp = g.baseMax; } },
-    { id:'coreCharge', name:'备用核心协议', icon:'核', desc:'核心重建次数 +1（上限 4 次）', max:2, weight:2.6, color:'#ffd166', rarity:'稀有',
-      apply(g){ g.coreCharges = Math.min(CORE_CHARGE_CAP, g.coreCharges + 1); } },
+    { id:'coreCharge', name:'备用核心协议', icon:'核', desc:'核心重建次数 +1（上限 8 次）', max:2, weight:2.6, color:'#ffd166', rarity:'稀有',
+      apply(g){ g.coreCharges = Math.min(CORE_CHARGE_CAP, g.coreCharges + 1); g.coreDestroyLimit = g.coreCharges + 1; } },
     { id:'weapon', name:'火力改装', icon:'火', desc:'立即提升 1 级主炮', max:2, weight:2.4, color:'#ffb648', rarity:'稀有',
       apply(g){ g.weaponLevel = Math.min(4, g.weaponLevel + 1); for(const p of g.players) p.weapon = g.weaponLevel; } },
     { id:'drone', name:'僚机无人机', icon:'蜂', desc:'部署自动攻击最近敌军的无人机', max:2, weight:2.5, color:'#7ae8ff', rarity:'史诗',
@@ -904,6 +944,69 @@
     hell:   { reaction:[0.10,0.24], dodge:0.86, aim:0.96, skill:0.70, coord:0.96, lane:0.96, hunt:0.66 }
   };
 
+  const GAME_MODE_ORDER = ['campaign','team','ranked','football','zone'];
+  const GAME_MODES = {
+    campaign: {
+      id:'campaign', name:'核心战役', en:'CORE CAMPAIGN', color:'#45e6d0',
+      desc:'三路推进 · 摧毁敌方核心 · 清波改装', core:true, upgrades:true, modeIndex:0,
+      note:'三路推进 · 摧毁敌方核心 · 清波改装'
+    },
+    team: {
+      id:'team', name:'团队战', en:'TEAM BATTLE', color:'#ffcf5c',
+      desc:'无限复活 · 先达 20 击杀获胜', core:false, upgrades:false, killTarget:20, duration:240, modeIndex:1,
+      note:'无限复活 · 先达 20 击杀 · 4 分钟'
+    },
+    ranked: {
+      id:'ranked', name:'排位赛', en:'RANKED', color:'#c8a2ff',
+      desc:'团队战规则 · 胜负改变段位积分', core:false, upgrades:false, killTarget:20, duration:240, ranked:true, modeIndex:2,
+      note:'团队战规则 · 胜利 +22 RP / 失败 -14 RP · 段位存档'
+    },
+    football: {
+      id:'football', name:'绿茵足球', en:'BRAWL BALL', color:'#8ee85a',
+      desc:'把球撞进敌方球门 · 先进 2 球获胜', core:false, upgrades:false, goals:2, duration:180, modeIndex:3,
+      note:'撞击足球攻门 · 先进 2 球 · 3 分钟'
+    },
+    zone: {
+      id:'zone', name:'占点突围', en:'HOT ZONE', color:'#ff9a5c',
+      desc:'占领中心区域并守卫 45 秒', core:false, upgrades:false, hold:45, duration:240, modeIndex:4,
+      note:'占领中心区域并守卫 45 秒 · 4 分钟'
+    }
+  };
+  const MATCH_ENEMY_COUNT = { easy:2, normal:3, hard:4, hell:5 };
+  const DEFENSE_TOWER_COUNT = { easy:1, normal:2, hard:3, hell:4 };
+  const DEFENSE_TOWER_HP = 8;
+  const DEFENSE_TOWER_RANGE = 176;
+  const DEFENSE_TOWER_CD = 1.35;
+  const DEFENSE_TOWER_RESPAWN = 18;
+  const ZONE_RADIUS = 88;
+
+  const RANK_TIERS = [
+    { name:'青铜', min:0,   color:'#c8895b' },
+    { name:'白银', min:100, color:'#c7d3df' },
+    { name:'黄金', min:200, color:'#ffd166' },
+    { name:'铂金', min:300, color:'#7ae8ff' },
+    { name:'钻石', min:400, color:'#c8a2ff' },
+    { name:'大师', min:500, color:'#ff8a9a' }
+  ];
+  const RANK_KEY = 'sf.rank.v1';
+  const RANK_WIN = 22;
+  const RANK_LOSS = -14;
+  function rankInfo(rp, wins, losses){
+    rp = Math.max(0, Math.round(rp || 0));
+    let tier = RANK_TIERS[0];
+    for(const t of RANK_TIERS){ if(rp >= t.min) tier = t; }
+    let div = '';
+    if(tier.name !== '大师'){
+      const off = rp - tier.min;
+      div = off < 34 ? 'III' : (off < 68 ? 'II' : 'I');
+    }
+    return {
+      rp, wins:wins || 0, losses:losses || 0, tier:tier.name, div,
+      name:tier.name + (div ? ' ' + div : ''), color:tier.color,
+      progress: tier.name === '大师' ? 1 : (rp - tier.min) / 100
+    };
+  }
+
   const FONT_UI = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif';
   const FONT_NUM = '"Bahnschrift","DIN Alternate","Arial Narrow","Trebuchet MS",monospace';
 
@@ -987,6 +1090,45 @@
     remove(k){ try{ localStorage.removeItem(k); }catch(e){} }
   };
   const SAVE_KEY = 'sf.save.v2';
+  const RankStore = {
+    data:{ rp:0, wins:0, losses:0, bestRp:0, season:1 },
+    load(){
+      try{
+        const raw = JSON.parse(Store.get(RANK_KEY, 'null'));
+        if(raw && typeof raw === 'object'){
+          this.data = {
+            rp:Math.max(0, Math.round(+raw.rp || 0)),
+            wins:Math.max(0, Math.round(+raw.wins || 0)),
+            losses:Math.max(0, Math.round(+raw.losses || 0)),
+            bestRp:Math.max(0, Math.round(+raw.bestRp || +raw.rp || 0)),
+            season:Math.max(1, Math.round(+raw.season || 1))
+          };
+        }
+      }catch(e){}
+      return this.data;
+    },
+    save(){
+      Store.set(RANK_KEY, JSON.stringify(this.data));
+    },
+    apply(result){
+      const before = { rp:this.data.rp, info:rankInfo(this.data.rp, this.data.wins, this.data.losses) };
+      let delta = 0;
+      if(result === 'win'){ delta = RANK_WIN; this.data.wins++; }
+      else if(result === 'lose'){ delta = RANK_LOSS; this.data.losses++; }
+      this.data.rp = Math.max(0, this.data.rp + delta);
+      this.data.bestRp = Math.max(this.data.bestRp, this.data.rp);
+      this.save();
+      return {
+        delta,
+        before:before.info,
+        after:rankInfo(this.data.rp, this.data.wins, this.data.losses)
+      };
+    },
+    info(){
+      return rankInfo(this.data.rp, this.data.wins, this.data.losses);
+    }
+  };
+  RankStore.load();
 
   function segDist(ax,ay,avx,avy,bx,by,bvx,bvy){
     const dx = bx - ax, dy = by - ay;
@@ -1402,7 +1544,7 @@
   const REVIVE_PITY_STEP = 0.015;
   const REVIVE_CHANCE_CAP = 0.22;
   const REVIVE_COOLDOWN_WAVES = 4;
-  const CORE_CHARGE_CAP = 4;
+  const CORE_CHARGE_CAP = 8;
 
   /* ============================================================
      4. 地图生成
@@ -3221,7 +3363,9 @@
         this.dodgeDir = this.dir;
         this.transformT = 0;
         const ai = AI_TUNING[game.difficultyId] || AI_TUNING.normal;
-        this.huntBias = Math.random() < ai.hunt;
+        this.huntBias = type === 'scout'
+          ? Math.random() < Math.min(.88, ai.hunt + .35)
+          : Math.random() < ai.hunt;
         this.aiJitter = rnd(-.16,.16);
       }
       this.spawnTimer = this.spawnMax;
@@ -3334,6 +3478,17 @@
       this.recycleCounter = 0;
       this.autosaveAcc = 0;
       this.dronePulse = 0;
+      this.gameMode = 'campaign';
+      this.modeCfg = GAME_MODES.campaign;
+      this.match = null;
+      this.defenseTowers = [];
+      this.rankResult = null;
+      this.matchSpawnTimer = 0;
+      this.objFlow = null;
+      this.ball = null;
+      this.zone = { x:0, y:0, r:ZONE_RADIUS, holdP:0, holdE:0, controller:null };
+      this.coreDestroyed = 0;
+      this.enemyCoreDestroyed = 0;
 
       this.commander = Store.get('sf.name','指挥官') || '指挥官';
       const paintId = Store.get('sf.paint','cyan');
@@ -3412,6 +3567,7 @@
     }
 
     saveRecords(){
+      if(this.gameMode !== 'campaign') return;
       const id = this.difficultyId;
       if(this.score > (this.highScores[id] || 0)){
         this.highScores[id] = this.score;
@@ -3425,11 +3581,14 @@
       this.highWave = this.highWaves[id] || 0;
     }
 
-    start(name, paintId, diffId, mode, p1Class, p2Class){
+    start(name, paintId, diffId, mode, p1Class, p2Class, gameMode){
       Sound.init(); Sound.resume();
       if(diffId) this.setDifficulty(diffId);
       this.mode = mode === 'coop' ? 'coop' : 'solo';
+      this.gameMode = GAME_MODES[gameMode] ? gameMode : 'campaign';
+      this.modeCfg = GAME_MODES[this.gameMode];
       Store.set('sf.mode', this.mode);
+      Store.set('sf.gamemode', this.gameMode);
       if(PLAYER_CLASSES[p1Class]) this.p1ClassId = p1Class;
       if(PLAYER_CLASSES[p2Class]) this.p2ClassId = p2Class;
       Store.set('sf.p1class', this.p1ClassId);
@@ -3467,16 +3626,27 @@
       this.reviveDroppedThisWave = false;
       this.reviveSpawnShield = 0;
       this.coreCharges = (this.difficulty.coreCharges || 1) + (this.mode === 'coop' ? 1 : 0);
+      this.coreDestroyLimit = this.coreCharges + 1;
+      this.coreDestroyed = 0;
       this.coreRebuildFx = 0;
       this.enemyBaseMax = ENEMY_CORE_HP[this.difficultyId] || 18;
       this.enemyBaseHp = this.enemyBaseMax;
-      this.enemyCoreMaxCharges = this.mode === 'coop' ? 3 : 2;
+      this.enemyCoreMaxCharges = this.coreCharges;
       this.enemyCoreCharges = this.enemyCoreMaxCharges;
+      this.enemyCoreDestroyLimit = this.enemyCoreMaxCharges + 1;
+      this.enemyCoreDestroyed = 0;
       this.enemyCoreFx = 0;
       this.enemyCoreInvuln = 0;
+      this.match = null;
+      this.defenseTowers = [];
+      this.ball = null;
+      this.rankResult = null;
+      this.pendingComboBanner = null;
+      this.banner = null;
       this.state = 'playing';
       Sound.setMusicActive(true);
-      this.startWave(1);
+      if(this.gameMode === 'campaign') this.startWave(1);
+      else this.startMatch();
       this.saveGame();
     }
 
@@ -3493,6 +3663,7 @@
       this.flowDists = null;
       this.flowDirty = true;
       this.missiles = []; this.bombs = []; this.strikes = [];
+      this.towerBeams = [];
       this.brickHp = makeBrickHp(this.map);
       this.brickSide = makeBrickSide(this.map);
       this.baseHp = this.baseMax;
@@ -3509,14 +3680,508 @@
       this.comboTimer = 0;
       this.boss = null;
       this.rewardChoices = [];
+      this.match = null;
+      this.ball = null;
       if(this.mode === 'coop' && this.lives <= 0) this.lives = 1;
       this.resetPlayers();
+      this.buildDefenseTowers();
       this.banner = n % 5 === 0
         ? { main:'警告 · 指挥机甲', sub:this.theme.name + ' · 首领单位正在推进敌方核心', t:0, dur:2.8, danger:true }
         : { main:'第 ' + n + ' 波', sub:this.theme.name + ' · 核心攻防 · 优先摧毁敌方核心', t:0, dur:2.1, danger:false };
       this.shake = 0;
       if(n % 5 === 0) Sound.bossWarn(); else Sound.waveStart();
       this.saveGame();
+    }
+
+    isMatchMode(){
+      return this.gameMode !== 'campaign';
+    }
+
+    startMatch(){
+      this.wave = 1;
+      this.reviveLockWaves = 0;
+      this.reviveDroppedThisWave = false;
+      this.theme = themeForWave(1 + (this.modeCfg.modeIndex || 0) * 2);
+      const gen = generateMap((Math.random() * 1e9) | 0, this.theme);
+      this.map = gen.map; this.mask = gen.mask;
+      this.stripMatchArena();
+      this.mapVersion++;
+      this.flowCache = {};
+      this.flowDists = null;
+      this.flowDirty = true;
+      this.objFlow = null;
+      this.brickHp = makeBrickHp(this.map);
+      this.brickSide = makeBrickSide(this.map);
+      this.baseHp = this.baseMax;
+      this.enemyBaseHp = this.enemyBaseMax;
+      this.enemyCoreInvuln = 0;
+      this.enemies = []; this.bullets = []; this.powerups = []; this.turrets = [];
+      this.missiles = []; this.bombs = []; this.strikes = [];
+      this.particles = []; this.texts = [];
+      this.towerBeams = [];
+      this.boss = null;
+      this.spawnQueue = [];
+      this.spawnTimer = 0;
+      this.spawnIndex = 0;
+      this.waveCleared = false;
+      this.waveTimer = 0;
+      this.freezeTimer = 0;
+      this.combo = 0; this.comboTimer = 0;
+      this.lives = 99;
+      this.rewardChoices = [];
+      const target = (MATCH_ENEMY_COUNT[this.difficultyId] || 3) + (this.gameMode === 'ranked' ? 1 : 0);
+      this.match = {
+        duration:this.modeCfg.duration, timeLeft:this.modeCfg.duration,
+        playerScore:0, enemyScore:0, goals:[0,0], goalReset:0,
+        spawnTimer:.7, enemyTarget:target, ended:false, result:null
+      };
+      const cx = FIELD.x + FIELD.w/2, cy = FIELD.y + FIELD.h/2;
+      this.zone = { x:cx, y:cy, r:ZONE_RADIUS, holdP:0, holdE:0, controller:null };
+      this.ball = this.gameMode === 'football'
+        ? { x:cx, y:cy, vx:0, vy:0, r:8, spin:0, lastTouch:null }
+        : null;
+      this.resetPlayers();
+      this.buildDefenseTowers();
+      this.matchSpawnTimer = .65;
+      this.fillMatchEnemies();
+      this.banner = {
+        main:this.modeCfg.name,
+        sub:this.modeCfg.desc + (this.mode === 'coop' ? ' · 本地双人' : ''),
+        label:this.modeCfg.en + ' / ' + this.modeCfg.name,
+        t:0, dur:2.6, danger:false
+      };
+      this.shake = 0;
+      Sound.waveStart();
+      this.saveGame();
+    }
+
+    stripMatchArena(){
+      const clear = (x,y) => {
+        if(x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
+        this.map[y][x] = EMPTY;
+        this.mask[y][x] = 0;
+      };
+      for(const [x,y] of BASE_RING) clear(x,y);
+      for(const [x,y] of ENEMY_RING) clear(x,y);
+      for(const [x,y] of BASE_TILES) clear(x,y);
+      for(const [x,y] of ENEMY_BASE_TILES) clear(x,y);
+      if(this.gameMode === 'zone'){
+        for(let y=9;y<=15;y++) for(let x=9;x<=15;x++) clear(x,y);
+      }else if(this.gameMode === 'football'){
+        for(let y=8;y<=16;y++) for(let x=8;x<=16;x++) clear(x,y);
+        for(let y=0;y<=2;y++) for(let x=9;x<=15;x++) clear(x,y);
+        for(let y=21;y<=23;y++) for(let x=9;x<=15;x++) clear(x,y);
+        for(let y=18;y<=20;y++) for(let x=7;x<=17;x++) clear(x,y);
+      }
+    }
+
+    defenseTowerXs(count){
+      if(count <= 1) return [12];
+      if(count === 2) return [9.4, 14.6];
+      if(count === 3) return [8.5, 12, 15.5];
+      return [8, 10.7, 13.3, 16];
+    }
+
+    buildDefenseTowers(){
+      this.defenseTowers = [];
+      this.towerBeams = this.towerBeams || [];
+      const count = DEFENSE_TOWER_COUNT[this.difficultyId] || 1;
+      const xs = this.defenseTowerXs(count);
+      const rows = [
+        { team:'enemy', y:FIELD.y + 4.8*TILE, color:'#ff7b6b' },
+        { team:'player', y:FIELD.y + 19.2*TILE, color:'#5ce1ff' }
+      ];
+      for(const row of rows){
+        for(const tx of xs){
+          const x = FIELD.x + tx*TILE;
+          const y = row.y;
+          const ix = clamp(Math.floor((x-FIELD.x)/TILE),0,COLS-1);
+          const iy = clamp(Math.floor((y-FIELD.y)/TILE),0,ROWS-1);
+          this.map[iy][ix] = EMPTY;
+          this.mask[iy][ix] = 0;
+          this.defenseTowers.push({
+            team:row.team, x, y, hp:DEFENSE_TOWER_HP, maxHp:DEFENSE_TOWER_HP,
+            cd:rnd(.2,.9), respawnTimer:0, color:row.color, phase:rnd(0,TAU)
+          });
+        }
+      }
+      this.mapVersion++;
+      this.flowDirty = true;
+    }
+
+    repairDefenseTowers(team){
+      for(const t of this.defenseTowers){
+        if(team && t.team !== team) continue;
+        t.hp = t.maxHp;
+        t.respawnTimer = 0;
+        t.cd = .4;
+      }
+    }
+
+    updateDefenseTowers(dt){
+      if(!this.towerBeams) this.towerBeams = [];
+      for(const t of this.defenseTowers){
+        if(t.hp <= 0){
+          t.respawnTimer = Math.max(0, t.respawnTimer - dt);
+          if(t.respawnTimer <= 0){
+            t.hp = t.maxHp;
+            t.cd = .6;
+            this.spark(t.x, t.y, t.color, 14, 120);
+            this.addText(t.x, t.y - 18, '防御塔重构', t.color, 8);
+          }
+          continue;
+        }
+        t.cd = Math.max(0, t.cd - dt);
+        if(t.cd > 0) continue;
+        let target = null, bd = DEFENSE_TOWER_RANGE;
+        const list = t.team === 'player' ? this.enemies : this.players;
+        for(const o of list){
+          if(!o || o.alive === false || o.spawnTimer > 0) continue;
+          const d = dist(t.x, t.y, o.x, o.y);
+          if(d < bd && this.towerLineClear(t.x, t.y, o.x, o.y)){
+            bd = d; target = o;
+          }
+        }
+        if(!target) continue;
+        t.cd = DEFENSE_TOWER_CD;
+        this.towerBeams.push({
+          x1:t.x, y1:t.y, x2:target.x, y2:target.y,
+          life:.18, maxLife:.18, color:t.color
+        });
+        this.spark(target.x, target.y, t.color, 5, 80);
+        if(t.team === 'player'){
+          this.towerKillCredit = true;
+          this.damageEnemy(target, 1);
+          this.towerKillCredit = false;
+        }else{
+          this.hitPlayerFromTower(target);
+        }
+      }
+      for(const b of this.towerBeams){
+        b.life -= dt;
+      }
+      if(this.towerBeams.some(b => b.life <= 0)){
+        this.towerBeams = this.towerBeams.filter(b => b.life > 0);
+      }
+    }
+
+    towerLineClear(x1,y1,x2,y2){
+      const d = Math.hypot(x2-x1, y2-y1);
+      const steps = Math.max(1, Math.ceil(d / 7));
+      for(let i=1;i<steps;i++){
+        const t = i / steps;
+        const tx = Math.floor((lerp(x1,x2,t) - FIELD.x) / TILE);
+        const ty = Math.floor((lerp(y1,y2,t) - FIELD.y) / TILE);
+        if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false;
+        const tile = this.map[ty][tx];
+        if(tile === BRICK || tile === STEEL || tile === BASE || tile === ENEMY_BASE) return false;
+      }
+      return true;
+    }
+
+    hitPlayerFromTower(p){
+      if(!p || !p.alive) return;
+      if(p.shield > 0 || p.spawnTimer > 0 || p.invuln > 0){
+        this.spark(p.x, p.y, '#7bfff0', 6, 110);
+        Sound.shieldHit();
+        return;
+      }
+      if(this.mods.armor > 0){
+        this.mods.armor--;
+        this.spark(p.x, p.y, '#9d8cff', 12, 140);
+        this.addText(p.x, p.y - 20, '反应装甲', '#9d8cff', 10);
+        this.thornsBurst(p);
+        return;
+      }
+      this.killPlayer(p, true);
+    }
+
+    defenseTowerHit(b){
+      for(const t of this.defenseTowers){
+        if(t.hp <= 0 || t.team === b.team) continue;
+        if(Math.abs(b.x - t.x) < 12 && Math.abs(b.y - t.y) < 12){
+          t.hp -= Math.max(1, b.damage || 1);
+          this.spark(b.x, b.y, t.color, 7, 100);
+          this.killBullet(b);
+          if(t.hp <= 0){
+            t.hp = 0;
+            t.respawnTimer = DEFENSE_TOWER_RESPAWN;
+            this.explode(t.x, t.y, 1.4, t.color);
+            this.addText(t.x, t.y - 20, '防御塔被摧毁', t.team === 'player' ? '#ff8a8f' : '#ffd166', 9);
+            this.shake = Math.max(this.shake, 4);
+            Sound.explode(false);
+          }
+          return true;
+        }
+      }
+      return false;
+    }
+
+    fillMatchEnemies(instant){
+      if(!this.match) return;
+      let guard = 0;
+      while(this.enemies.filter(e => e.alive).length < this.match.enemyTarget && guard++ < 8){
+        const point = this.findSpawnPoint();
+        if(!point) break;
+        const type = this.pickMatchEnemyType();
+        this.spawnEnemy(type, point);
+        const e = this.enemies[this.enemies.length - 1];
+        if(e && instant) e.spawnTimer = .45;
+      }
+    }
+
+    pickMatchEnemyType(){
+      const pool = ['grunt','grunt','scout','scout','gunner','heavy'];
+      if(this.difficultyId === 'hard') pool.push('gunner','heavy');
+      if(this.difficultyId === 'hell') pool.push('gunner','heavy','scout');
+      if(!this.boss && this.match && (
+        this.match.playerScore >= 8 ||
+        (this.match.goals && this.match.goals[0] >= 1) ||
+        (this.gameMode === 'zone' && this.zone && this.zone.holdP >= 18)
+      ) && Math.random() < .6){
+        return 'boss';
+      }
+      return pool[randInt(0,pool.length-1)];
+    }
+
+    updateMatch(dt){
+      const m = this.match;
+      if(!m || m.ended || this.state !== 'playing') return;
+      if(m.goalReset > 0){
+        m.goalReset = Math.max(0, m.goalReset - dt);
+        if(m.goalReset <= 0) this.resetMatchPositions();
+      }else if(this.gameMode === 'football'){
+        this.updateBall(dt);
+        this.checkFootballGoal();
+      }
+      if(this.gameMode === 'zone') this.updateZone(dt);
+      this.updateMatchSpawns(dt);
+      if(this.gameMode === 'team' || this.gameMode === 'ranked'){
+        if(m.playerScore >= this.modeCfg.killTarget){
+          this.endMatch('win', '团队战胜利', 'TEAM VICTORY');
+          return;
+        }
+        if(m.enemyScore >= this.modeCfg.killTarget){
+          this.endMatch('lose', '团队战失利', 'TEAM DEFEAT');
+          return;
+        }
+      }else if(this.gameMode === 'football'){
+        if(m.goals[0] >= this.modeCfg.goals){
+          this.endMatch('win', '绿茵胜利', 'MATCH WON');
+          return;
+        }
+        if(m.goals[1] >= this.modeCfg.goals){
+          this.endMatch('lose', '绿茵失利', 'MATCH LOST');
+          return;
+        }
+      }else if(this.gameMode === 'zone'){
+        if(this.zone.holdP >= this.modeCfg.hold){
+          this.endMatch('win', '区域控制完成', 'ZONE SECURED');
+          return;
+        }
+        if(this.zone.holdE >= this.modeCfg.hold){
+          this.endMatch('lose', '区域失守', 'ZONE LOST');
+          return;
+        }
+      }
+      if(m.timeLeft > 0){
+        m.timeLeft = Math.max(0, m.timeLeft - dt);
+        if(m.timeLeft <= 0){
+          this.decideMatchByTime();
+        }
+      }
+    }
+
+    updateMatchSpawns(dt){
+      const m = this.match;
+      if(!m || m.ended) return;
+      m.spawnTimer = Math.max(0, m.spawnTimer - dt);
+      const alive = this.enemies.filter(e => e.alive).length;
+      if(alive < m.enemyTarget && m.spawnTimer <= 0){
+        const point = this.findSpawnPoint();
+        if(point){
+          this.spawnEnemy(this.pickMatchEnemyType(), point);
+          const e = this.enemies[this.enemies.length - 1];
+          if(e) e.spawnTimer = Math.max(e.spawnTimer, .65);
+          m.spawnTimer = Math.max(1.1, this.difficulty.spawnBase * 1.35);
+        }else{
+          m.spawnTimer = .5;
+        }
+      }
+    }
+
+    decideMatchByTime(){
+      const m = this.match;
+      if(!m || m.ended) return;
+      if(this.gameMode === 'team' || this.gameMode === 'ranked'){
+        if(m.playerScore > m.enemyScore) this.endMatch('win', '时间到 · 团队战胜利', 'TIME UP · VICTORY');
+        else if(m.playerScore < m.enemyScore) this.endMatch('lose', '时间到 · 团队战失利', 'TIME UP · DEFEAT');
+        else this.endMatch('draw', '时间到 · 平局', 'TIME UP · DRAW');
+      }else if(this.gameMode === 'football'){
+        if(m.goals[0] > m.goals[1]) this.endMatch('win', '时间到 · 绿茵胜利', 'TIME UP · VICTORY');
+        else if(m.goals[0] < m.goals[1]) this.endMatch('lose', '时间到 · 绿茵失利', 'TIME UP · DEFEAT');
+        else this.endMatch('draw', '时间到 · 平局', 'TIME UP · DRAW');
+      }else{
+        if(this.zone.holdP > this.zone.holdE) this.endMatch('win', '时间到 · 区域控制胜利', 'TIME UP · VICTORY');
+        else if(this.zone.holdP < this.zone.holdE) this.endMatch('lose', '时间到 · 区域失守', 'TIME UP · DEFEAT');
+        else this.endMatch('draw', '时间到 · 平局', 'TIME UP · DRAW');
+      }
+    }
+
+    endMatch(result, reason, subEn){
+      const m = this.match;
+      if(!m || m.ended) return;
+      m.ended = true;
+      m.result = result;
+      this.state = 'gameover';
+      this.overTimer = 1.5;
+      this.overShown = false;
+      this.victory = result === 'win';
+      this.draw = result === 'draw';
+      this.result = result;
+      this.overReason = reason || (result === 'win' ? '胜利' : (result === 'draw' ? '平局' : '失利'));
+      if(this.gameMode === 'ranked' && typeof this.overReason === 'string'){
+        this.overReason = this.overReason.replace('团队战', '排位赛');
+      }
+      this.overSubEn = subEn || '';
+      if(this.gameMode === 'ranked') this.overSubEn = this.overSubEn.replace('TEAM', 'RANKED');
+      this.score = this.matchDisplayScore();
+      this.isNewHigh = false;
+      this.scoreSubmitted = false;
+      if(this.gameMode === 'ranked'){
+        if(result === 'draw'){
+          const info = RankStore.info();
+          this.rankResult = { delta:0, before:info, after:info };
+        }else{
+          this.rankResult = RankStore.apply(result);
+        }
+      }
+      this.clearSave();
+      Sound.setMusicActive(false);
+      if(result === 'win') Sound.victory(); else if(result === 'lose') Sound.gameover();
+      this.banner = null;
+    }
+
+    matchDisplayScore(){
+      const m = this.match;
+      if(!m) return this.score;
+      if(this.gameMode === 'team' || this.gameMode === 'ranked') return m.playerScore * 250 + this.kills * 20;
+      if(this.gameMode === 'football') return m.goals[0] * 1000 + this.kills * 20;
+      return Math.round(Math.max(0, this.zone.holdP) * 20) + this.kills * 20;
+    }
+
+    updateBall(dt){
+      if(!this.ball) return;
+      const b = this.ball;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vx *= Math.pow(.12, dt);
+      b.vy *= Math.pow(.12, dt);
+      b.spin += (b.vx + b.vy) * dt * .02;
+      const minX = FIELD.x + b.r, maxX = FIELD.x + FIELD.w - b.r;
+      const minY = FIELD.y + b.r, maxY = FIELD.y + FIELD.h - b.r;
+      if(b.x < minX){ b.x = minX; b.vx = Math.abs(b.vx) * .62; }
+      if(b.x > maxX){ b.x = maxX; b.vx = -Math.abs(b.vx) * .62; }
+      if(b.y < minY){ b.y = minY; b.vy = Math.abs(b.vy) * .62; }
+      if(b.y > maxY){ b.y = maxY; b.vy = -Math.abs(b.vy) * .62; }
+      const tx = Math.floor((b.x - FIELD.x) / TILE);
+      const ty = Math.floor((b.y - FIELD.y) / TILE);
+      if(tx >= 0 && ty >= 0 && tx < COLS && ty < ROWS){
+        const tile = this.map[ty][tx];
+        if(tile === BRICK || tile === STEEL || tile === BASE || tile === ENEMY_BASE || tile === WATER){
+          const cx = FIELD.x + tx*TILE + TILE/2;
+          const cy = FIELD.y + ty*TILE + TILE/2;
+          if(Math.abs(b.x - cx) > Math.abs(b.y - cy)){
+            b.vx = -b.vx * .62; b.x += b.vx * dt * 2;
+          }else{
+            b.vy = -b.vy * .62; b.y += b.vy * dt * 2;
+          }
+          this.spark(b.x, b.y, this.theme.accent, 4, 50);
+        }
+      }
+      for(const p of this.players){
+        if(!p || !p.alive || p.spawnTimer > 0) continue;
+        this.kickBallFromTank(p);
+      }
+      for(const e of this.enemies){
+        if(!e.alive || e.spawnTimer > 0) continue;
+        this.kickBallFromTank(e);
+      }
+    }
+
+    kickBallFromTank(t){
+      const b = this.ball;
+      if(!b) return;
+      const dx = b.x - t.x, dy = b.y - t.y;
+      const d = Math.hypot(dx, dy);
+      if(d > 16 + b.r || d < .1) return;
+      const push = 105;
+      b.vx += dx / d * push;
+      b.vy += dy / d * push;
+      b.lastTouch = t.team;
+      this.spark(b.x, b.y, t.team === 'player' ? '#7bfff0' : '#ff8a5c', 5, 80);
+    }
+
+    checkFootballGoal(){
+      if(!this.ball || !this.match || this.match.goalReset > 0) return;
+      const cx = FIELD.x + FIELD.w/2;
+      const b = this.ball;
+      if(Math.abs(b.x - cx) < 3.8*TILE && b.y < FIELD.y + 2.1*TILE){
+        this.match.goals[0]++;
+        this.footballGoal('player');
+      }else if(Math.abs(b.x - cx) < 3.8*TILE && b.y > FIELD.y + FIELD.h - 2.1*TILE){
+        this.match.goals[1]++;
+        this.footballGoal('enemy');
+      }
+    }
+
+    footballGoal(team){
+      const m = this.match;
+      if(!m) return;
+      m.goalReset = 1.8;
+      m.spawnTimer = 1.2;
+      const label = team === 'player' ? '我方进球' : '敌方进球';
+      this.banner = {
+        main:label,
+        sub:'比分 ' + m.goals[0] + ' : ' + m.goals[1] + (m.goals[0] >= this.modeCfg.goals || m.goals[1] >= this.modeCfg.goals ? ' · 比赛结束' : ' · 重新开球'),
+        label:'GOAL / 进球', t:0, dur:1.8, danger:team === 'enemy'
+      };
+      this.flash = .4; this.flashColor = team === 'player' ? '#8ee85a' : '#ff8a8c';
+      this.shake = 12;
+      this.ball = { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2, vx:0, vy:0, r:8, spin:0, lastTouch:null };
+      this.bullets = [];
+      Sound.banner();
+    }
+
+    resetMatchPositions(){
+      if(this.gameMode !== 'football') return;
+      this.bullets = [];
+      this.enemies = [];
+      this.resetPlayers();
+      this.fillMatchEnemies(true);
+      this.match.spawnTimer = 1.1;
+    }
+
+    updateZone(dt){
+      if(!this.zone) return;
+      let np = 0, ne = 0;
+      for(const p of this.players){
+        if(p && p.alive && p.spawnTimer <= 0 && dist(p.x,p.y,this.zone.x,this.zone.y) <= this.zone.r) np++;
+      }
+      for(const e of this.enemies){
+        if(e && e.alive && e.spawnTimer <= 0 && dist(e.x,e.y,this.zone.x,this.zone.y) <= this.zone.r) ne++;
+      }
+      if(np > 0 && ne === 0){
+        this.zone.holdP += dt;
+        this.zone.controller = 'player';
+      }else if(ne > 0 && np === 0){
+        this.zone.holdE += dt;
+        this.zone.controller = 'enemy';
+      }else if(np > 0 && ne > 0){
+        this.zone.controller = 'contested';
+      }else{
+        this.zone.controller = null;
+      }
     }
 
     makeQueue(n){
@@ -3542,6 +4207,15 @@
       return this.mode === 'coop' ? 2 : 1;
     }
 
+    playerSpawnPoint(index){
+      index = index || 0;
+      if(this.gameMode === 'football'){
+        const cx = FIELD.x + FIELD.w/2;
+        return { x:cx + (index === 0 ? -1.2 : 1.2)*TILE, y:FIELD.y + 19.8*TILE };
+      }
+      return PLAYER_SPAWNS[index] || PLAYER_SPAWNS[0];
+    }
+
     resetPlayers(){
       this.players = [];
       for(let i=0;i<this.playerCount();i++) this.players.push(this.spawnPlayer(i));
@@ -3552,9 +4226,9 @@
       const blocked = (x,y) =>
         this.enemies.some(e => e.alive && dist(x,y,e.x,e.y) < 32) ||
         this.players.some(pl => pl && pl.alive && pl.playerIndex !== index && dist(x,y,pl.x,pl.y) < 32);
-      let spot = PLAYER_SPAWNS[index] || PLAYER_SPAWNS[0];
+      let spot = this.playerSpawnPoint(index);
       if(blocked(spot.x, spot.y)){
-        const alt = PLAYER_SPAWNS[(index + 1) % PLAYER_SPAWNS.length];
+        const alt = this.playerSpawnPoint((index + 1) % PLAYER_SPAWNS.length);
         if(alt && !blocked(alt.x, alt.y)) spot = alt;
       }
       const p = new Tank(this, spot.x, spot.y, 'player', 'player');
@@ -3742,13 +4416,18 @@
       this.updatePowerups(dt);
       this.updateDrones(dt);
       this.updateTurrets(dt);
+      this.updateDefenseTowers(dt);
       this.updateWeather(dt);
       if(this.reviveSpawnShield > 0) this.reviveSpawnShield = Math.max(0, this.reviveSpawnShield - dt);
       if(this.coreRebuildFx > 0) this.coreRebuildFx = Math.max(0, this.coreRebuildFx - dt);
       if(this.enemyCoreFx > 0) this.enemyCoreFx = Math.max(0, this.enemyCoreFx - dt);
       if(this.enemyCoreInvuln > 0) this.enemyCoreInvuln = Math.max(0, this.enemyCoreInvuln - dt);
-      this.updateSpawner(dt);
-      this.updateWave(dt);
+      if(this.gameMode === 'campaign'){
+        this.updateSpawner(dt);
+        this.updateWave(dt);
+      }else{
+        this.updateMatch(dt);
+      }
       this.updateParticles(dt);
       this.updateTexts(dt);
       this.autosaveAcc += dt;
@@ -3765,7 +4444,7 @@
         if(!p.alive){
           if(p.respawnTimer > 0){
             p.respawnTimer -= dt;
-            if(p.respawnTimer <= 0 && this.lives > 0){
+            if(p.respawnTimer <= 0 && (this.lives > 0 || this.isMatchMode())){
               p.respawnTimer = 0;
               this.players[i] = this.spawnPlayer(i);
             }
@@ -4786,20 +5465,51 @@
       return this.flowDists[i];
     }
 
+    flowTo(x, y){
+      const tx = clamp(Math.floor((x - FIELD.x) / TILE), 0, COLS-1);
+      const ty = clamp(Math.floor((y - FIELD.y) / TILE), 0, ROWS-1);
+      const key = tx + ',' + ty;
+      if(!this.objFlow || this.objFlow.key !== key || this.objFlow.version !== this.mapVersion){
+        this.objFlow = { key, version:this.mapVersion, dist:this.buildFlow(tx, ty) };
+      }
+      return this.objFlow.dist;
+    }
+
+    enemyObjectivePoint(e){
+      if(this.gameMode === 'football' && this.ball){
+        const b = this.ball;
+        if(e && e.y < b.y - 12) return { x:b.x, y:b.y };
+        return { x:b.x, y:b.y - 42 };
+      }
+      if(this.gameMode === 'zone'){
+        return { x:this.zone.x, y:this.zone.y };
+      }
+      const focus = this.aiFocus && this.aiFocus.alive ? this.aiFocus : this.targetPlayer(e);
+      if(focus) return { x:focus.x, y:focus.y };
+      return { x:FIELD.x + FIELD.w/2, y:FIELD.y + FIELD.h/2 };
+    }
+
     updateAiFocus(dt){
       this.aiFocusTimer -= dt;
       if(this.aiFocusTimer > 0) return;
       this.aiFocusTimer = .85;
+      let focusPoint = ENEMY_BASE_CENTER;
+      if(this.gameMode === 'football' && this.ball) focusPoint = this.ball;
+      else if(this.gameMode === 'zone') focusPoint = this.zone;
+      else if(this.gameMode === 'team' || this.gameMode === 'ranked') focusPoint = { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2 };
       let best = null, bestScore = Infinity;
       for(const p of this.players){
         if(!p || !p.alive) continue;
-        const score = dist(p.x, p.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) - (p.shield || 0) * 3;
+        let score = dist(p.x, p.y, focusPoint.x, focusPoint.y) - (p.shield || 0) * 3;
+        if(this.gameMode === 'zone' && dist(p.x,p.y,this.zone.x,this.zone.y) <= this.zone.r) score -= 500;
+        if(this.gameMode === 'football' && this.ball && dist(p.x,p.y,this.ball.x,this.ball.y) < 70) score -= 220;
         if(score < bestScore){ bestScore = score; best = p; }
       }
       this.aiFocus = best;
     }
 
     enemyCoreUnderAttack(){
+      if(!this.modeCfg.core) return false;
       for(const p of this.players){
         if(p && p.alive && dist(p.x, p.y, ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y) < 210) return true;
       }
@@ -4832,6 +5542,12 @@
     }
 
     enemyAimPoint(e){
+      if(!this.modeCfg.core){
+        if(this.gameMode === 'football' && this.ball) return this.ball;
+        const focus = this.aiFocus && this.aiFocus.alive ? this.aiFocus : this.targetPlayer(e);
+        if(focus) return focus;
+        return this.gameMode === 'zone' ? this.zone : { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2 };
+      }
       const focus = this.aiFocus;
       const coreHot = this.enemyCoreUnderAttack();
       if(focus && focus.alive){
@@ -4858,10 +5574,11 @@
       const focus = this.aiFocus && this.aiFocus.alive ? this.aiFocus : null;
       const coreHot = this.enemyCoreUnderAttack();
       let chase = null;
-      if(focus && (coreHot || (e.huntBias && ai.coord > .35))){
+      if(this.modeCfg.core && focus && (coreHot || (e.huntBias && ai.coord > .35))){
         if(dist(e.x, e.y, focus.x, focus.y) < (coreHot ? 280 : 190)) chase = focus;
       }
-      const flow = this.flowFor(e.lane);
+      const matchPoint = this.isMatchMode() ? this.enemyObjectivePoint(e) : null;
+      const flow = matchPoint ? this.flowTo(matchPoint.x, matchPoint.y) : this.flowFor(e.lane);
       const reverse = (e.dir + 2) % 4;
       let bestDir = e.dir, bestScore = Infinity;
       for(let d=0; d<4; d++){
@@ -4878,9 +5595,19 @@
         }else{
           const f = flow ? flow[ty][tx] : Infinity;
           score = Number.isFinite(f) ? f : 60;
-          score += Math.abs(nx - BASE_CENTER.x) * .012 + Math.abs(ny - BASE_CENTER.y) * .004;
+          if(this.modeCfg.core){
+            score += Math.abs(nx - BASE_CENTER.x) * .012 + Math.abs(ny - BASE_CENTER.y) * .004;
+          }else if(this.gameMode === 'football' && this.ball){
+            score += Math.abs(nx - this.ball.x) * .002;
+          }else if(this.gameMode === 'zone'){
+            score += Math.abs(nx - this.zone.x) * .001;
+          }
         }
         if(d === reverse) score += 1.8 + ai.coord * 1.2;
+        if(e.type === 'gunner' && focus && !chase){
+          const fd = dist(nx, ny, focus.x, focus.y);
+          if(fd < 120) score += (120 - fd) * .035;
+        }
         if(tile === BRICK) score += .85;
         for(const o of this.enemies){
           if(o === e || !o.alive || o.spawnTimer > 0) continue;
@@ -4949,13 +5676,15 @@
     shouldUseEnemySkill(e){
       const focus = this.aiFocus;
       const d = focus && focus.alive ? dist(e.x, e.y, focus.x, focus.y) : Infinity;
-      if(e.type === 'grunt') return d < 190 || this.brickAhead(e) || dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) < 150;
-      if(e.type === 'scout') return dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) > 120 || (focus && d < 240);
+      const obj = this.isMatchMode() ? this.enemyObjectivePoint(e) : BASE_CENTER;
+      const dObj = dist(e.x, e.y, obj.x, obj.y);
+      if(e.type === 'grunt') return d < 190 || this.brickAhead(e) || dObj < 150;
+      if(e.type === 'scout') return dObj > 120 || (focus && d < 240);
       if(e.type === 'gunner'){
         const aim = this.enemyAimPoint(e);
         return Math.abs(e.x - aim.x) < 26 || Math.abs(e.y - aim.y) < 26;
       }
-      if(e.type === 'heavy') return e.transformed || e.hp < e.maxHp * .78 || dist(e.x, e.y, BASE_CENTER.x, BASE_CENTER.y) < 210 || this.enemyCoreUnderAttack();
+      if(e.type === 'heavy') return e.transformed || e.hp < e.maxHp * .78 || dObj < 210 || this.enemyCoreUnderAttack();
       if(e.type === 'boss') return this.enemies.length < 8 || this.enemyCoreUnderAttack() || d < 260;
       return false;
     }
@@ -5063,8 +5792,16 @@
       }else if(e.type === 'heavy'){
         e.shield = Math.max(e.shield, boosted ? 2.8 : 2.2);
         e.shieldHits = Math.max(e.shieldHits || 0, boosted ? 4 : 3);
-        this.addText(e.x, e.y - 22, '力场护盾', '#c8a2ff', 9);
+        for(const o of this.enemies){
+          if(o === e || !o.alive) continue;
+          if(dist(e.x,e.y,o.x,o.y) < 92){
+            o.shield = Math.max(o.shield || 0, 1.3);
+            o.shieldHits = Math.max(o.shieldHits || 0, 1);
+          }
+        }
+        this.addText(e.x, e.y - 22, '力场护盾 · 协同', '#c8a2ff', 9);
         this.spark(e.x, e.y, '#c8a2ff', 12, 110);
+        this.addParticle({ type:'ring', x:e.x, y:e.y, vx:0, vy:0, life:.35, r:8, maxR:92, color:'#c8a2ff', size:0 });
       }else if(e.type === 'boss'){
         const n = boosted ? 3 : 2;
         const room = Math.max(0, 12 - this.enemies.length);
@@ -5072,7 +5809,15 @@
           const pos = this.freePointNear(e.x + rnd(-40,40), e.y + rnd(28,64));
           if(pos) this.spawnEnemy('grunt', pos);
         }
-        this.addText(e.x, e.y - 30, boosted ? '巨像召唤' : '召唤援军', '#ff4d6d', 11);
+        for(const o of this.enemies){
+          if(o === e || !o.alive) continue;
+          if(dist(e.x,e.y,o.x,o.y) < 220){
+            o.hasteTime = Math.max(o.hasteTime || 0, 2.4);
+            o.shield = Math.max(o.shield || 0, .9);
+            o.shieldHits = Math.max(o.shieldHits || 0, 1);
+          }
+        }
+        this.addText(e.x, e.y - 30, boosted ? '巨像召唤 · 全军加速' : '召唤援军 · 指挥增益', '#ff4d6d', 11);
         this.spark(e.x, e.y, '#ff4d6d', 20, 160);
       }
       const ai = this.aiTuning();
@@ -5185,6 +5930,19 @@
         this.killBullet(b);
         return;
       }
+      if(this.gameMode === 'football' && this.ball){
+        const bc = this.ball;
+        if(dist(b.x, b.y, bc.x, bc.y) < bc.r + 5){
+          const d = DIRS[b.dir];
+          bc.vx += d.x * 145;
+          bc.vy += d.y * 145;
+          bc.lastTouch = b.team;
+          this.spark(bc.x, bc.y, b.team === 'player' ? '#8ee85a' : '#ff8a5c', 5, 80);
+          this.killBullet(b);
+          return;
+        }
+      }
+      if(this.defenseTowerHit(b)) return;
       const tx = Math.floor((b.x - FIELD.x) / TILE);
       const ty = Math.floor((b.y - FIELD.y) / TILE);
       if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS){ this.killBullet(b); return; }
@@ -5429,6 +6187,13 @@
         this.lastBoom = this.clock;
       }
 
+      if(this.isMatchMode() && this.match && !this.match.ended){
+        if(this.gameMode === 'team' || this.gameMode === 'ranked'){
+          if(!this.towerKillCredit) this.match.playerScore++;
+          this.score += 100;
+        }
+      }
+
       if((this.mods.recycle || 0) > 0){
         this.recycleCounter = (this.recycleCounter || 0) + 1;
         const need = Math.max(6, 14 - (this.mods.recycle - 1) * 3);
@@ -5444,7 +6209,7 @@
       }
     }
 
-    killPlayer(p){
+    killPlayer(p, byTower){
       p = p || this.players[0];
       if(!p || !p.alive || this.state !== 'playing') return;
       p.alive = false;
@@ -5466,6 +6231,17 @@
       this.flashColor = '#ff7a6a';
       this.addText(p.x, p.y - 16, '战车损毁', '#ff8a8f', 12);
       Sound.playerHit();
+      if(this.isMatchMode() && this.match && !this.match.ended){
+        p.respawnTimer = 2.2;
+        if((this.gameMode === 'team' || this.gameMode === 'ranked') && !byTower){
+          this.match.enemyScore++;
+          this.addText(p.x, p.y - 32, '敌方击杀 +1', '#ff8a8f', 9);
+          if(this.match.enemyScore >= this.modeCfg.killTarget){
+            this.endMatch('lose', '团队战失利', 'TEAM DEFEAT');
+          }
+        }
+        return;
+      }
       const teammateAlive = this.players.some(pl => pl && pl.alive);
       if(this.lives <= 0 && teammateAlive){
         this.lives = 0;
@@ -5502,6 +6278,7 @@
     }
 
     damageBase(bx,by){
+      if(!this.modeCfg.core) return;
       if(this.state !== 'playing' || this.baseHp <= 0) return;
       this.baseHp--;
       this.shake = 14;
@@ -5510,11 +6287,13 @@
       this.explode(BASE_CENTER.x + rnd(-12,12), BASE_CENTER.y + rnd(-12,12), 1.4, '#ffb04d');
       this.addText(BASE_CENTER.x, BASE_CENTER.y - 30, this.baseHp > 0 ? '核心受损' : '核心损毁', '#ff8a8f', 12);
       if(this.baseHp <= 0){
+        this.coreDestroyed++;
         if(this.coreCharges > 0){
           this.coreCharges--;
           this.baseHp = 1;
           this.coreRebuildFx = 1.6;
           this.repairBaseRing();
+          this.repairDefenseTowers('player');
           this.bullets = this.bullets.filter(b => b.team === 'player');
           this.freezeTimer = Math.max(this.freezeTimer, 1.4);
           for(const e of this.enemies) e.frozen = Math.max(e.frozen || 0, 1.4);
@@ -5566,6 +6345,7 @@
     }
 
     damageEnemyBase(dmg, bx, by){
+      if(!this.modeCfg.core) return;
       if(this.state !== 'playing' || this.enemyBaseHp <= 0 || this.enemyCoreInvuln > 0) return;
       this.enemyBaseHp -= Math.max(1, dmg);
       this.shake = Math.max(this.shake, 2.4);
@@ -5575,12 +6355,14 @@
         return;
       }
       this.enemyBaseHp = 0;
+      this.enemyCoreDestroyed++;
       if(this.enemyCoreCharges > 0){
         this.enemyCoreCharges--;
         this.enemyBaseHp = Math.max(1, Math.ceil(this.enemyBaseMax * 0.6));
         this.enemyCoreFx = 1.6;
         this.enemyCoreInvuln = 1.7;
         this.repairEnemyRing();
+        this.repairDefenseTowers('enemy');
         this.score += 1500;
         this.explode(ENEMY_BASE_CENTER.x, ENEMY_BASE_CENTER.y, 2.4, '#ff8a5c');
         for(let i=0;i<3;i++){
@@ -6194,14 +6976,20 @@
       try{
         const data = {
           v:2, version:VERSION, savedAt:Date.now(),
-          mode:this.mode, difficultyId:this.difficultyId, paintId:this.paint.id, commander:this.commander,
+          mode:this.mode, gameMode:this.gameMode,
+          difficultyId:this.difficultyId, paintId:this.paint.id, commander:this.commander,
           p1ClassId:this.p1ClassId, p2ClassId:this.p2ClassId,
           wave:this.wave, score:this.score, lives:this.lives, time:this.time,
           baseMax:this.baseMax, baseHp:this.baseHp, weaponLevel:this.weaponLevel,
           mods:this.mods, upgradeLevels:this.upgradeLevels, comboAnnounced:this.comboAnnounced,
-          coreCharges:this.coreCharges,
+          coreCharges:this.coreCharges, coreDestroyLimit:this.coreDestroyLimit, coreDestroyed:this.coreDestroyed,
           enemyBaseMax:this.enemyBaseMax, enemyBaseHp:this.enemyBaseHp,
           enemyCoreMaxCharges:this.enemyCoreMaxCharges, enemyCoreCharges:this.enemyCoreCharges,
+          enemyCoreDestroyLimit:this.enemyCoreDestroyLimit, enemyCoreDestroyed:this.enemyCoreDestroyed,
+          match:this.match, zone:this.zone, ball:this.ball,
+          defenseTowers:this.defenseTowers.map(t => ({
+            team:t.team, x:t.x, y:t.y, hp:t.hp, maxHp:t.maxHp, cd:t.cd, respawnTimer:t.respawnTimer, color:t.color, phase:t.phase
+          })),
           reviveCharges:this.reviveCharges, revivePity:this.revivePity,
           reviveLockWaves:this.reviveLockWaves, reviveDroppedThisWave:this.reviveDroppedThisWave,
           kills:this.kills, shots:this.shots, hits:this.hits, powerCount:this.powerCount,
@@ -6251,6 +7039,8 @@
       if(!data) return false;
       Sound.init(); Sound.resume();
       this.mode = data.mode === 'coop' ? 'coop' : 'solo';
+      this.gameMode = GAME_MODES[data.gameMode] ? data.gameMode : 'campaign';
+      this.modeCfg = GAME_MODES[this.gameMode];
       this.difficultyId = data.difficultyId;
       this.difficulty = DIFFICULTIES[data.difficultyId];
       this.high = this.highScores[this.difficultyId] || 0;
@@ -6267,8 +7057,10 @@
       this.flowDists = null;
       this.flowDirty = true;
       this.missiles = []; this.bombs = []; this.strikes = [];
+      this.towerBeams = [];
+      const matchSave = this.gameMode !== 'campaign';
       const hasEnemyCore = this.map.some(row => row.includes(ENEMY_BASE));
-      const stampedEnemy = !hasEnemyCore || data.enemyBaseMax == null;
+      const stampedEnemy = !matchSave && (!hasEnemyCore || data.enemyBaseMax == null);
       if(stampedEnemy) stampEnemyBase(this.map);
       this.brickHp = (data.brickHp || []).map(row => row.slice());
       while(this.brickHp.length < ROWS) this.brickHp.push(new Array(COLS).fill(0));
@@ -6295,12 +7087,33 @@
       this.refreshCombos(true);
       for(const c of COMBOS){ if(this.comboFlags[c.id]) this.comboAnnounced[c.id] = true; }
       this.coreCharges = data.coreCharges == null ? ((this.difficulty.coreCharges || 1) + (this.mode === 'coop' ? 1 : 0)) : data.coreCharges;
+      this.coreDestroyLimit = data.coreDestroyLimit || (this.coreCharges + 1);
+      this.coreDestroyed = data.coreDestroyed || 0;
       this.enemyBaseMax = data.enemyBaseMax || ENEMY_CORE_HP[this.difficultyId] || 18;
       this.enemyBaseHp = clamp(data.enemyBaseHp == null ? this.enemyBaseMax : data.enemyBaseHp, 0, this.enemyBaseMax);
-      this.enemyCoreMaxCharges = data.enemyCoreMaxCharges || (this.mode === 'coop' ? 3 : 2);
+      this.enemyCoreMaxCharges = data.enemyCoreMaxCharges == null ? this.coreCharges : data.enemyCoreMaxCharges;
       this.enemyCoreCharges = data.enemyCoreCharges == null ? this.enemyCoreMaxCharges : data.enemyCoreCharges;
+      this.enemyCoreDestroyLimit = data.enemyCoreDestroyLimit || (this.enemyCoreMaxCharges + 1);
+      this.enemyCoreDestroyed = data.enemyCoreDestroyed || 0;
       this.enemyCoreFx = 0;
       this.enemyCoreInvuln = 0;
+      this.match = matchSave ? (data.match || {
+        duration:this.modeCfg.duration, timeLeft:this.modeCfg.duration,
+        playerScore:0, enemyScore:0, goals:[0,0], goalReset:0,
+        spawnTimer:1, enemyTarget:MATCH_ENEMY_COUNT[this.difficultyId] || 3,
+        ended:false, result:null
+      }) : null;
+      this.zone = data.zone || { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2, r:ZONE_RADIUS, holdP:0, holdE:0, controller:null };
+      this.ball = data.ball || (this.gameMode === 'football' ? { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2, vx:0, vy:0, r:8, spin:0, lastTouch:null } : null);
+      this.defenseTowers = (data.defenseTowers || []).map(t => ({
+        team:t.team === 'enemy' ? 'enemy' : 'player', x:t.x, y:t.y,
+        hp:clamp(t.hp == null ? DEFENSE_TOWER_HP : t.hp, 0, DEFENSE_TOWER_HP),
+        maxHp:t.maxHp || DEFENSE_TOWER_HP, cd:t.cd || 0,
+        respawnTimer:t.respawnTimer || 0,
+        color:t.color || (t.team === 'enemy' ? '#ff7b6b' : '#5ce1ff'),
+        phase:t.phase || 0
+      })).filter(t => Number.isFinite(t.x) && Number.isFinite(t.y));
+      if(!this.defenseTowers.length) this.buildDefenseTowers();
       this.reviveCharges = data.reviveCharges || 0;
       this.revivePity = data.revivePity || 0;
       this.reviveLockWaves = data.reviveLockWaves || 0;
@@ -6424,9 +7237,14 @@
       this.autosaveAcc = 0;
       this.rewardChoices = [];
       this.state = 'playing';
-      this.banner = { main:'战役恢复', sub:'第 ' + this.wave + ' 波 · ' + this.theme.name + ' · ' + this.difficulty.name + '难度', t:0, dur:2.2, danger:false };
+      this.matchSpawnTimer = 1;
+      this.objFlow = null;
+      this.towerBeams = [];
+      this.banner = matchSave
+        ? { main:this.modeCfg.name + '恢复', sub:this.modeCfg.desc + ' · ' + this.difficulty.name + '难度', t:0, dur:2.2, danger:false }
+        : { main:'战役恢复', sub:'第 ' + this.wave + ' 波 · ' + this.theme.name + ' · ' + this.difficulty.name + '难度', t:0, dur:2.2, danger:false };
       UI.hideAll();
-      if(data.phase === 'reward' && Array.isArray(data.rewardIds) && data.rewardIds.length){
+      if(data.phase === 'reward' && Array.isArray(data.rewardIds) && data.rewardIds.length && !matchSave){
         this.waveCleared = true;
         this.state = 'reward';
         this.rewardChoices = data.rewardIds.map(id => UPGRADE_MAP[id]).filter(Boolean);
@@ -6980,8 +7798,13 @@
         }
       }
 
-      drawBase(ctx, this, clock);
-      drawEnemyBase(ctx, this, clock);
+      if(this.modeCfg.core){
+        drawBase(ctx, this, clock);
+        drawEnemyBase(ctx, this, clock);
+      }else{
+        this.drawMatchField(ctx, clock);
+      }
+      this.drawDefenseTowers(ctx, clock);
       this.drawTacticalFields(ctx, clock);
 
       for(const pu of this.powerups) drawPowerup(ctx, pu, clock);
@@ -6996,7 +7819,7 @@
       for(let i=0;i<this.players.length;i++){
         const p = this.players[i];
         if(!p || p.alive) continue;
-        const spot = PLAYER_SPAWNS[i] || PLAYER_SPAWNS[0];
+        const spot = this.playerSpawnPoint(i);
         ctx.save();
         ctx.font = '700 8px ' + FONT_NUM;
         ctx.textAlign = 'center';
@@ -7029,6 +7852,190 @@
       }
       ctx.fillStyle = this._fieldVig;
       ctx.fillRect(FIELD.x, FIELD.y, FIELD.w, FIELD.h);
+    },
+
+    drawMatchField(ctx, clock){
+      const cx = FIELD.x + FIELD.w/2;
+      // 双方出生区
+      for(let i=0;i<PLAYER_SPAWNS.length;i++){
+        const p = this.playerSpawnPoint(i);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(92,225,255,.28)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, TAU); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(92,225,255,.06)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      for(const p of SPAWN_POINTS){
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,123,107,.3)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, TAU); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      if(this.gameMode === 'football'){
+        const goalW = 7.6*TILE;
+        const gh = 1.8*TILE;
+        this.drawGoal(ctx, cx, FIELD.y + gh/2 + 4, goalW, gh, '#ff7b6b', '敌方球门', true, clock);
+        this.drawGoal(ctx, cx, FIELD.y + FIELD.h - gh/2 - 4, goalW, gh, '#5ce1ff', '我方球门', false, clock);
+        if(this.ball) this.drawBall(ctx, this.ball, clock);
+      }
+      if(this.gameMode === 'zone'){
+        const z = this.zone;
+        const pulse = .5 + Math.sin(clock*2.2)*.08;
+        ctx.save();
+        const g = ctx.createRadialGradient(z.x,z.y,8,z.x,z.y,z.r);
+        g.addColorStop(0, 'rgba(255,182,72,.02)');
+        g.addColorStop(.72, 'rgba(255,182,72,.07)');
+        g.addColorStop(1, 'rgba(255,182,72,.02)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,TAU); ctx.fill();
+        ctx.strokeStyle = z.controller === 'player' ? 'rgba(92,225,255,'+pulse+')'
+          : z.controller === 'enemy' ? 'rgba(255,123,107,'+pulse+')'
+          : z.controller === 'contested' ? 'rgba(255,207,92,'+pulse+')'
+          : 'rgba(255,255,255,.28)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7,6]);
+        ctx.beginPath(); ctx.arc(z.x,z.y,z.r, -clock*.8, -clock*.8+TAU); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(255,255,255,.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(z.x,z.y,z.r*.55,0,TAU); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,214,140,.75)';
+        ctx.font = '700 9px ' + FONT_NUM;
+        ctx.textAlign = 'center';
+        ctx.fillText('HOT ZONE / 中心区域', z.x, z.y - z.r - 10);
+        ctx.font = '700 8px ' + FONT_UI;
+        ctx.fillStyle = 'rgba(255,255,255,.65)';
+        ctx.fillText('占领并守卫 ' + this.modeCfg.hold + ' 秒', z.x, z.y - z.r + 4);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      }
+    },
+
+    drawGoal(ctx, x, y, w, h, color, label, top, clock){
+      ctx.save();
+      ctx.fillStyle = hexA(color, .07);
+      roundRect(ctx, x-w/2, y-h/2, w, h, 4); ctx.fill();
+      ctx.strokeStyle = hexA(color, .55);
+      ctx.lineWidth = 1.4;
+      roundRect(ctx, x-w/2, y-h/2, w, h, 4); ctx.stroke();
+      ctx.strokeStyle = hexA(color, .18);
+      ctx.lineWidth = 1;
+      for(let i=1;i<10;i++){
+        const px = x-w/2 + w*i/10;
+        ctx.beginPath(); ctx.moveTo(px, y-h/2); ctx.lineTo(px, y+h/2); ctx.stroke();
+      }
+      for(let i=1;i<3;i++){
+        const py = y-h/2 + h*i/3;
+        ctx.beginPath(); ctx.moveTo(x-w/2, py); ctx.lineTo(x+w/2, py); ctx.stroke();
+      }
+      ctx.fillStyle = hexA(color,.85);
+      ctx.font = '700 8px ' + FONT_UI;
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x, top ? y + h/2 + 12 : y - h/2 - 6);
+      ctx.textAlign = 'left';
+      ctx.restore();
+    },
+
+    drawBall(ctx, b, clock){
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.fillStyle = 'rgba(0,0,0,.3)';
+      ctx.beginPath(); ctx.ellipse(0, 7, b.r*.95, b.r*.45, 0, 0, TAU); ctx.fill();
+      ctx.rotate(b.spin || 0);
+      const g = ctx.createRadialGradient(-3,-4,1,0,0,b.r);
+      g.addColorStop(0,'#ffffff');
+      g.addColorStop(.55,'#e7f6ff');
+      g.addColorStop(1,'#8fa9b8');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0,0,b.r,0,TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(10,25,35,.65)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0,0,b.r,0,TAU); ctx.stroke();
+      ctx.fillStyle = '#172a34';
+      ctx.beginPath();
+      for(let i=0;i<5;i++){
+        const a = -Math.PI/2 + i*TAU/5;
+        const px = Math.cos(a)*b.r*.38, py = Math.sin(a)*b.r*.38;
+        if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(92,225,255,.55)';
+      ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.arc(0,0,b.r+2.5,0,TAU); ctx.stroke();
+      ctx.restore();
+    },
+
+    drawDefenseTowers(ctx, clock){
+      if(!this.towerBeams) this.towerBeams = [];
+      for(const b of this.towerBeams){
+        const a = clamp(b.life / Math.max(.001,b.maxLife), 0, 1);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = hexA(b.color, a*.9);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(b.x1,b.y1); ctx.lineTo(b.x2,b.y2); ctx.stroke();
+        ctx.strokeStyle = hexA('#ffffff', a*.5);
+        ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.moveTo(b.x1,b.y1); ctx.lineTo(b.x2,b.y2); ctx.stroke();
+        ctx.restore();
+      }
+      for(const t of this.defenseTowers){
+        const alive = t.hp > 0;
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        if(!alive){
+          ctx.fillStyle = 'rgba(12,20,28,.8)';
+          ctx.beginPath(); ctx.arc(0,0,8,0,TAU); ctx.fill();
+          ctx.strokeStyle = 'rgba(120,140,155,.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(0,0,8,0,TAU); ctx.stroke();
+          ctx.fillStyle = 'rgba(160,190,205,.5)';
+          ctx.font = '600 6.5px ' + FONT_NUM;
+          ctx.textAlign = 'center';
+          ctx.fillText(Math.ceil(t.respawnTimer) + 's', 0, 2.2);
+          ctx.textAlign = 'left';
+          ctx.restore();
+          continue;
+        }
+        const pulse = .55 + Math.sin(clock*3 + t.phase)*.12;
+        ctx.fillStyle = 'rgba(4,10,16,.65)';
+        ctx.beginPath(); ctx.arc(0, 3, 10.5, 0, TAU); ctx.fill();
+        ctx.strokeStyle = hexA(t.color, pulse);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 3, 10.5, 0, TAU); ctx.stroke();
+        const base = ctx.createLinearGradient(-7,-8,7,8);
+        base.addColorStop(0, lighten(t.color,.35));
+        base.addColorStop(1, darken(t.color,.55));
+        ctx.fillStyle = base;
+        roundRect(ctx, -6.5, -7, 13, 13, 2.5); ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,.5)';
+        ctx.lineWidth = .8;
+        ctx.stroke();
+        ctx.fillStyle = darken(t.color,.35);
+        ctx.beginPath(); ctx.arc(0, -2, 4.2, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0,-2); ctx.lineTo(0,-11); ctx.stroke();
+        ctx.fillStyle = hexA('#ffffff', .8);
+        ctx.fillRect(-.8, -13, 1.6, 2);
+        ctx.fillStyle = 'rgba(255,255,255,.1)';
+        roundRect(ctx, -9, 12, 18, 2.6, 1.3); ctx.fill();
+        ctx.fillStyle = t.hp / t.maxHp > .4 ? t.color : '#ff7b6b';
+        roundRect(ctx, -9, 12, 18 * clamp(t.hp/t.maxHp,0,1), 2.6, 1.3); ctx.fill();
+        ctx.fillStyle = hexA(t.color,.75);
+        ctx.font = '700 6px ' + FONT_UI;
+        ctx.textAlign = 'center';
+        ctx.fillText(t.team === 'player' ? '防线' : '敌塔', 0, 22);
+        ctx.textAlign = 'left';
+        ctx.restore();
+      }
     },
 
     drawParticles(ctx){
@@ -7202,9 +8209,200 @@
       ctx.restore();
     },
 
+    drawMatchHUD(){
+      const ctx = this.ctx;
+      const x = HUD.x, y = HUD.y, w = HUD.w, h = HUD.h;
+      const m = this.match || {};
+      const cfg = this.modeCfg;
+      ctx.save();
+      ctx.fillStyle = 'rgba(7,14,23,.82)';
+      roundRect(ctx, x, y, w, h, 10); ctx.fill();
+      ctx.strokeStyle = 'rgba(96,200,214,.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      const ag = ctx.createLinearGradient(x,y,x+w,y);
+      ag.addColorStop(0, hexA(cfg.color,.64));
+      ag.addColorStop(1, hexA(cfg.color,0));
+      ctx.fillStyle = ag;
+      ctx.fillRect(x+1, y+1, w-2, 1.5);
+      ctx.fillStyle = 'rgba(140,235,230,.62)';
+      ctx.font = '700 9px ' + FONT_NUM;
+      spacedText(ctx, cfg.en, x+16, y+22, 1.8, 'left');
+      ctx.fillStyle = '#eafcff';
+      ctx.font = '800 22px ' + FONT_UI;
+      ctx.fillText(cfg.name, x+16, y+49);
+      ctx.fillStyle = cfg.color;
+      ctx.fillRect(x+16, y+58, 34, 2.4);
+      ctx.fillStyle = 'rgba(110,140,158,.65)';
+      ctx.font = '600 8px ' + FONT_NUM;
+      ctx.textAlign = 'right';
+      ctx.fillText(this.difficulty.en + ' · ' + (this.mode === 'coop' ? '2P' : 'SOLO'), x+w-16, y+22);
+      ctx.textAlign = 'left';
+
+      // 指挥官
+      ctx.fillStyle = 'rgba(3,9,15,.58)';
+      roundRect(ctx, x+14, y+70, w-28, 56, 4); ctx.fill();
+      ctx.fillStyle = '#eafcff';
+      ctx.font = '700 13px ' + FONT_UI;
+      ctx.fillText(this.commander, x+24, y+92);
+      ctx.fillStyle = hexA(this.paint.main,.9);
+      ctx.font = '600 7px ' + FONT_NUM;
+      ctx.fillText('P1 ' + (PLAYER_CLASSES[this.p1ClassId] || PLAYER_CLASSES.assault).name, x+24, y+106);
+      if(this.mode === 'coop'){
+        ctx.fillStyle = hexA(PAINTS[2].main,.9);
+        ctx.font = '600 7px ' + FONT_UI;
+        ctx.fillText('P2 ' + (PLAYER_CLASSES[this.p2ClassId] || PLAYER_CLASSES.engineer).name, x+24, y+118);
+      }else{
+        ctx.fillStyle = 'rgba(127,152,173,.7)';
+        ctx.font = '600 7px ' + FONT_UI;
+        ctx.fillText(cfg.desc, x+24, y+118);
+      }
+
+      // 比分 / 目标
+      ctx.fillStyle = 'rgba(3,9,15,.58)';
+      roundRect(ctx, x+14, y+134, w-28, 116, 4); ctx.fill();
+      ctx.fillStyle = 'rgba(127,152,173,.85)';
+      ctx.font = '600 8px ' + FONT_NUM;
+      const scoreLabel = this.gameMode === 'zone' ? 'CONTROL / 控制' : 'SCORE / 比分';
+      spacedText(ctx, scoreLabel, x+24, y+152, 1.4, 'left');
+      ctx.textAlign = 'right';
+      let scoreText;
+      if(this.gameMode === 'football'){
+        scoreText = m.goals ? m.goals[0] + ' : ' + m.goals[1] : '0 : 0';
+      }else if(this.gameMode === 'zone'){
+        scoreText = Math.floor(this.zone.holdP) + 's : ' + Math.floor(this.zone.holdE) + 's';
+      }else{
+        scoreText = (m.playerScore || 0) + ' : ' + (m.enemyScore || 0);
+      }
+      ctx.fillStyle = '#f2feff';
+      ctx.font = '800 24px ' + FONT_NUM;
+      ctx.fillText(scoreText, x+w-24, y+174);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(143,216,255,.8)';
+      ctx.font = '600 7px ' + FONT_UI;
+      ctx.fillText('我方', x+24, y+172);
+      ctx.fillStyle = 'rgba(255,138,143,.8)';
+      ctx.textAlign = 'right';
+      ctx.fillText('敌方', x+w-24, y+188);
+      ctx.textAlign = 'left';
+      const time = Math.max(0, m.timeLeft || 0);
+      const mm = String(Math.floor(time/60)).padStart(2,'0');
+      const ss = String(Math.floor(time%60)).padStart(2,'0');
+      ctx.fillStyle = 'rgba(255,214,140,.9)';
+      ctx.font = '800 18px ' + FONT_NUM;
+      ctx.textAlign = 'center';
+      ctx.fillText(mm + ':' + ss, x+w/2, y+152);
+      ctx.textAlign = 'left';
+      // 目标进度
+      let progress = 0, ptext = '';
+      if(this.gameMode === 'team' || this.gameMode === 'ranked'){
+        progress = (m.playerScore || 0) / cfg.killTarget;
+        ptext = '先达 ' + cfg.killTarget + ' 击杀 · 当前 ' + (m.playerScore||0) + ' / ' + cfg.killTarget;
+      }else if(this.gameMode === 'football'){
+        progress = (m.goals ? m.goals[0] : 0) / cfg.goals;
+        ptext = '先进 ' + cfg.goals + ' 球 · 当前 ' + (m.goals?m.goals[0]:0) + ' / ' + cfg.goals;
+      }else{
+        progress = Math.max(this.zone.holdP, this.zone.holdE) / cfg.hold;
+        ptext = '守卫 ' + cfg.hold + ' 秒 · 我方 ' + this.zone.holdP.toFixed(1) + 's / 敌方 ' + this.zone.holdE.toFixed(1) + 's';
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.08)';
+      roundRect(ctx, x+24, y+204, w-48, 8, 3); ctx.fill();
+      const pg = ctx.createLinearGradient(x+24,0,x+w-24,0);
+      pg.addColorStop(0, '#5ce1ff'); pg.addColorStop(1, '#ffcf5c');
+      ctx.fillStyle = pg;
+      roundRect(ctx, x+24, y+204, Math.max(0, (w-48)*clamp(progress,0,1)), 8, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(200,235,245,.78)';
+      ctx.font = '600 7.5px ' + FONT_UI;
+      ctx.fillText(ptext, x+24, y+230);
+      if(this.gameMode === 'ranked'){
+        const ri = RankStore.info();
+        ctx.fillStyle = ri.color;
+        ctx.font = '700 8px ' + FONT_UI;
+        ctx.textAlign = 'right';
+        ctx.fillText('排位 · ' + ri.name + ' · ' + ri.rp + ' RP', x+w-24, y+230);
+        ctx.textAlign = 'left';
+      }
+
+      // 防御塔 / 状态
+      ctx.fillStyle = 'rgba(3,9,15,.58)';
+      roundRect(ctx, x+14, y+258, w-28, 82, 4); ctx.fill();
+      let pt = 0, et = 0, pmax = 0, emax = 0;
+      for(const tw of this.defenseTowers){
+        if(tw.team === 'player'){ pmax++; if(tw.hp > 0) pt++; }
+        else { emax++; if(tw.hp > 0) et++; }
+      }
+      ctx.fillStyle = 'rgba(127,152,173,.8)';
+      ctx.font = '600 8px ' + FONT_NUM;
+      spacedText(ctx, 'DEFENSE TOWERS / 防御塔', x+24, y+278, 1.1, 'left');
+      ctx.fillStyle = '#5ce1ff';
+      ctx.font = '700 9px ' + FONT_UI;
+      ctx.fillText('我方 ' + pt + ' / ' + pmax, x+24, y+298);
+      ctx.fillStyle = '#ff7b6b';
+      ctx.fillText('敌方 ' + et + ' / ' + emax, x+24, y+314);
+      ctx.fillStyle = 'rgba(127,152,173,.65)';
+      ctx.font = '500 7px ' + FONT_UI;
+      const aliveP = this.players.filter(p => p && p.alive).length;
+      ctx.fillText('存活 ' + aliveP + '/' + this.players.length + ' · 复活 2.2s', x+120, y+298);
+      ctx.fillText('击毁 ' + this.kills + ' · ' + (this.zone && this.gameMode==='zone' ? '区域 ' + (this.zone.controller || '中立') : '目标优先'), x+120, y+314);
+
+      // 护盾 / 技能
+      let maxShield = 0;
+      for(const pl of this.players){ if(pl && pl.alive) maxShield = Math.max(maxShield, pl.shield||0); }
+      ctx.fillStyle = 'rgba(3,9,15,.58)';
+      roundRect(ctx, x+14, y+348, w-28, 58, 4); ctx.fill();
+      ctx.fillStyle = maxShield>0 ? '#6ff6e4' : 'rgba(127,152,173,.55)';
+      ctx.font = '600 8px ' + FONT_UI;
+      ctx.fillText(maxShield>0 ? '护盾 ' + maxShield.toFixed(1) + 's' : '战场系统 · 运行正常', x+24, y+366);
+      ctx.fillStyle = cfg.color;
+      ctx.font = '600 7px ' + FONT_UI;
+      ctx.fillText(cfg.desc, x+24, y+382);
+      const comboHints = [];
+      for(const p of this.players){
+        const c = this.skillComboFor(p);
+        if(c) comboHints.push('技能·'+c.name);
+      }
+      for(const p of this.players){
+        const c = this.tacticalComboFor(p);
+        if(c) comboHints.push('战术·'+c.name);
+      }
+      if(comboHints.length){
+        ctx.fillStyle = '#ffd166';
+        ctx.font = '600 7px ' + FONT_UI;
+        ctx.fillText(comboHints.slice(0,2).join(' / '), x+24, y+396);
+      }
+
+      // 技能行
+      this.drawSkillRow(ctx, this.players[0], x, y+414, 0);
+      if(this.mode === 'coop') this.drawSkillRow(ctx, this.players[1], x, y+452, 1);
+
+      // HUD 按钮
+      const labels = { mute:'音效', pause:'暂停', full:'全屏' };
+      for(const b of this.hudBtns){
+        const hovered = this.hoverBtn === b.id;
+        ctx.fillStyle = hovered ? 'rgba(20,48,62,.95)' : 'rgba(9,20,31,.72)';
+        roundRect(ctx, b.x, b.y, b.w, b.h, 4); ctx.fill();
+        ctx.strokeStyle = hovered ? 'rgba(90,240,220,.6)' : 'rgba(96,190,210,.16)';
+        ctx.lineWidth = 1; ctx.stroke();
+        this.drawHudBtnIcon(ctx, b.id, b.x + b.w/2, b.y + 16);
+        ctx.fillStyle = hovered ? '#eaffff' : 'rgba(150,180,195,.78)';
+        ctx.font = '600 8px ' + FONT_UI;
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[b.id], b.x + b.w/2, b.y + 36);
+        ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = 'rgba(180,230,240,.16)';
+      ctx.font = '600 8px ' + FONT_NUM;
+      spacedText(ctx,'HUBLOT CHEUNG', FIELD.x+FIELD.w-10, FIELD.y+FIELD.h-7, 1.8, 'right');
+      ctx.restore();
+    },
+
     drawHUD(){
       const ctx = this.ctx;
       const x = HUD.x, y = HUD.y, w = HUD.w, h = HUD.h;
+      if(this.isMatchMode()){
+        this.drawMatchHUD();
+        return;
+      }
 
       ctx.save();
       ctx.fillStyle = 'rgba(7,14,23,.8)';
@@ -7422,9 +8620,9 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = this.coreCharges > 0 ? '#ffd166' : 'rgba(127,152,173,.4)';
       ctx.font = '600 8px ' + FONT_UI;
-      ctx.fillText('核心重建协议', x+26, y+490);
+      ctx.fillText('核心重建 ×' + this.coreCharges, x+26, y+490);
       ctx.textAlign = 'right';
-      ctx.fillText('×' + this.coreCharges, x+w-26, y+490);
+      ctx.fillText('已摧毁 ' + this.coreDestroyed + '/' + this.coreDestroyLimit, x+w-26, y+490);
       ctx.textAlign = 'left';
 
       ctx.fillStyle = 'rgba(255,145,135,.92)';
@@ -7441,7 +8639,7 @@
       ctx.fillStyle = '#ffd0b0';
       ctx.font = '700 8px ' + FONT_NUM;
       ctx.textAlign = 'right';
-      ctx.fillText('×' + this.enemyCoreCharges, x+w-26, y+506);
+      ctx.fillText('摧毁 ' + this.enemyCoreDestroyed + '/' + this.enemyCoreDestroyLimit, x+w-26, y+506);
       ctx.textAlign = 'left';
 
       let buffY = y+524;
@@ -7468,9 +8666,14 @@
         ctx.textAlign = 'left';
       }
       if(!hasBuff){
-        ctx.fillStyle = 'rgba(110,140,158,.45)';
+        let pt = 0, et = 0, pm = 0, em = 0;
+        for(const tw of this.defenseTowers){
+          if(tw.team === 'player'){ pm++; if(tw.hp > 0) pt++; }
+          else { em++; if(tw.hp > 0) et++; }
+        }
+        ctx.fillStyle = 'rgba(127,152,173,.7)';
         ctx.font = '500 7.5px ' + FONT_UI;
-        ctx.fillText('战场系统 · 运行正常', x+26, buffY+8);
+        ctx.fillText('防御塔 我方 ' + pt + '/' + pm + ' · 敌方 ' + et + '/' + em, x+26, buffY+8);
       }
 
       // 主动技能 / 机甲 / 战术
@@ -7937,6 +9140,9 @@
       this.continueBtn = document.getElementById('continueBtn');
       this.continueMeta = document.getElementById('continueMeta');
       this.modeRow = document.getElementById('modeRow');
+      this.gameModeRow = document.getElementById('gameModeRow');
+      this.gameModeNote = document.getElementById('gameModeNote');
+      this.rankBadge = document.getElementById('rankBadge');
       this.resumeBtn = document.getElementById('resumeBtn');
       this.quitBtn = document.getElementById('quitBtn');
       this.giveUpBtn = document.getElementById('giveUpBtn');
@@ -7962,6 +9168,12 @@
       this.statWave = document.getElementById('statWave');
       this.statKills = document.getElementById('statKills');
       this.statAcc = document.getElementById('statAcc');
+      this.statLabel1 = document.getElementById('statLabel1');
+      this.statLabel2 = document.getElementById('statLabel2');
+      this.statLabel3 = document.getElementById('statLabel3');
+      this.statLabel4 = document.getElementById('statLabel4');
+      this.overRank = document.getElementById('overRank');
+      this.overSubmit = document.getElementById('overSubmit');
       this.newRecord = document.getElementById('newRecord');
       this.rewardEl = document.getElementById('rewardScreen');
       this.rewardCards = document.getElementById('rewardCards');
@@ -7984,6 +9196,8 @@
       this.selectedColor = game.paint.id;
       this.selectedDiff = game.difficultyId;
       this.selectedMode = game.mode;
+      const savedGameMode = Store.get('sf.gamemode', 'campaign');
+      this.selectedGameMode = GAME_MODES[savedGameMode] ? savedGameMode : (GAME_MODES[game.gameMode] ? game.gameMode : 'campaign');
       this.selectedClass1 = game.p1ClassId;
       this.selectedClass2 = game.p2ClassId;
       this.classRow1 = document.getElementById('classRow1');
@@ -8001,6 +9215,17 @@
           Sound.init(); Sound.ui();
         });
       });
+      if(this.gameModeRow){
+        this.gameModeRow.querySelectorAll('.gm-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.gamemode === this.selectedGameMode);
+          btn.addEventListener('click', () => {
+            this.selectedGameMode = GAME_MODES[btn.dataset.gamemode] ? btn.dataset.gamemode : 'campaign';
+            Store.set('sf.gamemode', this.selectedGameMode);
+            this.syncModeUI();
+            Sound.init(); Sound.ui();
+          });
+        });
+      }
       this.classRow1.querySelectorAll('.class-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.class === this.selectedClass1);
         btn.addEventListener('click', () => {
@@ -8078,7 +9303,7 @@
       this.retryBtn.addEventListener('click', () => {
         Sound.ui();
         this.hideAll();
-        this.game.start(this.game.commander, this.game.paint.id, this.game.difficultyId, this.game.mode, this.game.p1ClassId, this.game.p2ClassId);
+        this.game.start(this.game.commander, this.game.paint.id, this.game.difficultyId, this.game.mode, this.game.p1ClassId, this.game.p2ClassId, this.game.gameMode);
       });
       this.menuBtn.addEventListener('click', () => {
         Sound.ui();
@@ -8111,13 +9336,30 @@
       Sound.ui();
       const name = this.nameInput.value;
       this.hideAll();
-      this.game.start(name, this.selectedColor, this.selectedDiff, this.selectedMode, this.selectedClass1, this.selectedClass2);
+      this.game.start(name, this.selectedColor, this.selectedDiff, this.selectedMode, this.selectedClass1, this.selectedClass2, this.selectedGameMode);
       if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     },
 
     syncModeUI(){
       if(this.p2ClassWrap) this.p2ClassWrap.classList.toggle('hidden', this.selectedMode !== 'coop');
       this.updateClassNote();
+      const gm = GAME_MODES[this.selectedGameMode] || GAME_MODES.campaign;
+      if(this.modeRow){
+        this.modeRow.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === this.selectedMode));
+      }
+      if(this.gameModeRow){
+        this.gameModeRow.querySelectorAll('.gm-btn').forEach(b => b.classList.toggle('active', b.dataset.gamemode === gm.id));
+      }
+      if(this.gameModeNote) this.gameModeNote.textContent = gm.note || gm.desc;
+      if(this.rankBadge){
+        const ri = RankStore.info();
+        const val = this.rankBadge.querySelector('b');
+        const meta = this.rankBadge.querySelector('em');
+        if(val) val.textContent = ri.name;
+        if(meta) meta.textContent = ri.rp + ' RP · ' + ri.wins + 'W ' + ri.losses + 'L';
+        this.rankBadge.style.setProperty('--rank', ri.color);
+        this.rankBadge.classList.toggle('rank-focus', !!gm.ranked);
+      }
     },
 
     updateClassNote(){
@@ -8140,10 +9382,12 @@
       const data = this.game.readSave();
       if(!data){ this.continueBtn.classList.add('hidden'); return; }
       const diff = DIFFICULTIES[data.difficultyId] || DIFFICULTIES.normal;
+      const gm = GAME_MODES[data.gameMode] || GAME_MODES.campaign;
       const when = new Date(data.savedAt || Date.now());
       const pad = n => String(n).padStart(2,'0');
       const modeText = data.mode === 'coop' ? '双人' : '单人';
-      this.continueMeta.textContent = diff.name + ' · ' + modeText + ' · 第 ' + data.wave + ' 波 · ' +
+      const progressText = gm.id === 'campaign' ? ('第 ' + data.wave + ' 波') : gm.name;
+      this.continueMeta.textContent = diff.name + ' · ' + modeText + ' · ' + progressText + ' · ' +
         pad(when.getMonth()+1) + '/' + pad(when.getDate()) + ' ' + pad(when.getHours()) + ':' + pad(when.getMinutes());
       this.continueBtn.classList.remove('hidden');
     },
@@ -8165,6 +9409,7 @@
       this.selectedColor = this.game.paint.id;
       this.selectedDiff = this.game.difficultyId;
       this.selectedMode = this.game.mode;
+      this.selectedGameMode = GAME_MODES[this.game.gameMode] ? this.game.gameMode : 'campaign';
       this.selectedClass1 = this.game.p1ClassId;
       this.selectedClass2 = this.game.p2ClassId;
       document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('active', b.dataset.id === this.selectedColor));
@@ -8183,8 +9428,11 @@
       const classes = this.game.players.map((p, i) => p && p.classCfg ? ('P' + (i+1) + ' ' + p.classCfg.name) : '').filter(Boolean);
       const skillCombos = this.game.players.map(p => { const c = this.game.skillComboFor(p); return c ? c.name : ''; }).filter(Boolean);
       const tacCombos = this.game.players.map(p => { const c = this.game.tacticalComboFor(p); return c ? c.name : ''; }).filter(Boolean);
-      this.modsSummary.textContent = (classes.length ? '座驾：' + classes.join(' · ') + '\n' : '') +
-        '改装：' + this.game.modSummary() +
+      this.modsSummary.textContent = '模式：' + this.game.modeCfg.name + (this.game.isMatchMode()
+        ? ' · 剩余 ' + Math.ceil((this.game.match && this.game.match.timeLeft) || 0) + ' 秒'
+        : ' · 第 ' + this.game.wave + ' 波') +
+        (classes.length ? '\n座驾：' + classes.join(' · ') : '') +
+        '\n改装：' + (this.game.isMatchMode() ? '仅核心战役可用' : this.game.modSummary()) +
         '\n组合技：' + (combos.length ? combos.join(' · ') : '尚未激活') +
         '\n技能联动：' + (skillCombos.length ? skillCombos.join(' · ') : '尚未满足条件') +
         '\n战术联动：' + (tacCombos.length ? tacCombos.join(' · ') : '尚未满足条件');
@@ -8214,9 +9462,12 @@
       const name = this.fbName.value.trim() || '匿名指挥官';
       const type = this.fbType.value;
       const g = this.game;
+      const gmName = (g.modeCfg && g.modeCfg.name) || '核心战役';
       const progress = g.state === 'menu'
         ? '主菜单'
-        : ('第 ' + Math.max(1, g.wave) + ' 波 · ' + g.difficulty.name + '难度');
+        : (gmName + ' · ' + (g.gameMode === 'campaign'
+          ? ('第 ' + Math.max(1, g.wave) + ' 波')
+          : ('剩余 ' + Math.ceil((g.match && g.match.timeLeft) || 0) + ' 秒')) + ' · ' + g.difficulty.name + '难度');
       return [
         '【钢铁前线 · 玩家反馈】',
         '反馈类型：' + type,
@@ -8415,6 +9666,10 @@
     async submitScore(){
       const g = this.game;
       if(g.state !== 'gameover') return;
+      if(g.isMatchMode()){
+        this.submitStatus.textContent = '线上排行榜仅收录核心战役成绩。';
+        return;
+      }
       if(g.scoreSubmitted){
         this.submitStatus.textContent = '本局成绩已经上传。';
         return;
@@ -8473,21 +9728,81 @@
     showGameOver(game){
       this.hideAll();
       this.overEl.classList.remove('hidden');
-      this.overEyebrow.textContent = (game.victory ? 'MISSION COMPLETE · ' : 'BATTLE REPORT · ') + game.difficulty.name + (game.mode === 'coop' ? ' · CO-OP' : '') + ' · RANK ' + scoreRank(game.score);
-      this.overTitle.textContent = game.overReason || '防线失守';
-      this.overTitle.className = game.victory ? 'success' : 'fail';
-      this.overSub.textContent = game.theme.name + ' · ' + (game.overSubEn ? game.overSubEn + ' · ' : '') + (game.victory ? '突破至第 ' : '坚守至第 ') + game.wave + ' 波';
+      const isMatch = !!(game.isMatchMode && game.isMatchMode());
+      const gm = game.modeCfg || GAME_MODES.campaign;
+      const m = game.match || {};
+      const zone = game.zone || { holdP:0, holdE:0 };
+      if(isMatch){
+        this.overEyebrow.textContent = gm.en + ' · ' + game.difficulty.name + (game.mode === 'coop' ? ' · CO-OP' : ' · SOLO');
+      }else{
+        this.overEyebrow.textContent = (game.victory ? 'MISSION COMPLETE · ' : 'BATTLE REPORT · ') + game.difficulty.name + (game.mode === 'coop' ? ' · CO-OP' : '') + ' · RANK ' + scoreRank(game.score);
+      }
+      this.overTitle.textContent = game.overReason || (isMatch ? '战斗结束' : '防线失守');
+      this.overTitle.className = game.victory ? 'success' : (game.draw ? '' : 'fail');
+      if(isMatch){
+        let detail;
+        if(game.gameMode === 'football'){
+          detail = '比分 ' + ((m.goals && m.goals[0]) || 0) + ' : ' + ((m.goals && m.goals[1]) || 0);
+        }else if(game.gameMode === 'zone'){
+          detail = '守卫 ' + zone.holdP.toFixed(1) + 's · 敌方 ' + zone.holdE.toFixed(1) + 's';
+        }else{
+          detail = '击杀 ' + (m.playerScore || 0) + ' : ' + (m.enemyScore || 0);
+        }
+        this.overSub.textContent = gm.name + ' · ' + game.theme.name + (game.overSubEn ? ' · ' + game.overSubEn : '') + ' · ' + detail;
+      }else{
+        this.overSub.textContent = game.theme.name + ' · ' + (game.overSubEn ? game.overSubEn + ' · ' : '') + (game.victory ? '突破至第 ' : '坚守至第 ') + game.wave + ' 波';
+      }
+      this.statLabel1.textContent = '得分';
       this.statScore.textContent = fmt(game.score);
-      this.statWave.textContent = game.wave;
-      this.statKills.textContent = game.kills;
-      this.statAcc.textContent = game.accuracy() + '%';
-      this.newRecord.classList.toggle('hidden', !game.isNewHigh);
+      if(isMatch){
+        if(game.gameMode === 'football'){
+          this.statLabel2.textContent = '进球';
+          this.statLabel3.textContent = '失球';
+          this.statWave.textContent = (m.goals && m.goals[0]) || 0;
+          this.statKills.textContent = (m.goals && m.goals[1]) || 0;
+        }else if(game.gameMode === 'zone'){
+          this.statLabel2.textContent = '守卫';
+          this.statLabel3.textContent = '被占';
+          this.statWave.textContent = zone.holdP.toFixed(1) + 's';
+          this.statKills.textContent = zone.holdE.toFixed(1) + 's';
+        }else{
+          this.statLabel2.textContent = '击杀';
+          this.statLabel3.textContent = '阵亡';
+          this.statWave.textContent = m.playerScore || 0;
+          this.statKills.textContent = m.enemyScore || 0;
+        }
+        this.statLabel4.textContent = '命中率';
+        this.statAcc.textContent = game.accuracy() + '%';
+      }else{
+        this.statLabel2.textContent = '波次';
+        this.statLabel3.textContent = '击毁';
+        this.statLabel4.textContent = '命中率';
+        this.statWave.textContent = game.wave;
+        this.statKills.textContent = game.kills;
+        this.statAcc.textContent = game.accuracy() + '%';
+      }
+      if(game.gameMode === 'ranked' && game.rankResult){
+        const rr = game.rankResult;
+        const cls = rr.delta > 0 ? 'up' : (rr.delta < 0 ? 'down' : 'same');
+        const sign = rr.delta > 0 ? '+' : '';
+        const deltaText = rr.delta === 0 ? '±0 RP' : sign + rr.delta + ' RP';
+        this.overRank.innerHTML = '排位结算 · ' + rr.before.name + ' <b>' + rr.before.rp + '</b> RP → ' +
+          rr.after.name + ' <b>' + rr.after.rp + '</b> RP <span class="' + cls + '">' + deltaText + '</span>';
+        this.overRank.classList.remove('hidden');
+      }else{
+        this.overRank.classList.add('hidden');
+        this.overRank.textContent = '';
+      }
+      this.newRecord.classList.toggle('hidden', isMatch || !game.isNewHigh);
+      this.overSubmit.classList.toggle('hidden', isMatch);
       this.submitScoreBtn.disabled = false;
       this.submitScoreBtn.textContent = '上传到线上排行榜';
       const base = Leaderboard.base();
-      this.submitStatus.textContent = base
-        ? '将提交到：' + base
-        : (Leaderboard.isReady() ? '将提交到当前站点的排行榜接口（与游戏同源）' : '尚未配置排行榜服务器，点击后会打开设置面板。');
+      this.submitStatus.textContent = isMatch
+        ? '线上排行榜仅收录核心战役成绩。'
+        : (base
+          ? '将提交到：' + base
+          : (Leaderboard.isReady() ? '将提交到当前站点的排行榜接口（与游戏同源）' : '尚未配置排行榜服务器，点击后会打开设置面板。'));
       this.updateMenuStats();
     },
 
@@ -8543,7 +9858,9 @@
 
   window.__STEEL = game;
   window.__SF_UI = UI;
-  window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS };
+  window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS,
+    GAME_MODES, GAME_MODE_ORDER, MATCH_ENEMY_COUNT, DEFENSE_TOWER_COUNT, DEFENSE_TOWER_HP, DEFENSE_TOWER_RANGE, DEFENSE_TOWER_CD, DEFENSE_TOWER_RESPAWN, ZONE_RADIUS,
+    RANK_TIERS, RANK_KEY, RANK_WIN, RANK_LOSS, rankInfo, RankStore };
 
   let last = performance.now();
   function loop(now){
