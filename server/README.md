@@ -454,4 +454,8 @@ npm test
 
 ## 许可
 
-服务端代码随《钢铁前线》仓库一起发布，许可信息以仓库根目录的许可证文件为准。
+服务端代码随《钢铁前线》仓库一起发布，采用 PolyForm Noncommercial License 1.0.0，仅限非商业用途；完整条款见仓库根目录 [LICENSE.txt](../LICENSE.txt) 与 [EULA.md](../EULA.md)。
+
+---
+
+© 2026 **Hublot Cheung** · Steel Frontier / 钢铁前线 · PolyForm Noncommercial 1.0.0 · 严禁商业用途。

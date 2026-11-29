@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Steel Frontier / 钢铁前线 线上排行榜服务（Express + SQLite）",
+  "author": "Hublot Cheung",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "copyright": "Copyright © 2026 Hublot Cheung. All rights reserved. Noncommercial use only.",
   "main": "src/server.js",
   "engines": {
     "node": ">=20"

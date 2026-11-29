@@ -1,6 +1,6 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.3.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.4.0**
 
 ## 技术边界
 
@@ -10,6 +10,7 @@
 - `desktop/app/main.js` 负责 Electron 窗口、单实例、数据目录和外部邮件链接。
 - `desktop/scripts/build-app.js` 从根目录读取 HTML，压缩样式并混淆脚本，写入 `desktop/app/index.html`。
 - `desktop/app/index.html` 是生成物，不应手工修改或提交。
+- 所有源码文件头、HTML meta、package 元数据与可执行文件属性必须保留 `Hublot Cheung` 版权信息；不得删除界面/战场/HUD/文档签名。
 
 代码采用单文件游戏实现，没有前端框架或模块打包器。新增功能优先遵循现有区块划分，避免为了目录结构而重写运行逻辑。
 
@@ -60,6 +61,8 @@ npm test         # Node 内置测试，使用临时数据库
 | `useSkill` / `useTransform` / `useTactical` / `deployTurret` | 玩家技能、机甲、战术技能、哨戒塔与地形改造 |
 | `updateTactical` / `spawnMissile` / `airBombImpact` / `drawTacticalFields` | 导弹、磁场、空袭及其渲染 |
 | `drawMecha` / `drawMatchField` / `drawDefenseTowers` / `drawMatchHUD` | 人形机甲、模式场地、防御塔与比赛 HUD |
+| `hudShell` / `hudHeader` / `hudCard` / `hudCommander` / `drawHudButtons` | v2.4 玻璃 HUD 面板、标题、卡片、指挥官信息与底部工具按钮 |
+| `bootScreen` / `.panel-cols` / `.panel-mode` | 启动加载页、双列战备配置与全宽模式选择 |
 | `damageEnemyBase` / `repairEnemyRing` / `win` | 敌方核心攻防、重建与胜利 |
 | `updateEnemies` / `useEnemySkill` / `transformEnemy` / `revertEnemyForm` | 敌方技能、机甲变形与限时解体 |
 | `rebuildFlows` / `buildFlow` / `flowTo` / `chooseEnemyDir` / `tryEnemyDodge` | 三路流场、模式目标流场、走位闪避与协同 |
@@ -80,7 +83,7 @@ npm install
 npm run build:app
 ```
 
-`build:app` 会输出 `desktop/app/index.html`。混淆用于发布加工，不是安全边界或源码保密承诺；本项目源码以 MIT 许可公开。
+`build:app` 会输出 `desktop/app/index.html`。混淆用于发布加工，不是安全边界或源码保密承诺；本项目源码以 PolyForm Noncommercial 1.0.0 非商业专有许可公开，严禁商业用途。
 
 ### Windows x64
 
@@ -109,7 +112,7 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 ## 存档与排行榜开发约束
 
 - 修改存档字段时提升 `v` 或保持向后兼容；提交前必须测试“保存 → 刷新 → 继续”。损坏存档必须被 `readSave()` 拒绝，不能让页面白屏。
-- v2.3.0 保持 `sf.save.v2` 键并扩展可选字段；读取 v2.2 / v2.1 / v2.0 旧档时会补齐游戏模式、核心摧毁计数、防御塔、比赛/足球/占点、排位结果字段。旧档默认按核心战役继续。不要删除这段迁移逻辑。
+- v2.4.0 保持 `sf.save.v2` 键并扩展可选字段；读取 v2.2 / v2.1 / v2.0 旧档时会补齐游戏模式、核心摧毁计数、防御塔、比赛/足球/占点、排位结果字段。旧档默认按核心战役继续。不要删除这段迁移逻辑。
 - 不把临时导弹、炸弹、空袭标记、炮弹、粒子和 UI 状态写入存档；游戏模式、双方核心耐久/次数/摧毁计数、防御塔、比赛比分/计时/足球/占点、玩家职业与技能、战术冷却、机甲剩余时间、敌军变形与时限、哨戒塔、波次队列和改装必须完整。
 - 战术技能持续效果不随存档恢复，只保留冷却；继续游戏时从当前局势重新开始。
 - 排位数据单独保存到 `sf.rank.v1`，不写入对局存档；清档、失败或主动放弃对局不得误删段位。
@@ -141,19 +144,20 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 | 既有机制 | 半砖方向、炮弹互抵、树林视野、树林内敌军可命中 |
 | 排行榜 | 空库、真实提交、难度/模式筛选、429 限流、服务器不可达提示、同源与跨域、非核心战役隐藏上传 |
 | 移动端 | 横屏布局、菜单模式选择与滚动、摇杆、右半区持续开火、触点释放 |
-| 发布包 | 解压后运行、音效、可写数据目录、关闭重开、附带 MIT 许可与校验 |
+| 发布包 | 解压后运行、音效、可写数据目录、关闭重开、附带 LICENSE.txt、EULA.md 与校验 |
 
 发布前建议同时运行 `cd server && npm test`，并对浏览器版执行一次完整回归。
 
 ## 制作 Windows 便携 ZIP
 
-构建完成后，将 `desktop/dist/win-unpacked/` 整个目录放入 `SteelFrontier/` 顶层，附带 MIT 许可与便携说明，再压缩。Linux 环境可使用 `zip`：
+构建完成后，将 `desktop/dist/win-unpacked/` 整个目录放入 `SteelFrontier/` 顶层，附带 LICENSE.txt、EULA.md 与便携说明，再压缩。Linux 环境可使用 `zip`：
 
 ```bash
 rm -rf /tmp/sf-stage
 mkdir -p /tmp/sf-stage/SteelFrontier
 cp -a desktop/dist/win-unpacked/. /tmp/sf-stage/SteelFrontier/
 cp LICENSE.txt /tmp/sf-stage/SteelFrontier/LICENSE.txt
+cp EULA.md /tmp/sf-stage/SteelFrontier/EULA.md
 cp docs/PORTABLE-README.txt /tmp/sf-stage/SteelFrontier/README.txt
 mkdir -p release
 cd /tmp/sf-stage
@@ -166,7 +170,7 @@ sha256sum release/SteelFrontier-Windows-x64-Portable.zip | sed 's#release/##' > 
 
 ## 发布约定
 
-1. 同步版本号：`index.html` 的 `VERSION`、`desktop/package.json`、`desktop/app/main.js` 的 About 版本、README、CHANGELOG 与便携说明。
+1. 同步版本号：`index.html` 的 `VERSION`、`desktop/package.json`、`desktop/app/main.js` 的 About 版本、README、CHANGELOG、EULA 与便携说明；确认 LICENSE/EULA 与包元数据一致。
 2. 执行相关手工检查，在目标系统验证桌面包；运行后端测试。
 3. 创建 ZIP 和 SHA-256 文件。ZIP 作为 Release 附件上传，不纳入 Git；校验文件保存在 `release/`。
 4. 将源码、文档和校验文件提交并推送到 `main`；不要强推。
@@ -187,3 +191,15 @@ gh release create vX.Y.Z \
 ## 文档素材
 
 `docs/media/` 的 PNG 来自真实运行画面，不是概念图。截图不要暴露个人信息、浏览器账号或本机路径；更新时同步 [素材说明](media/README.md)，保留能说明实际版本与采集方式的信息。
+
+## v2.4 界面系统
+
+- CSS 变量集中在 `:root`：近黑背景、冰蓝/薄荷强调、银灰文本、玻璃面板与 10/14/22px 圆角；新增样式统一追加在 `v2.4 interface system` 区块。
+- 菜单使用 `.panel-cols` 双列配置与 `.panel-mode` 全宽模式行；移动端断点改为单列并允许菜单滚动。
+- Canvas HUD 使用 `hudShell` / `hudHeader` / `hudCard` / `hudCommander` / `drawHudButtons` 等辅助方法；战役与比赛 HUD 共享同一视觉层级。
+- `#bootScreen` 为启动/加载页，自动淡出且不拦截点击；所有屏幕保留 Hublot Cheung 签名或版权行。
+- 修改界面时保持 `prefers-reduced-motion`、移动端滚动、双列/单列切换与 HUD 264px 宽度约束；不要删除签名、版权或非商业标识。
+
+---
+
+© 2026 **Hublot Cheung** · Steel Frontier / 钢铁前线 · PolyForm Noncommercial 1.0.0 · 严禁商业用途。

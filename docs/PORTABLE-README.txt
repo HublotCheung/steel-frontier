@@ -1,7 +1,7 @@
 钢铁前线 · STEEL FRONTIER
-v2.3.0 — Windows x64 便携版
+v2.4.0 — Windows x64 便携版
 Designed & developed by Hublot Cheung
-MIT License
+PolyForm Noncommercial License 1.0.0 · 非商业专有 · 严禁商业用途
 
 开始游戏
 1. 将 ZIP 完整解压到可写目录，保留整个 SteelFrontier 文件夹。
@@ -72,7 +72,7 @@ F：全屏切换
 比赛模式无限复活，重生时间 2.2 秒。
 
 改装与组合技
-v2.3.0 共 25 项清波改装、7 种改装组合技与 12 种技能/战术联动。
+v2.4.0 共 25 项清波改装、7 种改装组合技与 12 种技能/战术联动。
 主菜单“改装图鉴”可按强化改装 / 组合技 / 战术技能查看全部效果、条件与说明。
 清波改装仅用于核心战役。
 
@@ -94,6 +94,11 @@ hublot_zhang@163.com
 游戏反馈入口会打开邮件客户端，不会自动代发邮件。
 
 版权与许可
-© 2026 Hublot Cheung
-本项目以 MIT License 开源，完整条款见随包 LICENSE.txt。
+Copyright © 2026 Hublot Cheung. All rights reserved.
+本项目采用 PolyForm Noncommercial License 1.0.0，仅允许非商业用途。
+严禁销售、付费下载、订阅、广告变现、内购、商业发行或用于任何商业产品或服务。
+不得删除游戏界面、战场、HUD、结算、文档与可执行文件中的作者签名/版权标识。
+完整条款见随包 LICENSE.txt 与 EULA.md。
 Electron / Chromium 等第三方组件许可随包附带。
+
+© 2026 HUBLOT CHEUNG · STEEL FRONTIER · NONCOMMERCIAL USE ONLY

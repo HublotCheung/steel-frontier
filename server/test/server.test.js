@@ -1,3 +1,4 @@
+/* © 2026 Hublot Cheung. All rights reserved. PolyForm Noncommercial 1.0.0. Commercial use prohibited. */
 'use strict';
 
 const { test, before, after } = require('node:test');

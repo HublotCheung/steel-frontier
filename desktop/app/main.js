@@ -1,3 +1,4 @@
+/* © 2026 Hublot Cheung. All rights reserved. PolyForm Noncommercial 1.0.0. Commercial use prohibited. */
 'use strict';
 
 const { app, BrowserWindow, Menu, shell, session, dialog } = require('electron');
@@ -10,9 +11,9 @@ app.setName(APP_NAME);
 app.setAppUserModelId(APP_ID);
 app.setAboutPanelOptions({
   applicationName: 'Steel Frontier / 钢铁前线',
-  applicationVersion: '2.3.0',
-  copyright: '© 2026 Hublot Cheung. MIT License.',
-  credits: 'Designed & developed by Hublot Cheung',
+  applicationVersion: '2.4.0',
+  copyright: '© 2026 Hublot Cheung. All rights reserved. Noncommercial use only.',
+  credits: 'Designed & developed by Hublot Cheung · Steel Frontier',
   authors: ['Hublot Cheung']
 });
 
