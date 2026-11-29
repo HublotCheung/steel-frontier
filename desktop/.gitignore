@@ -1,0 +1,4 @@
+node_modules/
+app/index.html
+dist/
+*.log

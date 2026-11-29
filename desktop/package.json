@@ -1,0 +1,66 @@
+{
+  "name": "steel-frontier-desktop",
+  "productName": "Steel Frontier",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Steel Frontier portable desktop wrapper",
+  "author": {
+    "name": "Hublot Cheung",
+    "email": "hublot_zhang@163.com"
+  },
+  "license": "UNLICENSED",
+  "main": "app/main.js",
+  "scripts": {
+    "build:app": "node scripts/build-app.js",
+    "build:win": "npm run build:app && electron-builder --win --x64 --dir",
+    "build:linux": "npm run build:app && electron-builder --linux --x64 --dir"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.18.0",
+    "html-minifier-terser": "^7.2.0",
+    "javascript-obfuscator": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.hublotcheung.steelfrontier",
+    "productName": "Steel Frontier",
+    "copyright": "Copyright © 2026 Hublot Cheung. All rights reserved.",
+    "asar": true,
+    "compression": "maximum",
+    "npmRebuild": false,
+    "electronVersion": "45.5.0",
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "electronLanguages": ["zh-CN", "en-US"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "SteelFrontier",
+      "legalTrademarks": "Steel Frontier"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "executableName": "steelfrontier"
+    }
+  }
+}
