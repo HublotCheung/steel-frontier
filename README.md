@@ -4,13 +4,13 @@
 
 **驾驶专属战车，守住指挥核心。**
 
-人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · 双方防御塔 · 本地双人 · 在线排行榜
+人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片**
 
-**v2.4.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版
+**v2.5.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[下载 v2.4.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.4.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.5.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.5.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.4.0 主菜单/封面：未来战争视觉、双列战备配置、五种模式、段位、签名与非商业许可](docs/media/menu.png)
+![钢铁前线 v2.5.0 主菜单/封面：未来战争视觉、十语切换、双列战备配置、五种模式、段位、签名与非商业许可](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,7 +26,7 @@ Designed & developed by **Hublot Cheung**
 
 ### Windows 便携版
 
-1. 在 [v2.4.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.4.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.5.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.5.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -35,6 +35,8 @@ Designed & developed by **Hublot Cheung**
 发布包尚未签名；Windows SmartScreen 可能显示未知发布者。请确认下载来源后再运行。Release 同时提供 `.sha256` 文件，可用 PowerShell 的 `Get-FileHash <文件路径> -Algorithm SHA256` 核对 ZIP。
 
 ### 浏览器版
+
+也可以直接在线游玩：**https://hublotcheung.github.io/steel-frontier/**（GitHub Pages，main 分支根目录）。
 
 ```bash
 git clone https://github.com/HublotCheung/steel-frontier.git
@@ -99,10 +101,44 @@ npm start
 
 ## 界面与视觉
 
-- v2.4 采用未来战争科技风：近黑石墨背景、低饱和冰蓝/薄荷强调、银灰文字、半透明玻璃面板与统一圆角。
+- v2.4–v2.5 采用未来战争科技风：近黑石墨背景、低饱和冰蓝/薄荷强调、银灰文字、半透明玻璃面板与统一圆角。
 - 主菜单/封面为双列战备配置与全宽模式选择；桌面端一屏完成模式、难度、座驾、段位与开始；移动端单列滚动，并在竖屏进入战斗时提示旋转横屏。
 - HUD、暂停、改装卡片、结算、图鉴、排行榜、反馈页与开机启动页共用同一套字体、间距与按钮语言。
 - 所有界面、战场、HUD、加载页、结算、文档、源码文件头与安装包元数据均保留 **Hublot Cheung** 签名/版权标识；请勿删除或弱化。
+
+## 多语言与分享 · v2.5.0
+
+### 十种语言
+
+主菜单右上角 **语言** 下拉框可随时切换，选择会写入 `sf.lang.v1`，下次打开自动恢复；首次访问会根据浏览器语言自动匹配。
+
+| 语言 | 代码 | 说明 |
+| --- | --- | --- |
+| 简体中文 | `zh-CN` | 默认源语言 |
+| 繁體中文 | `zh-TW` | 繁體字形与台湾用语 |
+| 粵語 | `yue` | 繁體字形 + 粵語用词（嘅 / 係 / 唔 / 冇 / 喺 等） |
+| English | `en` | 完整英文界面 |
+| 日本語 | `ja` | 完整日文界面 |
+| 한국어 | `ko` | 完整韩文界面 |
+| Français | `fr` | 完整法文界面 |
+| Русский | `ru` | 完整俄文界面 |
+| Español | `es` | 完整西班牙文界面 |
+| العربية | `ar` | 阿拉伯文，自动切换 RTL 布局与文本方向 |
+
+- 所有界面、菜单、模式、难度、座驾、技能、改装、组合技、HUD、提示、结算、排行榜、反馈与分享文案都通过统一 `tr()` 层；Canvas 文本与 DOM 节点均被覆盖。
+- 中文源文本作为翻译键；`i18n-data.js` 保存十语词典、简繁映射与动态数字模板。
+- 阿拉伯语会设置 `dir="rtl"`，菜单面板、按钮行、表单与文本对齐自动镜像；Canvas 文本使用 RTL 绘制方向。
+- 缺失词条会回退英文，不会显示中文硬编码。欢迎在 [CONTRIBUTING.md](CONTRIBUTING.md) 的“翻译贡献”一节补充或修正译文。
+
+### 分享传播
+
+- 主菜单 **分享** 与结算页 **分享成绩** 打开分享面板：
+  - **复制链接**：一键复制 `https://hublotcheung.github.io/steel-frontier/`。
+  - **系统分享**：支持 Web Share API 的浏览器直接调用系统分享；不支持时自动复制链接。
+  - **二维码**：实时生成可扫码进入战场的二维码，并支持下载 PNG。
+  - **分享成绩卡片**：生成 1200×630 战报卡片（模式、难度、分数、波次、命中率、QR 与签名）；支持 Web Share 文件分享，不支持时下载 PNG。
+- 分享面板同时提供 **GitHub 仓库**、**Release** 与 **贡献指南** 入口，欢迎提交 Issue / PR 一起开发。
+- 链接通过 GitHub Pages 托管，打开即可游玩。
 
 ## 核心系统
 
@@ -215,7 +251,7 @@ npm start
 
 ### 改装与组合技
 
-每波肃清后从随机三张卡片中选择一项改装。v2.4.0 共 **25 项**改装，覆盖火力、生存、机动、补给、无人机、元素、反伤、技能冷却与变形时长等方向；v2.0 新增改装包括：
+每波肃清后从随机三张卡片中选择一项改装。v2.5.0 共 **25 项**改装，覆盖火力、生存、机动、补给、无人机、元素、反伤、技能冷却与变形时长等方向；v2.0 新增改装包括：
 
 - **僚机无人机**：自动攻击最近敌军，可与双联炮管组成“蜂群战术”。
 - **反应尖刺**：装甲抵挡伤害时释放爆裂反击。
@@ -284,14 +320,14 @@ npm start
 
 ## 本地数据
 
-- 浏览器通过 `localStorage` 保存：指挥官代号、涂装、难度、游戏模式（`sf.gamemode`）、单人/双人、静音设置、分难度纪录、排位段位（`sf.rank.v1`）、当前对局存档（`sf.save.v2`）与排行榜 API 地址（`sf.apiBase`）。
+- 浏览器通过 `localStorage` 保存：指挥官代号、涂装、难度、游戏模式（`sf.gamemode`）、单人/双人、静音设置、语言选择（`sf.lang.v1`）、分难度纪录、排位段位（`sf.rank.v1`）、当前对局存档（`sf.save.v2`）与排行榜 API 地址（`sf.apiBase`）。
 - 存档包含游戏模式、地图、砖块耐久、双方核心状态、核心摧毁计数、防御塔、玩家职业/技能冷却/变形、炮塔、玩家位置、敌军形态、波次队列、比赛比分/计时、足球与占点状态、改装与组合技进度；不包含临时粒子与炮弹。
 - 桌面版将用户数据放在 EXE 同级的 `SteelFrontierData`。请放在有写入权限的目录。
 - 更换浏览器、来源地址或清除站点数据会影响本地纪录、段位与存档。
 
 ## 从源码构建
 
-浏览器开发直接编辑根目录 `index.html`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络。
+浏览器开发直接编辑根目录 `index.html`；多语言词条在 `i18n-data.js`，二维码库在 `vendor/qrcode.js`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络；`build:app` 会把 `i18n-data.js` 与 `vendor/qrcode.js` 一并复制进桌面包。
 
 ```bash
 cd desktop
@@ -316,6 +352,8 @@ npm start
 ```text
 steel-frontier/
 ├── index.html                 # 页面、样式、Canvas 游戏、存档与排行榜客户端
+├── i18n-data.js               # 十语词典、简繁映射、数字模板与 RTL 语言元数据
+├── vendor/qrcode.js           # qrcode-generator 1.4.4（MIT），分享二维码
 ├── desktop/                   # Electron 桌面封装与构建脚本
 ├── server/                    # Express + SQLite 排行榜后端、测试与部署文档
 ├── docs/                      # 玩法手册、开发指南、媒体素材
@@ -329,6 +367,7 @@ steel-frontier/
 
 ## 路线图
 
+- **v2.5.x**：十语翻译校对、RTL 细节、分享卡片样式与社区贡献。
 - **v2.4.x**：UI 细节与可读性、移动端横屏体验、水印/许可展示、防守塔与模式平衡调优。
 - **Steam 准备**：商店页素材、成就、云存档评估、手柄与本地双人验证、Windows 发行签名。
 - 目前尚未上线 Steam，也没有可用的 Steam 商店页；任何后续进展会记录在 Release 与 Issue 中。
@@ -337,7 +376,7 @@ steel-frontier/
 
 欢迎提交 Bug、玩法建议、平衡反馈与代码改进。请先阅读 [贡献指南](CONTRIBUTING.md) 与 [开发指南](docs/DEVELOPMENT.md)。
 
-第三方素材：本项目不包含来源不明的图像、音频或字体。全部画面由 Canvas 程序绘制，音效与音乐由 Web Audio 实时合成；若未来引入第三方素材，必须在 PR 中注明来源与许可。
+第三方素材：本项目不包含来源不明的图像、音频或字体。全部画面由 Canvas 程序绘制，音效与音乐由 Web Audio 实时合成。分享二维码使用 **qrcode-generator 1.4.4**（MIT，Copyright © 2009 Kazuhiko Arase），许可证随 `vendor/qrcode.js` 保留；若未来引入其他第三方素材，必须在 PR 中注明来源与许可。
 
 ## License · 非商业专有许可
 

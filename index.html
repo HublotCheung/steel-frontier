@@ -8,7 +8,13 @@
 <meta name="author" content="Hublot Cheung">
 <meta name="copyright" content="Copyright © 2026 Hublot Cheung. All rights reserved. Noncommercial use only.">
 <meta name="license" content="PolyForm Noncommercial 1.0.0">
-<meta name="description" content="钢铁前线 · Steel Frontier — 非商业专有的未来战争坦克防守游戏。Designed & developed by Hublot Cheung.">
+<meta name="description" content="钢铁前线 · Steel Frontier — 非商业专有的未来战争坦克防守游戏，支持十种语言、机甲变形、五种模式与分享战绩。Designed & developed by Hublot Cheung.">
+<meta property="og:title" content="钢铁前线 · Steel Frontier">
+<meta property="og:description" content="十种语言的未来战争坦克防守游戏：机甲变形、核心攻防、五种模式、本地双人。打开链接即可游玩。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hublotcheung.github.io/steel-frontier/">
+<meta property="og:image" content="https://raw.githubusercontent.com/HublotCheung/steel-frontier/main/docs/media/menu.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>钢铁前线 · 坦克大战</title>
 <style>
   :root{
@@ -21,7 +27,7 @@
     --red:#ff5d68;
     --line:rgba(96,200,214,.18);
     --panel:rgba(9,19,31,.82);
-    --font-ui:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",system-ui,-apple-system,sans-serif;
+    --font-ui:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans Arabic","Geeza Pro","Segoe UI",system-ui,-apple-system,sans-serif;
     --font-num:"Bahnschrift","DIN Alternate","Arial Narrow","Trebuchet MS",ui-monospace,monospace;
   }
   *{box-sizing:border-box;}
@@ -500,7 +506,7 @@
     margin:20px 0 0;font-size:clamp(12px,1.12vw,14px);line-height:1.9;
     color:#a2b1bc;letter-spacing:.01em;max-width:520px;
   }
-  .lead b{color:#e8f2f5;font-weight:600;}
+  .lead b{color:#e8f2f5;font-weight:600;margin:0 .13em;}
   .features{
     display:flex;gap:clamp(18px,2.6vw,34px);margin:24px 0 0;padding:14px 0;
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -537,6 +543,18 @@
     background:linear-gradient(90deg,var(--accent),transparent);
   }
   .panel-head{margin-bottom:6px;}
+  .panel-head-right{display:flex;align-items:center;gap:10px;}
+  .lang-select{
+    height:26px;padding:0 22px 0 8px;border-radius:7px;
+    border:1px solid rgba(205,230,242,.12);background:rgba(255,255,255,.035);
+    color:#b9cbd4;font-family:var(--font-ui);font-size:9px;outline:none;cursor:pointer;
+    appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,#7f96a3 50%),linear-gradient(135deg,#7f96a3 50%,transparent 50%);
+    background-position:calc(100% - 11px) 11px,calc(100% - 7px) 11px;
+    background-size:4px 4px,4px 4px;background-repeat:no-repeat;
+  }
+  .lang-select:focus{border-color:rgba(169,231,223,.5);}
+  .lang-select option{background:#0b1118;color:#e8f2f5;}
   .panel-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start;}
   .panel-col{min-width:0;}
   .panel-mode{margin-top:2px;}
@@ -633,7 +651,7 @@
   }
   .btn-ghost:hover{border-color:rgba(169,231,223,.36);background:rgba(255,255,255,.06);color:#eaf5f3;}
   .micro{margin-top:10px;font-size:8.5px;letter-spacing:.08em;color:#5e707c;}
-  .menu-tools{gap:6px;margin-top:9px;}
+  .menu-tools{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;}
   .feedback-link{margin-top:8px;padding-top:9px;font-size:8.5px;color:#62737f;border-color:var(--line);}
   .feedback-link span{color:#8499a5;}
   .screen{
@@ -685,8 +703,8 @@
   .over-submit .btn-ghost{height:38px;font-size:9px;border-radius:10px;}
   .over-submit .sub-status{font-size:8.5px;color:#71838f;}
   #overScreen .row{gap:8px;}
-  #overScreen .row .btn-primary{height:46px;margin-top:0;}
-  #overScreen .row .btn-ghost{height:46px;margin-top:0;}
+  #overScreen .row .btn-primary{height:46px;margin-top:0;flex:1.25;}
+  #overScreen .row .btn-ghost{height:46px;margin-top:0;flex:1;font-size:9.5px;padding:0 6px;}
   #overTitle.fail{color:#e5a4a8;}
   #overTitle.success{color:#c4f0e8;text-shadow:none;}
   .modal-copyright,.reward-copy{
@@ -756,6 +774,35 @@
   .feedback-modal{width:min(580px,94%);}
   .fb-note{color:#627580;}
   .modal-copyright b,.reward-copy b{color:#8499a5;font-weight:500;}
+  .share-modal{width:min(720px,95%);}
+  .share-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start;margin:6px 0 4px;text-align:left;}
+  .share-left{min-width:0;}
+  .share-link-row{display:flex;gap:7px;}
+  .share-link-row input{
+    flex:1;min-width:0;height:38px;padding:0 10px;border-radius:9px;
+    border:1px solid rgba(205,230,242,.12);background:rgba(0,0,0,.22);
+    color:#dce9ee;font-family:var(--font-num);font-size:10px;outline:none;
+  }
+  .share-link-row .tool-btn{width:66px;height:38px;flex:none;}
+  .share-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;}
+  .share-actions .btn-primary,.share-actions .btn-ghost{margin:0;height:38px;font-size:9.5px;border-radius:9px;}
+  .share-actions .btn-primary{grid-column:1 / -1;}
+  .share-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .share-links a{
+    padding:7px 10px;border-radius:8px;border:1px solid rgba(205,230,242,.1);
+    background:rgba(255,255,255,.03);color:#a9c0cc;text-decoration:none;
+    font-size:9px;letter-spacing:.04em;transition:.18s;
+  }
+  .share-links a:hover{border-color:rgba(169,231,223,.35);color:#eaf6f3;}
+  .share-status{margin-top:12px;font-size:9px;line-height:1.7;color:#7f96a3;}
+  .share-right{display:flex;flex-direction:column;align-items:center;}
+  #qrCanvas{
+    width:190px;height:190px;border-radius:14px;background:#e9f2f4;padding:9px;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  .qr-caption{font-size:8px;letter-spacing:.12em;color:#8fa2ad;margin-top:9px;}
+  .qr-sig{font-family:var(--font-num);font-size:6.5px;letter-spacing:.08em;color:#526975;margin-top:4px;}
+  .share-modal > .btn-ghost{width:100%;}
   .rotate-hint{
     position:fixed;inset:0;z-index:55;display:none;
     flex-direction:column;align-items:center;justify-content:center;
@@ -840,6 +887,9 @@
     .reward-modal{border-radius:20px;}
     .reward-card{border-radius:13px;clip-path:none;}
     .tool-modal{border-radius:20px;}
+    .share-grid{grid-template-columns:1fr;gap:14px;}
+    .share-right{order:-1;}
+    #qrCanvas{width:150px;height:150px;}
     .boot-title{letter-spacing:.26em;}
   }
   @media (max-width:420px){
@@ -848,6 +898,33 @@
     .signature{font-size:8px;gap:5px 7px;}
     .license-chip{font-size:6.5px;padding:2px 6px;}
   }
+  /* ===== RTL / العربية ===== */
+  html[dir="rtl"] body{direction:rtl;}
+  html[dir="rtl"] .hero,html[dir="rtl"] .panel,html[dir="rtl"] .modal,
+  html[dir="rtl"] .reward-modal,html[dir="rtl"] .boot-screen,html[dir="rtl"] .rotate-hint{text-align:right;}
+  html[dir="rtl"] .boot-screen,html[dir="rtl"] .rotate-hint{text-align:center;}
+  html[dir="rtl"] .panel-head-right{flex-direction:row-reverse;}
+  html[dir="rtl"] .features,html[dir="rtl"] .hero-tags,html[dir="rtl"] .keys,
+  html[dir="rtl"] .mode-row,html[dir="rtl"] .diff-row,html[dir="rtl"] .class-row,
+  html[dir="rtl"] .game-mode-row,html[dir="rtl"] .menu-tools,html[dir="rtl"] .row,
+  html[dir="rtl"] .fb-actions,html[dir="rtl"] .share-actions,html[dir="rtl"] .share-links,
+  html[dir="rtl"] .codex-tabs,html[dir="rtl"] .over-stats,html[dir="rtl"] .lb-toolbar,
+  html[dir="rtl"] .lb-row,html[dir="rtl"] .reward-cards{direction:rtl;}
+  html[dir="rtl"] .record,html[dir="rtl"] .panel-actions,html[dir="rtl"] .panel-mode,
+  html[dir="rtl"] .panel-col,html[dir="rtl"] .field-label,html[dir="rtl"] .diff-desc,
+  html[dir="rtl"] .mode-note,html[dir="rtl"] .class-note,html[dir="rtl"] .micro,
+  html[dir="rtl"] .feedback-link,html[dir="rtl"] .signature,html[dir="rtl"] .lead{text-align:right;}
+  html[dir="rtl"] .record b{margin-left:0;margin-right:5px;}
+  html[dir="rtl"] .keys kbd{direction:ltr;}
+  html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{text-align:right;}
+  html[dir="rtl"] #shareLink,html[dir="rtl"] #lbApiBase{direction:ltr;text-align:left;}
+  html[dir="rtl"] .lb-row.head span[style*="text-align:right"],
+  html[dir="rtl"] .lb-score,html[dir="rtl"] .lb-wave{text-align:left;}
+  html[dir="rtl"] .rank-change,html[dir="rtl"] .over-submit,html[dir="rtl"] .submit-status{text-align:right;}
+  html[dir="rtl"] .qr-caption,html[dir="rtl"] .qr-sig{text-align:center;}
+  html[lang="ja"] .hero h1{font-size:clamp(30px,3.5vw,44px);letter-spacing:.02em;line-height:1.12;}
+  html[lang="ko"] .hero h1{font-size:clamp(36px,5vw,64px);letter-spacing:.02em;}
+  html[lang="ru"] .hero h1,html[lang="fr"] .hero h1,html[lang="es"] .hero h1{font-size:clamp(38px,5.4vw,74px);}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;}
   }
@@ -878,7 +955,7 @@
         <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.4.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.5.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
         <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -897,7 +974,7 @@
         </div>
       </section>
       <section class="panel">
-        <div class="panel-head"><span>战备配置</span><em>LOADOUT · 01</em></div>
+        <div class="panel-head"><span>战备配置</span><span class="panel-head-right"><select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language"></select><em>LOADOUT · 01</em></span></div>
         <div class="panel-cols">
           <div class="panel-col">
             <label class="field-label" for="playerName">指挥官代号</label>
@@ -965,6 +1042,7 @@
           <div class="menu-tools">
             <button id="codexBtn" class="tool-btn">改装图鉴</button>
             <button id="leaderboardBtn" class="tool-btn">线上排行榜</button>
+            <button id="shareBtn" class="tool-btn">分享</button>
           </div>
           <button id="feedbackBtn" class="feedback-link">反馈与建议 <span>hublot_zhang@163.com</span></button>
         </div>
@@ -1040,9 +1118,45 @@
       </div>
       <div class="row">
         <button id="retryBtn" class="btn-primary">再战一场</button>
+        <button id="shareScoreBtn" class="btn-ghost">分享成绩</button>
         <button id="menuBtn" class="btn-ghost">返回主菜单</button>
       </div>
       <div class="modal-copyright">© 2026 HUBLOT CHEUNG · ALL RIGHTS RESERVED · 非商业用途</div>
+    </div>
+  </div>
+
+  <div id="shareScreen" class="screen hidden">
+    <div class="modal tool-modal share-modal">
+      <div class="modal-eyebrow">SHARE THE FRONT · 分享战场</div>
+      <h2>分享钢铁前线</h2>
+      <p>把战场链接分享给朋友，一起守住核心。欢迎通过 GitHub 参与开发。</p>
+      <div class="share-grid">
+        <div class="share-left">
+          <label class="field-label">游戏链接 / GAME LINK</label>
+          <div class="share-link-row">
+            <input id="shareLink" readonly value="https://hublotcheung.github.io/steel-frontier/" autocomplete="off" spellcheck="false">
+            <button id="copyLinkBtn" class="tool-btn">复制</button>
+          </div>
+          <div class="share-actions">
+            <button id="systemShareBtn" class="btn-primary">系统分享</button>
+            <button id="shareCardBtn" class="btn-ghost">分享成绩卡片</button>
+            <button id="downloadQrBtn" class="btn-ghost">下载二维码</button>
+          </div>
+          <div class="share-links">
+            <a id="githubLink" href="https://github.com/HublotCheung/steel-frontier" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a id="releaseLink" href="https://github.com/HublotCheung/steel-frontier/releases" target="_blank" rel="noopener">Release</a>
+            <a id="contribLink" href="https://github.com/HublotCheung/steel-frontier/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a>
+          </div>
+          <div id="shareStatus" class="share-status">链接通过 GitHub Pages 托管，打开即可游玩。</div>
+        </div>
+        <div class="share-right">
+          <canvas id="qrCanvas" width="260" height="260" aria-label="QR code"></canvas>
+          <div class="qr-caption">扫码进入战场 · SCAN TO PLAY</div>
+          <div class="qr-sig">© 2026 HUBLOT CHEUNG · NONCOMMERCIAL</div>
+        </div>
+      </div>
+      <button id="shareClose" class="btn-ghost">返回</button>
+      <div class="modal-copyright">STEEL FRONTIER · SHARE KIT · © 2026 HUBLOT CHEUNG · 非商业</div>
     </div>
   </div>
 
@@ -1095,6 +1209,8 @@
   </div>
 </div>
 
+<script src="vendor/qrcode.js"></script>
+<script src="i18n-data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1102,7 +1218,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.4.0';
+  const VERSION = '2.5.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1470,7 +1586,7 @@
     };
   }
 
-  const FONT_UI = '-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei UI","Segoe UI",sans-serif';
+  const FONT_UI = '-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei UI","Noto Sans Arabic","Geeza Pro","Segoe UI",sans-serif';
   const FONT_NUM = '"SF Mono","JetBrains Mono","Cascadia Mono","Bahnschrift","Segoe UI",monospace';
 
   const clamp = (v,a,b) => v < a ? a : (v > b ? b : v);
@@ -1525,6 +1641,7 @@
   }
 
   function spacedText(ctx, text, x, y, spacing, align){
+    text = tr(text);
     const chars = Array.from(text);
     let total = 0;
     for(const ch of chars) total += ctx.measureText(ch).width + spacing;
@@ -1592,6 +1709,282 @@
     }
   };
   RankStore.load();
+
+  /* ============================================================
+     0.5 多语言运行时 / i18n runtime
+     中文源文本作为 key；Canvas 与 DOM 统一走 tr()，禁止硬编码漏翻。
+  ============================================================ */
+  const LANG_KEY = 'sf.lang.v1';
+  const LANG_DEFS = (window.SF_I18N && window.SF_I18N.languages) || [
+    { code:'zh-CN', name:'简体中文', dir:'ltr' },
+    { code:'zh-TW', name:'繁體中文', dir:'ltr' },
+    { code:'yue',   name:'粵語',   dir:'ltr' },
+    { code:'en',    name:'English', dir:'ltr' },
+    { code:'ja',    name:'日本語', dir:'ltr' },
+    { code:'ko',    name:'한국어', dir:'ltr' },
+    { code:'fr',    name:'Français', dir:'ltr' },
+    { code:'ru',    name:'Русский', dir:'ltr' },
+    { code:'es',    name:'Español', dir:'ltr' },
+    { code:'ar',    name:'العربية', dir:'rtl' }
+  ];
+  const LANG_CODES = LANG_DEFS.map(l => l.code);
+  const I18N_TABLES = (window.SF_I18N && window.SF_I18N.tables) || {};
+  const S2T_MAP = (window.SF_I18N && window.SF_I18N.s2t) || {};
+  const I18N_PATTERNS = (window.SF_I18N && window.SF_I18N.patterns) || {};
+  const I18N_PATTERNS_POST = (window.SF_I18N && window.SF_I18N.patternsPost) || {};
+  const I18N_TERMS = (window.SF_I18N && window.SF_I18N.terms) || {};
+
+  function detectLanguage(){
+    const saved = Store.get(LANG_KEY, '');
+    if(saved && LANG_CODES.indexOf(saved) >= 0) return saved;
+    const tags = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for(const raw of tags){
+      const tag = String(raw || '').toLowerCase();
+      if(!tag) continue;
+      if(tag.indexOf('yue') >= 0) return 'yue';
+      if(tag.indexOf('zh') === 0){
+        if(/(hant|tw|hk|mo)/.test(tag)) return /(hk|mo)/.test(tag) ? 'yue' : 'zh-TW';
+        return 'zh-CN';
+      }
+      const base = tag.split('-')[0];
+      if(LANG_CODES.indexOf(base) >= 0) return base;
+    }
+    return 'en';
+  }
+  let LANG = detectLanguage();
+  function langDef(code){ return LANG_DEFS.filter(l => l.code === code)[0] || LANG_DEFS[0]; }
+
+  function s2tText(text){
+    return String(text).replace(/[\u4e00-\u9fff]/g, ch => S2T_MAP[ch] || ch);
+  }
+  function hasCJK(text){ return /[\u4e00-\u9fff]/.test(text); }
+  const YUE_TERMS = [
+    ['为什么','点解'],['為什麼','點解'],['什么','乜嘢'],['什麼','乜嘢'],['怎么','点'],['怎麼','點'],
+    ['我们','我哋'],['我們','我哋'],['你们','你哋'],['你們','你哋'],['他们','佢哋'],['他們','佢哋'],
+    ['没有','冇'],['沒有','冇'],['不是','唔係'],['不要','唔好'],['不会','唔會'],['不會','唔會'],
+    ['可以','可以'],['现在','而家'],['現在','而家'],['这里','呢度'],['這裡','呢度'],
+    ['那里','嗰度'],['那裡','嗰度'],['里面','入面'],['裡面','入面'],['这个','呢個'],['這個','呢個'],
+    ['那个','嗰個'],['那個','嗰個'],['给','畀'],['給','畀'],['和','同'],['与','同'],['與','同'],
+    ['的','嘅'],['是','係'],['不','唔'],['没','冇'],['沒有','冇'],['还','仲'],['還','仲'],
+    ['很','好'],['了','咗'],['在','喺'],['也','都'],['这','呢'],['這','呢'],['那','嗰']
+  ];
+  function yueText(text){
+    let out = String(text);
+    for(const pair of YUE_TERMS){ if(out.indexOf(pair[0]) >= 0) out = out.split(pair[0]).join(pair[1]); }
+    return out;
+  }
+
+  const TR_CACHE = new Map();
+  const TRANSLATED = {};
+  function isTranslatedText(text){
+    const set = TRANSLATED[LANG];
+    return !!(set && set.has(text));
+  }
+  function markTranslatedText(text){
+    if(!text) return;
+    if(!TRANSLATED[LANG]) TRANSLATED[LANG] = new Set();
+    const set = TRANSLATED[LANG];
+    if(set.size > 4000) set.clear();
+    set.add(text);
+  }
+  const PHRASE_CACHE = {};
+  const PATTERN_CACHE = {};
+  const PATTERN_POST_CACHE = {};
+  function phraseList(code){
+    if(PHRASE_CACHE[code]) return PHRASE_CACHE[code];
+    const table = I18N_TABLES[code] || {};
+    const list = Object.keys(table)
+      .filter(k => k.length >= 2 && !/^\d+$/.test(k))
+      .sort((a,b) => b.length - a.length)
+      .map(k => [k, table[k]]);
+    PHRASE_CACHE[code] = list;
+    return list;
+  }
+  function applyPatterns(text, code, post){
+    const cache = post ? PATTERN_POST_CACHE : PATTERN_CACHE;
+    let rules = cache[code];
+    if(!rules){
+      const src = post ? I18N_PATTERNS_POST : I18N_PATTERNS;
+      rules = (src[code] || []).map(item => [new RegExp(item[0], 'g'), item[1]]);
+      cache[code] = rules;
+    }
+    let out = text;
+    for(const rule of rules) out = out.replace(rule[0], rule[1]);
+    return out;
+  }
+  function replacePhrases(text, code){
+    let out = text;
+    for(const pair of phraseList(code)){
+      if(out.indexOf(pair[0]) >= 0) out = out.split(pair[0]).join(pair[1]);
+    }
+    return out;
+  }
+  function translateDynamic(text, code){
+    let out = applyPatterns(text, code, false);
+    out = replacePhrases(out, code);
+    out = applyPatterns(out, code, true);
+    return out;
+  }
+  function tr(text){
+    if(typeof text !== 'string' || !text) return text;
+    if(LANG === 'zh-CN' || !hasCJK(text)) return text;
+    if(isTranslatedText(text)) return text;
+    if(LANG === 'ja' && /[\u3040-\u30ff]/.test(text)) return text;
+    if(LANG === 'ko' && /[\uac00-\ud7af]/.test(text)) return text;
+    const key = LANG + '\u0000' + text;
+    if(TR_CACHE.has(key)) return TR_CACHE.get(key);
+    let out;
+    const table = I18N_TABLES[LANG] || {};
+    if(LANG === 'zh-TW'){
+      out = Object.prototype.hasOwnProperty.call(table, text) ? table[text] : s2tText(text);
+    }else if(LANG === 'yue'){
+      const base = Object.prototype.hasOwnProperty.call(table, text) ? table[text] : s2tText(text);
+      out = yueText(base);
+    }else if(Object.prototype.hasOwnProperty.call(table, text)){
+      out = table[text];
+    }else{
+      out = translateDynamic(text, LANG);
+      if(hasCJK(out) && LANG !== 'en'){
+        const fallback = translateDynamic(out, 'en');
+        if(!hasCJK(fallback)) out = fallback;
+      }
+    }
+    if(TR_CACHE.size > 5000) TR_CACHE.clear();
+    TR_CACHE.set(key, out);
+    if(out !== text) markTranslatedText(out);
+    return out;
+  }
+
+  const TXT_STATE = new WeakMap();
+  const ATTR_STATE = new WeakMap();
+  const I18N_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  function isSkippedEl(el){
+    return !!(el && el.closest && el.closest('[data-i18n-skip],.no-i18n,script,style,noscript'));
+  }
+  function translateTextNode(node){
+    const parent = node.parentElement;
+    if(!parent || isSkippedEl(parent)) return;
+    const tag = parent.tagName;
+    if(tag === 'TEXTAREA') return;
+    if(!TXT_STATE.has(node)) TXT_STATE.set(node, node.nodeValue || '');
+    const src = TXT_STATE.get(node);
+    const core = (src || '').replace(/^\s+|\s+$/g, '');
+    if(!core || !hasCJK(core)) return;
+    const out = tr(core);
+    const lead = (src.match(/^\s*/) || [''])[0];
+    const tail = (src.match(/\s*$/) || [''])[0];
+    const next = lead + out + tail;
+    if(node.nodeValue !== next) node.nodeValue = next;
+  }
+  function translateAttrs(el){
+    if(!(el instanceof Element) || isSkippedEl(el)) return;
+    let state = ATTR_STATE.get(el);
+    if(!state){ state = {}; ATTR_STATE.set(el, state); }
+    for(const name of I18N_ATTRS){
+      if(!el.hasAttribute(name)) continue;
+      if(!(name in state)) state[name] = el.getAttribute(name);
+      const src = state[name];
+      if(!src || !hasCJK(src)) continue;
+      const out = tr(src);
+      if(out !== el.getAttribute(name)) el.setAttribute(name, out);
+    }
+  }
+  function applyTranslations(root){
+    root = root || document.body;
+    if(!root) return;
+    if(root.nodeType === 3){ translateTextNode(root); return; }
+    if(root.nodeType !== 1 && root.nodeType !== 9) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n){
+        const pe = n.parentElement;
+        if(!pe) return NodeFilter.FILTER_REJECT;
+        if(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA'].indexOf(pe.tagName) >= 0) return NodeFilter.FILTER_REJECT;
+        if(isSkippedEl(pe)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(const n of nodes) translateTextNode(n);
+    if(root.querySelectorAll){
+      translateAttrs(root);
+      const els = root.querySelectorAll('[placeholder],[title],[aria-label],[alt]');
+      for(const el of els) translateAttrs(el);
+    }
+  }
+  function setLanguage(code, persist){
+    if(LANG_CODES.indexOf(code) < 0) code = 'en';
+    LANG = code;
+    if(persist) Store.set(LANG_KEY, code);
+    const def = langDef(code);
+    document.documentElement.lang = code === 'yue' ? 'zh-HK' : code;
+    document.documentElement.dir = def.dir;
+    document.documentElement.classList.toggle('is-rtl', def.dir === 'rtl');
+    document.title = tr('钢铁前线坦克大战');
+    TR_CACHE.clear();
+    applyTranslations(document.body);
+    const sel = document.getElementById('langSelect');
+    if(sel) sel.value = code;
+    try{
+      if(typeof UI !== 'undefined' && UI && UI.refreshLanguage) UI.refreshLanguage();
+    }catch(e){}
+    if(typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('sf:language', { detail:{ code } }));
+  }
+  function initLanguageSelect(){
+    const sel = document.getElementById('langSelect');
+    if(!sel || sel.dataset.i18nReady === '1') return;
+    sel.dataset.i18nReady = '1';
+    sel.innerHTML = LANG_DEFS.map(l => '<option value="' + l.code + '">' + l.name + '</option>').join('');
+    sel.value = LANG;
+    sel.addEventListener('change', () => {
+      setLanguage(sel.value, true);
+      try{ if(typeof Sound !== 'undefined' && Sound.ui) Sound.ui(); }catch(e){}
+    });
+  }
+
+  /* Canvas 文本统一拦截：draw 代码无需逐处包 tr() */
+  function installCanvasI18n(){
+    const proto = CanvasRenderingContext2D.prototype;
+    if(proto.__sfI18nPatched) return;
+    proto.__sfI18nPatched = true;
+    const origFill = proto.fillText;
+    const origStroke = proto.strokeText;
+    const origMeasure = proto.measureText;
+    proto.fillText = function(text, x, y, maxWidth){
+      const out = tr(String(text));
+      return arguments.length > 3 ? origFill.call(this, out, x, y, maxWidth) : origFill.call(this, out, x, y);
+    };
+    proto.strokeText = function(text, x, y, maxWidth){
+      const out = tr(String(text));
+      return arguments.length > 3 ? origStroke.call(this, out, x, y, maxWidth) : origStroke.call(this, out, x, y);
+    };
+    proto.measureText = function(text){
+      return origMeasure.call(this, tr(String(text)));
+    };
+  }
+  installCanvasI18n();
+  initLanguageSelect();
+  applyTranslations(document.body);
+  setLanguage(LANG, false);
+  const DOM_I18N_OBSERVER = new MutationObserver(mutations => {
+    for(const m of mutations){
+      if(m.type === 'characterData'){
+        translateTextNode(m.target);
+      }else if(m.type === 'childList'){
+        for(const node of m.addedNodes){
+          if(node.nodeType === 3) translateTextNode(node);
+          else if(node.nodeType === 1) applyTranslations(node);
+        }
+      }else if(m.type === 'attributes' && m.target.nodeType === 1){
+        translateAttrs(m.target);
+      }
+    }
+  });
+  DOM_I18N_OBSERVER.observe(document.body, {
+    subtree:true, childList:true, characterData:true,
+    attributes:true, attributeFilter:I18N_ATTRS
+  });
+  window.__SF_I18N = { tr, setLanguage, get lang(){ return LANG; }, get langs(){ return LANG_CODES.slice(); }, apply: applyTranslations, srcOf: n => TXT_STATE.get(n) };
 
   function segDist(ax,ay,avx,avy,bx,by,bvx,bvy){
     const dx = bx - ax, dy = by - ay;
@@ -3953,7 +4346,9 @@
       this.coreDestroyed = 0;
       this.enemyCoreDestroyed = 0;
 
-      this.commander = Store.get('sf.name','指挥官') || '指挥官';
+      const savedName = Store.get('sf.name','');
+      this.defaultName = !savedName || savedName === '指挥官' || savedName === tr('指挥官');
+      this.commander = savedName || tr('指挥官');
       const paintId = Store.get('sf.paint','cyan');
       this.paint = PAINTS.find(p => p.id === paintId) || PAINTS[0];
 
@@ -4057,7 +4452,9 @@
       Store.set('sf.p1class', this.p1ClassId);
       Store.set('sf.p2class', this.p2ClassId);
       this.paint = PAINTS.find(p => p.id === paintId) || PAINTS[0];
-      this.commander = (name || '').trim().slice(0,12) || '指挥官';
+      const cleanName = (name || '').trim().slice(0,12);
+      this.defaultName = !cleanName || cleanName === tr('指挥官');
+      this.commander = cleanName || tr('指挥官');
       Store.set('sf.name', this.commander);
       Store.set('sf.paint', this.paint.id);
 
@@ -7450,7 +7847,7 @@
         const data = {
           v:2, version:VERSION, savedAt:Date.now(),
           mode:this.mode, gameMode:this.gameMode,
-          difficultyId:this.difficultyId, paintId:this.paint.id, commander:this.commander,
+          difficultyId:this.difficultyId, paintId:this.paint.id, commander:this.commander, defaultName:!!this.defaultName,
           p1ClassId:this.p1ClassId, p2ClassId:this.p2ClassId,
           wave:this.wave, score:this.score, lives:this.lives, time:this.time,
           baseMax:this.baseMax, baseHp:this.baseHp, weaponLevel:this.weaponLevel,
@@ -7519,7 +7916,10 @@
       this.high = this.highScores[this.difficultyId] || 0;
       this.highWave = this.highWaves[this.difficultyId] || 0;
       this.paint = PAINTS.find(p => p.id === data.paintId) || PAINTS[0];
-      this.commander = data.commander || '指挥官';
+      this.commander = data.commander || tr('指挥官');
+      this.defaultName = data.defaultName == null
+        ? (!data.commander || data.commander === '指挥官' || data.commander === tr('指挥官'))
+        : !!data.defaultName;
       this.p1ClassId = PLAYER_CLASSES[data.p1ClassId] ? data.p1ClassId : (PLAYER_CLASSES[this.p1ClassId] ? this.p1ClassId : 'assault');
       this.p2ClassId = PLAYER_CLASSES[data.p2ClassId] ? data.p2ClassId : (PLAYER_CLASSES[this.p2ClassId] ? this.p2ClassId : 'engineer');
       this.wave = data.wave;
@@ -7899,7 +8299,7 @@
       ctx.font = '600 8px ' + FONT_NUM;
       spacedText(ctx, 'STEEL FRONTIER / TACTICAL SYSTEM', 56, 30, 2.2, 'left');
       ctx.fillStyle = 'rgba(160,205,218,.36)';
-      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.4.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
+      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.5.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(160,205,218,.34)';
       ctx.fillText('SECTOR 07 · 2026', VIEW_W - 56, 30);
@@ -8761,6 +9161,7 @@
     },
 
     hudHeader(ctx, x, y, w, title, en, rightTop, rightBottom){
+      ctx.textAlign = 'left';
       this.hudLabel(ctx, 'STEEL FRONTIER / ' + en, x + 20, y + 22);
       ctx.fillStyle = '#eef5f7';
       ctx.font = '600 21px ' + FONT_UI;
@@ -9518,6 +9919,12 @@
       this.submitStatus = document.getElementById('submitStatus');
       this.codexEl = document.getElementById('codexScreen');
       this.codexBody = document.getElementById('codexBody');
+      this.shareEl = document.getElementById('shareScreen');
+      this.shareLink = document.getElementById('shareLink');
+      this.shareStatus = document.getElementById('shareStatus');
+      this.qrCanvas = document.getElementById('qrCanvas');
+      this.shareReturn = 'menu';
+      this.shareData = null;
       this.leaderboardEl = document.getElementById('leaderboardScreen');
       this.lbList = document.getElementById('lbList');
       this.lbStatus = document.getElementById('lbStatus');
@@ -9571,6 +9978,7 @@
       this.p2ClassWrap = document.getElementById('p2ClassWrap');
       this.classNote = document.getElementById('classNote');
       this.nameInput.addEventListener('focus', () => this.nameInput.select());
+      this.nameInput.addEventListener('input', () => { this.game.defaultName = false; });
       this.continueBtn.addEventListener('click', () => this.continueGame());
       this.modeRow.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === this.selectedMode);
@@ -9612,6 +10020,20 @@
       });
       document.getElementById('codexBtn').addEventListener('click', () => { Sound.init(); Sound.ui(); this.openCodex(); });
       document.getElementById('codexClose').addEventListener('click', () => { Sound.ui(); this.closeCodex(); });
+      const shareBtn = document.getElementById('shareBtn');
+      if(shareBtn) shareBtn.addEventListener('click', () => { Sound.init(); Sound.ui(); this.openShare('menu'); });
+      const shareScoreBtn = document.getElementById('shareScoreBtn');
+      if(shareScoreBtn) shareScoreBtn.addEventListener('click', () => { Sound.ui(); this.openShare('over'); });
+      const shareClose = document.getElementById('shareClose');
+      if(shareClose) shareClose.addEventListener('click', () => { Sound.ui(); this.closeShare(); });
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      if(copyLinkBtn) copyLinkBtn.addEventListener('click', () => this.copyShareLink());
+      const systemShareBtn = document.getElementById('systemShareBtn');
+      if(systemShareBtn) systemShareBtn.addEventListener('click', () => this.systemShare());
+      const shareCardBtn = document.getElementById('shareCardBtn');
+      if(shareCardBtn) shareCardBtn.addEventListener('click', () => this.shareScoreCard());
+      const downloadQrBtn = document.getElementById('downloadQrBtn');
+      if(downloadQrBtn) downloadQrBtn.addEventListener('click', () => this.downloadShareQr());
       document.getElementById('leaderboardBtn').addEventListener('click', () => { Sound.init(); Sound.ui(); this.openLeaderboard(); });
       document.getElementById('lbClose').addEventListener('click', () => { Sound.ui(); this.closeLeaderboard(); });
       document.getElementById('lbRefresh').addEventListener('click', () => this.loadLeaderboard());
@@ -9669,7 +10091,7 @@
       this.retryBtn.addEventListener('click', () => {
         Sound.ui();
         this.hideAll();
-        this.game.start(this.game.commander, this.game.paint.id, this.game.difficultyId, this.game.mode, this.game.p1ClassId, this.game.p2ClassId, this.game.gameMode);
+        this.game.start(this.game.defaultName ? '' : this.game.commander, this.game.paint.id, this.game.difficultyId, this.game.mode, this.game.p1ClassId, this.game.p2ClassId, this.game.gameMode);
       });
       this.menuBtn.addEventListener('click', () => {
         Sound.ui();
@@ -9689,18 +10111,20 @@
       document.getElementById('fbCopy').addEventListener('click', () => this.copyFeedback());
       window.addEventListener('keydown', e => {
         if(e.code === 'Escape' && !this.feedbackEl.classList.contains('hidden')) this.closeFeedback();
+        else if(e.code === 'Escape' && this.shareEl && !this.shareEl.classList.contains('hidden')) this.closeShare();
       });
 
       this.updateMenuStats();
       this.refreshContinue();
       this.syncModeUI();
+      this.refreshLanguage();
     },
 
     startFromMenu(){
       if(this.game.state !== 'menu') return;
       Sound.init();
       Sound.ui();
-      const name = this.nameInput.value;
+      const name = this.game.defaultName ? '' : this.nameInput.value;
       this.hideAll();
       this.game.start(name, this.selectedColor, this.selectedDiff, this.selectedMode, this.selectedClass1, this.selectedClass2, this.selectedGameMode);
       if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -9766,6 +10190,7 @@
       this.feedbackEl.classList.add('hidden');
       this.codexEl.classList.add('hidden');
       this.leaderboardEl.classList.add('hidden');
+      if(this.shareEl) this.shareEl.classList.add('hidden');
     },
 
     showMenu(){
@@ -9897,6 +10322,297 @@
         ? '已复制反馈内容，请粘贴到邮件中发送至 hublot_zhang@163.com。'
         : '复制失败，请手动发送至 hublot_zhang@163.com。';
       this.fbStatus.classList.remove('hidden');
+    },
+
+    /* ==========================================================
+       分享 / Share kit
+    ========================================================== */
+    shareUrl(){
+      const fallback = 'https://hublotcheung.github.io/steel-frontier/';
+      try{
+        const u = new URL(location.href);
+        if(/^https?:$/.test(u.protocol) && !/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(u.hostname)){
+          return u.origin + u.pathname;
+        }
+      }catch(e){}
+      return fallback;
+    },
+
+    buildQrCanvas(text, size){
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0,0,size,size);
+      if(typeof window.qrcode !== 'function') return canvas;
+      try{
+        const qr = window.qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        const n = qr.getModuleCount();
+        const pad = Math.round(size * 0.085);
+        const cell = (size - pad * 2) / n;
+        g.fillStyle = '#05090f';
+        for(let y=0;y<n;y++){
+          for(let x=0;x<n;x++){
+            if(qr.isDark(x,y)) g.fillRect(Math.floor(pad + x*cell), Math.floor(pad + y*cell), Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }catch(e){}
+      return canvas;
+    },
+
+    renderShareQr(){
+      if(!this.qrCanvas) return;
+      this.qrCanvas.width = 520;
+      this.qrCanvas.height = 520;
+      const g = this.qrCanvas.getContext('2d');
+      g.clearRect(0,0,520,520);
+      g.drawImage(this.buildQrCanvas(this.shareUrl(), 520), 0, 0);
+    },
+
+    setShareStatus(msg, error){
+      if(!this.shareStatus) return;
+      this.shareStatus.textContent = msg;
+      this.shareStatus.style.color = error ? '#ff7b86' : '#7f96a3';
+    },
+
+    collectShareData(mode){
+      const g = this.game;
+      if(mode === 'over'){
+        return {
+          commander: g.commander || tr('指挥官'),
+          modeName: (g.modeCfg || GAME_MODES.campaign).name,
+          diffName: g.difficulty.name,
+          score: g.score || 0,
+          wave: g.wave || 0,
+          kills: g.kills || 0,
+          accuracy: g.accuracy(),
+          result: g.victory ? '胜利' : (g.draw ? '平局' : '战斗结束')
+        };
+      }
+      const gm = GAME_MODES[this.selectedGameMode] || GAME_MODES.campaign;
+      const diff = DIFFICULTIES[this.selectedDiff] || DIFFICULTIES.normal;
+      return {
+        commander: g.commander || tr('指挥官'),
+        modeName: gm.name,
+        diffName: diff.name,
+        score: g.high || 0,
+        wave: g.highWave || 0,
+        kills: null,
+        accuracy: null,
+        result: '最高战绩'
+      };
+    },
+
+    openShare(mode){
+      this.shareReturn = mode === 'over' ? 'over' : 'menu';
+      this.shareData = this.collectShareData(mode);
+      this.hideAll();
+      this.shareEl.classList.remove('hidden');
+      if(this.shareLink) this.shareLink.value = this.shareUrl();
+      this.renderShareQr();
+      this.setShareStatus('链接通过 GitHub Pages 托管，打开即可游玩。');
+    },
+
+    closeShare(){
+      if(!this.shareEl) return;
+      this.shareEl.classList.add('hidden');
+      if(this.shareReturn === 'over'){
+        this.overEl.classList.remove('hidden');
+      }else{
+        this.showMenu();
+      }
+    },
+
+    async copyShareLink(){
+      const url = this.shareUrl();
+      let ok = false;
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      }catch(e){}
+      if(!ok && this.shareLink){
+        try{
+          this.shareLink.removeAttribute('readonly');
+          this.shareLink.select();
+          this.shareLink.setSelectionRange(0, url.length);
+          ok = document.execCommand('copy');
+          this.shareLink.setAttribute('readonly','readonly');
+        }catch(e){ ok = false; }
+      }
+      this.setShareStatus(ok ? '已复制游戏链接，快分享给朋友吧。' : '复制失败，请手动选择链接复制。', !ok);
+    },
+
+    async systemShare(){
+      const url = this.shareUrl();
+      const payload = {
+        title: tr('钢铁前线'),
+        text: tr('把战场链接分享给朋友，一起守住核心。欢迎通过 GitHub 参与开发。'),
+        url
+      };
+      if(navigator.share){
+        try{
+          await navigator.share(payload);
+          this.setShareStatus('已打开系统分享。');
+          return;
+        }catch(e){
+          if(e && e.name === 'AbortError') return;
+        }
+      }
+      await this.copyShareLink();
+      if(!navigator.share) this.setShareStatus('当前浏览器不支持系统分享，已复制游戏链接。');
+    },
+
+    roundRectPath(g,x,y,w,h,r){
+      roundRect(g,x,y,w,h,r);
+    },
+
+    buildScoreCard(){
+      const d = this.shareData || this.collectShareData('menu');
+      const W = 1200, H = 630;
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const g = canvas.getContext('2d');
+      const bg = g.createLinearGradient(0,0,W,H);
+      bg.addColorStop(0,'#07131f'); bg.addColorStop(.55,'#050a12'); bg.addColorStop(1,'#0a1c28');
+      g.fillStyle = bg; g.fillRect(0,0,W,H);
+      g.strokeStyle = 'rgba(90,200,215,.07)'; g.lineWidth = 1;
+      for(let x=0;x<W;x+=48){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+      for(let y=0;y<H;y+=48){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+      g.fillStyle = '#45e6d0'; g.fillRect(0,0,9,H);
+      g.fillStyle = 'rgba(255,182,72,.9)'; g.fillRect(0,H-6,W,6);
+      g.strokeStyle = 'rgba(69,230,208,.45)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(56,64); g.lineTo(56,42); g.lineTo(100,42); g.stroke();
+      g.beginPath(); g.moveTo(W-56,64); g.lineTo(W-56,42); g.lineTo(W-100,42); g.stroke();
+
+      g.textAlign = 'left';
+      g.fillStyle = '#e9f6ff';
+      g.font = '900 50px ' + FONT_UI;
+      g.fillText(tr('钢铁前线'), 64, 112);
+      g.fillStyle = '#5fd8cb'; g.font = '800 17px ' + FONT_NUM;
+      g.fillText('STEEL FRONTIER  //  BATTLE REPORT', 66, 142);
+
+      g.fillStyle = 'rgba(69,230,208,.12)';
+      this.roundRectPath(g, 64, 170, 190, 34, 6);
+      g.fill();
+      g.strokeStyle = 'rgba(69,230,208,.5)'; g.lineWidth = 1;
+      this.roundRectPath(g, 64, 170, 190, 34, 6); g.stroke();
+      g.fillStyle = '#7ef6e5'; g.font = '800 14px ' + FONT_UI;
+      g.fillText(tr(d.result), 84, 193);
+
+      g.fillStyle = '#7f98ad'; g.font = '700 14px ' + FONT_UI;
+      g.fillText(tr('得分'), 66, 255);
+      g.fillStyle = '#ffcf5c'; g.font = '900 92px ' + FONT_NUM;
+      g.fillText(fmt(d.score || 0), 62, 346);
+
+      const stats = [
+        [tr('模式'), tr(d.modeName)],
+        [tr('难度'), tr(d.diffName)],
+        [tr('波次'), String(d.wave || 0)],
+        [tr('命中率'), d.accuracy == null ? '—' : (d.accuracy + '%')]
+      ];
+      stats.forEach((s,i) => {
+        const x = 66 + i * 186;
+        g.fillStyle = '#6f899b'; g.font = '700 12px ' + FONT_UI;
+        g.fillText(s[0], x, 410);
+        g.fillStyle = '#e9f6ff'; g.font = '800 22px ' + FONT_UI;
+        let text = s[1];
+        while(text.length > 1 && g.measureText(text).width > 168) text = text.slice(0, -1);
+        g.fillText(text, x, 442);
+      });
+
+      g.fillStyle = '#8fa8b9'; g.font = '700 18px ' + FONT_UI;
+      const cmdr = d.commander || '—';
+      const cmdrLabel = tr('指挥官');
+      g.fillText(cmdr === cmdrLabel ? cmdr : cmdrLabel + ' · ' + cmdr, 66, 536);
+      g.fillStyle = '#526975'; g.font = '500 12px ' + FONT_NUM;
+      g.fillText('© 2026 HUBLOT CHEUNG · NONCOMMERCIAL', 66, 580);
+
+      const qr = this.buildQrCanvas(this.shareUrl(), 460);
+      const qx = W - 376, qy = 146, qs = 280;
+      g.fillStyle = 'rgba(255,255,255,.96)';
+      this.roundRectPath(g, qx, qy, qs, qs, 18); g.fill();
+      g.drawImage(qr, qx + 22, qy + 22, qs - 44, qs - 44);
+      g.textAlign = 'center';
+      g.fillStyle = '#7ef6e5'; g.font = '800 17px ' + FONT_NUM;
+      g.fillText('SCAN TO PLAY', qx + qs/2, qy + qs + 38);
+      g.fillStyle = '#6f899b'; g.font = '600 12px ' + FONT_UI;
+      g.fillText(tr('扫码进入战场'), qx + qs/2, qy + qs + 62);
+      g.textAlign = 'left';
+      return canvas;
+    },
+
+    canvasToFile(canvas, name){
+      return new Promise(resolve => {
+        try{
+          canvas.toBlob(blob => {
+            if(!blob) return resolve(null);
+            try{ resolve(new File([blob], name, { type:'image/png' })); }
+            catch(e){ resolve(null); }
+          }, 'image/png');
+        }catch(e){ resolve(null); }
+      });
+    },
+
+    saveCanvas(canvas, name){
+      try{
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return true;
+      }catch(e){ return false; }
+    },
+
+    async shareScoreCard(){
+      const canvas = this.buildScoreCard();
+      const file = await this.canvasToFile(canvas, 'steel-frontier-score.png');
+      if(file && navigator.canShare && navigator.canShare({ files:[file] })){
+        try{
+          await navigator.share({
+            files:[file],
+            title: tr('钢铁前线'),
+            text: tr('我的钢铁前线战绩')
+          });
+          this.setShareStatus('成绩卡片已分享。');
+          return;
+        }catch(e){
+          if(e && e.name === 'AbortError') return;
+        }
+      }
+      if(this.saveCanvas(canvas, 'steel-frontier-score.png')){
+        this.setShareStatus('成绩卡片已下载，可直接分享。');
+      }else{
+        this.setShareStatus('浏览器不支持下载，请截图分享。', true);
+      }
+    },
+
+    downloadShareQr(){
+      const size = 1024, padTop = 74, capH = 180;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size + padTop + capH;
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#e9f2f4'; g.fillRect(0,0,canvas.width,canvas.height);
+      g.fillStyle = '#071018'; g.fillRect(0,0,canvas.width,padTop);
+      g.fillStyle = '#7ef6e5'; g.font = '800 30px ' + FONT_NUM;
+      g.textAlign = 'center';
+      g.fillText('STEEL FRONTIER  //  SCAN TO PLAY', size/2, 48);
+      g.drawImage(this.buildQrCanvas(this.shareUrl(), size - 120), 60, padTop + 10, size - 120, size - 120);
+      g.fillStyle = '#0a2028'; g.font = '800 34px ' + FONT_UI;
+      g.fillText(tr('钢铁前线'), size/2, size + padTop + 18);
+      g.fillStyle = '#48626d'; g.font = '600 20px ' + FONT_UI;
+      g.fillText(tr('扫码进入战场'), size/2, size + padTop + 54);
+      g.fillStyle = '#6b8792'; g.font = '500 16px ' + FONT_NUM;
+      g.fillText('© 2026 HUBLOT CHEUNG · NONCOMMERCIAL', size/2, size + padTop + 96);
+      if(this.saveCanvas(canvas, 'steel-frontier-qr.png')){
+        this.setShareStatus('二维码已下载，可用于海报或社交平台。');
+      }else{
+        this.setShareStatus('浏览器不支持下载，请截图保存。', true);
+      }
     },
 
     openCodex(){
@@ -10170,6 +10886,19 @@
           ? '将提交到：' + base
           : (Leaderboard.isReady() ? '将提交到当前站点的排行榜接口（与游戏同源）' : '尚未配置排行榜服务器，点击后会打开设置面板。'));
       this.updateMenuStats();
+    },
+
+    refreshLanguage(){
+      if(this.game.defaultName && this.nameInput &&
+         (!this.nameInput.value || this.nameInput.value === this.game.commander)){
+        this.game.commander = tr('指挥官');
+        this.nameInput.value = this.game.commander;
+      }
+      this.updateMenuStats();
+      this.syncModeUI();
+      this.refreshContinue();
+      if(this.codexEl && !this.codexEl.classList.contains('hidden')) this.renderCodex();
+      applyTranslations(document.body);
     },
 
     updateMenuStats(){

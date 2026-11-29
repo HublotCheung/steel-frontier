@@ -2,6 +2,8 @@ node_modules/
 desktop/node_modules/
 desktop/dist/
 desktop/app/index.html
+desktop/app/i18n-data.js
+desktop/app/vendor/
 release/*.zip
 *.log
 .DS_Store

@@ -1,14 +1,15 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.4.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.5.0**
 
 ## 技术边界
 
 - `index.html` 是浏览器版的唯一运行入口，包含内联 CSS、Canvas 2D 游戏逻辑、存档、排行榜客户端、Web Audio 合成音乐与音效。
+- `i18n-data.js` 保存十语词典、简繁映射、动态数字模板与语言元数据；`vendor/qrcode.js` 为分享二维码库。
 - 游戏单机运行不需要外部图像、字体、音频服务或后端。
 - `server/` 是独立的 Express + SQLite 排行榜服务，可由同一个 Node 进程同时托管根目录游戏。
 - `desktop/app/main.js` 负责 Electron 窗口、单实例、数据目录和外部邮件链接。
-- `desktop/scripts/build-app.js` 从根目录读取 HTML，压缩样式并混淆脚本，写入 `desktop/app/index.html`。
+- `desktop/scripts/build-app.js` 从根目录读取 HTML，压缩样式并混淆脚本，写入 `desktop/app/index.html`，并复制 `i18n-data.js` 与 `vendor/qrcode.js`。
 - `desktop/app/index.html` 是生成物，不应手工修改或提交。
 - 所有源码文件头、HTML meta、package 元数据与可执行文件属性必须保留 `Hublot Cheung` 版权信息；不得删除界面/战场/HUD/文档签名。
 
@@ -42,6 +43,8 @@ npm test         # Node 内置测试，使用临时数据库
 
 | 标识 | 负责内容 |
 | --- | --- |
+| `LANG` / `tr()` / `applyTranslations` | 十语运行时、DOM 文本/属性翻译、Canvas 文本拦截、RTL 与 `sf.lang.v1` |
+| `SHARE` / `UI.openShare` / `buildScoreCard` | 分享链接、Web Share、二维码、战绩卡片与 GitHub 入口 |
 | `VERSION` / `SAVE_KEY` | 版本号与存档键 `sf.save.v2` |
 | `DIFFICULTIES` | 四档难度参数、双方核心重建次数、防御塔数量与敌方核心耐久 |
 | `GAME_MODES` / `GAME_MODE_ORDER` | 五种游戏模式、时长、击杀/进球/占点目标与模式主题索引 |
@@ -72,6 +75,17 @@ npm test         # Node 内置测试，使用临时数据库
 | `applyPowerup` / `chooseReward` / `refreshCombos` | 补给、改装与组合技 |
 | `Leaderboard` | 真实排行榜 HTTP 客户端 |
 | `UI` | 菜单、模式选择、段位徽章、暂停、图鉴、排行榜、结算与反馈界面 |
+
+## v2.5 多语言、分享与 GitHub Pages
+
+- `i18n-data.js` 通过 `window.SF_I18N` 暴露 `languages`、`tables`、`patterns`、`patternsPost`、`s2t`；`index.html` 中的运行时构建 `tr()`、短语表与正则模板。
+- 中文源文本作为键；`tables[lang]` 直接保存译文的完整映射。繁體中文由 OpenCC 全文转换，粵語额外做用词替换。
+- DOM 文本节点首次出现时记录原文，语言切换时重新翻译；动态插入的节点由 `MutationObserver` 捕获。`placeholder`、`title`、`aria-label`、`alt` 同步翻译。
+- Canvas 通过包装 `fillText`、`strokeText`、`measureText` 翻译所有绘制文本；`spacedText` 会先翻译整句再逐字绘制。
+- 动态数字文案使用 `patterns`（先于短语替换，如波次/排名/上传状态）与 `patternsPost`（后置量词，如秒/级/次/名）两阶段正则模板。
+- 阿拉伯语设置 `document.documentElement.dir='rtl'`，RTL 样式集中在 `html[dir="rtl"]` 区块；Canvas 在 `lang==='ar'` 时设置 `direction='rtl'`。
+- 分享面板写入 `UI.openShare()`；二维码使用 `qrcode-generator` 生成；战绩卡片使用 1200×630 Canvas 绘制，支持下载或 Web Share 文件。
+- GitHub Pages 使用 **main 分支根目录**，公开地址 `https://hublotcheung.github.io/steel-frontier/`。发布后需确认 `index.html`、`i18n-data.js` 与 `vendor/qrcode.js` 均可公网访问。
 
 ## 桌面构建
 

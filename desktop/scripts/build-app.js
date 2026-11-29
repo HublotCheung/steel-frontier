@@ -66,6 +66,13 @@ const { minify } = require('html-minifier-terser');
 
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(outPath, output);
+  const i18nSrc = path.resolve(root, '..', 'i18n-data.js');
+  const qrSrc = path.resolve(root, '..', 'vendor', 'qrcode.js');
+  if (fs.existsSync(i18nSrc)) fs.copyFileSync(i18nSrc, path.join(outDir, 'i18n-data.js'));
+  if (fs.existsSync(qrSrc)) {
+    fs.mkdirSync(path.join(outDir, 'vendor'), { recursive: true });
+    fs.copyFileSync(qrSrc, path.join(outDir, 'vendor', 'qrcode.js'));
+  }
   console.log('Built ' + outPath + ' (' + output.length + ' bytes)');
 })().catch(err => {
   console.error(err);
