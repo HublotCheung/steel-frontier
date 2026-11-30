@@ -8,9 +8,9 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.7.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.7.1** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.7.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.7.1](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.1) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
 ![钢铁前线主菜单：v2.4 实机截图，展示 v2.5 沿用的未来战争视觉、双列战备配置、五种模式与段位](docs/media/menu.png)
 
@@ -30,7 +30,7 @@ Designed & developed by **Hublot Cheung**
 
 ### Windows 便携版
 
-1. 在 [v2.7.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.7.1 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.1) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -190,9 +190,10 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 - 主菜单新增 **操作与画面**：
   - 触屏操作方式：自动 / 虚拟摇杆 / 方向键（D-Pad）。
-  - 按钮大小 70%–130%。
+  - 图标大小在自定义布局编辑器内逐个调整，范围 70%–130%，各按钮互不影响。
   - 默认布局：技能右手 / 技能左手 / 自定义。
-  - **自定义按钮位置**：在画布上直接拖动移动、开火、技能、机甲与战术按钮，保存后立即生效。
+  - **自定义按钮位置与大小**：点击图标或用下拉框选中移动、开火、技能、机甲与战术按钮，拖动调整位置，用编辑器顶部滑块调整所选图标大小。
+  - 保存后位置与大小一起生效；取消放弃草稿，重置后也需保存才生效。旧版统一大小自动作为各按钮的初始值。
 - 触屏按钮的位置、大小与命中区域来自同一份 `sf.controls.v1` 配置；同一设备、同一浏览器站点重开后保留，不跨设备同步。
 - 手机端使用 `dvh` 与安全区适配，横屏时战场、HUD 与按钮随屏幕缩放；纵屏会提示旋转设备。
 - 画面尺寸：自适应 / 紧凑 82% / 舒适 92% / 满屏。

@@ -254,16 +254,23 @@
   .settings-actions .btn-primary,.settings-actions .btn-ghost{margin-top:0;flex:1;min-width:110px;}
   .settings-hint{font-size:9px;line-height:1.6;color:#728b9a;margin:8px 0 0;text-align:left!important;}
   .layout-editor-bar{
-    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;
-    display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+    position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:35;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:14px;
+    width:600px;max-width:96%;
     background:rgba(5,12,20,.92);border:1px solid rgba(120,200,210,.25);
     box-shadow:0 12px 40px rgba(0,0,0,.55);white-space:nowrap;
   }
   .layout-editor-bar span{font-size:10px;color:#a9e7df;letter-spacing:.04em;padding:0 4px;}
   .layout-editor-bar .tool-btn{width:auto;min-width:54px;height:30px;font-size:9px;padding:0 10px;}
+  .layout-size-tools{display:flex;align-items:center;gap:8px;flex:1 1 300px;min-width:0;}
+  .layout-size-tools select{max-width:90px;background:#091725;color:#e9f6ff;border:1px solid #466475;border-radius:6px;height:32px;}
+  .layout-size-tools label,.layout-size-tools output{font-size:11px;white-space:nowrap;}
+  .layout-size-tools input{width:100%;min-width:50px;flex:1;margin:0;}
+  .layout-size-tools output{min-width:38px;}
+  .layout-editor-actions{display:flex;gap:8px;}
   @media (max-width:880px),(pointer:coarse){
     .settings-grid{grid-template-columns:1fr;}
-    .layout-editor-bar{max-width:96%;overflow-x:auto;bottom:10px;}
+    .layout-editor-bar{top:8px;}
     .layout-editor-bar span{font-size:9px;}
   }
   .codex-tabs{display:flex;gap:8px;margin:16px 0 14px;}
@@ -995,7 +1002,7 @@
         <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.7.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.7.1 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
         <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -1263,15 +1270,13 @@
             <button class="diff-btn" data-scheme="joystick">摇杆<small>JOYSTICK</small></button>
             <button class="diff-btn" data-scheme="dpad">方向键<small>D-PAD</small></button>
           </div>
-          <label class="field-label">按钮大小 <b id="ctrlSizeVal">100%</b></label>
-          <input id="ctrlSize" class="settings-range" type="range" min="70" max="130" step="5" value="100" aria-label="按钮大小">
           <label class="field-label">默认布局</label>
           <div class="settings-row" id="layoutRow">
             <button class="diff-btn" data-layout="right">技能右手<small>RIGHT</small></button>
             <button class="diff-btn" data-layout="left">技能左手<small>LEFT</small></button>
             <button class="diff-btn" data-layout="custom">自定义<small>CUSTOM</small></button>
           </div>
-          <button id="editLayoutBtn" class="tool-btn" style="width:100%;margin-top:4px">自定义按钮位置</button>
+          <button id="editLayoutBtn" class="tool-btn" style="width:100%;margin-top:4px">自定义按钮位置与大小</button>
         </section>
         <section class="settings-block">
           <h3>DISPLAY / 画面</h3>
@@ -1303,10 +1308,20 @@
   </div>
 
   <div id="layoutEditorBar" class="layout-editor-bar hidden">
-    <span>拖动按钮调整位置</span>
-    <button id="layoutSaveBtn" class="tool-btn">保存</button>
-    <button id="layoutResetBtn" class="tool-btn">重置</button>
-    <button id="layoutCancelBtn" class="tool-btn">取消</button>
+    <div class="layout-size-tools">
+      <select id="layoutSelectedControl" aria-label="选择操作按钮">
+        <option value="move">移动</option><option value="fire">开火</option>
+        <option value="skill">技能</option><option value="ult">机甲</option><option value="tac">战术</option>
+      </select>
+      <label for="layoutControlSize">图标大小</label>
+      <input id="layoutControlSize" class="settings-range" type="range" min="70" max="130" step="5" value="100">
+      <output id="layoutControlSizeVal" for="layoutControlSize">100%</output>
+    </div>
+    <div class="layout-editor-actions">
+      <button id="layoutSaveBtn" class="tool-btn">保存</button>
+      <button id="layoutResetBtn" class="tool-btn">重置</button>
+      <button id="layoutCancelBtn" class="tool-btn">取消</button>
+    </div>
   </div>
 </div>
 
@@ -1319,7 +1334,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.7.0';
+  const VERSION = '2.7.1';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1862,7 +1877,12 @@
       this.save();
     },
     scheme(){ return this.data.scheme === 'dpad' ? 'dpad' : 'joystick'; },
-    scale(){ return clamp(this.data.size / 100, .7, 1.3); },
+    size(id, custom){
+      const c = custom !== undefined ? custom : this.data.custom;
+      const value = c && c[id] && c[id].size;
+      return clamp(Number.isFinite(value) ? value : this.data.size, 70, 130);
+    },
+    scale(id = 'move', custom){ return this.size(id, custom) / 100; },
     pos(id, custom){
       const c = custom !== undefined ? custom : this.data.custom;
       if(c && c[id] && Number.isFinite(c[id].x) && Number.isFinite(c[id].y)){
@@ -1872,10 +1892,10 @@
       if(this.data.layout === 'left') p = { x:1 - p.x, y:p.y };
       return { x:p.x * VIEW_W, y:p.y * VIEW_H };
     },
-    radius(id){ return (CONTROL_BASE_RADIUS[id] || 25) * this.scale(); },
+    radius(id, custom){ return (CONTROL_BASE_RADIUS[id] || 25) * this.scale(id, custom); },
     hit(id, x, y, custom){
       const p = this.pos(id, custom);
-      return Math.hypot(x - p.x, y - p.y) <= this.radius(id) * 1.22;
+      return Math.hypot(x - p.x, y - p.y) <= this.radius(id, custom) * 1.22;
     },
     hitAny(x, y, custom){
       for(const id of ['tac','ult','skill','fire']){
@@ -1883,7 +1903,7 @@
       }
       if(this.scheme() === 'dpad'){
         const p = this.pos('move', custom);
-        if(Math.hypot(x - p.x, y - p.y) <= this.radius('move') * 1.9) return 'move';
+        if(Math.hypot(x - p.x, y - p.y) <= this.radius('move', custom) * 1.9) return 'move';
       }else if(this.hit('move', x, y, custom)){
         return 'move';
       }
@@ -2513,7 +2533,7 @@
 
       canvas.addEventListener('pointermove', e => {
         const p = toCanvas(e);
-        if(game.layoutEditing && game.layoutDrag){
+        if(game.layoutEditing && game.layoutDrag && e.pointerId === game.layoutDragId){
           game.moveLayoutDrag(p);
           return;
         }
@@ -2535,7 +2555,7 @@
       });
 
       const release = e => {
-        if(game.layoutEditing && game.layoutDrag){
+        if(game.layoutEditing && game.layoutDrag && e.pointerId === game.layoutDragId){
           game.endLayoutDrag();
         }
         if(this.joy.active && e.pointerId === this.joy.id){
@@ -2588,7 +2608,7 @@
       if(Controls.scheme() === 'dpad') return this.dpad.dir;
       if(!this.joy.active) return null;
       const { dx, dy } = this.joy;
-      if(Math.hypot(dx,dy) < 13) return null;
+      if(Math.hypot(dx,dy) < 13 * Controls.scale('move')) return null;
       return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
     },
     currentDir(){
@@ -5862,23 +5882,26 @@
       Sound.resume();
     }
     beginLayoutDrag(p, pointerId){
+      if(this.layoutDrag) return;
       this.layoutEditing = true;
       this.layoutDragId = pointerId;
       if(!this.layoutCustom){
         this.layoutCustom = {};
         for(const id of ['move','fire','skill','ult','tac']){
           const q = Controls.pos(id);
-          this.layoutCustom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H };
+          this.layoutCustom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H, size:Controls.size(id) };
         }
       }
       let best = null, bd = Infinity;
       for(const id of ['fire','skill','ult','tac','move']){
         const q = Controls.pos(id, this.layoutCustom);
         const d = Math.hypot(p.x - q.x, p.y - q.y);
-        const r = Controls.radius(id) * 1.55;
+        const r = Controls.radius(id, this.layoutCustom) * (id === 'move' && Controls.scheme() === 'dpad' ? 1.9 : 1.55);
         if(d <= r && d < bd){ bd = d; best = id; }
       }
       if(!best) return;
+      this.layoutSelected = best;
+      UI.syncLayoutEditor();
       const q = Controls.pos(best, this.layoutCustom);
       this.layoutDrag = { id:best, ox:q.x - p.x, oy:q.y - p.y };
     }
@@ -5887,6 +5910,7 @@
       if(!this.layoutDrag) return;
       const id = this.layoutDrag.id;
       this.layoutCustom[id] = {
+        size:Controls.size(id, this.layoutCustom),
         x:clamp((p.x + this.layoutDrag.ox) / VIEW_W, .05, .95),
         y:clamp((p.y + this.layoutDrag.oy) / VIEW_H, .06, .94)
       };
@@ -9153,7 +9177,7 @@
       ctx.font = '600 8px ' + FONT_NUM;
       spacedText(ctx, 'STEEL FRONTIER / TACTICAL SYSTEM', 56, 30, 2.2, 'left');
       ctx.fillStyle = 'rgba(160,205,218,.36)';
-      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.7.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
+      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.7.1 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(160,205,218,.34)';
       ctx.fillText('SECTOR 07 · 2026', VIEW_W - 56, 30);
@@ -10728,7 +10752,8 @@
       }
 
       const fire = Controls.pos('fire');
-      const fr = 34 * scale;
+      const fireScale = Controls.scale('fire');
+      const fr = Controls.radius('fire');
       ctx.globalAlpha = Input.fireTouch.active ? 0.95 : 0.52;
       ctx.fillStyle = Input.fireTouch.active ? 'rgba(216,189,147,.18)' : 'rgba(255,255,255,.035)';
       ctx.beginPath(); ctx.arc(fire.x, fire.y, fr, 0, TAU); ctx.fill();
@@ -10743,9 +10768,9 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(fire.x, fire.y, fr*0.36, 0, TAU); ctx.stroke();
       ctx.fillStyle = 'rgba(216,189,147,.75)';
-      ctx.font = '600 ' + Math.round(8*scale) + 'px ' + FONT_NUM;
+      ctx.font = '600 ' + Math.round(8*fireScale) + 'px ' + FONT_NUM;
       ctx.textAlign = 'center';
-      ctx.fillText('FIRE', fire.x, fire.y + fr + 12*scale);
+      ctx.fillText('FIRE', fire.x, fire.y + fr + 12*fireScale);
       ctx.textAlign = 'left';
 
       const p0 = this.players[0];
@@ -10756,6 +10781,7 @@
           { id:'tac', icon: p0.classCfg.tactical.icon, cd: p0.tacActive ? p0.tacTime : (p0.tacCd || 0), color: p0.classCfg.tactical.color, label:'E' }
         ];
         for(const b of buttons){
+          const scale = Controls.scale(b.id);
           const pos = Controls.pos(b.id);
           const br = 25 * scale;
           ctx.save();
@@ -10785,7 +10811,6 @@
 
     drawLayoutEditor(){
       const ctx = this.ctx;
-      const scale = Controls.scale();
       ctx.save();
       ctx.fillStyle = 'rgba(3,8,14,.72)';
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -10793,26 +10818,19 @@
       ctx.lineWidth = 1;
       for(let x=0; x<VIEW_W; x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,VIEW_H); ctx.stroke(); }
       for(let y=0; y<VIEW_H; y+=50){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(VIEW_W,y); ctx.stroke(); }
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#eafcff';
-      ctx.font = '800 23px ' + FONT_UI;
-      ctx.fillText('自定义操作布局', VIEW_W/2, 58);
-      ctx.fillStyle = 'rgba(169,231,223,.72)';
-      ctx.font = '600 11px ' + FONT_UI;
-      ctx.fillText('拖动任意按钮调整位置 · 保存后应用于触屏操作', VIEW_W/2, 82);
-
       const scheme = Controls.scheme();
       const labels = { move:'MOVE', fire:'FIRE', skill:'SKILL Q', ult:'ULT R', tac:'TACTIC E' };
       for(const id of ['move','fire','skill','ult','tac']){
+        const scale = Controls.scale(id, this.layoutCustom);
         const q = Controls.pos(id, this.layoutCustom);
-        const dragging = this.layoutDrag && this.layoutDrag.id === id;
+        const dragging = this.layoutSelected === id;
         const color = id === 'fire' ? '#d8bd93'
           : id === 'move' ? '#5ce1ff'
           : id === 'skill' ? '#ff9a5c'
           : id === 'ult' ? '#d8bd93' : '#c8a2ff';
         ctx.save();
         if(id === 'move' && scheme === 'dpad'){
-          const r = 20 * scale, gap = 29 * scale;
+          const r = 22 * scale, gap = 31 * scale;
           for(const [dx,dy,lbl] of [[0,-gap,'▲'],[gap,0,'▶'],[0,gap,'▼'],[-gap,0,'◀']]){
             ctx.globalAlpha = dragging ? .95 : .72;
             ctx.fillStyle = 'rgba(92,225,255,.08)';
@@ -10826,7 +10844,7 @@
             ctx.fillText(lbl, q.x+dx, q.y+dy+3.5*scale);
           }
         }else{
-          const r = Controls.radius(id) * (id === 'move' ? 1.18 : 1.1);
+          const r = Controls.radius(id, this.layoutCustom);
           ctx.globalAlpha = dragging ? .95 : .72;
           ctx.fillStyle = dragging ? hexA(color, .22) : 'rgba(255,255,255,.04)';
           ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.fill();
@@ -10988,8 +11006,9 @@
       this.lbApiBase = document.getElementById('lbApiBase');
       this.settingsEl = document.getElementById('settingsScreen');
       this.schemeRow = document.getElementById('schemeRow');
-      this.ctrlSize = document.getElementById('ctrlSize');
-      this.ctrlSizeVal = document.getElementById('ctrlSizeVal');
+      this.layoutControlSize = document.getElementById('layoutControlSize');
+      this.layoutControlSizeVal = document.getElementById('layoutControlSizeVal');
+      this.layoutSelectedControl = document.getElementById('layoutSelectedControl');
       this.layoutRow = document.getElementById('layoutRow');
       this.displayRow = document.getElementById('displayRow');
       this.windowRow = document.getElementById('windowRow');
@@ -11130,10 +11149,15 @@
           Sound.ui();
         });
       });
-      this.ctrlSize.addEventListener('input', () => {
-        Controls.data.size = clamp(+this.ctrlSize.value || 100, 70, 130);
-        Controls.save();
-        this.syncSettingsUI();
+      this.layoutControlSize.addEventListener('input', () => {
+        const g = this.game;
+        if(!g.layoutEditing || !g.layoutCustom || !g.layoutSelected) return;
+        g.layoutCustom[g.layoutSelected].size = clamp(+this.layoutControlSize.value || 100, 70, 130);
+        this.syncLayoutEditor();
+      });
+      this.layoutSelectedControl.addEventListener('change', () => {
+        this.game.layoutSelected = this.layoutSelectedControl.value;
+        this.syncLayoutEditor();
       });
       this.layoutRow.querySelectorAll('[data-layout]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -11188,10 +11212,9 @@
       });
       document.getElementById('layoutResetBtn').addEventListener('click', () => {
         Sound.ui();
-        Controls.data.custom = null;
-        Controls.data.layout = 'right';
-        Controls.save();
-        this.game.layoutCustom = null;
+        this.game.layoutCustom = Object.fromEntries(Object.entries(CONTROL_POS).map(([id,p]) => [id,{...p,size:100}]));
+        this.game.endLayoutDrag();
+        this.syncLayoutEditor();
       });
 
       document.querySelectorAll('.codex-tab').forEach(btn => {
@@ -11350,9 +11373,15 @@
       this.layoutRow.querySelectorAll('[data-layout]').forEach(b => b.classList.toggle('active', b.dataset.layout === Controls.data.layout));
       this.displayRow.querySelectorAll('[data-display]').forEach(b => b.classList.toggle('active', b.dataset.display === Controls.data.display));
       this.windowRow.querySelectorAll('[data-window]').forEach(b => b.classList.toggle('active', b.dataset.window === Controls.data.windowSize));
-      this.ctrlSize.value = Controls.data.size;
-      this.ctrlSizeVal.textContent = Controls.data.size + '%';
       if(this.windowSizeWrap) this.windowSizeWrap.classList.toggle('hidden', !(window.sfDesktop && window.sfDesktop.isDesktop));
+    },
+
+    syncLayoutEditor(){
+      const id = this.game.layoutSelected || 'move';
+      const size = Controls.size(id, this.game.layoutCustom);
+      this.layoutSelectedControl.value = id;
+      this.layoutControlSize.value = size;
+      this.layoutControlSizeVal.textContent = size + '%';
     },
 
     openLayoutEditor(){
@@ -11360,11 +11389,13 @@
       const custom = {};
       for(const id of ['move','fire','skill','ult','tac']){
         const q = Controls.pos(id);
-        custom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H };
+        custom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H, size:Controls.size(id) };
       }
       this.game.layoutCustom = custom;
       this.game.layoutEditing = true;
       this.game.layoutDrag = null;
+      this.game.layoutSelected = 'move';
+      this.syncLayoutEditor();
       if(this.layoutBar) this.layoutBar.classList.remove('hidden');
     },
 

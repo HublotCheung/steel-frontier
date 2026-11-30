@@ -1,6 +1,6 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.7.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.7.1**
 
 ## 技术边界
 
@@ -86,13 +86,20 @@ npm test         # Node 内置测试，使用临时数据库
 | `Leaderboard` | 真实排行榜 HTTP 客户端 |
 | `UI` | 菜单、模式选择、段位徽章、暂停、图鉴、排行榜、结算与反馈界面 |
 
+## v2.7.1 布局编辑器内独立图标大小
+
+- `custom[id]` 扩展为 `{x,y,size}`；`Controls.size(id, custom)` 读取该按钮大小，缺少时回退旧 `data.size`，因此旧存储无需改键。`scale`、`radius`、命中检测与渲染都读取同一尺寸。
+- `layoutSelected` 表示选中按钮；`syncLayoutEditor` 同步顶部下拉框、滑块与百分比。点击 Canvas 图标或从下拉框选中后调整，其他按钮保持原大小；拖动保留 `size`。
+- 编辑器使用独立 `layoutCustom` 草稿，打开时逐项复制位置与尺寸；保存时写入 `sf.controls.v1`，取消和重置均不提前写入存储。
+- 验证覆盖旧统一尺寸、不同按钮独立大小、拖动后尺寸保留、保存后刷新恢复、重置后取消、触控半径，以及 1400×1000、844×390、667×375 界面。
+
 ## v2.7 阵营描边、四类防御塔与操作设置
 
 - **阵营描边**：`drawTank()` 与 `drawMecha()` 根据 `team` / `isAlly` / `isPlayer` 计算 `edge` 颜色（玩家 `#5cf0ff`、僚机 `#8ee85a`、敌军 `#ff4d5e`），在受击白闪之后绘制外描边与 glow；机甲额外绘制脚下阵营环。不要用主炮颜色表示阵营，涂装与改装会改变炮口颜色。
 - **玩家装甲**：`spawnPlayer()` 在比赛模式设置 `matchHp = PLAYER_MATCH_HP (3)`；`damagePlayer(p, dmg, byTower)` 统一扣甲、设置 0.65 秒 `invuln`，归零后调用 `killPlayer()`。战役仍保持 `matchHp = 1` 的一击损毁。存档写入 `hp/maxHp/slowTime`，恢复旧档时补齐。
 - **防御塔类型**：`TOWER_TYPES` 定义 gatling / frost / cannon / repair 的 `range/cd/dmg/hp`；`buildDefenseTowers()` 按塔索引分配类型，`updateDefenseTowers()` 按类型处理索敌、冰霜减速/冻结、重炮范围伤害与维修塔修复/补盾。`towerKillCredit` 保证塔击杀不误记给最后命中者。存档写入 `typeId`，旧档按索引补齐。
 - **操作配置**：`Controls.load()/save()` 读写 `sf.controls.v1`；`CONTROL_POS` 保存归一化默认坐标，`Controls.pos(id, custom)` 支持自定义坐标与左手镜像，`Controls.hitAny()` 处理按钮/摇杆命中。指针事件在布局编辑时优先进入拖动逻辑，其次才是移动与开火。
-- **布局编辑**：`Game.beginLayoutDrag/moveLayoutDrag/endLayoutDrag` 在画布上拖动五个控制；`UI.openLayoutEditor` 用 `Controls.pos` 填充当前布局，保存后写入 `custom` 并立即重绘。重置会清除 `custom`，取消不写入。
+- **布局编辑**：`Game.beginLayoutDrag/moveLayoutDrag/endLayoutDrag` 在画布上拖动五个控制；`UI.openLayoutEditor` 填充当前布局草稿，保存后写入 `custom` 并立即重绘。v2.7.1 起重置只还原草稿中的位置与大小，取消不写入。
 - **画面尺寸**：`--stage-zoom` 控制 `#stage` 宽度；`Controls.displayZoom()` 返回 1 / 0.82 / 0.92，`applyDisplay()` 写入 CSS 变量。移动端使用 `dvh`、`viewport-fit=cover` 与 safe-area padding。
 - **桌面窗口**：`desktop/app/preload.js` 通过 `contextBridge` 暴露 `sfDesktop.resize()` 与 `toggleFullscreen()`；`main.js` 用 `ipcMain.handle('sf:resize'/'sf:fullscreen')` 校验尺寸、调用 `setContentSize` 并写入 `window-state.json`。浏览器中 `window.sfDesktop` 不存在，设置面板自动隐藏桌面窗口选项。
 

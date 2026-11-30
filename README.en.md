@@ -8,9 +8,9 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.7.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.7.1** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.7.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.7.1](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.1) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
 ![Steel Frontier main menu, captured in v2.4: the future-warfare visual style, two-column loadout, five modes and ranks retained and extended through v2.7](docs/media/menu.png)
 
@@ -32,7 +32,7 @@ This is the full English project overview. Detailed gameplay, deployment, contri
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.7.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.7.1 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.1).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -190,9 +190,10 @@ The game link opens the GitHub Pages browser version.
 
 - The main menu's **Controls & Display** panel configures:
   - Touch scheme: Auto / virtual joystick / D-Pad.
-  - Button scale from 70% to 130%.
+  - Independent icon sizes from 70% to 130%, adjusted inside the custom layout editor.
   - Default layout: abilities on the right, abilities on the left, or fully custom.
-  - **Custom button positions**: drag the move, fire, active, mecha and tactical buttons directly on the canvas; changes apply immediately after saving.
+  - **Custom button positions and sizes**: select move, fire, active, mecha or tactical by clicking its icon or using the selector, drag to reposition, and use the editor's top slider to resize only that icon.
+  - Save applies positions and sizes together. Cancel discards the draft; Reset also requires Save to take effect. Existing global size settings initialize each button's size.
 - Touch button positions, sizes and hit areas all come from one `sf.controls.v1` profile, preserved on the same device and browser origin after a restart. Settings do not sync across devices.
 - Mobile layouts use `dvh` and safe-area insets so the battlefield, HUD and buttons scale with the screen. Portrait orientation prompts a rotation.
 - Display size presets: Auto / Compact 82% / Comfort 92% / Full 100%. Fullscreen is a separate toggle.
