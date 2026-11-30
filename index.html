@@ -5034,8 +5034,14 @@
       if(this.gameMode !== 'football') return;
       this.bullets = [];
       this.enemies = [];
+      const squadStats = (this.allies || []).map(a => a ? { kills:a.kills || 0, deaths:a.deaths || 0, dmg:a.dmgDealt || 0 } : null);
+      this.allies = [];
       this.resetPlayers();
       this.spawnSquad();
+      for(let i=0;i<this.allies.length;i++){
+        const s = squadStats[i];
+        if(s){ this.allies[i].kills = s.kills; this.allies[i].deaths = s.deaths; this.allies[i].dmgDealt = s.dmg; }
+      }
       this.fillMatchEnemies(true);
       this.match.spawnTimer = 1.1;
     }
@@ -5230,6 +5236,9 @@
             a.respawnTimer = Math.max(0, (a.respawnTimer || 0) - dt);
             if(a.respawnTimer <= 0){
               const fresh = this.spawnAlly(a.allyIndex == null ? i : a.allyIndex);
+              fresh.kills = a.kills || 0;
+              fresh.deaths = a.deaths || 0;
+              fresh.dmgDealt = a.dmgDealt || 0;
               this.allies[i] = fresh;
               this.pushFeed(fresh.name + ' ONLINE', '#8fd8ff');
             }
