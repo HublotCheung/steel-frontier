@@ -1,6 +1,14 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.9.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.10.0**
+
+## v2.10 协议、地图与统一 HUD
+
+- `PROTOCOLS` 定义六种被动战斗协议；`spawnPlayer` 初始化耐久与计时。`protocolHit` 仅由人类玩家主炮命中调用，传入扣血前截断的实际伤害；`updateProtocol` 更新狂化、冷却和自愈；`damagePlayer` 在出生护盾后、反应装甲前处理铜墙铁壁。
+- `sf.protocol1` / `sf.protocol2`、`sf.theme` 保存首页选择。存档继续使用 `sf.save.v2`，新增 `protocolIds` / `themeChoice` 和玩家协议计时；缺失字段回退均衡/轮换，旧存档已有 hp/maxHp 不变。
+- `EXPEDITIONS` 从既有材质契约派生七个主题，`THEMES` 共 12 项。`themeForWave(wave, selected)` 支持锁定主题。`drawThemeProps` 在缓存阶段绘制陈设，`drawWeather` 按主题类型绘制雨、风雪、沙尘与孢子；主题贴图全部来自本地 Canvas。
+- `UI.drawHangarTank` 绘制首页装甲坦克；`drawHUD` 统一五种模式的白蓝 HUD，保留目标/核心/塔/技能/小队并展示耐久与协议。战斗暗角/闪光裁剪到 FIELD，不污染白色 HUD。触屏按钮仅更新绘制，命中区域与逐按钮大小契约保持。
+- 调试数据 `__SF_DATA` 增加 `THEMES`、`PROTOCOLS`、`generateMap`、`themeForWave`。对应机制回归覆盖真实炮弹碰撞、过量伤害、冷却、自愈、双人存档/旧档、暂停，以及 12×5 主题/模式渲染。
 
 ## v2.9 白色科技界面与新配乐
 

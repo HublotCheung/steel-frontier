@@ -1,5 +1,9 @@
 钢铁前线 · STEEL FRONTIER
-v2.9.0 — Windows x64 便携版
+v2.10.0 — Windows x64 便携版
+
+新增六种自动战斗协议（吸血、狂化、铜墙铁壁等），双人分别配置；
+七种新主题，合计十二种地图，支持锁定/轮换；统一白蓝首页与战斗 HUD。
+新战车通常 3 点耐久，铜墙铁壁 4 点；完整条件在首页协议下方显示。
 Designed & developed by Hublot Cheung
 PolyForm Noncommercial License 1.0.0 · 非商业专有 · 严禁商业用途
 

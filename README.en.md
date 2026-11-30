@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.9.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.10.0** · **6 combat protocols · 12 battlefield themes** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.9.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.10.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.9 lobby: white space, electric-blue lines and a three-column loadout](docs/media/menu.png)
+![Steel Frontier v2.10: tracked tank, combat protocols and map selection](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,13 +28,17 @@ The browser game's page, styles and main logic live in `index.html`, with transl
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.9 introduces a white command deck with electric-blue lines, a large horizontal hero, armor blueprint and three-column loadout. Both scores are newly composed: **Daybreak Parade** (96 BPM) for the menu and **Blue Sky Advance** (112 BPM) for combat. Bright major-key phrases, short notes and restrained marching percussion replace sustained pads and echoes. Click or press a key to enable audio. Music has its own toggle and volume; `M` mutes all audio. The default music volume is 40%; existing preferences are retained. Both tracks work offline.
+v2.10 unifies the lobby and combat HUD in white and electric blue, with a clearly drawn tracked tank. Choose **Balanced Armor, Nano Siphon, Berserk Engine, Iron Fortress, Field Repair or Arc Chain**, independently for each local player. New tanks have 3 HP, or 4 with Iron Fortress. The HUD shows health and automatic protocol progress.
+
+Choose or rotate **12 battlefield themes**, including seven new cyberpunk, wasteland, rainforest, blizzard, Jurassic, platform-adventure and superhero-inspired settings. Each adds procedural scenery and weather; the last two use original tribute designs.
+
+Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** (112 BPM) in combat. Click or press a key to enable audio. Music has its own toggle and volume; `M` mutes all audio. The default music volume is 40%; existing preferences are retained. Both tracks work offline.
 
 ## Start playing
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.9.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.10.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -107,7 +111,7 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
 
-These images were captured in **v2.4.0** and illustrate visuals and systems retained through v2.7.0. The menu image does not yet show the v2.5 language selector, the v2.7 controls panel or sharing entry points, and the screenshots predate the v2.6 3v3 squad HUD, kill feed, four tower types, faction outlines and v2.7 mecha redesign. Capture scripts set some unit positions, ball positions or zone states and granted demonstration upgrades to make the systems visible. Characters, artwork and UI were rendered by the game, not composited or fabricated. The GIF has no audio. See [media notes (中文)](docs/media/README.md).
+Menu, campaign, football and hot-zone screenshots now show **v2.10.0**. Other screenshots and the silent GIF remain historical v2.4.0 system demonstrations. Capture scripts set a few unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
 
 </details>
 
@@ -242,8 +246,8 @@ The rare **Backup Core Protocol** upgrade adds a player-core rebuild charge, cap
 ### Faction outlines and armor
 
 - Tank outlines identify factions at a glance: **cyan = your tank, green = AI wingman, red = enemy**; mecha keep a matching faction ring.
-- In the four match modes the player carries **3 armor points**. Hits deduct armor according to their damage (Gatling: 1; Cannon: 2), followed by 0.65 seconds of invulnerability. A full-health player survives a single tower hit.
-- The Core Campaign keeps its one-hit life and Revive Protocol rules; the HUD shows `P1 3/3` and wingman health in match modes.
+- In v2.10 new tanks have **3 HP** in all five modes, or **4 HP** with Iron Fortress. Nonlethal hits grant 0.65 seconds of invulnerability.
+- Campaign lives and Revive Protocol apply once tank HP reaches zero. Match modes retain timed respawns. Protocol healing restores only tank HP, not reserve lives or core durability.
 
 ### Five game modes
 
@@ -330,7 +334,7 @@ Local co-op adds one initial rebuild to each core. Local best score and wave are
 - **Five enemy classes:** grunts, scouts, gunners, heavy tanks and command tanks. Command tanks appear every fifth campaign wave.
 - **Enemy forms and abilities:** charges, overdrive, lock-on volleys, shielding and reinforcement calls, with the five temporary mecha forms described above.
 - **Seven pickups:** weapon upgrade, energy shield, orbital bombardment, extra life, time freeze, core repair and Revive Protocol.
-- **Five rotating themes:** Industrial Ruins → Red Sand Oilfield → Frostline → Magma Factory → Neon City → repeat.
+- **Twelve themes**, rotating or fixed: Industrial Ruins, Red Sand Oilfield, Frostline, Magma Factory, Neon City, Cyber District, Afterfall, Tropical Rainforest, Arctic Storm, Primal Reserve, Mushroom Circuit and Aegis Initiative.
 - Themes change colors, brick/steel/water/tree materials, environmental details, weather particles and map-generation weights.
 
 ### Online leaderboards
