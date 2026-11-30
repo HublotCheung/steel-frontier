@@ -1,7 +1,8 @@
 # v2.9.0 发布记录
 
-当前状态：2026-11-30 本地制作与验证完成，准备推送并发布。
+当前状态：2026-11-30 已完成源码推送、正式 Release 发布和 Pages 验证。
 
+- 标签：`v2.9.0`，代码提交 `795ae407ad5b5909022d18c5bdd01bfd36eaa92a`
 - Release：https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0
 - 在线游玩：https://hublotcheung.github.io/steel-frontier/
 - 发布说明：`release/RELEASE_NOTES_v2.9.0.md`
@@ -22,3 +23,14 @@
 - ZIP 完整性检查通过，包含 v2.9.0 使用说明。未进行 Windows 实机运行验证。
 
 GitHub 授权按用户要求保留。
+
+线上核对：
+
+- Release ID `463188143`，正式公开版本，四项资产均为 `uploaded`。
+- ZIP GitHub SHA-256 与上述本地摘要一致。
+- 校验文件自身 SHA-256：`40104ec257c38417e42cf90416d17cb90672f067e5369efd7a7ba61e5c43667e`。
+- Daybreak Parade：1,764,044 字节，SHA-256 `e0155854de17f9aafe456dbea7d4b51911ab1197e8f6ec2c83db04e7bf99dbc4`。
+- Blue Sky Advance：1,512,044 字节，SHA-256 `d9cfe1e480bf57b949a834d4e525d77d6c0770a30ba4f631c516fc3b9d55cbd0`。
+- 以上三项资产的 GitHub digest 也全部匹配。
+- Pages 部署任务 `46396879124` 成功；线上 `index.html`、`i18n-data.js`、`vendor/qrcode.js` 与本地发布文件逐字节一致。
+- main 后续补充本记录，不移动 `v2.9.0` 标签。
