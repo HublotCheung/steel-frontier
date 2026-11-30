@@ -193,9 +193,9 @@ The game link opens the GitHub Pages browser version.
   - Button scale from 70% to 130%.
   - Default layout: abilities on the right, abilities on the left, or fully custom.
   - **Custom button positions**: drag the move, fire, active, mecha and tactical buttons directly on the canvas; changes apply immediately after saving.
-- Touch button positions, sizes and hit areas all come from one `sf.controls.v1` profile, preserved across devices and browser restarts.
+- Touch button positions, sizes and hit areas all come from one `sf.controls.v1` profile, preserved on the same device and browser origin after a restart. Settings do not sync across devices.
 - Mobile layouts use `dvh` and safe-area insets so the battlefield, HUD and buttons scale with the screen. Portrait orientation prompts a rotation.
-- Display size presets: Auto / Compact 82% / Comfort 92% / Fullscreen.
+- Display size presets: Auto / Compact 82% / Comfort 92% / Full 100%. Fullscreen is a separate toggle.
 - The Windows desktop build additionally supports 1024×758, 1180×860, 1360×1006 window sizes and a fullscreen toggle. The window size is stored in `SteelFrontierData/window-state.json` and restored on the next launch.
 - Browsers cannot resize the system window, so they expose display size and fullscreen only; desktop window options are hidden automatically.
 
@@ -239,7 +239,7 @@ The rare **Backup Core Protocol** upgrade adds a player-core rebuild charge, cap
 ### Faction outlines and armor
 
 - Tank outlines identify factions at a glance: **cyan = your tank, green = AI wingman, red = enemy**; mecha keep a matching faction ring.
-- In the four match modes the player carries **3 armor points**. Enemy shells, towers and splash damage remove one point each, followed by 0.65 seconds of invulnerability, so a single hit no longer destroys the tank.
+- In the four match modes the player carries **3 armor points**. Hits deduct armor according to their damage (Gatling: 1; Cannon: 2), followed by 0.65 seconds of invulnerability. A full-health player survives a single tower hit.
 - The Core Campaign keeps its one-hit life and Revive Protocol rules; the HUD shows `P1 3/3` and wingman health in match modes.
 
 ### Five game modes
