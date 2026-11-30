@@ -1,50 +1,44 @@
-# 发布 v2.6.0（本地命令）
+# v2.6.0 发布记录
 
-> 当前仓库已完成 v2.6.0 代码、文档、Windows ZIP 与 SHA-256；因沙箱凭据安全策略，GitHub 推送尚未执行。以下命令需在已登录 GitHub 的终端中运行。
+> v2.6.0 已于 2026-11-30 发布到 GitHub。
 
-## 1. 确认本地状态
+## 发布结果
+
+- Release：https://github.com/HublotCheung/steel-frontier/releases/tag/v2.6.0
+- Release 标题：Steel Frontier v2.6.0 — 3V3 战术小队
+- 代码 commit：`b4c95cc`
+- Tag：`v2.6.0`
+- GitHub Pages：https://hublotcheung.github.io/steel-frontier/（已更新到 V2.6.0）
+- Release notes：`release/RELEASE_NOTES_v2.6.0.md`
+
+## 发布资产
+
+| 文件 | 大小 | SHA-256 |
+| --- | ---: | --- |
+| `SteelFrontier-Windows-x64-Portable.zip` | 147,188,709 字节 | `8b43076a3eb8becec87eab02ec95e73e9374dcc839620490587ce5a668dc37b0` |
+| `SteelFrontier-Windows-x64-Portable.zip.sha256` | 105 字节 | — |
+
+## 复核命令
+
+```bash
+git ls-remote https://github.com/HublotCheung/steel-frontier.git refs/heads/main refs/tags/v2.6.0
+gh release view v2.6.0 --json tagName,name,isDraft,assets
+gh api repos/HublotCheung/steel-frontier/releases/tags/v2.6.0 --jq '.assets[] | {name,size,digest}'
+curl -sS -L https://github.com/HublotCheung/steel-frontier/releases/download/v2.6.0/SteelFrontier-Windows-x64-Portable.zip.sha256
+```
+
+## 重新发布（如需）
 
 ```bash
 cd /Users/bytedance/Documents/Personal/Projects/TRAE/steel-frontier
-git log --oneline -3
-git tag --points-at HEAD
-ls -lh release/SteelFrontier-Windows-x64-Portable.zip
-```
-
-## 2. 登录 GitHub CLI（任选其一）
-
-```bash
 gh auth login --hostname github.com --git-protocol https --web
-# 或使用已配置的 SSH key
-```
-
-## 3. 推送代码与 tag
-
-```bash
 git push origin main
 git push origin v2.6.0
-```
-
-## 4. 创建 Release 并上传资产
-
-```bash
 gh release create v2.6.0 \
   release/SteelFrontier-Windows-x64-Portable.zip \
   release/SteelFrontier-Windows-x64-Portable.zip.sha256 \
   --title "Steel Frontier v2.6.0 — 3V3 战术小队" \
-  --notes-file release/RELEASE_NOTES_v2.6.0.md \
-  --verify-tag
+  --notes-file release/RELEASE_NOTES_v2.6.0.md
 ```
 
-## 5. 发布后核对
-
-```bash
-gh release view v2.6.0 --json tagName,name,isDraft,assets
-```
-
-- Release notes：`release/RELEASE_NOTES_v2.6.0.md`
-- ZIP：`release/SteelFrontier-Windows-x64-Portable.zip`（约 140 MB）
-- SHA-256：`8b43076a3eb8becec87eab02ec95e73e9374dcc839620490587ce5a668dc37b0`
-- 校验文件：`release/SteelFrontier-Windows-x64-Portable.zip.sha256`
-
-> 若使用 GitHub 网页创建 Release，请选择已有 tag `v2.6.0`，上传上述 ZIP 与 `.sha256`，并把 `release/RELEASE_NOTES_v2.6.0.md` 的内容粘贴到发布说明。
+> 若 Release 已存在，请使用 `gh release upload v2.6.0 <文件> --clobber` 更新资产，或在 GitHub 网页中编辑 Release。
