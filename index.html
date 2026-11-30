@@ -975,6 +975,113 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;}
   }
+  /* v2.8 · Orbital command. The lobby has its own viewport, outside combat's aspect ratio. */
+  #stage.menu-open{width:100%;height:100dvh;max-height:100dvh;aspect-ratio:auto;box-shadow:none;}
+  #stage.menu-open > canvas{visibility:hidden;}
+  #stage.menu-open::after{display:none;}
+  #menu{padding:48px clamp(24px,5vw,88px);align-items:flex-start;background:radial-gradient(ellipse at 8% 35%,#142b35 0,transparent 48%),#070c12;backdrop-filter:none;}
+  #menu .menu-grid{max-width:1440px;margin:auto;grid-template-columns:minmax(280px,.9fr) minmax(560px,1.2fr);gap:clamp(40px,6vw,100px);align-items:center;}
+  #menu .hero{min-width:0;position:relative;}
+  #menu .eyebrow{font-size:10px;line-height:1.8;letter-spacing:.18em;color:#98bac7;}
+  #menu .hero h1{font-size:clamp(48px,5.7vw,88px);font-weight:500;letter-spacing:-.035em;margin-top:30px;line-height:1.12;}
+  #menu .sub-en{font-size:12px;letter-spacing:.38em;margin-top:14px;}
+  #menu .lead{font-size:14px;line-height:2;margin-top:30px;max-width:400px;}
+  #menu .features{border:0;gap:30px;margin-top:24px;padding:0;}
+  #menu .feature b{font-size:24px;font-weight:400;}
+  #menu .feature span{font-size:10px;}
+  #menu .hero-tags{display:none;}
+  #menu .signature{font-size:9px;line-height:1.8;letter-spacing:.05em;margin-top:32px;max-width:400px;}
+  .orbital{height:170px;position:relative;margin:30px 0 0;overflow:hidden;opacity:.8;}
+  .orbital::before{content:"";position:absolute;width:290px;height:290px;border:1px solid #61838b55;border-radius:50%;top:18px;left:20px;box-shadow:0 0 0 24px #9be6df06,0 0 0 25px #9be6df18,0 0 0 60px #9be6df04;}
+  .orbital::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:1px;background:linear-gradient(90deg,#99d4cf88,transparent);}
+  .orbital-core{position:absolute;left:119px;top:63px;width:88px;height:100px;border:1px solid #abdcd399;background:linear-gradient(135deg,#75a69c22,#07121b);transform:rotate(-30deg) skewY(12deg);box-shadow:12px 10px 0 #050b12,13px 11px 0 #769f9b66;}
+  .orbital-core::before{content:"";position:absolute;inset:23px 19px;border:1px solid #c1eee9aa;background:#91c8c222;}
+  .orbital-core::after{content:"";position:absolute;width:9px;height:72px;left:38px;top:-39px;background:#bdd9d4;border:4px solid #1d343d;box-shadow:0 0 20px #81d5cb18;}
+  .orbital-label{position:absolute;right:14px;top:46px;font:9px/2 var(--font-num);letter-spacing:.2em;color:#76959f;}
+  .keyboard-guide{margin-top:25px;color:#9eb1bc;font-size:11px;}
+  .keyboard-guide summary{cursor:pointer;min-height:28px;}
+  #menu .keys{font-size:11px;line-height:1.8;margin-top:12px;}
+  #menu .panel{padding:32px;border-radius:24px;background:linear-gradient(145deg,#17232bdf,#0c151deb);border-color:#b9e1e21c;box-shadow:0 30px 90px #0004;backdrop-filter:none;}
+  #menu .panel::before{width:70px;left:32px;background:#b5e9df;}
+  #menu .panel-head{margin-bottom:24px;gap:16px;}
+  #menu .panel-head > span:first-child{font-size:20px;letter-spacing:.04em;font-weight:500;}
+  #menu .panel-head em{display:none;}
+  #menu .lang-select{height:34px;font-size:11px;min-width:98px;background-position:calc(100% - 11px) 15px,calc(100% - 7px) 15px;}
+  #menu .panel-cols{column-gap:28px;}
+  #menu .field-label{font-size:11px;color:#a1b5c0;letter-spacing:.04em;margin:20px 0 10px;}
+  #menu .panel-col > .field-label:first-child{margin-top:0;}
+  #menu #playerName{height:46px;font-size:15px;}
+  #menu .swatch{width:36px;height:36px;}
+  #menu .swatches{gap:14px;}
+  #menu .diff-row{grid-template-columns:repeat(2,1fr);gap:7px;}
+  #menu .diff-btn,#menu .mode-btn,#menu .class-btn{height:46px;font-size:12px;}
+  #menu .diff-btn small,#menu .mode-btn small,#menu .gm-btn small{font-size:8px;color:#91a7b4;}
+  #menu .diff-desc,#menu .class-note,#menu .mode-note{font-size:11px;line-height:1.7;margin-top:10px;color:#93aab7;}
+  #menu .rank-badge{font-size:11px;padding:9px 10px;margin-top:12px;}
+  #menu .record{font-size:11px;margin-top:17px;}
+  #menu .record-note{font-size:10px;}
+  #menu .panel-mode{border-top:1px solid var(--line);margin-top:24px;padding-top:2px;}
+  #menu .game-mode-row{gap:8px;}
+  #menu .gm-btn{height:52px;font-size:12px;}
+  #menu .btn-primary{height:56px;font-size:15px;margin-top:24px;border-radius:12px;}
+  #menu .micro{font-size:10px;color:#8ba0ad;margin-top:12px;}
+  #menu .menu-tools{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px;}
+  #menu .tool-btn{height:40px;font-size:11px;letter-spacing:0;background:transparent;}
+  #menu .feedback-link{font-size:10px;margin-top:16px;padding-top:16px;}
+  .music-console{display:flex;align-items:center;gap:14px;margin-top:25px;flex-wrap:wrap;font:10px var(--font-num);color:#9bb4bf;}
+  .music-toggle{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:1px solid #a5d7cf40;border-radius:24px;background:#9fdbce0a;color:#d1e6e3;font:11px var(--font-num);cursor:pointer;}
+  .music-meter{display:flex;align-items:center;gap:3px;height:16px;}
+  .music-meter i{width:2px;height:5px;background:#b5e9df;animation:musicMeter 1.4s ease-in-out infinite alternate;animation-play-state:paused;}
+  .music-meter i:nth-child(2){height:13px;animation-delay:-.6s;}
+  .music-meter i:nth-child(3){height:9px;animation-delay:-1s;}
+  .music-toggle[data-playing="true"] .music-meter i{animation-play-state:running;}
+  .music-console input{width:78px;accent-color:#b5e9df;cursor:pointer;}
+  .music-console label{display:flex;align-items:center;gap:8px;}
+  #menu button:focus-visible,#menu summary:focus-visible,#menu select:focus-visible,#menu input:focus-visible{outline:2px solid #c4f6ec;outline-offset:4px;}
+  @keyframes musicMeter{to{transform:scaleY(.35);}}
+  @media(min-width:1600px){#menu{padding-top:70px;padding-bottom:70px;}#menu .panel{padding:40px;}}
+  @media(max-width:1100px){
+    #menu{padding:32px 28px;}
+    #menu .menu-grid{grid-template-columns:minmax(220px,.75fr) minmax(500px,1.3fr);gap:30px;}
+    #menu .panel{padding:26px;}
+    #menu .hero h1{font-size:48px;}
+    #menu .features{gap:19px;}
+    .orbital-label{display:none;}
+  }
+  @media(max-width:880px){
+    #menu{padding:28px 20px 40px;}
+    #menu .menu-grid{grid-template-columns:1fr;max-width:640px;gap:32px;}
+    #menu .hero h1{font-size:52px;margin-top:16px;}
+    #menu .lead{margin-top:20px;max-width:none;}
+    #menu .orbital,#menu .features{display:none;}
+    #menu .signature{margin-top:20px;max-width:none;}
+    #menu .panel-cols{grid-template-columns:1fr 1fr;gap:24px;}
+    .music-console{margin-top:18px;}
+    .keyboard-guide{margin-top:12px;}
+  }
+  @media(max-width:520px){
+    #menu{padding:28px 16px 36px;}
+    #menu .hero h1{font-size:48px;}
+    #menu .eyebrow{font-size:8px;}
+    #menu .panel{padding:24px 18px;border-radius:18px;}
+    #menu .panel-cols{grid-template-columns:1fr;gap:26px;}
+    #menu .diff-row{grid-template-columns:repeat(4,1fr);}
+    #menu .game-mode-row{grid-template-columns:repeat(3,1fr);}
+    #menu .menu-tools{grid-template-columns:repeat(2,1fr);}
+    #menu .feedback-link span{display:block;margin-top:6px;}
+    #menu .panel-head{margin-bottom:22px;}
+  }
+  @media(max-height:500px) and (min-width:600px){
+    #menu .menu-grid{grid-template-columns:1fr;max-width:760px;}
+    #menu .hero .lead,#menu .orbital,#menu .features,#menu .signature,#menu .keyboard-guide{display:none;}
+    #menu .hero h1{font-size:40px;margin-top:10px;}
+    #menu .hero{display:grid;grid-template-columns:1fr auto;}
+    #menu .eyebrow,#menu .sub-en{grid-column:1;}
+    #menu .music-console{grid-column:2;grid-row:1/4;align-self:center;margin:0;}
+  }
+  html[lang="ja"] #menu .hero h1{font-size:clamp(30px,3.6vw,54px);}
+  html[lang="ru"] #menu .hero h1,html[lang="fr"] #menu .hero h1,html[lang="es"] #menu .hero h1{font-size:clamp(36px,4.5vw,68px);overflow-wrap:anywhere;}
+  @media(prefers-reduced-motion:reduce){.music-meter i{animation:none;}}
 </style>
 </head>
 <body>
@@ -1002,7 +1109,6 @@
         <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.7.1 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
         <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -1013,12 +1119,18 @@
         <div class="hero-tags">
           <span>未来战争</span><span>核心攻防</span><span>五模式</span><span>防御塔</span><span>3V3 SQUAD</span><span>非商业专有</span>
         </div>
-        <div class="keys">
+        <div class="orbital" aria-hidden="true"><div class="orbital-core"></div><div class="orbital-label">SF—01 / ARMOR<br>ORBITAL DEFENSE<br>────────────<br>SECTOR 07 · READY</div></div>
+        <div class="music-console" data-i18n-skip>
+          <button id="musicToggle" class="music-toggle" aria-label="音乐 / Music" aria-pressed="true"><span class="music-meter" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicStatus">PLAY · FIRST LIGHT</span></button>
+          <label title="音乐音量 / Music volume">VOL <input id="musicVolume" type="range" min="0" max="100" step="5" aria-label="音乐音量 / Music volume" value="55"></label>
+        </div>
+        <details class="keyboard-guide"><summary>操作指南</summary><div class="keys">
           <span><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>SPACE</kbd> + <kbd>Q</kbd>技能 <kbd>R</kbd>机甲 <kbd>E</kbd>战术</span>
           <span><kbd>P2</kbd> 方向键 + <kbd>ENTER</kbd> + <kbd>/</kbd>技能 <kbd>.</kbd>机甲 <kbd>,</kbd>战术</span>
           <span><kbd>P</kbd> 暂停存档</span>
           <span><kbd>M</kbd> 静音</span>
-        </div>
+        </div></details>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.8.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
       </section>
       <section class="panel">
         <div class="panel-head"><span>战备配置</span><span class="panel-head-right"><select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language"></select><em>LOADOUT · 01</em></span></div>
@@ -1334,7 +1446,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.7.1';
+  const VERSION = '2.8.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1941,6 +2053,15 @@
   ];
   const LANG_CODES = LANG_DEFS.map(l => l.code);
   const I18N_TABLES = (window.SF_I18N && window.SF_I18N.tables) || {};
+  const LOBBY_LABELS = {
+    'zh-TW':['操作指南','操作與畫面'],yue:['操作指南','操作與畫面'],
+    en:['Controls guide','Settings'],ja:['操作ガイド','設定'],ko:['조작 안내','설정'],
+    fr:['Guide des commandes','Réglages'],ru:['Управление','Настройки'],
+    es:['Guía de controles','Ajustes'],ar:['دليل التحكم','الإعدادات']
+  };
+  for(const [code,labels] of Object.entries(LOBBY_LABELS)){
+    Object.assign(I18N_TABLES[code] || (I18N_TABLES[code] = {}), {'操作指南':labels[0],'操作与画面':labels[1]});
+  }
   const S2T_MAP = (window.SF_I18N && window.SF_I18N.s2t) || {};
   const I18N_PATTERNS = (window.SF_I18N && window.SF_I18N.patterns) || {};
   const I18N_PATTERNS_POST = (window.SF_I18N && window.SF_I18N.patternsPost) || {};
@@ -2213,7 +2334,9 @@
   const Sound = {
     ctx:null, master:null, sfx:null, music:null, noiseBuf:null,
     ready:false, muted: Store.get('sf.muted','0') === '1',
-    musicActive:false, nextNote:0, step:0, lastHit:0,
+    musicActive:false, musicScene:'none', nextNote:0, step:0, lastHit:0,
+    musicEnabled:Store.get('sf.music.enabled','1') !== '0',
+    musicVolume:clamp(Number(Store.get('sf.music.volume','55')) || 0,0,100) / 100,
 
     init(){
       if(this.ctx){ this.resume(); return; }
@@ -2226,7 +2349,10 @@
         this.master.gain.value = this.muted ? 0 : 0.5;
         this.master.connect(ctx.destination);
         this.sfx = ctx.createGain(); this.sfx.gain.value = 0.55; this.sfx.connect(this.master);
-        this.music = ctx.createGain(); this.music.gain.value = 0; this.music.connect(this.master);
+        this.musicFilter = ctx.createBiquadFilter();
+        this.musicFilter.type = 'lowpass'; this.musicFilter.frequency.value = 2800;
+        this.musicFilter.Q.value = 0.45; this.musicFilter.connect(this.master);
+        this.music = ctx.createGain(); this.music.gain.value = 0; this.music.connect(this.musicFilter);
         const len = Math.floor(ctx.sampleRate * 1);
         const buf = ctx.createBuffer(1, len, ctx.sampleRate);
         const d = buf.getChannelData(0);
@@ -2234,18 +2360,47 @@
         this.noiseBuf = buf;
         this.ready = true;
         this.nextNote = ctx.currentTime + 0.2;
+        this.updateMusicGain();
+        ctx.addEventListener('statechange', () => this.syncMusicUI());
       }catch(e){ this.ready = false; }
     },
-    resume(){ if(this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+    resume(){ if(this.ctx && this.ctx.state === 'suspended' && !document.hidden) this.ctx.resume().catch(()=>{}); },
     setMuted(m){
       this.muted = m; Store.set('sf.muted', m ? '1' : '0');
       if(this.ready) this.master.gain.setTargetAtTime(m ? 0 : 0.5, this.ctx.currentTime, 0.03);
+      this.syncMusicUI();
     },
     toggleMute(){ this.setMuted(!this.muted); return this.muted; },
     setMusicActive(on){
-      this.musicActive = on;
-      if(this.ready) this.music.gain.setTargetAtTime(on ? 0.34 : 0, this.ctx.currentTime, 0.25);
-      if(on && this.ctx) this.nextNote = Math.max(this.nextNote, this.ctx.currentTime + 0.1);
+      this.setMusicScene(on ? 'battle' : 'none');
+    },
+    setMusicScene(scene){
+      if(this.musicScene === scene){ this.updateMusicGain(); return; }
+      this.musicScene = scene;
+      this.musicActive = scene !== 'none';
+      this.step = 0;
+      if(this.ready){
+        const old = this.music, now = this.ctx.currentTime;
+        old.gain.cancelScheduledValues(now);
+        old.gain.setTargetAtTime(0, now, .18);
+        this.music = this.ctx.createGain(); this.music.gain.value = 0;
+        this.music.connect(this.musicFilter);
+        setTimeout(() => old.disconnect(), 1800);
+        this.nextNote = now + .12;
+      }
+      this.updateMusicGain();
+    },
+    updateMusicGain(){
+      if(this.ready) this.music.gain.setTargetAtTime(this.musicActive && this.musicEnabled ? this.musicVolume * .8 : 0, this.ctx.currentTime, .2);
+      this.syncMusicUI();
+    },
+    syncMusicUI(){
+      const button = document.getElementById('musicToggle'), status = document.getElementById('musicStatus');
+      if(!button || !status) return;
+      const playing = this.ready && this.ctx.state === 'running' && this.musicEnabled && !this.muted && this.musicActive && this.musicVolume > 0;
+      button.dataset.playing = String(playing);
+      button.setAttribute('aria-pressed', String(this.musicEnabled));
+      status.textContent = (!this.musicEnabled || this.muted || this.musicVolume === 0 ? 'OFF' : playing ? 'ON' : 'PLAY') + ' · FIRST LIGHT';
     },
 
     tone(freq, dur, opt){
@@ -2341,49 +2496,61 @@
     },
 
     musicTone(freq, dur, when, type, vol){
-      if(!this.ready || !this.musicActive || this.muted) return;
+      if(!this.ready || !this.musicActive || !this.musicEnabled || this.muted) return;
       const ctx = this.ctx;
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = type || 'triangle';
       o.frequency.setValueAtTime(freq, when);
       g.gain.setValueAtTime(0.0001, when);
-      g.gain.linearRampToValueAtTime(vol, when + 0.02);
+      g.gain.linearRampToValueAtTime(vol, when + Math.min(.16, dur * .12));
       g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
       o.connect(g); g.connect(this.music);
       o.start(when); o.stop(when + dur + 0.02);
+      o.onended = () => { o.disconnect(); g.disconnect(); };
     },
     musicNoise(when, vol){
-      if(!this.ready || !this.musicActive || this.muted || !this.noiseBuf) return;
+      if(!this.ready || !this.musicActive || !this.musicEnabled || this.muted || !this.noiseBuf) return;
       const ctx = this.ctx;
       const src = ctx.createBufferSource(); src.buffer = this.noiseBuf;
-      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = .7;
       const g = ctx.createGain();
       g.gain.setValueAtTime(vol, when);
       g.gain.exponentialRampToValueAtTime(0.0001, when + 0.03);
       src.connect(f); f.connect(g); g.connect(this.music);
       src.start(when); src.stop(when + 0.05);
+      src.onended = () => { src.disconnect(); f.disconnect(); g.disconnect(); };
     },
     musicTick(){
-      if(!this.ready || !this.musicActive || this.muted) return;
+      if(!this.ready || !this.musicActive || !this.musicEnabled || this.muted || document.hidden || this.ctx.state !== 'running') return;
       const ctx = this.ctx;
       if(this.nextNote < ctx.currentTime) this.nextNote = ctx.currentTime + 0.06;
       let guard = 0;
       while(this.nextNote < ctx.currentTime + 0.22 && guard++ < 6){
         const step = this.step;
         const t = this.nextNote;
-        const roots = [55, 55, 43.65, 49];
-        if(step % 4 === 0){
-          const root = roots[Math.floor(step / 8) % 4];
-          this.musicTone(root, 0.24, t, 'triangle', 0.22);
-          this.musicNoise(t, 0.02);
+        const menu = this.musicScene === 'menu', beat = 60 / (menu ? 82 : 108);
+        const chords = menu
+          ? [[50,54,57,61],[47,50,54,57],[43,47,50,54],[45,49,52,59]]
+          : [[50,53,57,60],[46,50,53,57],[41,45,48,52],[48,52,55,62]];
+        const chord = chords[Math.floor(step / 16) % 4], hz = n => 440 * Math.pow(2,(n-69)/12);
+        if(step % 16 === 0){
+          chord.forEach((n,i) => this.musicTone(hz(n+12),beat*7.8,t+i*.025,'sine',menu ? .075 : .052));
+          this.musicTone(hz(chord[0]-12),beat*3.5,t,'sine',.15);
         }
-        if(step % 2 === 0 && Math.random() < 0.62){
-          const arp = [220, 261.63, 329.63, 392, 523.25, 392, 329.63, 261.63];
-          const n = arp[(step * 3 + 1) % arp.length];
-          this.musicTone(n * 2, 0.1, t, 'square', 0.028);
+        // An eight-bar melodic phrase with space between notes, not a random beep loop.
+        const phrase = [0,2,3,2,1,2,0,-1,2,3,1,2,0,-1,1,-1];
+        const note = phrase[Math.floor(step/2)%phrase.length];
+        if(step % (menu ? 4 : 2) === 0 && note >= 0){
+          this.musicTone(hz(chord[note]+24),beat*(menu ? 1.9 : .8),t,'sine',menu ? .11 : .075);
+          this.musicTone(hz(chord[note]+24),beat*1.3,t+beat*.75,'sine',.025);
         }
-        this.step = (step + 1) % 64;
-        this.nextNote += 60 / 112 / 2;
+        if(!menu){
+          if(step % 4 === 0) this.musicTone(hz(chord[0]-12),.32,t,'triangle',.19);
+          if(step % 4 === 2) this.musicNoise(t,.045);
+          if(step % 2 === 1) this.musicNoise(t,.013);
+        }
+        this.step = (step + 1) % 128;
+        this.nextNote += beat / 2;
       }
     }
   };
@@ -2408,6 +2575,7 @@
       };
 
       window.addEventListener('keydown', e => {
+        if(game.state === 'menu' && document.activeElement && document.activeElement.closest('button,select,summary,input,textarea')) return;
         if(e.code === 'Enter' && game.state === 'menu' && !isTyping()){ UI.startFromMenu(); return; }
         if(isTyping()) return;
         if(game.state === 'reward'){
@@ -10972,6 +11140,33 @@
     selectedColor: 'cyan',
     init(game){
       this.game = game;
+      const musicToggle = document.getElementById('musicToggle');
+      const musicVolume = document.getElementById('musicVolume');
+      musicVolume.value = Math.round(Sound.musicVolume * 100);
+      musicToggle.addEventListener('click', () => {
+        const startOnly = !Sound.ready || Sound.ctx.state !== 'running' || Sound.muted;
+        Sound.init(); Sound.resume();
+        Sound.musicEnabled = startOnly ? true : !Sound.musicEnabled;
+        Store.set('sf.music.enabled', Sound.musicEnabled ? '1' : '0');
+        if(Sound.musicEnabled && Sound.muted) Sound.setMuted(false);
+        Sound.updateMusicGain();
+      });
+      musicVolume.addEventListener('input', () => {
+        Sound.musicVolume = Number(musicVolume.value) / 100;
+        Store.set('sf.music.volume', musicVolume.value); Sound.updateMusicGain();
+      });
+      const unlockAudio = e => {
+        if(e.target.closest && e.target.closest('#musicToggle')) return;
+        if(e.type === 'keydown' && (e.repeat || e.metaKey || e.ctrlKey || e.altKey)) return;
+        Sound.init(); Sound.resume(); Sound.syncMusicUI();
+      };
+      document.addEventListener('pointerdown', unlockAudio, {capture:true});
+      document.addEventListener('keydown', unlockAudio, {capture:true});
+      document.addEventListener('visibilitychange', () => {
+        if(!Sound.ctx) return;
+        if(document.hidden) Sound.ctx.suspend().catch(()=>{});
+        else Sound.resume();
+      });
       this.menuEl = document.getElementById('menu');
       this.pauseEl = document.getElementById('pauseScreen');
       this.overEl = document.getElementById('overScreen');
@@ -11400,6 +11595,7 @@
     },
 
     hideAll(){
+      document.getElementById('stage').classList.remove('menu-open');
       this.menuEl.classList.add('hidden');
       this.pauseEl.classList.add('hidden');
       this.overEl.classList.add('hidden');
@@ -11414,6 +11610,8 @@
 
     showMenu(){
       this.hideAll();
+      document.getElementById('stage').classList.add('menu-open');
+      Sound.setMusicScene('menu');
       this.menuEl.classList.remove('hidden');
       this.nameInput.value = this.game.commander;
       this.selectedColor = this.game.paint.id;
@@ -12161,6 +12359,7 @@
   }
 
   UI.init(game);
+  UI.showMenu();
   Input.init(canvas, game);
   const bootEl = document.getElementById('bootScreen');
   if(bootEl) setTimeout(() => bootEl.classList.add('is-done'), 520);
@@ -12176,7 +12375,7 @@
   window.__STEEL = game;
   window.__SF_UI = UI;
   window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS,
-    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input,
+    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input, Sound,
     GAME_MODES, GAME_MODE_ORDER, MATCH_ENEMY_COUNT, DEFENSE_TOWER_COUNT, DEFENSE_TOWER_HP, DEFENSE_TOWER_RANGE, DEFENSE_TOWER_CD, DEFENSE_TOWER_RESPAWN, ZONE_RADIUS,
     RANK_TIERS, RANK_KEY, RANK_WIN, RANK_LOSS, rankInfo, RankStore };
 
