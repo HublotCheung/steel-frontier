@@ -37,12 +37,20 @@
     margin:0;background:radial-gradient(circle at 50% 42%,#08131e 0%,#030509 62%,#010204 100%);
     color:var(--text);font-family:var(--font-ui);overflow:hidden;
     display:flex;align-items:center;justify-content:center;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing:border-box;
     -webkit-font-smoothing:antialiased;
   }
   #stage{
-    position:relative;width:min(100vw,135.135vh);aspect-ratio:1000/740;
+    position:relative;
+    width:calc(min(100%, 135.135vh) * var(--stage-zoom,1));
+    max-width:100%;max-height:100dvh;
+    aspect-ratio:1000/740;
     background:#04070d;overflow:hidden;
     box-shadow:0 0 0 1px rgba(94,220,230,.13),0 0 100px rgba(16,170,190,.10),0 30px 90px rgba(0,0,0,.7);
+  }
+  @supports(height:100dvh){
+    #stage{width:calc(min(100%, 135.135dvh) * var(--stage-zoom,1));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
   }
   canvas{display:block;width:100%;height:100%;touch-action:none;cursor:default;}
   #stage::after{
@@ -227,6 +235,37 @@
   .continue-btn:hover{border-color:#ffd166;color:#fff6dd;box-shadow:0 0 20px rgba(255,182,72,.14);}
   .tool-modal{width:min(780px,95%);max-height:86vh;overflow-y:auto;text-align:left;}
   .tool-modal h2,.tool-modal .modal-eyebrow,.tool-modal p{text-align:center;}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px;align-items:start;}
+  .settings-block{
+    border:1px solid rgba(120,200,210,.14);background:rgba(5,12,20,.55);
+    padding:14px 14px 16px;border-radius:14px;
+  }
+  .settings-block h3{
+    margin:0 0 12px;font-family:var(--font-num);font-size:10px;letter-spacing:.16em;
+    color:#a9e7df;text-transform:uppercase;font-weight:700;
+  }
+  .settings-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+  .settings-row .diff-btn{flex:1;min-width:78px;height:40px;font-size:9px;padding:0 5px;--c:#5ce1ff;}
+  .settings-row .diff-btn.active{border-color:#5ce1ff;color:#dffcff;background:rgba(20,50,64,.92);box-shadow:inset 0 -2px 0 #5ce1ff,0 0 14px rgba(92,225,255,.10);}
+  .settings-row .diff-btn.active small{color:#9fe8ff;}
+  .settings-row .diff-btn small{font-size:6px;}
+  .settings-range{width:100%;accent-color:#5ce1ff;margin:4px 0 12px;height:18px;}
+  .settings-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:6px;}
+  .settings-actions .btn-primary,.settings-actions .btn-ghost{margin-top:0;flex:1;min-width:110px;}
+  .settings-hint{font-size:9px;line-height:1.6;color:#728b9a;margin:8px 0 0;text-align:left!important;}
+  .layout-editor-bar{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;
+    display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+    background:rgba(5,12,20,.92);border:1px solid rgba(120,200,210,.25);
+    box-shadow:0 12px 40px rgba(0,0,0,.55);white-space:nowrap;
+  }
+  .layout-editor-bar span{font-size:10px;color:#a9e7df;letter-spacing:.04em;padding:0 4px;}
+  .layout-editor-bar .tool-btn{width:auto;min-width:54px;height:30px;font-size:9px;padding:0 10px;}
+  @media (max-width:880px),(pointer:coarse){
+    .settings-grid{grid-template-columns:1fr;}
+    .layout-editor-bar{max-width:96%;overflow-x:auto;bottom:10px;}
+    .layout-editor-bar span{font-size:9px;}
+  }
   .codex-tabs{display:flex;gap:8px;margin:16px 0 14px;}
   .codex-tab{
     flex:1;height:34px;border:1px solid rgba(120,200,210,.18);background:rgba(5,12,20,.8);
@@ -652,7 +691,7 @@
   }
   .btn-ghost:hover{border-color:rgba(169,231,223,.36);background:rgba(255,255,255,.06);color:#eaf5f3;}
   .micro{margin-top:10px;font-size:8.5px;letter-spacing:.08em;color:#5e707c;}
-  .menu-tools{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;}
+  .menu-tools{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:9px;}
   .feedback-link{margin-top:8px;padding-top:9px;font-size:8.5px;color:#62737f;border-color:var(--line);}
   .feedback-link span{color:#8499a5;}
   .screen{
@@ -956,7 +995,7 @@
         <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.6.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.7.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
         <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -1044,6 +1083,7 @@
             <button id="codexBtn" class="tool-btn">改装图鉴</button>
             <button id="leaderboardBtn" class="tool-btn">线上排行榜</button>
             <button id="shareBtn" class="tool-btn">分享</button>
+            <button id="settingsBtn" class="tool-btn">操作与画面</button>
           </div>
           <button id="feedbackBtn" class="feedback-link">反馈与建议 <span>hublot_zhang@163.com</span></button>
         </div>
@@ -1208,6 +1248,66 @@
       <div class="modal-copyright">STEEL FRONTIER · ONLINE LEADERBOARD · © 2026 HUBLOT CHEUNG · 非商业</div>
     </div>
   </div>
+
+  <div id="settingsScreen" class="screen hidden">
+    <div class="modal tool-modal">
+      <div class="modal-eyebrow">SYSTEM · 操作与画面</div>
+      <h2>操作与画面</h2>
+      <p>触屏操作、按钮布局与画面尺寸会自动保存在本机。</p>
+      <div class="settings-grid">
+        <section class="settings-block">
+          <h3>TOUCH CONTROLS / 触屏操作</h3>
+          <label class="field-label">操作方式</label>
+          <div class="settings-row" id="schemeRow">
+            <button class="diff-btn" data-scheme="auto">自动<small>AUTO</small></button>
+            <button class="diff-btn" data-scheme="joystick">摇杆<small>JOYSTICK</small></button>
+            <button class="diff-btn" data-scheme="dpad">方向键<small>D-PAD</small></button>
+          </div>
+          <label class="field-label">按钮大小 <b id="ctrlSizeVal">100%</b></label>
+          <input id="ctrlSize" class="settings-range" type="range" min="70" max="130" step="5" value="100" aria-label="按钮大小">
+          <label class="field-label">默认布局</label>
+          <div class="settings-row" id="layoutRow">
+            <button class="diff-btn" data-layout="right">技能右手<small>RIGHT</small></button>
+            <button class="diff-btn" data-layout="left">技能左手<small>LEFT</small></button>
+            <button class="diff-btn" data-layout="custom">自定义<small>CUSTOM</small></button>
+          </div>
+          <button id="editLayoutBtn" class="tool-btn" style="width:100%;margin-top:4px">自定义按钮位置</button>
+        </section>
+        <section class="settings-block">
+          <h3>DISPLAY / 画面</h3>
+          <label class="field-label">游戏画面尺寸</label>
+          <div class="settings-row" id="displayRow">
+            <button class="diff-btn" data-display="auto">自适应<small>AUTO</small></button>
+            <button class="diff-btn" data-display="compact">紧凑<small>82%</small></button>
+            <button class="diff-btn" data-display="comfort">舒适<small>92%</small></button>
+            <button class="diff-btn" data-display="full">满屏<small>100%</small></button>
+          </div>
+          <div id="windowSizeWrap">
+            <label class="field-label">桌面窗口尺寸</label>
+            <div class="settings-row" id="windowRow">
+              <button class="diff-btn" data-window="small">1024<small>× 758</small></button>
+              <button class="diff-btn" data-window="standard">1180<small>× 860</small></button>
+              <button class="diff-btn" data-window="large">1360<small>× 1006</small></button>
+            </div>
+          </div>
+          <button id="settingsFullscreenBtn" class="tool-btn" style="width:100%;margin-top:4px">切换全屏</button>
+          <p class="settings-hint">桌面窗口尺寸仅 Windows 桌面版可用；浏览器版本请使用全屏或画面尺寸。手机横屏时 HUD、摇杆和技能按钮会随屏幕缩放。</p>
+        </section>
+      </div>
+      <div class="settings-actions">
+        <button id="settingsResetBtn" class="btn-ghost">恢复默认</button>
+        <button id="settingsDoneBtn" class="btn-primary">完成</button>
+      </div>
+      <div class="modal-copyright">STEEL FRONTIER · CONTROL &amp; DISPLAY · © 2026 HUBLOT CHEUNG · 非商业</div>
+    </div>
+  </div>
+
+  <div id="layoutEditorBar" class="layout-editor-bar hidden">
+    <span>拖动按钮调整位置</span>
+    <button id="layoutSaveBtn" class="tool-btn">保存</button>
+    <button id="layoutResetBtn" class="tool-btn">重置</button>
+    <button id="layoutCancelBtn" class="tool-btn">取消</button>
+  </div>
 </div>
 
 <script src="vendor/qrcode.js"></script>
@@ -1219,7 +1319,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.6.0';
+  const VERSION = '2.7.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1555,7 +1655,15 @@
   const MATCH_ENEMY_COUNT = { easy:2, normal:3, hard:4, hell:5 };
   const SQUAD_RESPAWN = 4.5;
   const SQUAD_SHIELD = 2.4;
+  const PLAYER_MATCH_HP = 3;
   const DEFENSE_TOWER_COUNT = { easy:1, normal:2, hard:3, hell:4 };
+  const TOWER_TYPE_ORDER = ['gatling','frost','cannon','repair'];
+  const TOWER_TYPES = {
+    gatling: { id:'gatling', name:'哨戒炮', en:'GATLING', color:'#5ce1ff', hp:8, range:138, cd:1.55, dmg:1, splash:0, slow:0, heal:0, icon:'G' },
+    frost:   { id:'frost', name:'冰霜塔', en:'FROST', color:'#9fd0ff', hp:7, range:128, cd:1.9, dmg:0, splash:0, slow:1.5, heal:0, icon:'F' },
+    cannon:  { id:'cannon', name:'重炮塔', en:'CANNON', color:'#ffb648', hp:9, range:168, cd:2.9, dmg:2, splash:30, slow:0, heal:0, icon:'C' },
+    repair:  { id:'repair', name:'维修塔', en:'REPAIR', color:'#8ee85a', hp:8, range:120, cd:3.4, dmg:0, splash:0, slow:0, heal:2, icon:'R' }
+  };
   const DEFENSE_TOWER_HP = 8;
   const DEFENSE_TOWER_RANGE = 176;
   const DEFENSE_TOWER_CD = 1.35;
@@ -1712,6 +1820,87 @@
     }
   };
   RankStore.load();
+
+  /* ---------- 操作与画面设置 ---------- */
+  const CONTROLS_KEY = 'sf.controls.v1';
+  const CONTROLS_DEFAULTS = {
+    scheme:'auto',
+    size:100,
+    layout:'right',
+    display:'auto',
+    custom:null,
+    windowSize:'standard'
+  };
+  const CONTROL_POS = {
+    move:  { x:0.084, y:0.870 },
+    fire:  { x:0.636, y:0.830 },
+    skill: { x:0.636, y:0.740 },
+    ult:   { x:0.636, y:0.635 },
+    tac:   { x:0.636, y:0.530 }
+  };
+  const CONTROL_BASE_RADIUS = { move:34, fire:34, skill:25, ult:25, tac:25 };
+  const Controls = {
+    data: Object.assign({}, CONTROLS_DEFAULTS),
+    load(){
+      try{
+        const raw = JSON.parse(Store.get(CONTROLS_KEY, 'null'));
+        if(raw && typeof raw === 'object') this.data = Object.assign({}, CONTROLS_DEFAULTS, raw);
+      }catch(e){}
+      if(!['auto','joystick','dpad'].includes(this.data.scheme)) this.data.scheme = 'auto';
+      if(!['right','left','custom'].includes(this.data.layout)) this.data.layout = 'right';
+      if(!['auto','compact','comfort','full'].includes(this.data.display)) this.data.display = 'auto';
+      this.data.size = clamp(Math.round(+this.data.size || 100), 70, 130);
+      if(this.data.custom && typeof this.data.custom !== 'object') this.data.custom = null;
+      return this.data;
+    },
+    save(){
+      Store.set(CONTROLS_KEY, JSON.stringify(this.data));
+      this.applyDisplay();
+    },
+    reset(){
+      this.data = Object.assign({}, CONTROLS_DEFAULTS);
+      this.save();
+    },
+    scheme(){ return this.data.scheme === 'dpad' ? 'dpad' : 'joystick'; },
+    scale(){ return clamp(this.data.size / 100, .7, 1.3); },
+    pos(id, custom){
+      const c = custom !== undefined ? custom : this.data.custom;
+      if(c && c[id] && Number.isFinite(c[id].x) && Number.isFinite(c[id].y)){
+        return { x:c[id].x * VIEW_W, y:c[id].y * VIEW_H };
+      }
+      let p = CONTROL_POS[id] || CONTROL_POS.move;
+      if(this.data.layout === 'left') p = { x:1 - p.x, y:p.y };
+      return { x:p.x * VIEW_W, y:p.y * VIEW_H };
+    },
+    radius(id){ return (CONTROL_BASE_RADIUS[id] || 25) * this.scale(); },
+    hit(id, x, y, custom){
+      const p = this.pos(id, custom);
+      return Math.hypot(x - p.x, y - p.y) <= this.radius(id) * 1.22;
+    },
+    hitAny(x, y, custom){
+      for(const id of ['tac','ult','skill','fire']){
+        if(this.hit(id, x, y, custom)) return id;
+      }
+      if(this.scheme() === 'dpad'){
+        const p = this.pos('move', custom);
+        if(Math.hypot(x - p.x, y - p.y) <= this.radius('move') * 1.9) return 'move';
+      }else if(this.hit('move', x, y, custom)){
+        return 'move';
+      }
+      return null;
+    },
+    displayZoom(){
+      if(this.data.display === 'compact') return .82;
+      if(this.data.display === 'comfort') return .92;
+      return 1;
+    },
+    applyDisplay(){
+      document.documentElement.style.setProperty('--stage-zoom', String(this.displayZoom()));
+      document.documentElement.dataset.displaySize = this.data.display;
+    }
+  };
+  Controls.load();
+  Controls.applyDisplay();
 
   /* ============================================================
      0.5 多语言运行时 / i18n runtime
@@ -2186,6 +2375,7 @@
     keys:new Set(), order:[], fireHeld:false, fire2Held:false,
     joy:{ active:false, id:null, ox:0, oy:0, x:0, y:0, dx:0, dy:0 },
     fireTouch:{ active:false, id:null },
+    dpad:{ active:false, id:null, dir:null },
 
     init(canvas, game){
       const dirMap = {
@@ -2254,6 +2444,7 @@
         this.keys.clear(); this.order.length = 0;
         this.fireHeld = false; this.fire2Held = false;
         this.joy.active = false; this.fireTouch.active = false;
+        this.dpad = { active:false, id:null, dir:null };
         if(game.state === 'playing') game.pause();
       });
 
@@ -2267,6 +2458,12 @@
 
       canvas.addEventListener('pointerdown', e => {
         const p = toCanvas(e);
+        if(game.layoutEditing){
+          e.preventDefault();
+          try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+          game.beginLayoutDrag(p, e.pointerId);
+          return;
+        }
         if(e.pointerType === 'mouse'){
           if(game.state === 'playing' || game.state === 'paused'){
             const id = game.hudHit(p.x,p.y);
@@ -2277,22 +2474,34 @@
         if(game.state !== 'playing') return;
         e.preventDefault();
         try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
-        if(Math.hypot(p.x - TOUCH_TAC_POS.x, p.y - TOUCH_TAC_POS.y) < 30){
-          game.useTactical(0);
+        const hit = Controls.hitAny(p.x, p.y);
+        if(hit === 'tac'){ game.useTactical(0); return; }
+        if(hit === 'ult'){ game.useTransform(0); return; }
+        if(hit === 'skill'){ game.useSkill(0); return; }
+        if(hit === 'fire'){
+          this.fireTouch = { active:true, id:e.pointerId };
+          game.playerFire();
           return;
         }
-        if(Math.hypot(p.x - TOUCH_ULT_POS.x, p.y - TOUCH_ULT_POS.y) < 30){
-          game.useTransform(0);
-          return;
-        }
-        if(Math.hypot(p.x - TOUCH_SKILL_POS.x, p.y - TOUCH_SKILL_POS.y) < 30){
-          game.useSkill(0);
+        if(hit === 'move'){
+          if(Controls.scheme() === 'dpad'){
+            this.dpad = { active:true, id:e.pointerId, dir:this.dpadDirAt(p) };
+          }else{
+            this.startJoystick(p, e.pointerId, true);
+          }
           return;
         }
         if(p.x > FIELD.x && p.x < FIELD.x + FIELD.w && p.y > FIELD.y && p.y < FIELD.y + FIELD.h){
-          if(p.x < FIELD.x + FIELD.w * 0.5 && !this.joy.active){
-            this.joy = { active:true, id:e.pointerId, ox:p.x, oy:p.y, x:p.x, y:p.y, dx:0, dy:0 };
-          } else if(p.x >= FIELD.x + FIELD.w * 0.5 && !this.fireTouch.active){
+          const movePos = Controls.pos('move');
+          const moveLeft = movePos.x < VIEW_W * 0.5;
+          const onMoveSide = moveLeft ? p.x < FIELD.x + FIELD.w * 0.5 : p.x >= FIELD.x + FIELD.w * 0.5;
+          if(onMoveSide && !this.joy.active && !this.dpad.active){
+            if(Controls.scheme() === 'dpad'){
+              this.dpad = { active:true, id:e.pointerId, dir:this.dpadDirAt(p) };
+            }else{
+              this.startJoystick(p, e.pointerId, false);
+            }
+          }else if(!onMoveSide && !this.fireTouch.active){
             this.fireTouch = { active:true, id:e.pointerId };
             game.playerFire();
           }
@@ -2304,13 +2513,21 @@
 
       canvas.addEventListener('pointermove', e => {
         const p = toCanvas(e);
+        if(game.layoutEditing && game.layoutDrag){
+          game.moveLayoutDrag(p);
+          return;
+        }
         if(e.pointerType === 'mouse'){
           game.setHover(p.x, p.y);
           return;
         }
+        if(this.dpad.active && e.pointerId === this.dpad.id){
+          this.dpad.dir = this.dpadDirAt(p);
+          return;
+        }
         if(this.joy.active && e.pointerId === this.joy.id){
           let dx = p.x - this.joy.ox, dy = p.y - this.joy.oy;
-          const len = Math.hypot(dx,dy), max = 54;
+          const len = Math.hypot(dx,dy), max = 54 * Controls.scale();
           if(len > max){ dx = dx/len*max; dy = dy/len*max; }
           this.joy.dx = dx; this.joy.dy = dy;
           this.joy.x = this.joy.ox + dx; this.joy.y = this.joy.oy + dy;
@@ -2318,16 +2535,39 @@
       });
 
       const release = e => {
+        if(game.layoutEditing && game.layoutDrag){
+          game.endLayoutDrag();
+        }
         if(this.joy.active && e.pointerId === this.joy.id){
           this.joy.active = false; this.joy.id = null; this.joy.dx = 0; this.joy.dy = 0;
         }
         if(this.fireTouch.active && e.pointerId === this.fireTouch.id){
           this.fireTouch.active = false; this.fireTouch.id = null;
         }
+        if(this.dpad.active && e.pointerId === this.dpad.id){
+          this.dpad = { active:false, id:null, dir:null };
+        }
       };
       canvas.addEventListener('pointerup', release);
       canvas.addEventListener('pointercancel', release);
       canvas.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') game.setHover(-1,-1); });
+    },
+
+    startJoystick(p, id, fixed){
+      const c = Controls.pos('move');
+      const ox = fixed ? c.x : p.x;
+      const oy = fixed ? c.y : p.y;
+      let dx = p.x - ox, dy = p.y - oy;
+      const len = Math.hypot(dx,dy), max = 54 * Controls.scale();
+      if(len > max){ dx = dx/len*max; dy = dy/len*max; }
+      this.joy = { active:true, id, ox, oy, x:ox+dx, y:oy+dy, dx, dy };
+    },
+
+    dpadDirAt(p){
+      const c = Controls.pos('move');
+      const dx = p.x - c.x, dy = p.y - c.y;
+      if(Math.hypot(dx,dy) < 12 * Controls.scale()) return null;
+      return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
     },
 
     dirKey(player){
@@ -2345,6 +2585,7 @@
       return null;
     },
     touchDir(){
+      if(Controls.scheme() === 'dpad') return this.dpad.dir;
       if(!this.joy.active) return null;
       const { dx, dy } = this.joy;
       if(Math.hypot(dx,dy) < 13) return null;
@@ -3149,6 +3390,7 @@
     const form = t.type;
     const cfg = t.classCfg;
     const accent = player ? (cfg ? cfg.color : '#ffd166') : t.light;
+    const edge = player ? (t.isAlly ? '#8ee85a' : '#5cf0ff') : '#ff4d5e';
     const main = t.main;
     const light = player ? lighten(t.main, .38) : t.light;
     const dark = player ? darken(t.main, .62) : t.dark;
@@ -3268,6 +3510,30 @@
     }
     ctx.restore();
 
+    // 背部能量翼 / 推进翼
+    if(player){
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const wing = cls === 'engineer' ? 12 : (cls === 'amphibious' ? 16 : 19);
+      ctx.strokeStyle = hexA(accent, .5);
+      ctx.lineWidth = 1.6;
+      for(const side of [-1,1]){
+        ctx.beginPath();
+        ctx.moveTo(side * 7, -7);
+        ctx.lineTo(side * wing, -16 - (cls === 'assault' ? 3 : 0));
+        ctx.lineTo(side * (wing - 3), -4);
+        ctx.stroke();
+        ctx.fillStyle = hexA(accent, .35);
+        ctx.beginPath();
+        ctx.moveTo(side * 7, -7);
+        ctx.lineTo(side * wing, -16);
+        ctx.lineTo(side * (wing - 2), -8);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     // 腿部
     const drawLeg = (side, lift) => {
       const lx = side * (cls === 'engineer' ? 6.6 : 5.8);
@@ -3282,6 +3548,8 @@
       ctx.lineWidth = .9;
       ctx.beginPath(); ctx.arc(0, 8, 2.9, 0, TAU); ctx.stroke();
       plate(-2.5, 8.2, 5, 8, 1.4, main, 'rgba(0,0,0,.4)');
+      ctx.fillStyle = hexA(accent, .5);
+      roundRect(ctx, -2.2, 7.2, 4.4, 2.4, 1); ctx.fill();
       ctx.fillStyle = hexA(light, .5);
       ctx.fillRect(-1.6, 9.2, .9, 5.6);
       const fw = cls === 'engineer' ? 10 : (cls === 'amphibious' ? 8.6 : 8);
@@ -3362,6 +3630,23 @@
     ctx.moveTo(-4.4, 1.8); ctx.lineTo(4.4, 1.8);
     ctx.stroke();
 
+    // 胸甲 V 形能量饰条
+    ctx.save();
+    ctx.fillStyle = hexA(accent, .72);
+    ctx.beginPath();
+    ctx.moveTo(-7.2, -13.4);
+    ctx.lineTo(0, -7.4);
+    ctx.lineTo(7.2, -13.4);
+    ctx.lineTo(5.2, -15.2);
+    ctx.lineTo(0, -10.4);
+    ctx.lineTo(-5.2, -15.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = hexA('#ffffff', .3);
+    ctx.lineWidth = .7;
+    ctx.stroke();
+    ctx.restore();
+
     // 腰
     plate(-5.6, 3.2, 11.2, 5.2, 1.6, dark, hexA(light,.2));
     ctx.fillStyle = hexA(accent, .45);
@@ -3393,6 +3678,8 @@
       plate(-pw/2, -4, pw, 8.4, 2, dark, hexA(accent, .55));
       ctx.fillStyle = hexA(accent, .55);
       ctx.fillRect(-pw/2 + 1.2, -2.6, pw - 2.4, 1.2);
+      ctx.fillStyle = hexA(edge, .8);
+      ctx.fillRect(-pw/2 + 1.2, 3.2, pw - 2.4, .9);
       ctx.fillStyle = hexA(light, .4);
       ctx.fillRect(-pw/2 + 1.2, 1.6, pw - 2.4, .8);
       if(cls === 'engineer' && player && side < 0){
@@ -3419,6 +3706,33 @@
     ctx.fillRect(-3.2, headY + 3.2, 6.4, 1.2);
     ctx.fillStyle = hexA('#ffffff', .7);
     ctx.fillRect(-2.8, headY + 3.4, 1.5, .5);
+    // 面颊护甲、下颌与侧向天线
+    ctx.fillStyle = darken(main, .18);
+    roundRect(ctx, -6.2, headY + 1.4, 1.8, 4.6, .8); ctx.fill();
+    roundRect(ctx, 4.4, headY + 1.4, 1.8, 4.6, .8); ctx.fill();
+    ctx.fillStyle = hexA(accent, .62);
+    ctx.fillRect(-2.2, headY + 6.2, 4.4, 1.1);
+    ctx.strokeStyle = hexA(accent, .55);
+    ctx.lineWidth = .8;
+    for(const side of [-1,1]){
+      ctx.beginPath();
+      ctx.moveTo(side * 5.6, headY + 2.4);
+      ctx.lineTo(side * 7.6, headY - .6);
+      ctx.stroke();
+    }
+    // 统一 V 形头冠
+    if(player){
+      ctx.fillStyle = hexA(accent, .9);
+      ctx.beginPath();
+      ctx.moveTo(0, headY - 6.6);
+      ctx.lineTo(6.2, headY - .8);
+      ctx.lineTo(2.6, headY + 1.2);
+      ctx.lineTo(0, headY - 1.6);
+      ctx.lineTo(-2.6, headY + 1.2);
+      ctx.lineTo(-6.2, headY - .8);
+      ctx.closePath();
+      ctx.fill();
+    }
     // 头冠 / 天线
     if(cls === 'assault'){
       ctx.fillStyle = hexA(accent, .9);
@@ -3518,6 +3832,16 @@
       ctx.fill();
       ctx.globalAlpha = 1;
     }
+    // 阵营识别环
+    ctx.save();
+    ctx.strokeStyle = hexA(edge, .58);
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.ellipse(0, -1, 22, 30, 0, clock * .8, clock * .8 + TAU);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
     ctx.restore();
 
     // 名称 / 护盾 / 冻结
@@ -3592,6 +3916,7 @@
     const isHeavy = t.type === 'heavy';
     const isGunner = t.type === 'gunner';
     const S = TANK_UNIT;
+    const edge = t.team === 'player' ? (t.isAlly ? '#8ee85a' : '#5cf0ff') : '#ff4d5e';
 
     ctx.save();
     ctx.translate(t.x,t.y);
@@ -3925,6 +4250,15 @@
       roundRect(ctx,-half*0.8,-half*0.9,half*1.6,S*0.9,4); ctx.fill();
       ctx.globalAlpha = 1;
     }
+    // 阵营描边：蓝青=我方玩家，绿=僚机，红=敌军
+    ctx.save();
+    ctx.strokeStyle = hexA(edge, .92);
+    ctx.lineWidth = 1.7;
+    ctx.shadowColor = hexA(edge, .7);
+    ctx.shadowBlur = 5;
+    roundRect(ctx, -half - 1, -half - 1, S + 2, S + 2, 3.6);
+    ctx.stroke();
+    ctx.restore();
     ctx.restore();
 
     if(t.team === 'player'){
@@ -4400,6 +4734,9 @@
       this.freezeTimer = 0;
       this.hoverBtn = null;
       this.lastBoom = 0;
+      this.layoutEditing = false;
+      this.layoutCustom = null;
+      this.layoutDrag = null;
 
       this.hudBtns = [
         { id:'mute', x:HUD.x+16, y:HUD.y+614, w:73, h:44 },
@@ -4662,20 +4999,22 @@
       const count = DEFENSE_TOWER_COUNT[this.difficultyId] || 1;
       const xs = this.defenseTowerXs(count);
       const rows = [
-        { team:'enemy', y:FIELD.y + 4.8*TILE, color:'#ff7b6b' },
-        { team:'player', y:FIELD.y + 19.2*TILE, color:'#5ce1ff' }
+        { team:'enemy', y:FIELD.y + 4.8*TILE },
+        { team:'player', y:FIELD.y + 19.2*TILE }
       ];
       for(const row of rows){
-        for(const tx of xs){
-          const x = FIELD.x + tx*TILE;
+        for(let i=0;i<xs.length;i++){
+          const cfg = TOWER_TYPES[TOWER_TYPE_ORDER[i % TOWER_TYPE_ORDER.length]] || TOWER_TYPES.gatling;
+          const x = FIELD.x + xs[i]*TILE;
           const y = row.y;
           const ix = clamp(Math.floor((x-FIELD.x)/TILE),0,COLS-1);
           const iy = clamp(Math.floor((y-FIELD.y)/TILE),0,ROWS-1);
           this.map[iy][ix] = EMPTY;
           this.mask[iy][ix] = 0;
           this.defenseTowers.push({
-            team:row.team, x, y, hp:DEFENSE_TOWER_HP, maxHp:DEFENSE_TOWER_HP,
-            cd:rnd(.2,.9), respawnTimer:0, color:row.color, phase:rnd(0,TAU)
+            team:row.team, x, y, typeId:cfg.id, cfg,
+            hp:cfg.hp, maxHp:cfg.hp,
+            cd:rnd(.2,.9), respawnTimer:0, color:cfg.color, phase:rnd(0,TAU)
           });
         }
       }
@@ -4692,6 +5031,89 @@
       }
     }
 
+    repairTowerPulse(t){
+      const cfg = t.cfg || TOWER_TYPES.repair;
+      let best = null, bd = cfg.range;
+      for(const o of this.defenseTowers){
+        if(o === t || o.team !== t.team || o.hp <= 0 || o.hp >= o.maxHp) continue;
+        const d = dist(t.x, t.y, o.x, o.y);
+        if(d < bd){ bd = d; best = o; }
+      }
+      const beam = (o) => this.towerBeams.push({
+        x1:t.x, y1:t.y, x2:o.x, y2:o.y, life:.26, maxLife:.26, color:cfg.color
+      });
+      if(best){
+        best.hp = Math.min(best.maxHp, best.hp + cfg.heal);
+        beam(best);
+        this.spark(best.x, best.y, cfg.color, 8, 100);
+        this.addText(best.x, best.y - 18, '+' + cfg.heal + ' HP', cfg.color, 8);
+        return true;
+      }
+      const units = t.team === 'player' ? this.players.concat(this.allies || []) : this.enemies;
+      let healed = 0;
+      for(const u of units){
+        if(!u || u.alive === false || u.spawnTimer > 0) continue;
+        if(dist(t.x, t.y, u.x, u.y) > cfg.range) continue;
+        if(u.team === 'enemy'){
+          if((u.shield || 0) >= 2) continue;
+          u.shield = Math.max(u.shield || 0, 2);
+          u.shieldHits = Math.max(u.shieldHits || 0, 2);
+        }else{
+          if((u.shield || 0) >= 2) continue;
+          u.shield = Math.max(u.shield || 0, 2);
+        }
+        beam(u);
+        this.spark(u.x, u.y, cfg.color, 5, 80);
+        if(++healed >= 2) break;
+      }
+      if(healed) this.addText(t.x, t.y - 16, '维修立场', cfg.color, 8);
+      return healed > 0;
+    }
+
+    towerSplash(t, target, radius, dmg){
+      const px = target.x, py = target.y;
+      this.explode(px, py, 1.15, t.color);
+      for(let i=0;i<2;i++){
+        this.addParticle({
+          type:'ring', x:px, y:py, vx:0, vy:0, life:.28 + i*.1,
+          r:8, maxR:radius + i*10, color:t.color, size:0
+        });
+      }
+      if(t.team === 'player'){
+        this.towerKillCredit = true;
+        for(const e of this.enemies){
+          if(!e.alive) continue;
+          if(dist(px, py, e.x, e.y) <= radius){
+            e.lastHitBy = null;
+            this.damageEnemy(e, dmg);
+          }
+        }
+        this.towerKillCredit = false;
+      }else{
+        for(const p of this.players.concat(this.allies || [])){
+          if(!p || !p.alive || p.spawnTimer > 0) continue;
+          if(dist(px, py, p.x, p.y) > radius) continue;
+          if(p.isAlly) this.damageAlly(p, dmg, true);
+          else this.damagePlayer(p, dmg, true);
+        }
+      }
+    }
+
+    towerFrost(t, target, slow){
+      if(t.team === 'player'){
+        if(!target || !target.alive) return;
+        target.frozen = Math.max(target.frozen || 0, slow);
+        this.addText(target.x, target.y - 18, '冻结', '#9fd0ff', 8);
+      }else if(target.isAlly){
+        target.frozen = Math.max(target.frozen || 0, slow);
+        this.addText(target.x, target.y - 18, '冻结', '#9fd0ff', 8);
+      }else{
+        target.slowTime = Math.max(target.slowTime || 0, slow);
+        this.addText(target.x, target.y - 18, '减速', '#9fd0ff', 8);
+      }
+      this.spark(target.x, target.y, '#9fd0ff', 8, 90);
+    }
+
     updateDefenseTowers(dt){
       if(!this.towerBeams) this.towerBeams = [];
       for(const t of this.defenseTowers){
@@ -4706,8 +5128,15 @@
           continue;
         }
         t.cd = Math.max(0, t.cd - dt);
+        const cfg = t.cfg || TOWER_TYPES.gatling;
+        if(cfg.id === 'repair'){
+          if(t.cd > 0) continue;
+          if(this.repairTowerPulse(t)) t.cd = cfg.cd;
+          else t.cd = .7;
+          continue;
+        }
         if(t.cd > 0) continue;
-        let target = null, bd = DEFENSE_TOWER_RANGE;
+        let target = null, bd = cfg.range;
         const list = t.team === 'player' ? this.enemies : this.players.concat(this.allies || []);
         for(const o of list){
           if(!o || o.alive === false || o.spawnTimer > 0) continue;
@@ -4717,21 +5146,25 @@
           }
         }
         if(!target) continue;
-        t.cd = DEFENSE_TOWER_CD;
+        t.cd = cfg.cd;
         this.towerBeams.push({
           x1:t.x, y1:t.y, x2:target.x, y2:target.y,
           life:.18, maxLife:.18, color:t.color
         });
         this.spark(target.x, target.y, t.color, 5, 80);
-        if(t.team === 'player'){
+        if(cfg.id === 'cannon'){
+          this.towerSplash(t, target, cfg.splash, cfg.dmg);
+        }else if(cfg.id === 'frost'){
+          this.towerFrost(t, target, cfg.slow);
+        }else if(t.team === 'player'){
           this.towerKillCredit = true;
           target.lastHitBy = null;
           this.damageEnemy(target, 1);
           this.towerKillCredit = false;
         }else if(target.isAlly){
-          this.hitAllyFromTower(target);
+          this.damageAlly(target, 1, true);
         }else{
-          this.hitPlayerFromTower(target);
+          this.damagePlayer(target, 1, true);
         }
       }
       for(const b of this.towerBeams){
@@ -4758,19 +5191,7 @@
 
     hitPlayerFromTower(p){
       if(!p || !p.alive) return;
-      if(p.shield > 0 || p.spawnTimer > 0 || p.invuln > 0){
-        this.spark(p.x, p.y, '#7bfff0', 6, 110);
-        Sound.shieldHit();
-        return;
-      }
-      if(this.mods.armor > 0){
-        this.mods.armor--;
-        this.spark(p.x, p.y, '#9d8cff', 12, 140);
-        this.addText(p.x, p.y - 20, '反应装甲', '#9d8cff', 10);
-        this.thornsBurst(p);
-        return;
-      }
-      this.killPlayer(p, true);
+      this.damagePlayer(p, 1, true);
     }
 
     defenseTowerHit(b){
@@ -5126,6 +5547,10 @@
       }
       p.classId = index === 0 ? this.p1ClassId : this.p2ClassId;
       p.classCfg = PLAYER_CLASSES[p.classId] || PLAYER_CLASSES.assault;
+      const matchHp = this.isMatchMode() ? PLAYER_MATCH_HP : 1;
+      p.maxHp = matchHp;
+      p.hp = matchHp;
+      p.slowTime = 0;
       p.weapon = this.weaponLevel;
       const classSpeed = p.classId === 'assault' ? 1.06 : (p.classId === 'amphibious' ? 1.03 : 0.98);
       p.speed = 118 * this.mods.speed * classSpeed;
@@ -5252,7 +5677,8 @@
         }
         a.shield = Math.max(0, (a.shield || 0) - dt);
         a.invuln = Math.max(0, (a.invuln || 0) - dt);
-        if(this.freezeTimer > 0) continue;
+        a.frozen = Math.max(0, (a.frozen || 0) - dt);
+        if(this.freezeTimer > 0 || a.frozen > 0) continue;
         a.cd = Math.max(0, a.cd - dt);
         a.aiTimer = Math.max(0, a.aiTimer - dt);
         a.turretCd = Math.max(0, (a.turretCd || 0) - dt);
@@ -5435,6 +5861,56 @@
       Sound.setMusicActive(true);
       Sound.resume();
     }
+    beginLayoutDrag(p, pointerId){
+      this.layoutEditing = true;
+      this.layoutDragId = pointerId;
+      if(!this.layoutCustom){
+        this.layoutCustom = {};
+        for(const id of ['move','fire','skill','ult','tac']){
+          const q = Controls.pos(id);
+          this.layoutCustom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H };
+        }
+      }
+      let best = null, bd = Infinity;
+      for(const id of ['fire','skill','ult','tac','move']){
+        const q = Controls.pos(id, this.layoutCustom);
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        const r = Controls.radius(id) * 1.55;
+        if(d <= r && d < bd){ bd = d; best = id; }
+      }
+      if(!best) return;
+      const q = Controls.pos(best, this.layoutCustom);
+      this.layoutDrag = { id:best, ox:q.x - p.x, oy:q.y - p.y };
+    }
+
+    moveLayoutDrag(p){
+      if(!this.layoutDrag) return;
+      const id = this.layoutDrag.id;
+      this.layoutCustom[id] = {
+        x:clamp((p.x + this.layoutDrag.ox) / VIEW_W, .05, .95),
+        y:clamp((p.y + this.layoutDrag.oy) / VIEW_H, .06, .94)
+      };
+    }
+
+    endLayoutDrag(){
+      this.layoutDrag = null;
+      this.layoutDragId = null;
+    }
+
+    saveLayoutEditor(){
+      Controls.data.custom = this.layoutCustom || null;
+      if(Controls.data.custom) Controls.data.layout = 'custom';
+      Controls.save();
+      this.layoutEditing = false;
+      this.layoutDrag = null;
+    }
+
+    cancelLayoutEditor(){
+      this.layoutEditing = false;
+      this.layoutDrag = null;
+      this.layoutCustom = null;
+    }
+
     toMenu(){
       this.saveRecords();
       this.state = 'menu';
@@ -5634,6 +6110,7 @@
 
     playerSpeedScale(p){
       let s = 1;
+      if(p.slowTime > 0) s *= 0.55;
       if(p.phaseTime > 0) s *= 1.12;
       if(p.ultActive){
         if(p.classId === 'assault') s *= 1.2;
@@ -5648,6 +6125,7 @@
       p.ultCd = Math.max(0, p.ultCd - dt);
       p.tacCd = Math.max(0, (p.tacCd || 0) - dt);
       p.invuln = Math.max(0, p.invuln - dt);
+      p.slowTime = Math.max(0, (p.slowTime || 0) - dt);
       p.phaseTime = Math.max(0, p.phaseTime - dt);
       if(p.phaseTime <= 0 && this.playerInSteel(p)) p.phaseTime = 0.22;
       p.skillFlash = Math.max(0, p.skillFlash - dt);
@@ -7240,21 +7718,8 @@
         for(const p of this.players.concat(this.allies || [])){
           if(!p || !p.alive) continue;
           if(Math.abs(b.x - p.x) < 14 && Math.abs(b.y - p.y) < 14){
-            if(p.shield > 0 || p.spawnTimer > 0 || p.invuln > 0){
-              this.spark(b.x,b.y,'#7bfff0',6,110);
-              Sound.shieldHit();
-            }else if(p.isAlly){
-              this.damageAlly(p, b.damage || 1);
-            }else if(this.mods.armor > 0){
-              this.mods.armor--;
-              this.spark(b.x,b.y,'#9d8cff',12,140);
-              this.addText(p.x, p.y - 20, '反应装甲', '#9d8cff', 10);
-              this.thornsBurst(p);
-              this.shake = Math.max(this.shake, 6);
-              Sound.shieldHit();
-            }else{
-              this.killPlayer(p);
-            }
+            if(p.isAlly) this.damageAlly(p, b.damage || 1);
+            else this.damagePlayer(p, b.damage || 1, false);
             this.killBullet(b);
             return;
           }
@@ -7381,10 +7846,37 @@
       }
     }
 
+    damagePlayer(p, dmg, byTower){
+      if(!p || !p.alive || this.state !== 'playing') return;
+      if(p.shield > 0 || p.spawnTimer > 0 || p.invuln > 0){
+        this.spark(p.x, p.y, '#7bfff0', 6, 110);
+        Sound.shieldHit();
+        return;
+      }
+      if(this.mods.armor > 0){
+        this.mods.armor--;
+        this.spark(p.x, p.y, '#9d8cff', 12, 140);
+        this.addText(p.x, p.y - 20, '反应装甲', '#9d8cff', 10);
+        this.thornsBurst(p);
+        this.shake = Math.max(this.shake, 6);
+        Sound.shieldHit();
+        return;
+      }
+      p.hp = Math.max(0, (p.hp == null ? 1 : p.hp) - Math.max(1, dmg || 1));
+      p.flash = 1;
+      if(p.hp <= 0){ this.killPlayer(p, byTower); return; }
+      p.invuln = .65;
+      this.addText(p.x, p.y - 22, '装甲 ' + p.hp + '/' + p.maxHp, '#ffcf5c', 9);
+      this.spark(p.x, p.y, '#ffcf5c', 7, 110);
+      this.shake = Math.max(this.shake, 3);
+      Sound.hitSteel();
+    }
+
     killPlayer(p, byTower){
       p = p || this.players[0];
       if(!p || !p.alive || this.state !== 'playing') return;
       p.alive = false;
+      p.hp = 0;
       p.respawnTimer = 0;
       p.dashTime = 0;
       p.phaseTime = 0;
@@ -8161,7 +8653,7 @@
           enemyCoreDestroyLimit:this.enemyCoreDestroyLimit, enemyCoreDestroyed:this.enemyCoreDestroyed,
           match:this.match, zone:this.zone, ball:this.ball,
           defenseTowers:this.defenseTowers.map(t => ({
-            team:t.team, x:t.x, y:t.y, hp:t.hp, maxHp:t.maxHp, cd:t.cd, respawnTimer:t.respawnTimer, color:t.color, phase:t.phase
+            team:t.team, typeId:t.typeId, x:t.x, y:t.y, hp:t.hp, maxHp:t.maxHp, cd:t.cd, respawnTimer:t.respawnTimer, color:t.color, phase:t.phase
           })),
           reviveCharges:this.reviveCharges, revivePity:this.revivePity,
           reviveLockWaves:this.reviveLockWaves, reviveDroppedThisWave:this.reviveDroppedThisWave,
@@ -8172,6 +8664,7 @@
           players:this.players.map(p => p ? {
             index:p.playerIndex, x:p.x, y:p.y, dir:p.dir, alive:!!p.alive,
             weapon:p.weapon, shield:p.shield, respawnTimer:p.respawnTimer, droneCd:p.droneCd,
+            hp:p.hp, maxHp:p.maxHp, slowTime:p.slowTime || 0,
             classId:p.classId, skillCd:p.skillCd, ultCd:p.ultCd, ultTime:p.ultTime,
             ultActive:!!p.ultActive, phaseTime:p.phaseTime, invuln:p.invuln, autoCd:p.autoCd,
             tacCd:p.tacCd || 0, tacTime:p.tacTime || 0, tacActive:!!p.tacActive,
@@ -8288,14 +8781,19 @@
       }) : null;
       this.zone = data.zone || { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2, r:ZONE_RADIUS, holdP:0, holdE:0, controller:null };
       this.ball = data.ball || (this.gameMode === 'football' ? { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2, vx:0, vy:0, r:8, spin:0, lastTouch:null } : null);
-      this.defenseTowers = (data.defenseTowers || []).map(t => ({
-        team:t.team === 'enemy' ? 'enemy' : 'player', x:t.x, y:t.y,
-        hp:clamp(t.hp == null ? DEFENSE_TOWER_HP : t.hp, 0, DEFENSE_TOWER_HP),
-        maxHp:t.maxHp || DEFENSE_TOWER_HP, cd:t.cd || 0,
-        respawnTimer:t.respawnTimer || 0,
-        color:t.color || (t.team === 'enemy' ? '#ff7b6b' : '#5ce1ff'),
-        phase:t.phase || 0
-      })).filter(t => Number.isFinite(t.x) && Number.isFinite(t.y));
+      this.defenseTowers = (data.defenseTowers || []).map((t, i) => {
+        const typeId = TOWER_TYPES[t.typeId] ? t.typeId : TOWER_TYPE_ORDER[i % TOWER_TYPE_ORDER.length];
+        const cfg = TOWER_TYPES[typeId] || TOWER_TYPES.gatling;
+        return {
+          team:t.team === 'enemy' ? 'enemy' : 'player', x:t.x, y:t.y,
+          typeId, cfg,
+          hp:clamp(t.hp == null ? cfg.hp : t.hp, 0, Math.max(cfg.hp, t.maxHp || cfg.hp)),
+          maxHp:Math.max(cfg.hp, t.maxHp || cfg.hp), cd:t.cd || 0,
+          respawnTimer:t.respawnTimer || 0,
+          color:cfg.color,
+          phase:t.phase || 0
+        };
+      }).filter(t => Number.isFinite(t.x) && Number.isFinite(t.y));
       if(!this.defenseTowers.length) this.buildDefenseTowers();
       this.reviveCharges = data.reviveCharges || 0;
       this.revivePity = data.revivePity || 0;
@@ -8325,6 +8823,10 @@
           p.droneCd = sp.droneCd == null ? 0.8 : sp.droneCd;
           if(PLAYER_CLASSES[sp.classId]) p.classId = sp.classId;
           p.classCfg = PLAYER_CLASSES[p.classId] || PLAYER_CLASSES.assault;
+          const defMaxHp = this.isMatchMode() ? PLAYER_MATCH_HP : 1;
+          p.maxHp = clamp(sp.maxHp || defMaxHp, 1, 6);
+          p.hp = clamp(sp.hp == null ? p.maxHp : sp.hp, 0, p.maxHp);
+          p.slowTime = 0;
           p.skillCd = Math.max(0, sp.skillCd || 0);
           p.ultCd = Math.max(0, sp.ultCd || 0);
           p.ultTime = Math.max(0, sp.ultTime || 0);
@@ -8347,6 +8849,7 @@
           p.dashHits = new Set();
           p.spawnTimer = 0;
           p.alive = sp.alive !== false;
+          if(p.alive && p.hp <= 0) p.hp = p.maxHp;
           if(!p.alive) p.respawnTimer = sp.respawnTimer || 1.5;
         }
         this.players.push(p);
@@ -8505,6 +9008,12 @@
       ctx.clearRect(0,0,VIEW_W,VIEW_H);
       this.ensureCaches();
 
+      if(this.layoutEditing){
+        this.drawBackdrop();
+        this.drawLayoutEditor();
+        return;
+      }
+
       if(this.state === 'menu'){
         this.drawBackdrop();
         return;
@@ -8644,7 +9153,7 @@
       ctx.font = '600 8px ' + FONT_NUM;
       spacedText(ctx, 'STEEL FRONTIER / TACTICAL SYSTEM', 56, 30, 2.2, 'left');
       ctx.fillStyle = 'rgba(160,205,218,.36)';
-      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.6.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
+      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.7.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(160,205,218,.34)';
       ctx.fillText('SECTOR 07 · 2026', VIEW_W - 56, 30);
@@ -9138,16 +9647,23 @@
     },
 
     drawAllyBars(ctx){
-      for(const a of this.allies || []){
+      const units = (this.isMatchMode() ? this.players : []).concat(this.allies || []);
+      for(const a of units){
         if(!a || !a.alive || a.spawnTimer > 0) continue;
-        const w = 24, h = 3;
-        const x = a.x - w/2, y = a.y - a.half - 11;
+        const isPlayer = !a.isAlly;
+        const w = isPlayer ? 28 : 24, h = isPlayer ? 3.4 : 3;
+        const x = a.x - w/2, y = a.y - a.half - (isPlayer ? 12 : 11);
         ctx.save();
         ctx.fillStyle = 'rgba(3,10,16,.72)';
         roundRect(ctx, x-1, y-1, w+2, h+2, 2); ctx.fill();
         const ratio = clamp(a.hp / Math.max(1, a.maxHp), 0, 1);
-        ctx.fillStyle = a.classCfg ? a.classCfg.color : a.main;
+        ctx.fillStyle = isPlayer ? '#5cf0ff' : (a.classCfg ? a.classCfg.color : a.main);
         roundRect(ctx, x, y, w*ratio, h, 1.5); ctx.fill();
+        if(isPlayer && a.slowTime > 0){
+          ctx.strokeStyle = 'rgba(159,208,255,.85)';
+          ctx.lineWidth = 1;
+          roundRect(ctx, x-1, y-1, w+2, h+2, 2); ctx.stroke();
+        }
         ctx.restore();
       }
     },
@@ -9339,19 +9855,48 @@
         ctx.stroke();
         ctx.fillStyle = darken(t.color,.35);
         ctx.beginPath(); ctx.arc(0, -2, 4.2, 0, TAU); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,.7)';
+        const type = (t.cfg && t.cfg.id) || 'gatling';
+        ctx.strokeStyle = 'rgba(255,255,255,.72)';
         ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(0,-2); ctx.lineTo(0,-11); ctx.stroke();
-        ctx.fillStyle = hexA('#ffffff', .8);
-        ctx.fillRect(-.8, -13, 1.6, 2);
+        if(type === 'gatling'){
+          ctx.beginPath(); ctx.moveTo(-2.4,-2); ctx.lineTo(-2.4,-12); ctx.moveTo(2.4,-2); ctx.lineTo(2.4,-12); ctx.stroke();
+          ctx.fillStyle = hexA(t.color,.85);
+          ctx.fillRect(-3.4,-13.2,2,2); ctx.fillRect(1.4,-13.2,2,2);
+          ctx.strokeStyle = hexA(t.color,.45);
+          ctx.beginPath(); ctx.arc(0,-2,6.2,clock*2.6,clock*2.6+TAU); ctx.stroke();
+        }else if(type === 'frost'){
+          ctx.fillStyle = hexA('#dff4ff',.9);
+          ctx.beginPath();
+          ctx.moveTo(0,-15); ctx.lineTo(4.6,-6); ctx.lineTo(0,-1.5); ctx.lineTo(-4.6,-6);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = hexA('#9fd0ff',.8);
+          ctx.beginPath(); ctx.moveTo(0,-15); ctx.lineTo(0,-1.5); ctx.stroke();
+          ctx.strokeStyle = hexA('#9fd0ff',.45);
+          ctx.beginPath(); ctx.arc(0,-2,7.4,clock*1.8,clock*1.8+TAU); ctx.stroke();
+        }else if(type === 'cannon'){
+          ctx.fillStyle = darken(t.color,.25);
+          roundRect(ctx,-3.2,-15,6.4,14,1.8); ctx.fill();
+          ctx.strokeStyle = hexA('#ffffff',.65); ctx.lineWidth=1;
+          roundRect(ctx,-3.2,-15,6.4,14,1.8); ctx.stroke();
+          ctx.fillStyle = hexA(t.color,.9);
+          ctx.fillRect(-3.6,-16.4,7.2,2.6);
+          ctx.fillStyle = 'rgba(0,0,0,.35)';
+          ctx.fillRect(-2.2,-14.2,1,4); ctx.fillRect(1.2,-14.2,1,4);
+        }else{
+          ctx.fillStyle = hexA(t.color,.9);
+          ctx.fillRect(-1.2,-12.4,2.4,10);
+          ctx.fillRect(-5,-9.2,10,2.4);
+          ctx.strokeStyle = hexA(t.color,.55);
+          ctx.beginPath(); ctx.arc(0,-3,7.6,clock*2,clock*2+TAU); ctx.stroke();
+        }
         ctx.fillStyle = 'rgba(255,255,255,.1)';
         roundRect(ctx, -9, 12, 18, 2.6, 1.3); ctx.fill();
         ctx.fillStyle = t.hp / t.maxHp > .4 ? t.color : '#ff7b6b';
         roundRect(ctx, -9, 12, 18 * clamp(t.hp/t.maxHp,0,1), 2.6, 1.3); ctx.fill();
-        ctx.fillStyle = hexA(t.color,.75);
-        ctx.font = '700 6px ' + FONT_UI;
+        ctx.fillStyle = hexA(t.color,.8);
+        ctx.font = '700 5.6px ' + FONT_UI;
         ctx.textAlign = 'center';
-        ctx.fillText(t.team === 'player' ? '防线' : '敌塔', 0, 22);
+        ctx.fillText(t.cfg ? t.cfg.en : (t.team === 'player' ? '防线' : '敌塔'), 0, 22);
         ctx.textAlign = 'left';
         ctx.restore();
       }
@@ -9694,7 +10239,7 @@
       const aliveP = this.players.filter(p => p && p.alive).length;
       ctx.fillText('存活 ' + aliveP + '/' + this.players.length + ' · 复苏 2.2s', x + 26, y + 388);
       ctx.textAlign = 'right';
-      ctx.fillText('耐久 8 · 重构 18s', x + w - 26, y + 388);
+      ctx.fillText('多类型 · 重构 18s', x + w - 26, y + 388);
       ctx.textAlign = 'left';
 
       this.drawSkillRow(ctx, this.players[0], x, y + 410, 0);
@@ -9703,9 +10248,10 @@
       this.hudCard(ctx, x + 16, y + 488, w - 32, 74);
       let maxShield = 0;
       for(const pl of this.players){ if(pl && pl.alive) maxShield = Math.max(maxShield, pl.shield || 0); }
-      ctx.fillStyle = maxShield > 0 ? 'rgba(169,231,223,.9)' : 'rgba(150,170,182,.84)';
+      const armorText = this.players.map((pl, i) => 'P' + (i+1) + ' ' + (pl ? (pl.alive ? pl.hp : 0) : 0) + '/' + (pl ? pl.maxHp : 0)).join(' · ');
+      ctx.fillStyle = '#a9e7df';
       ctx.font = '600 7.5px ' + FONT_UI;
-      ctx.fillText(maxShield > 0 ? '护盾 ' + maxShield.toFixed(1) + 's' : '战场系统 · 运行正常', x + 26, y + 506);
+      ctx.fillText(armorText + (maxShield > 0 ? ' · 护盾 ' + maxShield.toFixed(1) + 's' : ''), x + 26, y + 506);
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(160,180,192,.9)';
       ctx.font = '500 6.5px ' + FONT_UI;
@@ -10115,96 +10661,197 @@
     },
 
     drawTouchControls(){
-      if(!this.isTouch || this.state !== 'playing') return;
+      if(!this.isTouch || this.state !== 'playing' || this.layoutEditing) return;
       const ctx = this.ctx;
-      const fx = FIELD.x + FIELD.w - 56;
-      const fy = FIELD.y + FIELD.h - 56;
-      const r = 34;
+      const scale = Controls.scale();
+      const scheme = Controls.scheme();
+      const move = Controls.pos('move');
       ctx.save();
+
+      if(scheme === 'dpad'){
+        const r = 22 * scale, gap = 31 * scale;
+        const pads = [
+          { d:0, x:0, y:-gap, label:'▲' },
+          { d:1, x:gap, y:0, label:'▶' },
+          { d:2, x:0, y:gap, label:'▼' },
+          { d:3, x:-gap, y:0, label:'◀' }
+        ];
+        for(const pad of pads){
+          const active = Input.dpad.active && Input.dpad.dir === pad.d;
+          ctx.globalAlpha = active ? .95 : .5;
+          ctx.fillStyle = active ? 'rgba(169,231,223,.18)' : 'rgba(255,255,255,.035)';
+          ctx.beginPath(); ctx.arc(move.x + pad.x, move.y + pad.y, r, 0, TAU); ctx.fill();
+          ctx.strokeStyle = active ? 'rgba(169,231,223,.85)' : 'rgba(169,231,223,.38)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(move.x + pad.x, move.y + pad.y, r, 0, TAU); ctx.stroke();
+          ctx.fillStyle = 'rgba(232,250,248,.8)';
+          ctx.font = '700 ' + Math.round(11*scale) + 'px ' + FONT_UI;
+          ctx.textAlign = 'center';
+          ctx.fillText(pad.label, move.x + pad.x, move.y + pad.y + 4*scale);
+        }
+        ctx.globalAlpha = .55;
+        ctx.fillStyle = 'rgba(169,231,223,.7)';
+        ctx.font = '600 ' + Math.round(7*scale) + 'px ' + FONT_UI;
+        ctx.textAlign = 'center';
+        ctx.fillText('D-PAD', move.x, move.y + gap + r + 14*scale);
+        ctx.textAlign = 'left';
+      }else{
+        if(Input.joy.active){
+          const j = Input.joy;
+          ctx.globalAlpha = .9;
+          ctx.fillStyle = 'rgba(255,255,255,.03)';
+          ctx.beginPath(); ctx.arc(j.ox, j.oy, 40*scale, 0, TAU); ctx.fill();
+          ctx.setLineDash([4,5]);
+          ctx.strokeStyle = 'rgba(169,231,223,.32)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(j.ox, j.oy, 40*scale, 0, TAU); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(169,231,223,.14)';
+          ctx.beginPath(); ctx.arc(j.x, j.y, 20*scale, 0, TAU); ctx.fill();
+          ctx.strokeStyle = 'rgba(169,231,223,.62)';
+          ctx.beginPath(); ctx.arc(j.x, j.y, 20*scale, 0, TAU); ctx.stroke();
+          ctx.fillStyle = 'rgba(220,242,242,.72)';
+          ctx.beginPath(); ctx.arc(j.x, j.y, 4*scale, 0, TAU); ctx.fill();
+        }else{
+          ctx.globalAlpha = .3;
+          ctx.setLineDash([3,6]);
+          ctx.strokeStyle = 'rgba(169,231,223,.38)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(move.x, move.y, 32*scale, 0, TAU); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(169,231,223,.62)';
+          ctx.font = '600 ' + Math.round(8*scale) + 'px ' + FONT_UI;
+          ctx.textAlign = 'center';
+          ctx.fillText('拖动移动', move.x, move.y + 4*scale);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      const fire = Controls.pos('fire');
+      const fr = 34 * scale;
       ctx.globalAlpha = Input.fireTouch.active ? 0.95 : 0.52;
       ctx.fillStyle = Input.fireTouch.active ? 'rgba(216,189,147,.18)' : 'rgba(255,255,255,.035)';
-      ctx.beginPath(); ctx.arc(fx, fy, r, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(fire.x, fire.y, fr, 0, TAU); ctx.fill();
       ctx.strokeStyle = 'rgba(216,189,147,.45)';
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(fx, fy, r, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(fire.x, fire.y, fr, 0, TAU); ctx.stroke();
       ctx.strokeStyle = 'rgba(232,242,244,.65)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(fx-r*0.38, fy); ctx.lineTo(fx+r*0.38, fy);
-      ctx.moveTo(fx, fy-r*0.38); ctx.lineTo(fx, fy+r*0.38);
+      ctx.moveTo(fire.x-fr*0.38, fire.y); ctx.lineTo(fire.x+fr*0.38, fire.y);
+      ctx.moveTo(fire.x, fire.y-fr*0.38); ctx.lineTo(fire.x, fire.y+fr*0.38);
       ctx.stroke();
-      ctx.beginPath(); ctx.arc(fx, fy, r*0.36, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(fire.x, fire.y, fr*0.36, 0, TAU); ctx.stroke();
       ctx.fillStyle = 'rgba(216,189,147,.75)';
-      ctx.font = '600 8px ' + FONT_NUM;
+      ctx.font = '600 ' + Math.round(8*scale) + 'px ' + FONT_NUM;
       ctx.textAlign = 'center';
-      ctx.fillText('FIRE', fx, fy + r + 12);
+      ctx.fillText('FIRE', fire.x, fire.y + fr + 12*scale);
       ctx.textAlign = 'left';
-      ctx.restore();
 
       const p0 = this.players[0];
       if(p0 && p0.classCfg){
         const buttons = [
-          { pos: TOUCH_SKILL_POS, icon: p0.classCfg.skill.icon, cd: p0.skillCd, color: p0.classCfg.color, label:'Q' },
-          { pos: TOUCH_ULT_POS, icon: p0.classCfg.ult.icon, cd: p0.ultActive ? p0.ultTime : p0.ultCd, color:'#d8bd93', label:'R' },
-          { pos: TOUCH_TAC_POS, icon: p0.classCfg.tactical.icon, cd: p0.tacActive ? p0.tacTime : (p0.tacCd || 0), color: p0.classCfg.tactical.color, label:'E' }
+          { id:'skill', icon: p0.classCfg.skill.icon, cd: p0.skillCd, color: p0.classCfg.color, label:'Q' },
+          { id:'ult', icon: p0.classCfg.ult.icon, cd: p0.ultActive ? p0.ultTime : p0.ultCd, color:'#d8bd93', label:'R' },
+          { id:'tac', icon: p0.classCfg.tactical.icon, cd: p0.tacActive ? p0.tacTime : (p0.tacCd || 0), color: p0.classCfg.tactical.color, label:'E' }
         ];
         for(const b of buttons){
+          const pos = Controls.pos(b.id);
+          const br = 25 * scale;
           ctx.save();
           ctx.globalAlpha = b.cd > 0 ? 0.35 : 0.78;
           ctx.fillStyle = 'rgba(255,255,255,.035)';
-          ctx.beginPath(); ctx.arc(b.pos.x, b.pos.y, 25, 0, TAU); ctx.fill();
+          ctx.beginPath(); ctx.arc(pos.x, pos.y, br, 0, TAU); ctx.fill();
           ctx.strokeStyle = hexA(b.color, .45);
           ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.arc(b.pos.x, b.pos.y, 25, 0, TAU); ctx.stroke();
+          ctx.beginPath(); ctx.arc(pos.x, pos.y, br, 0, TAU); ctx.stroke();
           ctx.fillStyle = b.color;
-          ctx.font = '800 14px ' + FONT_UI;
+          ctx.font = '800 ' + Math.round(14*scale) + 'px ' + FONT_UI;
           ctx.textAlign = 'center';
-          ctx.fillText(b.icon, b.pos.x, b.pos.y + 5);
+          ctx.fillText(b.icon, pos.x, pos.y + 5*scale);
           ctx.fillStyle = 'rgba(230,250,255,.85)';
-          ctx.font = '700 7px ' + FONT_NUM;
-          ctx.fillText(b.label, b.pos.x, b.pos.y - 30);
+          ctx.font = '700 ' + Math.round(7*scale) + 'px ' + FONT_NUM;
+          ctx.fillText(b.label, pos.x, pos.y - br - 5*scale);
           if(b.cd > 0.02){
             ctx.fillStyle = '#eafcff';
-            ctx.font = '800 9px ' + FONT_NUM;
-            ctx.fillText(Math.ceil(b.cd) + '', b.pos.x, b.pos.y + 24);
+            ctx.font = '800 ' + Math.round(9*scale) + 'px ' + FONT_NUM;
+            ctx.fillText(Math.ceil(b.cd) + '', pos.x, pos.y + br*0.95);
           }
           ctx.restore();
         }
       }
+      ctx.restore();
+    },
 
-      if(Input.joy.active){
-        const j = Input.joy;
+    drawLayoutEditor(){
+      const ctx = this.ctx;
+      const scale = Controls.scale();
+      ctx.save();
+      ctx.fillStyle = 'rgba(3,8,14,.72)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      ctx.strokeStyle = 'rgba(120,200,210,.10)';
+      ctx.lineWidth = 1;
+      for(let x=0; x<VIEW_W; x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,VIEW_H); ctx.stroke(); }
+      for(let y=0; y<VIEW_H; y+=50){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(VIEW_W,y); ctx.stroke(); }
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#eafcff';
+      ctx.font = '800 23px ' + FONT_UI;
+      ctx.fillText('自定义操作布局', VIEW_W/2, 58);
+      ctx.fillStyle = 'rgba(169,231,223,.72)';
+      ctx.font = '600 11px ' + FONT_UI;
+      ctx.fillText('拖动任意按钮调整位置 · 保存后应用于触屏操作', VIEW_W/2, 82);
+
+      const scheme = Controls.scheme();
+      const labels = { move:'MOVE', fire:'FIRE', skill:'SKILL Q', ult:'ULT R', tac:'TACTIC E' };
+      for(const id of ['move','fire','skill','ult','tac']){
+        const q = Controls.pos(id, this.layoutCustom);
+        const dragging = this.layoutDrag && this.layoutDrag.id === id;
+        const color = id === 'fire' ? '#d8bd93'
+          : id === 'move' ? '#5ce1ff'
+          : id === 'skill' ? '#ff9a5c'
+          : id === 'ult' ? '#d8bd93' : '#c8a2ff';
         ctx.save();
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = 'rgba(255,255,255,.03)';
-        ctx.beginPath(); ctx.arc(j.ox, j.oy, 44, 0, TAU); ctx.fill();
-        ctx.setLineDash([4,5]);
-        ctx.strokeStyle = 'rgba(169,231,223,.32)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(j.ox, j.oy, 44, 0, TAU); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(169,231,223,.14)';
-        ctx.beginPath(); ctx.arc(j.x, j.y, 20, 0, TAU); ctx.fill();
-        ctx.strokeStyle = 'rgba(169,231,223,.62)';
-        ctx.beginPath(); ctx.arc(j.x, j.y, 20, 0, TAU); ctx.stroke();
-        ctx.fillStyle = 'rgba(220,242,242,.72)';
-        ctx.beginPath(); ctx.arc(j.x, j.y, 4, 0, TAU); ctx.fill();
-        ctx.restore();
-      }else{
-        ctx.save();
-        ctx.globalAlpha = 0.3;
-        ctx.setLineDash([3,6]);
-        ctx.strokeStyle = 'rgba(169,231,223,.38)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(FIELD.x+64, FIELD.y+FIELD.h-62, 32, 0, TAU); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(169,231,223,.62)';
-        ctx.font = '600 8px ' + FONT_UI;
+        if(id === 'move' && scheme === 'dpad'){
+          const r = 20 * scale, gap = 29 * scale;
+          for(const [dx,dy,lbl] of [[0,-gap,'▲'],[gap,0,'▶'],[0,gap,'▼'],[-gap,0,'◀']]){
+            ctx.globalAlpha = dragging ? .95 : .72;
+            ctx.fillStyle = 'rgba(92,225,255,.08)';
+            ctx.beginPath(); ctx.arc(q.x+dx, q.y+dy, r, 0, TAU); ctx.fill();
+            ctx.strokeStyle = hexA(color, .55);
+            ctx.lineWidth = 1.3;
+            ctx.beginPath(); ctx.arc(q.x+dx, q.y+dy, r, 0, TAU); ctx.stroke();
+            ctx.fillStyle = '#dffcff';
+            ctx.font = '700 ' + Math.round(10*scale) + 'px ' + FONT_UI;
+            ctx.textAlign = 'center';
+            ctx.fillText(lbl, q.x+dx, q.y+dy+3.5*scale);
+          }
+        }else{
+          const r = Controls.radius(id) * (id === 'move' ? 1.18 : 1.1);
+          ctx.globalAlpha = dragging ? .95 : .72;
+          ctx.fillStyle = dragging ? hexA(color, .22) : 'rgba(255,255,255,.04)';
+          ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.fill();
+          ctx.strokeStyle = hexA(color, dragging ? .95 : .55);
+          ctx.lineWidth = dragging ? 2.4 : 1.4;
+          ctx.setLineDash(dragging ? [] : [5,5]);
+          ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = color;
+          ctx.font = '800 ' + Math.round((id === 'move' || id === 'fire' ? 12 : 15)*scale) + 'px ' + FONT_UI;
+          ctx.textAlign = 'center';
+          ctx.fillText(id === 'move' ? '✥' : (id === 'fire' ? '✛' : (id === 'skill' ? 'Q' : (id === 'ult' ? 'R' : 'E'))), q.x, q.y + 5*scale);
+        }
+        ctx.globalAlpha = .9;
+        ctx.fillStyle = hexA(color, .9);
+        ctx.font = '700 ' + Math.round(8*scale) + 'px ' + FONT_NUM;
         ctx.textAlign = 'center';
-        ctx.fillText('拖动移动', FIELD.x+64, FIELD.y+FIELD.h-58);
-        ctx.textAlign = 'left';
+        ctx.fillText(labels[id], q.x, q.y - (id === 'move' ? 58 : 40) * scale);
         ctx.restore();
       }
+      ctx.fillStyle = 'rgba(150,172,184,.65)';
+      ctx.font = '500 10px ' + FONT_UI;
+      ctx.textAlign = 'center';
+      ctx.fillText('提示：按钮可以拖到画面任意位置；建议保持按钮之间留有间隔。', VIEW_W/2, VIEW_H - 72);
+      ctx.restore();
     },
 
     drawEffects(){
@@ -10339,6 +10986,15 @@
       this.lbDiff = document.getElementById('lbDiff');
       this.lbMode = document.getElementById('lbMode');
       this.lbApiBase = document.getElementById('lbApiBase');
+      this.settingsEl = document.getElementById('settingsScreen');
+      this.schemeRow = document.getElementById('schemeRow');
+      this.ctrlSize = document.getElementById('ctrlSize');
+      this.ctrlSizeVal = document.getElementById('ctrlSizeVal');
+      this.layoutRow = document.getElementById('layoutRow');
+      this.displayRow = document.getElementById('displayRow');
+      this.windowRow = document.getElementById('windowRow');
+      this.windowSizeWrap = document.getElementById('windowSizeWrap');
+      this.layoutBar = document.getElementById('layoutEditorBar');
       this.codexTab = 'upgrades';
       this.menuHigh = document.getElementById('menuHigh');
       this.menuWave = document.getElementById('menuWave');
@@ -10451,6 +11107,93 @@
       });
       this.lbDiff.addEventListener('change', () => this.loadLeaderboard());
       this.lbMode.addEventListener('change', () => this.loadLeaderboard());
+
+      const settingsBtn = document.getElementById('settingsBtn');
+      if(settingsBtn) settingsBtn.addEventListener('click', () => { Sound.init(); Sound.ui(); this.openSettings(); });
+      document.getElementById('settingsDoneBtn').addEventListener('click', () => { Sound.ui(); this.closeSettings(); });
+      document.getElementById('settingsResetBtn').addEventListener('click', () => {
+        Sound.ui();
+        Controls.reset();
+        this.syncSettingsUI();
+      });
+      document.getElementById('editLayoutBtn').addEventListener('click', () => { Sound.ui(); this.openLayoutEditor(); });
+      document.getElementById('settingsFullscreenBtn').addEventListener('click', () => {
+        Sound.ui();
+        if(window.sfDesktop && window.sfDesktop.toggleFullscreen) window.sfDesktop.toggleFullscreen();
+        else this.game.toggleFullscreen();
+      });
+      this.schemeRow.querySelectorAll('[data-scheme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          Controls.data.scheme = btn.dataset.scheme;
+          Controls.save();
+          this.syncSettingsUI();
+          Sound.ui();
+        });
+      });
+      this.ctrlSize.addEventListener('input', () => {
+        Controls.data.size = clamp(+this.ctrlSize.value || 100, 70, 130);
+        Controls.save();
+        this.syncSettingsUI();
+      });
+      this.layoutRow.querySelectorAll('[data-layout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if(btn.dataset.layout === 'custom'){
+            if(Controls.data.custom){
+              Controls.data.layout = 'custom';
+              Controls.save();
+              this.syncSettingsUI();
+            }else{
+              this.openLayoutEditor();
+            }
+            Sound.ui();
+            return;
+          }
+          Controls.data.layout = btn.dataset.layout;
+          Controls.data.custom = null;
+          Controls.save();
+          this.syncSettingsUI();
+          Sound.ui();
+        });
+      });
+      this.displayRow.querySelectorAll('[data-display]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          Controls.data.display = btn.dataset.display;
+          Controls.save();
+          this.syncSettingsUI();
+          Sound.ui();
+        });
+      });
+      this.windowRow.querySelectorAll('[data-window]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sizes = { small:[1024,758], standard:[1180,860], large:[1360,1006] };
+          const sz = sizes[btn.dataset.window];
+          if(sz && window.sfDesktop && window.sfDesktop.resize) window.sfDesktop.resize(sz[0], sz[1]);
+          Controls.data.windowSize = btn.dataset.window;
+          Controls.save();
+          this.syncSettingsUI();
+          Sound.ui();
+        });
+      });
+      document.getElementById('layoutSaveBtn').addEventListener('click', () => {
+        Sound.ui();
+        this.game.saveLayoutEditor();
+        this.layoutBar.classList.add('hidden');
+        this.openSettings();
+      });
+      document.getElementById('layoutCancelBtn').addEventListener('click', () => {
+        Sound.ui();
+        this.game.cancelLayoutEditor();
+        this.layoutBar.classList.add('hidden');
+        this.openSettings();
+      });
+      document.getElementById('layoutResetBtn').addEventListener('click', () => {
+        Sound.ui();
+        Controls.data.custom = null;
+        Controls.data.layout = 'right';
+        Controls.save();
+        this.game.layoutCustom = null;
+      });
+
       document.querySelectorAll('.codex-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           this.codexTab = btn.dataset.tab;
@@ -10590,6 +11333,41 @@
       this.continueBtn.classList.remove('hidden');
     },
 
+    openSettings(){
+      this.hideAll();
+      this.syncSettingsUI();
+      if(this.settingsEl) this.settingsEl.classList.remove('hidden');
+    },
+
+    closeSettings(){
+      this.hideAll();
+      this.showMenu();
+    },
+
+    syncSettingsUI(){
+      if(!this.settingsEl) return;
+      this.schemeRow.querySelectorAll('[data-scheme]').forEach(b => b.classList.toggle('active', b.dataset.scheme === Controls.data.scheme));
+      this.layoutRow.querySelectorAll('[data-layout]').forEach(b => b.classList.toggle('active', b.dataset.layout === Controls.data.layout));
+      this.displayRow.querySelectorAll('[data-display]').forEach(b => b.classList.toggle('active', b.dataset.display === Controls.data.display));
+      this.windowRow.querySelectorAll('[data-window]').forEach(b => b.classList.toggle('active', b.dataset.window === Controls.data.windowSize));
+      this.ctrlSize.value = Controls.data.size;
+      this.ctrlSizeVal.textContent = Controls.data.size + '%';
+      if(this.windowSizeWrap) this.windowSizeWrap.classList.toggle('hidden', !(window.sfDesktop && window.sfDesktop.isDesktop));
+    },
+
+    openLayoutEditor(){
+      this.hideAll();
+      const custom = {};
+      for(const id of ['move','fire','skill','ult','tac']){
+        const q = Controls.pos(id);
+        custom[id] = { x:q.x / VIEW_W, y:q.y / VIEW_H };
+      }
+      this.game.layoutCustom = custom;
+      this.game.layoutEditing = true;
+      this.game.layoutDrag = null;
+      if(this.layoutBar) this.layoutBar.classList.remove('hidden');
+    },
+
     hideAll(){
       this.menuEl.classList.add('hidden');
       this.pauseEl.classList.add('hidden');
@@ -10598,6 +11376,8 @@
       this.feedbackEl.classList.add('hidden');
       this.codexEl.classList.add('hidden');
       this.leaderboardEl.classList.add('hidden');
+      if(this.settingsEl) this.settingsEl.classList.add('hidden');
+      if(this.layoutBar) this.layoutBar.classList.add('hidden');
       if(this.shareEl) this.shareEl.classList.add('hidden');
     },
 
@@ -11365,6 +12145,7 @@
   window.__STEEL = game;
   window.__SF_UI = UI;
   window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS,
+    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input,
     GAME_MODES, GAME_MODE_ORDER, MATCH_ENEMY_COUNT, DEFENSE_TOWER_COUNT, DEFENSE_TOWER_HP, DEFENSE_TOWER_RANGE, DEFENSE_TOWER_CD, DEFENSE_TOWER_RESPAWN, ZONE_RADIUS,
     RANK_TIERS, RANK_KEY, RANK_WIN, RANK_LOSS, rankInfo, RankStore };
 

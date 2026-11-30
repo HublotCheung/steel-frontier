@@ -1,6 +1,6 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.6.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.7.0**
 
 ## 技术边界
 
@@ -8,7 +8,7 @@
 - `i18n-data.js` 保存十语词典、简繁映射、动态数字模板与语言元数据；`vendor/qrcode.js` 为分享二维码库。
 - 游戏单机运行不需要外部图像、字体、音频服务或后端。
 - `server/` 是独立的 Express + SQLite 排行榜服务，可由同一个 Node 进程同时托管根目录游戏。
-- `desktop/app/main.js` 负责 Electron 窗口、单实例、数据目录和外部邮件链接。
+- `desktop/app/main.js` 负责 Electron 窗口、单实例、数据目录、窗口尺寸持久化、`sf:resize` / `sf:fullscreen` IPC 与外部邮件链接；`desktop/app/preload.js` 通过 `contextBridge` 暴露受限的 `window.sfDesktop`。
 - `desktop/scripts/build-app.js` 从根目录读取 HTML，压缩样式并混淆脚本，写入 `desktop/app/index.html`，并复制 `i18n-data.js` 与 `vendor/qrcode.js`。
 - `desktop/app/index.html` 是生成物，不应手工修改或提交。
 - 所有源码文件头、HTML meta、package 元数据与可执行文件属性必须保留 `Hublot Cheung` 版权信息；不得删除界面/战场/HUD/文档签名。
@@ -65,6 +65,12 @@ npm test         # Node 内置测试，使用临时数据库
 | `damageAlly` / `killAlly` / `hitAllyFromTower` | 僚机受伤、阵亡计分与防御塔伤害 |
 | `drawAllyBars` / `drawKillFeed` | 场内僚机血条与右上角击杀信息流 |
 | `buildDefenseTowers` / `updateDefenseTowers` / `defenseTowerHit` | 双方防御塔生成、索敌、光束、受损与重构 |
+| `TOWER_TYPE_ORDER` / `TOWER_TYPES` / `repairTowerPulse` / `towerSplash` / `towerFrost` | 四种防御塔（哨戒/冰霜/重炮/维修）的射程、间隔、伤害、耐久与特殊行为 |
+| `PLAYER_MATCH_HP` / `damagePlayer` / `towerKillCredit` | 比赛模式玩家 3 点装甲、受击无敌与塔补刀归属 |
+| `CONTROLS_KEY` / `CONTROLS_DEFAULTS` / `CONTROL_POS` / `Controls` | `sf.controls.v1` 操作配置、归一化按钮坐标、显示比例与布局持久化 |
+| `startJoystick` / `dpadDirAt` / `drawTouchControls` / `drawLayoutEditor` | 摇杆、D-Pad、动态按钮绘制与自定义布局编辑 |
+| `openSettings` / `syncSettingsUI` / `beginLayoutDrag` | 操作与画面设置面板、布局拖动与保存 |
+| `--stage-zoom` / `#stage` / `settingsScreen` | 浏览器画面尺寸、dvh/安全区与手机端舞台缩放 |
 | `useSkill` / `useTransform` / `useTactical` / `deployTurret` | 玩家技能、机甲、战术技能、哨戒塔与地形改造 |
 | `updateTactical` / `spawnMissile` / `airBombImpact` / `drawTacticalFields` | 导弹、磁场、空袭及其渲染 |
 | `drawMecha` / `drawMatchField` / `drawDefenseTowers` / `drawMatchHUD` | 人形机甲、模式场地、防御塔与比赛 HUD |
@@ -79,6 +85,16 @@ npm test         # Node 内置测试，使用临时数据库
 | `applyPowerup` / `chooseReward` / `refreshCombos` | 补给、改装与组合技 |
 | `Leaderboard` | 真实排行榜 HTTP 客户端 |
 | `UI` | 菜单、模式选择、段位徽章、暂停、图鉴、排行榜、结算与反馈界面 |
+
+## v2.7 阵营描边、四类防御塔与操作设置
+
+- **阵营描边**：`drawTank()` 与 `drawMecha()` 根据 `team` / `isAlly` / `isPlayer` 计算 `edge` 颜色（玩家 `#5cf0ff`、僚机 `#8ee85a`、敌军 `#ff4d5e`），在受击白闪之后绘制外描边与 glow；机甲额外绘制脚下阵营环。不要用主炮颜色表示阵营，涂装与改装会改变炮口颜色。
+- **玩家装甲**：`spawnPlayer()` 在比赛模式设置 `matchHp = PLAYER_MATCH_HP (3)`；`damagePlayer(p, dmg, byTower)` 统一扣甲、设置 0.65 秒 `invuln`，归零后调用 `killPlayer()`。战役仍保持 `matchHp = 1` 的一击损毁。存档写入 `hp/maxHp/slowTime`，恢复旧档时补齐。
+- **防御塔类型**：`TOWER_TYPES` 定义 gatling / frost / cannon / repair 的 `range/cd/dmg/hp`；`buildDefenseTowers()` 按塔索引分配类型，`updateDefenseTowers()` 按类型处理索敌、冰霜减速/冻结、重炮范围伤害与维修塔修复/补盾。`towerKillCredit` 保证塔击杀不误记给最后命中者。存档写入 `typeId`，旧档按索引补齐。
+- **操作配置**：`Controls.load()/save()` 读写 `sf.controls.v1`；`CONTROL_POS` 保存归一化默认坐标，`Controls.pos(id, custom)` 支持自定义坐标与左手镜像，`Controls.hitAny()` 处理按钮/摇杆命中。指针事件在布局编辑时优先进入拖动逻辑，其次才是移动与开火。
+- **布局编辑**：`Game.beginLayoutDrag/moveLayoutDrag/endLayoutDrag` 在画布上拖动五个控制；`UI.openLayoutEditor` 用 `Controls.pos` 填充当前布局，保存后写入 `custom` 并立即重绘。重置会清除 `custom`，取消不写入。
+- **画面尺寸**：`--stage-zoom` 控制 `#stage` 宽度；`Controls.displayZoom()` 返回 1 / 0.82 / 0.92，`applyDisplay()` 写入 CSS 变量。移动端使用 `dvh`、`viewport-fit=cover` 与 safe-area padding。
+- **桌面窗口**：`desktop/app/preload.js` 通过 `contextBridge` 暴露 `sfDesktop.resize()` 与 `toggleFullscreen()`；`main.js` 用 `ipcMain.handle('sf:resize'/'sf:fullscreen')` 校验尺寸、调用 `setContentSize` 并写入 `window-state.json`。浏览器中 `window.sfDesktop` 不存在，设置面板自动隐藏桌面窗口选项。
 
 ## v2.6 3V3 战术小队
 
@@ -135,7 +151,7 @@ npm run build:linux
 
 Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node 集成及开发者工具；禁用刷新和相关快捷键，只允许通过指定处理逻辑打开 `mailto:` 外部链接。
 
-正式包的数据目录为 EXE 同级 `SteelFrontierData`。如果目录不可写，可能影响启动或存档；建议在用户可写目录解压。修改窗口策略、存储或外部链接时，应同时检查 `main.js` 与浏览器版行为。
+正式包的数据目录为 EXE 同级 `SteelFrontierData`。如果目录不可写，可能影响启动或存档；建议在用户可写目录解压。窗口尺寸保存在 `SteelFrontierData/window-state.json`，窗口拖动/缩放后 350ms 防抖写入，启动时恢复。修改窗口策略、存储或外部链接时，应同时检查 `main.js`、`preload.js` 与浏览器版行为。
 
 ## 存档与排行榜开发约束
 
@@ -158,7 +174,9 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 | 基础输入 | 名字、涂装、四档难度、五种游戏模式、单人/双人；移动、持续开火、暂停/继续、静音、全屏 |
 | 模式规则 | 团队战 20 击杀、排位 RP 增减与段位显示、足球进球/重新开球、占点守卫/争夺、时间到判定、平局、重试保留模式 |
 | 游戏模式 UI | 模式按钮选中态、模式说明、段位徽章、结算统计标签、排位结算条、比赛模式隐藏排行榜上传 |
-| 防御塔 | 四档数量、双方位置、索敌与光束、砖墙阻挡、8 点耐久、18 秒重构、塔击杀不计团队目标、核心重建修复 |
+| 防御塔 | 四档数量、双方位置、四种类型（哨戒/冰霜/重炮/维修）、射程/伤害/耐久、冰霜减速与冻结、重炮范围伤害、维修塔补盾、砖墙阻挡、18 秒重构、塔击杀不计团队目标、核心重建修复、存档类型恢复 |
+| 阵营与装甲 | 玩家青 / 僚机绿 / 敌军红描边、机甲阵营环、比赛模式 3 点装甲、0.65 秒受击无敌、三次命中后阵亡、战役一击损毁、HUD 血量 |
+| 操作与画面 | 摇杆/方向键切换、按钮 70%–130%、左右手布局、自定义拖动与保存/重置/取消、画面尺寸四档、手机横竖屏与安全区、桌面窗口尺寸/全屏/持久化 |
 | 座驾 / 技能 | 三种职业的被动、主动技能、战术技能、人形机甲、冷却/时限、技能与战术联动、HUD 提示 |
 | 机甲 | 三职业机甲外观差异、8–9 秒时限、38–40 秒冷却、机甲中 E 联动、死亡中断、存档恢复 |
 | 双人 | 两名玩家同时移动开火、共享生命、队友阵亡后继续、复活倒计时、补给拾取、职业/HUD |

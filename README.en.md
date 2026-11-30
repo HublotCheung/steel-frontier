@@ -6,19 +6,19 @@
 
 **Command your war machine. Defend your core.**
 
-Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards**
+Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.6.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.7.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.6.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.6.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.7.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier main menu, captured in v2.4: the future-warfare visual style, two-column loadout, five modes and ranks retained in v2.5](docs/media/menu.png)
+![Steel Frontier main menu, captured in v2.4: the future-warfare visual style, two-column loadout, five modes and ranks retained and extended through v2.7](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
 </div>
 
-Steel Frontier is a **source-available tank defense game for noncommercial use**, built around attacking the enemy core while protecting your own. Its future-warfare presentation combines procedurally drawn battlefields, synthesized sound and music, random maps, kill streaks, between-wave upgrades, three vehicle classes, temporary humanoid mecha transformations and tactical synergies. The four match modes add **3v3 AI squad battles**.
+Steel Frontier is a **source-available tank defense game for noncommercial use**, built around attacking the enemy core while protecting your own. Its future-warfare presentation combines procedurally drawn battlefields, synthesized sound and music, random maps, kill streaks, between-wave upgrades, three vehicle classes, temporary humanoid mecha transformations and tactical synergies. The four match modes add **3v3 AI squad battles**, four tower types, and custom mobile/desktop control settings.
 
 Play solo or share a keyboard with a friend. Fight through the Core Campaign, compete against AI in four other modes, save and resume a run, or submit campaign scores to an optional leaderboard server.
 
@@ -32,7 +32,7 @@ This is the full English project overview. Detailed gameplay, deployment, contri
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.6.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.6.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.7.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.7.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -105,13 +105,13 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
 
-These images were captured in **v2.4.0** and illustrate visuals and systems retained in v2.5.0 and v2.6.0. The menu image does not yet show the v2.5 language selector or sharing entry points, and the screenshots predate the v2.6 3v3 squad HUD and kill feed. Capture scripts set some unit positions, ball positions or zone states and granted demonstration upgrades to make the systems visible. Characters, artwork and UI were rendered by the game, not composited or fabricated. The GIF has no audio. See [media notes (中文)](docs/media/README.md).
+These images were captured in **v2.4.0** and illustrate visuals and systems retained through v2.7.0. The menu image does not yet show the v2.5 language selector, the v2.7 controls panel or sharing entry points, and the screenshots predate the v2.6 3v3 squad HUD, kill feed, four tower types, faction outlines and v2.7 mecha redesign. Capture scripts set some unit positions, ball positions or zone states and granted demonstration upgrades to make the systems visible. Characters, artwork and UI were rendered by the game, not composited or fabricated. The GIF has no audio. See [media notes (中文)](docs/media/README.md).
 
 </details>
 
 ## Interface and visual design
 
-- Versions 2.4–2.5 use a future-warfare style: near-black graphite backgrounds, restrained ice-blue and mint accents, silver-gray text, translucent panels and consistent rounded corners.
+- Versions 2.4–2.7 use a future-warfare style: near-black graphite backgrounds, restrained ice-blue and mint accents, silver-gray text, translucent panels and consistent rounded corners; v2.7 adds faction outlines and a tactical control/display settings panel.
 - The desktop menu combines a two-column loadout with a full-width mode selector. Mobile uses a scrolling single column and prompts portrait users to rotate when entering battle.
 - The HUD, pause menu, upgrade cards, results, codex, leaderboards, feedback and startup screen share typography, spacing and button styles.
 - **Hublot Cheung** attribution appears across the interface, battlefield, HUD, loading and results screens, documentation, source headers and package metadata. Preserve these notices.
@@ -186,6 +186,19 @@ The game link opens the GitHub Pages browser version.
 - The HUD shows `SQUAD 2/2`, wingman callsigns, kills and rebuild timers; wingmen have health bars on the field, and the kill feed reports eliminations, deaths and rebuilds.
 - Enemy AI and hostile towers now target wingmen as well. Easy is 3v2, Normal 3v3, Hard 3v4 and Hell 3v5.
 
+### Controls and display settings
+
+- The main menu's **Controls & Display** panel configures:
+  - Touch scheme: Auto / virtual joystick / D-Pad.
+  - Button scale from 70% to 130%.
+  - Default layout: abilities on the right, abilities on the left, or fully custom.
+  - **Custom button positions**: drag the move, fire, active, mecha and tactical buttons directly on the canvas; changes apply immediately after saving.
+- Touch button positions, sizes and hit areas all come from one `sf.controls.v1` profile, preserved across devices and browser restarts.
+- Mobile layouts use `dvh` and safe-area insets so the battlefield, HUD and buttons scale with the screen. Portrait orientation prompts a rotation.
+- Display size presets: Auto / Compact 82% / Comfort 92% / Fullscreen.
+- The Windows desktop build additionally supports 1024×758, 1180×860, 1360×1006 window sizes and a fullscreen toggle. The window size is stored in `SteelFrontierData/window-state.json` and restored on the next launch.
+- Browsers cannot resize the system window, so they expose display size and fullscreen only; desktop window options are hidden automatically.
+
 ### Core rebuild charges
 
 Player and enemy cores start with the same number of charges:
@@ -212,11 +225,22 @@ The rare **Backup Core Protocol** upgrade adds a player-core rebuild charge, cap
 
 ### Defensive towers
 
-- Each side receives **1 / 2 / 3 / 4** towers on Easy / Normal / Hard / Hell.
-- Towers have 8 durability, approximately 6.3 tiles of range and a 1.35-second firing interval. Brick walls, steel walls and cores block their beams.
-- Friendly towers target enemies; hostile towers target players and wingmen. Destroyed towers automatically reconstruct after **18 seconds**.
+- Each side receives **1 / 2 / 3 / 4** towers on Easy / Normal / Hard / Hell, with identical counts and types for both sides.
+- Towers come in four types, unlocked in order:
+  - **Gatling:** range 138, 1.55-second interval, 1 damage, 8 durability.
+  - **Frost:** range 128, 1.9-second interval, no damage; freezes enemies and slows players/wingmen, 7 durability.
+  - **Cannon:** range 168, 2.9-second interval, 2 splash damage in a 30-radius area, 9 durability.
+  - **Repair:** range 120, 3.4-second interval; repairs nearby friendly towers or grants nearby allies a shield, 8 durability.
+- Beams are blocked by brick walls, steel walls and cores. Destroyed towers automatically reconstruct after **18 seconds**.
+- Friendly towers target enemies; hostile towers target players and wingmen.
 - Tower kills do **not** advance the 20-kill target in Team Battle or Ranked, although towers still provide fire support and some score. Wingman kills do count.
-- In campaign mode, a core rebuild repairs that side's towers, and new waves regenerate both sides' towers with the map. Match-mode towers reconstruct independently.
+- In campaign mode, a core rebuild repairs that side's towers, and new waves regenerate both sides' towers with the map. Match-mode towers reconstruct independently. Tower types and durability are included in saves.
+
+### Faction outlines and armor
+
+- Tank outlines identify factions at a glance: **cyan = your tank, green = AI wingman, red = enemy**; mecha keep a matching faction ring.
+- In the four match modes the player carries **3 armor points**. Enemy shells, towers and splash damage remove one point each, followed by 0.65 seconds of invulnerability, so a single hit no longer destroys the tank.
+- The Core Campaign keeps its one-hit life and Revive Protocol rules; the HUD shows `P1 3/3` and wingman health in match modes.
 
 ### Five game modes
 
@@ -243,7 +267,7 @@ Choose P1 and P2 classes independently in the main menu. Each class has an activ
 | **Amphibious** | Always able to cross water | **Phase Submerge:** cross steel and water with increased speed for 5s | **Airstrike:** mark an enemy cluster or the enemy core and drop six bombs | **Abyss Mecha:** 40s cooldown / 8s duration; torpedoes, tidal attacks, fins and sustained submerging |
 
 - Transformations are **temporary ultimates**, not permanent vehicle swaps. Ultimate Capacitor adds 1.5 seconds per upgrade; the normal duration is 8–9 seconds.
-- Each class has a distinct mecha frame, shoulder armament and arm blades, shield or fins.
+- Each class has a distinct mecha frame, shoulder armament and arm blades, shield or fins. v2.7 adds a V-shaped crest, faceplate, chest V-stripe, shoulder faction lamps, knee guards, energy wings, faction rings and a more humanoid silhouette inspired by cartoon Transformers.
 - Active, tactical and transformation cooldowns are separate. Respawning resets ability cooldown state, but transformation remains subject to its cooldown rules.
 - Class/upgrade combinations include Engineer + freezing shells for **Frost Sentry**, Assault + Reactive Spikes for **Shock Charge**, and Amphibious + Wingman Drone for **Submerged Swarm**.
 - Active abilities used while transformed trigger **Flame Dash**, **Twin Sentry** or **Abyss Tide**. Tactical abilities used while transformed trigger **Tiger Roar Missile**, **Magnetic Storm Bulwark** or **Abyss Airstrike**.
@@ -330,7 +354,7 @@ Local co-op adds one initial rebuild to each core. Local best score and wave are
 | P2 active / transform / tactical | `/` / `.` / `,` |
 | Select an upgrade | `1` / `2` / `3`, or click a card |
 
-**Touch:** drag on the left half of the battlefield to move; hold the right half to fire. Additional ability/transformation buttons and HUD controls are available. Mobile controls support solo play only. Rotate to landscape for the full battlefield and HUD.
+**Touch:** choose Auto, virtual joystick or D-Pad in **Controls & Display**, then drag on the movement zone to move and hold the fire button or right half to shoot. Ability, mecha and tactical buttons can be resized and repositioned. Mobile controls support solo play only. Rotate to landscape for the full battlefield and HUD.
 
 The mouse operates menus, cards and HUD buttons; it does not aim the tank. Switching windows or backgrounding the page automatically pauses and saves.
 
@@ -388,7 +412,7 @@ steel-frontier/
 
 These are maintenance directions and evaluation items, not already-delivered features:
 
-- **v2.5.x:** translation review, RTL refinements, scorecard presentation and community contributions.
+- **v2.7.x:** control-scheme and display feedback, tower-type balance, mecha readability and community contributions.
 - **v2.4.x follow-up:** UI readability, mobile landscape usability, attribution/license presentation, tower and mode balance.
 - **Steam preparation:** store assets, evaluation of achievements and cloud saves, controller/local-co-op validation and Windows signing.
 - The game is **not currently on Steam**, and there is no available Steam store page. Release notes and issues will record future progress.

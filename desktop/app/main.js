@@ -1,8 +1,9 @@
 /* © 2026 Hublot Cheung. All rights reserved. PolyForm Noncommercial 1.0.0. Commercial use prohibited. */
 'use strict';
 
-const { app, BrowserWindow, Menu, shell, session, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, session, dialog, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 const APP_NAME = 'Steel Frontier';
 const APP_ID = 'com.hublotcheung.steelfrontier';
@@ -11,7 +12,7 @@ app.setName(APP_NAME);
 app.setAppUserModelId(APP_ID);
 app.setAboutPanelOptions({
   applicationName: 'Steel Frontier / 钢铁前线',
-  applicationVersion: '2.6.0',
+  applicationVersion: '2.7.0',
   copyright: '© 2026 Hublot Cheung. All rights reserved. Noncommercial use only.',
   credits: 'Designed & developed by Hublot Cheung · Steel Frontier',
   authors: ['Hublot Cheung']
@@ -28,11 +29,55 @@ if(!gotLock){
 }else{
   let win = null;
 
+  function windowStatePath(){
+    return path.join(app.getPath('userData'), 'window-state.json');
+  }
+
+  function readWindowState(){
+    try{
+      const s = JSON.parse(fs.readFileSync(windowStatePath(), 'utf8'));
+      const width = Math.round(Number(s.width));
+      const height = Math.round(Number(s.height));
+      if(Number.isFinite(width) && Number.isFinite(height)){
+        return { width:Math.max(920, Math.min(2400, width)), height:Math.max(640, Math.min(1800, height)) };
+      }
+    }catch(e){}
+    return null;
+  }
+
+  function saveWindowState(){
+    try{
+      if(!win || win.isDestroyed()) return;
+      const b = win.getContentBounds();
+      fs.mkdirSync(path.dirname(windowStatePath()), { recursive:true });
+      fs.writeFileSync(windowStatePath(), JSON.stringify({ width:b.width, height:b.height }));
+    }catch(e){}
+  }
+
+  ipcMain.handle('sf:resize', (event, width, height) => {
+    if(!win) return false;
+    const w = Math.round(Number(width));
+    const h = Math.round(Number(height));
+    if(!Number.isFinite(w) || !Number.isFinite(h)) return false;
+    win.setContentSize(Math.max(920, Math.min(2400, w)), Math.max(640, Math.min(1800, h)));
+    win.center();
+    saveWindowState();
+    return true;
+  });
+
+  ipcMain.handle('sf:fullscreen', () => {
+    if(!win) return false;
+    const next = !win.isFullScreen();
+    win.setFullScreen(next);
+    return next;
+  });
+
   function createWindow(){
     Menu.setApplicationMenu(null);
+    const saved = readWindowState();
     win = new BrowserWindow({
-      width: 1180,
-      height: 860,
+      width: saved ? saved.width : 1180,
+      height: saved ? saved.height : 860,
       minWidth: 920,
       minHeight: 640,
       useContentSize: true,
@@ -42,6 +87,7 @@ if(!gotLock){
       title: '钢铁前线 · Steel Frontier — Hublot Cheung',
       icon: path.join(__dirname, 'icon.png'),
       webPreferences: {
+        preload: path.join(__dirname, 'preload.js'),
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -55,6 +101,12 @@ if(!gotLock){
     win.removeMenu();
     win.setMenuBarVisibility(false);
     win.once('ready-to-show', () => { win.show(); win.focus(); });
+    let stateTimer = null;
+    win.on('resize', () => {
+      clearTimeout(stateTimer);
+      stateTimer = setTimeout(saveWindowState, 350);
+    });
+    win.on('close', saveWindowState);
     win.on('page-title-updated', event => {
       event.preventDefault();
       win.setTitle('钢铁前线 · Steel Frontier — Hublot Cheung');
