@@ -12,7 +12,7 @@ app.setName(APP_NAME);
 app.setAppUserModelId(APP_ID);
 app.setAboutPanelOptions({
   applicationName: 'Steel Frontier / 钢铁前线',
-  applicationVersion: '2.8.0',
+  applicationVersion: '2.9.0',
   copyright: '© 2026 Hublot Cheung. All rights reserved. Noncommercial use only.',
   credits: 'Designed & developed by Hublot Cheung · Steel Frontier',
   authors: ['Hublot Cheung']

@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.8.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.9.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.8.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.8.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.9.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.8 lobby: spacious full-window loadout, orbital armor artwork and independent music controls](docs/media/menu.png)
+![Steel Frontier v2.9 lobby: white space, electric-blue lines and a three-column loadout](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,13 +28,13 @@ The browser game's page, styles and main logic live in `index.html`, with transl
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.8 introduces a spacious full-window lobby and two original synthesized scores: **First Light** for the menu and **Forward Signal** for combat. Click or press a key to enable audio. The lobby music button and volume slider control the score independently; `M` mutes all audio. Both tracks work offline.
+v2.9 introduces a white command deck with electric-blue lines, a large horizontal hero, armor blueprint and three-column loadout. Both scores are newly composed: **Daybreak Parade** (96 BPM) for the menu and **Blue Sky Advance** (112 BPM) for combat. Bright major-key phrases, short notes and restrained marching percussion replace sustained pads and echoes. Click or press a key to enable audio. Music has its own toggle and volume; `M` mutes all audio. The default music volume is 40%; existing preferences are retained. Both tracks work offline.
 
 ## Start playing
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.8.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.8.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.9.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 

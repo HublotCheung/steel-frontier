@@ -8,11 +8,11 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.8.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.9.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.8.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.8.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.9.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.8 主菜单：全窗口战备配置、轨道装甲视觉与独立音乐控制](docs/media/menu.png)
+![钢铁前线 v2.9 主菜单：白色留白、荧光蓝线条与三栏战备配置](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,13 +26,13 @@ Designed & developed by **Hublot Cheung**
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.8 带来更舒展的全窗口首页，以及原创首页主题曲 **First Light** 和战斗配乐 **Forward Signal**。首次点击或按键后开始播放；首页音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。音乐实时合成，可离线游玩。
+v2.9 全新白色科技界面以荧光蓝细线、宽幅标题、装甲蓝图与三栏战备配置展开。两套配乐重新创作：首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM），以明亮大调、轻快短旋律和克制军鼓营造行军氛围，移除长延音与回声。首次点击或按键解锁声音；音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。默认音乐音量为 40%，已有设置保留，支持离线游玩。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [v2.8.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.8.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.9.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.9.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 

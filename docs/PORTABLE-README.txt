@@ -1,5 +1,5 @@
 钢铁前线 · STEEL FRONTIER
-v2.8.0 — Windows x64 便携版
+v2.9.0 — Windows x64 便携版
 Designed & developed by Hublot Cheung
 PolyForm Noncommercial License 1.0.0 · 非商业专有 · 严禁商业用途
 
@@ -12,7 +12,8 @@ PolyForm Noncommercial License 1.0.0 · 非商业专有 · 严禁商业用途
 
 首页与音乐
 首页采用全窗口战备布局，小屏可上下滚动。
-首次点击或按键解锁声音；首页 First Light 与战斗 Forward Signal 配乐均为原创实时合成。
+全新白色 + 荧光蓝线条界面。首次点击或按键解锁声音；首页 Daybreak Parade（96 BPM）
+与战斗 Blue Sky Advance（112 BPM）均为原创轻快行军配乐，短旋律、轻军鼓，无长延音/回声。
 首页音乐按钮独立开关配乐，VOL 调节音量并自动保存；M 静音全部声音。
 暂停淡出配乐，返回首页恢复主题曲；隐藏窗口或页面时挂起音频。
 

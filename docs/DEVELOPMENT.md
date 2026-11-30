@@ -1,12 +1,14 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.8.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.9.0**
 
-## v2.8 首页与配乐
+## v2.9 白色科技界面与新配乐
 
 - `#stage.menu-open` 仅在首页使用全窗口尺寸；`UI.hideAll` 恢复原战斗比例，设置中的游戏画面缩放仍适用于战斗。
 - `Sound.setMusicScene(menu/battle/none)` 创建独立增益总线做交叉淡化，旧总线 1.8 秒后断开；结束的振荡器与增益节点主动释放。主循环调度 220ms 音符窗口。
-- First Light：82 BPM，Dmaj7 / Bm7 / Gmaj7 / Aadd9；Forward Signal：108 BPM，Dm7 / Bbmaj7 / Fmaj7 / Cadd9。使用正弦和三角波、柔和包络及 2.8kHz 低通；没有外部音频依赖。
+- 首页由横向标题区与三栏配置组成；白色基底、荧光蓝线条和蓝图装甲，弹窗及布局编辑工具栏同步更新。880px 以下配置为两栏，520px 以下单栏，保留 RTL 和长标题适配。
+- `Sound.scores` 存放两套八小节旋律及和弦，后八小节降八度回应，完整循环 16 小节。Daybreak Parade：G 大调、96 BPM；Blue Sky Advance：C 大调、112 BPM。使用短三角波主旋律、短和弦、根音/轻军鼓，无长垫音、延迟回声、失谐或声像移动，保留 2.8kHz 低通。
+- 新用户音量默认 40%，音乐总线增益系数 .65，保留已存音量。短音包络 18ms 内起音，指数衰减，每个音符完成后断开节点。
 - `sf.music.enabled` / `sf.music.volume` 保存独立配乐设置；`sf.muted` 仍控制全部声音。用户手势初始化 AudioContext，隐藏页面 suspend，返回 resume；暂停、结算和回首页沿用明确的场景切换。
 - 调试入口 `__SF_DATA.Sound` 可检查场景、调度步数与音频上下文状态。
 
