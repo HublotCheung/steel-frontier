@@ -1,8 +1,10 @@
 # v2.8.0 发布记录
 
-当前状态：本地代码、文档、Windows x64 便携包已完成；等待 GitHub 重新授权后推送及发布。
+当前状态：2026-11-30 已完成 GitHub 推送、正式 Release 发布及 Pages 验证。
 
-- 预定标签：`v2.8.0`
+- 标签：`v2.8.0`，代码提交 `bffd237f06a958b533c9be26e1de9bd37d736148`
+- Release：https://github.com/HublotCheung/steel-frontier/releases/tag/v2.8.0
+- 在线游玩：https://hublotcheung.github.io/steel-frontier/
 - 发布说明：`release/RELEASE_NOTES_v2.8.0.md`
 - ZIP：146,690,800 字节
 - SHA-256：`d840cd72fe0ad5a2dbcb89d06f7b18df2b3013c7780aa067afd0294da795b547`
@@ -16,5 +18,9 @@
 - 1400×1000、844×390、667×375 的独立图标大小、拖动、存储、取消、重置及旧统一大小兼容。
 - 混淆桌面 HTML 的完整首页/音乐流程及布局大小持久化。
 - Windows 构建完成，ZIP 完整性校验通过；未进行 Windows 实机运行验证。
+- Release 为公开正式版本，ZIP 与 SHA-256 两项附件均为 `uploaded`；GitHub ZIP digest 与本地一致。
+- 校验文件为 105 字节，自身 SHA-256 为 `04d853a5317da3fa0881357c641221169332aa85ac4b53d7226d0173fb534c9e`，GitHub digest 一致。
+- Pages 部署任务 `46392114755` 成功；在线 `index.html`、`i18n-data.js`、`vendor/qrcode.js` 与本地发布文件完全一致。
+- main 后续追加本发布记录，不移动 `v2.8.0` 标签。
 
-GitHub 授权说明：旧授权返回 HTTP 401，需重新登录。本轮按用户要求保留新凭据，供继续开发与测试使用。
+GitHub 授权说明：已重新完成设备登录，本轮按用户要求保留新凭据，供继续开发与测试使用。
