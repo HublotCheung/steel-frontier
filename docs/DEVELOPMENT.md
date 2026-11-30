@@ -1,6 +1,6 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.5.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.6.0**
 
 ## 技术边界
 
@@ -60,6 +60,10 @@ npm test         # Node 内置测试，使用临时数据库
 | `generateMap` | 地图生成 |
 | `startWave` / `startMatch` / `stripMatchArena` / `makeQueue` / `resetPlayers` | 战役波次、比赛模式开始、模式地图裁剪、敌军编排与出生 |
 | `updateMatch` / `updateBall` / `checkFootballGoal` / `updateZone` / `endMatch` | 团队/排位比分、足球、占点、计时与模式结算 |
+| `squadSize` / `spawnSquad` / `spawnAlly` / `updateAllies` | 3V3 小队编成、僚机出生、AI 更新与独立重构 |
+| `allyPickTarget` / `chooseAllyDir` / `allyFlowTo` / `allyWantsFire` / `allyFire` | 僚机目标选择、寻路、绕障、对齐射击与开火 |
+| `damageAlly` / `killAlly` / `hitAllyFromTower` | 僚机受伤、阵亡计分与防御塔伤害 |
+| `drawAllyBars` / `drawKillFeed` | 场内僚机血条与右上角击杀信息流 |
 | `buildDefenseTowers` / `updateDefenseTowers` / `defenseTowerHit` | 双方防御塔生成、索敌、光束、受损与重构 |
 | `useSkill` / `useTransform` / `useTactical` / `deployTurret` | 玩家技能、机甲、战术技能、哨戒塔与地形改造 |
 | `updateTactical` / `spawnMissile` / `airBombImpact` / `drawTacticalFields` | 导弹、磁场、空袭及其渲染 |
@@ -75,6 +79,16 @@ npm test         # Node 内置测试，使用临时数据库
 | `applyPowerup` / `chooseReward` / `refreshCombos` | 补给、改装与组合技 |
 | `Leaderboard` | 真实排行榜 HTTP 客户端 |
 | `UI` | 菜单、模式选择、段位徽章、暂停、图鉴、排行榜、结算与反馈界面 |
+
+## v2.6 3V3 战术小队
+
+- **编队**：`squadSize()` 在四种比赛模式返回 2（单人）或 1（本地双人）；`allyClassList()` 从三种座驾中剔除玩家已选职业，`spawnSquad()` 按剩余职业生成僚机。核心战役不生成僚机。
+- **状态**：僚机存放在独立的 `game.allies` 数组，使用 `Tank` 渲染与地图碰撞，但不进入 `game.players`，因此不会读取键盘/触屏输入、不消耗玩家生命，也不会触发玩家的改装与技能逻辑。
+- **AI**：`updateAllies()` 处理出生倒计时、护盾、冷却、工程型哨戒塔与每帧移动/射击。`allyPickTarget()` 依据模式选择最近敌军、足球或中心区域；`chooseAllyDir()` 在近距离使用直线追踪、远距离使用 `allyFlowTo()` 的独立流场缓存；`allyWantsFire()` 只允许对齐且路径无钢墙时开火，被砖墙卡住时允许清路。
+- **伤害与计分**：敌方炮弹、敌方防御塔和敌方 AI 目标列表均已接入 `allies`；`damageAlly()` 处理护盾与受伤，`killAlly()` 设置 4.5 秒重构并在团队战/排位赛给敌方 +1 击杀。`killEnemy()` 通过 `e.lastHitBy` 识别僚机击杀并计入我方比分；防御塔补刀会清空 `lastHitBy`，不计入击杀目标。
+- **模式联动**：`updateZone()`、`updateBall()` 与足球推球逻辑均包含僚机；`updateAiFocus()` 与 `targetPlayer()` 会把僚机纳入敌方目标，权重略低于玩家，避免玩家被完全忽略。
+- **存档**：`saveGame()` 写入 `allies` 数组（位置、生命、职业、护盾、重构计时、击杀数等）；`restoreSave()` 在比赛模式按当前编队重建并恢复。旧 v2.2–v2.5 存档缺少该字段时会生成新的满血僚机。
+- **HUD**：`drawMatchHUD()` 显示 `SQUAD` 行；`drawAllyBars()` 绘制僚机血条；`drawKillFeed()` 绘制 `S-01 ELIMINATED` / `DOWN` / `ONLINE`、`P1 DOWN`、`BOSS DOWN` 等事件。比赛 HUD 顶部的版本标识由 `VERSION` 动态生成。
 
 ## v2.5 多语言、分享与 GitHub Pages
 

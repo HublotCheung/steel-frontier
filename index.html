@@ -956,7 +956,7 @@
         <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.5.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.6.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
         <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
         <div class="features">
           <div class="feature"><b>25</b><span>强化改装</span></div>
@@ -965,7 +965,7 @@
           <div class="feature"><b>2P</b><span>本地双人</span></div>
         </div>
         <div class="hero-tags">
-          <span>未来战争</span><span>核心攻防</span><span>五模式</span><span>防御塔</span><span>非商业专有</span>
+          <span>未来战争</span><span>核心攻防</span><span>五模式</span><span>防御塔</span><span>3V3 SQUAD</span><span>非商业专有</span>
         </div>
         <div class="keys">
           <span><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>SPACE</kbd> + <kbd>Q</kbd>技能 <kbd>R</kbd>机甲 <kbd>E</kbd>战术</span>
@@ -1219,7 +1219,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.5.0';
+  const VERSION = '2.6.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1553,6 +1553,8 @@
     }
   };
   const MATCH_ENEMY_COUNT = { easy:2, normal:3, hard:4, hell:5 };
+  const SQUAD_RESPAWN = 4.5;
+  const SQUAD_SHIELD = 2.4;
   const DEFENSE_TOWER_COUNT = { easy:1, normal:2, hard:3, hell:4 };
   const DEFENSE_TOWER_HP = 8;
   const DEFENSE_TOWER_RANGE = 176;
@@ -4278,6 +4280,9 @@
       this.p1ClassId = PLAYER_CLASSES[Store.get('sf.p1class','assault')] ? Store.get('sf.p1class','assault') : 'assault';
       this.p2ClassId = PLAYER_CLASSES[Store.get('sf.p2class','engineer')] ? Store.get('sf.p2class','engineer') : 'engineer';
       this.players = [];
+      this.allies = [];
+      this.feed = [];
+      this.allyObjFlow = null;
       this.enemies = [];
       this.bullets = [];
       this.powerups = [];
@@ -4478,6 +4483,8 @@
       this.time = 0;
       this.scoreSubmitted = false;
       this.players = [];
+      this.allies = [];
+      this.feed = [];
       this.enemies = []; this.bullets = []; this.powerups = []; this.turrets = [];
       this.particles = []; this.texts = [];
       this.respawnTimer = 0;
@@ -4523,6 +4530,7 @@
       this.flowCache = {};
       this.flowDists = null;
       this.flowDirty = true;
+      this.allyObjFlow = null;
       this.missiles = []; this.bombs = []; this.strikes = [];
       this.towerBeams = [];
       this.brickHp = makeBrickHp(this.map);
@@ -4543,6 +4551,8 @@
       this.rewardChoices = [];
       this.match = null;
       this.ball = null;
+      this.allies = [];
+      this.feed = [];
       if(this.mode === 'coop' && this.lives <= 0) this.lives = 1;
       this.resetPlayers();
       this.buildDefenseTowers();
@@ -4570,6 +4580,7 @@
       this.flowCache = {};
       this.flowDists = null;
       this.flowDirty = true;
+      this.allyObjFlow = null;
       this.objFlow = null;
       this.brickHp = makeBrickHp(this.map);
       this.brickSide = makeBrickSide(this.map);
@@ -4601,13 +4612,15 @@
       this.ball = this.gameMode === 'football'
         ? { x:cx, y:cy, vx:0, vy:0, r:8, spin:0, lastTouch:null }
         : null;
+      this.feed = [];
       this.resetPlayers();
+      this.spawnSquad();
       this.buildDefenseTowers();
       this.matchSpawnTimer = .65;
       this.fillMatchEnemies();
       this.banner = {
         main:this.modeCfg.name,
-        sub:this.modeCfg.desc + (this.mode === 'coop' ? ' · 本地双人' : ''),
+        sub:'3V3 SQUAD · ' + this.modeCfg.desc + (this.mode === 'coop' ? ' · 本地双人' : ''),
         label:this.modeCfg.en + ' / ' + this.modeCfg.name,
         t:0, dur:2.6, danger:false
       };
@@ -4695,7 +4708,7 @@
         t.cd = Math.max(0, t.cd - dt);
         if(t.cd > 0) continue;
         let target = null, bd = DEFENSE_TOWER_RANGE;
-        const list = t.team === 'player' ? this.enemies : this.players;
+        const list = t.team === 'player' ? this.enemies : this.players.concat(this.allies || []);
         for(const o of list){
           if(!o || o.alive === false || o.spawnTimer > 0) continue;
           const d = dist(t.x, t.y, o.x, o.y);
@@ -4712,8 +4725,11 @@
         this.spark(target.x, target.y, t.color, 5, 80);
         if(t.team === 'player'){
           this.towerKillCredit = true;
+          target.lastHitBy = null;
           this.damageEnemy(target, 1);
           this.towerKillCredit = false;
+        }else if(target.isAlly){
+          this.hitAllyFromTower(target);
         }else{
           this.hitPlayerFromTower(target);
         }
@@ -4960,7 +4976,7 @@
           this.spark(b.x, b.y, this.theme.accent, 4, 50);
         }
       }
-      for(const p of this.players){
+      for(const p of this.players.concat(this.allies || [])){
         if(!p || !p.alive || p.spawnTimer > 0) continue;
         this.kickBallFromTank(p);
       }
@@ -5019,6 +5035,7 @@
       this.bullets = [];
       this.enemies = [];
       this.resetPlayers();
+      this.spawnSquad();
       this.fillMatchEnemies(true);
       this.match.spawnTimer = 1.1;
     }
@@ -5026,7 +5043,7 @@
     updateZone(dt){
       if(!this.zone) return;
       let np = 0, ne = 0;
-      for(const p of this.players){
+      for(const p of this.players.concat(this.allies || [])){
         if(p && p.alive && p.spawnTimer <= 0 && dist(p.x,p.y,this.zone.x,this.zone.y) <= this.zone.r) np++;
       }
       for(const e of this.enemies){
@@ -5086,7 +5103,8 @@
       index = index || 0;
       const blocked = (x,y) =>
         this.enemies.some(e => e.alive && dist(x,y,e.x,e.y) < 32) ||
-        this.players.some(pl => pl && pl.alive && pl.playerIndex !== index && dist(x,y,pl.x,pl.y) < 32);
+        this.players.some(pl => pl && pl.alive && pl.playerIndex !== index && dist(x,y,pl.x,pl.y) < 32) ||
+        (this.allies || []).some(a => a && a.alive && dist(x,y,a.x,a.y) < 32);
       let spot = this.playerSpawnPoint(index);
       if(blocked(spot.x, spot.y)){
         const alt = this.playerSpawnPoint((index + 1) % PLAYER_SPAWNS.length);
@@ -5132,6 +5150,264 @@
       return p;
     }
 
+    /* ---------- 3V3 战术小队 / squad allies ---------- */
+    squadSize(){
+      if(!this.isMatchMode()) return 0;
+      return this.mode === 'coop' ? 1 : 2;
+    }
+
+    allyClassList(){
+      const humans = new Set([this.p1ClassId]);
+      if(this.mode === 'coop') humans.add(this.p2ClassId);
+      return ['assault','engineer','amphibious'].filter(id => !humans.has(id));
+    }
+
+    allySpawnPoint(index){
+      index = index || 0;
+      if(this.gameMode === 'football'){
+        const cx = FIELD.x + FIELD.w/2;
+        return { x:cx + (index === 0 ? -3.2 : 3.2)*TILE, y:FIELD.y + 19.8*TILE };
+      }
+      return index === 0
+        ? { x:FIELD.x + 8.5*TILE, y:FIELD.y + 22.5*TILE }
+        : { x:FIELD.x + 15.5*TILE, y:FIELD.y + 22.5*TILE };
+    }
+
+    spawnSquad(){
+      this.allies = [];
+      if(!this.isMatchMode()) return;
+      const n = this.squadSize();
+      for(let i=0;i<n;i++) this.allies.push(this.spawnAlly(i));
+    }
+
+    spawnAlly(index){
+      index = index || 0;
+      const classes = this.allyClassList();
+      const classId = classes[index % Math.max(1, classes.length)] || 'engineer';
+      const spot = this.allySpawnPoint(index);
+      const a = new Tank(this, spot.x, spot.y, 'player', 'ally');
+      a.isAlly = true;
+      a.allyIndex = index;
+      a.playerIndex = 2 + index;
+      a.classId = classId;
+      a.classCfg = PLAYER_CLASSES[classId] || PLAYER_CLASSES.engineer;
+      a.name = 'S-0' + (index + 1);
+      const hpBonus = this.difficultyId === 'easy' ? 1 : (this.difficultyId === 'hell' ? -1 : 0);
+      a.maxHp = a.hp = clamp((classId === 'engineer' ? 5 : 4) + hpBonus, 2, 6);
+      a.speed = 112 * (classId === 'assault' ? 1.1 : (classId === 'engineer' ? 0.96 : 1.04));
+      a.weapon = 1;
+      a.cd = rnd(.35, .8);
+      a.spawnMax = .9;
+      a.spawnTimer = a.spawnMax;
+      a.shield = SQUAD_SHIELD;
+      a.invuln = .5;
+      a.respawnTimer = 0;
+      a.aiTimer = 0;
+      a.stuck = 0;
+      a.bulletCount = 0;
+      a.dashHits = new Set();
+      a.phaseTime = 0;
+      a.tacActive = false;
+      a.ultActive = false;
+      a.turretCd = 6 + index * 2;
+      a.kills = 0;
+      a.deaths = 0;
+      a.dmgDealt = 0;
+      const paint = PAINTS[(1 + index * 2) % PAINTS.length];
+      a.main = paint.main;
+      a.light = paint.glow;
+      a.dark = darken(a.main, 0.58);
+      return a;
+    }
+
+    updateAllies(dt){
+      if(!this.allies || !this.allies.length) return;
+      for(let i=0;i<this.allies.length;i++){
+        const a = this.allies[i];
+        if(!a) continue;
+        if(!a.alive){
+          if(this.match && !this.match.ended){
+            a.respawnTimer = Math.max(0, (a.respawnTimer || 0) - dt);
+            if(a.respawnTimer <= 0){
+              const fresh = this.spawnAlly(a.allyIndex == null ? i : a.allyIndex);
+              this.allies[i] = fresh;
+              this.pushFeed(fresh.name + ' ONLINE', '#8fd8ff');
+            }
+          }
+          continue;
+        }
+        a.flash = Math.max(0, a.flash - dt*5);
+        if(a.spawnTimer > 0){
+          a.spawnTimer = Math.max(0, a.spawnTimer - dt);
+          continue;
+        }
+        a.shield = Math.max(0, (a.shield || 0) - dt);
+        a.invuln = Math.max(0, (a.invuln || 0) - dt);
+        if(this.freezeTimer > 0) continue;
+        a.cd = Math.max(0, a.cd - dt);
+        a.aiTimer = Math.max(0, a.aiTimer - dt);
+        a.turretCd = Math.max(0, (a.turretCd || 0) - dt);
+        if(a.classId === 'engineer' && a.turretCd <= 0){
+          if(this.deployTurret(a, 10 + (a.allyIndex || 0))) a.turretCd = 18;
+          else a.turretCd = 3;
+        }
+        const target = this.allyPickTarget(a);
+        if(a.aiTimer <= 0) this.chooseAllyDir(a, target);
+        const moved = this.moveTank(a, a.dir, dt, 1);
+        if(!moved){
+          a.stuck = (a.stuck || 0) + dt;
+          if(a.cd <= 0 && this.brickAhead(a)) this.allyFire(a, target);
+          if(a.stuck > .35){ a.stuck = 0; a.aiTimer = 0; }
+        }else{
+          a.stuck = 0;
+        }
+        if(a.cd <= 0 && this.allyWantsFire(a, target)) this.allyFire(a, target);
+      }
+    }
+
+    allyPickTarget(a){
+      const e = this.nearestEnemyTo(a.x, a.y, 360);
+      if(e) return e;
+      if(this.gameMode === 'football' && this.ball) return this.ball;
+      if(this.gameMode === 'zone' && this.zone) return this.zone;
+      return { x:FIELD.x + FIELD.w/2, y:FIELD.y + FIELD.h*0.4 };
+    }
+
+    allyFlowTo(x, y){
+      const tx = clamp(Math.floor((x - FIELD.x) / TILE), 0, COLS-1);
+      const ty = clamp(Math.floor((y - FIELD.y) / TILE), 0, ROWS-1);
+      const key = tx + ',' + ty;
+      if(!this.allyObjFlow || this.allyObjFlow.key !== key || this.allyObjFlow.version !== this.mapVersion){
+        this.allyObjFlow = { key, version:this.mapVersion, dist:this.buildFlow(tx, ty) };
+      }
+      return this.allyObjFlow.dist;
+    }
+
+    chooseAllyDir(a, target){
+      const td = target ? dist(a.x, a.y, target.x, target.y) : Infinity;
+      const flow = td > 240 ? this.allyFlowTo(target.x, target.y) : null;
+      const reverse = (a.dir + 2) % 4;
+      const list = this.players.concat(this.allies || [], this.enemies);
+      let bestDir = a.dir, bestScore = Infinity;
+      for(let d=0; d<4; d++){
+        const dv = DIRS[d];
+        const nx = a.x + dv.x*20, ny = a.y + dv.y*20;
+        const tx = Math.floor((nx - FIELD.x) / TILE);
+        const ty = Math.floor((ny - FIELD.y) / TILE);
+        if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) continue;
+        const tile = this.map[ty][tx];
+        if(tile === STEEL || tile === BASE) continue;
+        if(tile === WATER && a.classId !== 'amphibious') continue;
+        let score;
+        if(flow && Number.isFinite(flow[ty][tx])) score = flow[ty][tx];
+        else score = target ? dist(nx, ny, target.x, target.y)/34 : 20;
+        if(d === reverse) score += 1.1;
+        if(tile === BRICK) score += .45;
+        for(const o of list){
+          if(!o || o === a || !o.alive) continue;
+          if(dist(nx, ny, o.x, o.y) < 27) score += 2.4;
+        }
+        score += Math.random()*.4;
+        if(score < bestScore){ bestScore = score; bestDir = d; }
+      }
+      a.dir = bestDir;
+      a.aiTimer = .18 + Math.random()*.16;
+    }
+
+    allyWantsFire(a, target){
+      if(!target) return false;
+      const d = DIRS[a.dir];
+      const dx = target.x - a.x, dy = target.y - a.y;
+      if(d.x*dx + d.y*dy <= 0) return false;
+      const aligned = Math.abs(dx) < 22 || Math.abs(dy) < 22;
+      if(!aligned && !(a.stuck > .1 && this.brickAhead(a))) return false;
+      return this.allyLineClear(a.x, a.y, target.x, target.y);
+    }
+
+    allyLineClear(x1, y1, x2, y2){
+      const d = Math.hypot(x2-x1, y2-y1);
+      const steps = Math.max(1, Math.ceil(d / 7));
+      for(let i=1;i<steps;i++){
+        const t = i / steps;
+        const tx = Math.floor((lerp(x1,x2,t) - FIELD.x) / TILE);
+        const ty = Math.floor((lerp(y1,y2,t) - FIELD.y) / TILE);
+        if(tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false;
+        const tile = this.map[ty][tx];
+        if(tile === STEEL || tile === BASE) return false;
+      }
+      return true;
+    }
+
+    allyFire(a, target){
+      const d = DIRS[a.dir];
+      this.bullets.push(new Bullet(a.x + d.x*16, a.y + d.y*16, a.dir, 'player', {
+        speed: 370, power: 1, owner: a, color: a.light,
+        damage: 1, crit: .04, pierce: 0
+      }));
+      this.muzzle(a.x + d.x*16, a.y + d.y*16, a.dir, a.light);
+      a.cd = a.classId === 'assault' ? .62 : (a.classId === 'engineer' ? .92 : .78);
+      a.shots = (a.shots || 0) + 1;
+      if(this.clock - (this.lastAllyBoom || 0) > .1){
+        this.lastAllyBoom = this.clock;
+        Sound.tone(260, .04, { type:'square', vol:.02, slide:-100 });
+      }
+    }
+
+    damageAlly(a, dmg, byTower){
+      if(!a || !a.alive) return;
+      if(a.spawnTimer > 0 || a.shield > 0 || a.invuln > 0){
+        this.spark(a.x, a.y, '#7bfff0', 6, 110);
+        Sound.shieldHit();
+        return;
+      }
+      a.hp -= Math.max(1, dmg || 1);
+      a.flash = 1;
+      if(a.hp <= 0) this.killAlly(a, byTower);
+      else {
+        this.spark(a.x, a.y, '#fff0b8', 4, 90);
+        Sound.hitSteel();
+      }
+    }
+
+    killAlly(a, byTower){
+      if(!a || !a.alive) return;
+      a.alive = false;
+      a.hp = 0;
+      a.deaths = (a.deaths || 0) + 1;
+      a.respawnTimer = SQUAD_RESPAWN;
+      a.dashTime = 0;
+      a.phaseTime = 0;
+      this.explode(a.x, a.y, 1.3, '#7bfff0');
+      this.addText(a.x, a.y - 18, 'ALLY DOWN', '#ff8a8f', 10);
+      this.spark(a.x, a.y, a.light, 12, 140);
+      this.shake = Math.max(this.shake, 6);
+      Sound.playerHit();
+      this.pushFeed(a.name + ' DOWN', '#ff8a8f');
+      if(this.match && !this.match.ended && (this.gameMode === 'team' || this.gameMode === 'ranked') && !byTower){
+        this.match.enemyScore++;
+        if(this.match.enemyScore >= this.modeCfg.killTarget){
+          this.endMatch('lose', '团队战失利', 'TEAM DEFEAT');
+        }
+      }
+    }
+
+    hitAllyFromTower(a){
+      if(!a || !a.alive) return;
+      this.damageAlly(a, 1, true);
+    }
+
+    pushFeed(text, color){
+      if(!this.feed) this.feed = [];
+      this.feed.unshift({ text, color: color || '#dffcff', life:4.2, maxLife:4.2 });
+      if(this.feed.length > 5) this.feed.length = 5;
+    }
+
+    updateFeed(dt){
+      if(!this.feed || !this.feed.length) return;
+      for(const f of this.feed) f.life -= dt;
+      this.feed = this.feed.filter(f => f.life > 0);
+    }
+
     togglePause(){
       if(this.state === 'playing') this.pause();
       else if(this.state === 'paused') this.resume();
@@ -5154,6 +5430,8 @@
       this.saveRecords();
       this.state = 'menu';
       this.players = [];
+      this.allies = [];
+      this.feed = [];
       this.bullets = []; this.enemies = []; this.powerups = [];
       this.particles = []; this.texts = [];
       this.banner = null;
@@ -5259,6 +5537,7 @@
       }
 
       this.updatePlayer(dt);
+      this.updateAllies(dt);
       this.updateAiFocus(dt);
       this.flowCooldown = Math.max(0, this.flowCooldown - dt);
       if(this.flowDirty && this.flowCooldown <= 0){
@@ -5291,6 +5570,7 @@
       }
       this.updateParticles(dt);
       this.updateTexts(dt);
+      this.updateFeed(dt);
       this.autosaveAcc += dt;
       if(this.autosaveAcc >= 10){
         this.autosaveAcc = 0;
@@ -6364,9 +6644,10 @@
       else if(this.gameMode === 'zone') focusPoint = this.zone;
       else if(this.gameMode === 'team' || this.gameMode === 'ranked') focusPoint = { x:FIELD.x+FIELD.w/2, y:FIELD.y+FIELD.h/2 };
       let best = null, bestScore = Infinity;
-      for(const p of this.players){
+      for(const p of this.players.concat(this.allies || [])){
         if(!p || !p.alive) continue;
         let score = dist(p.x, p.y, focusPoint.x, focusPoint.y) - (p.shield || 0) * 3;
+        if(p.isAlly) score += 36;
         if(this.gameMode === 'zone' && dist(p.x,p.y,this.zone.x,this.zone.y) <= this.zone.r) score -= 500;
         if(this.gameMode === 'football' && this.ball && dist(p.x,p.y,this.ball.x,this.ball.y) < 70) score -= 220;
         if(score < bestScore){ bestScore = score; best = p; }
@@ -6384,10 +6665,10 @@
 
     targetPlayer(e){
       let best = this.aiFocus && this.aiFocus.alive ? this.aiFocus : null;
-      let bd = best ? dist(e.x, e.y, best.x, best.y) : Infinity;
-      for(const p of this.players){
+      let bd = best ? dist(e.x, e.y, best.x, best.y) + (best.isAlly ? 28 : 0) : Infinity;
+      for(const p of this.players.concat(this.allies || [])){
         if(!p || !p.alive) continue;
-        const d = dist(e.x, e.y, p.x, p.y);
+        const d = dist(e.x, e.y, p.x, p.y) + (p.isAlly ? 28 : 0);
         if(d < bd){ bd = d; best = p; }
       }
       return best;
@@ -6479,7 +6760,7 @@
           if(o === e || !o.alive || o.spawnTimer > 0) continue;
           if(dist(nx, ny, o.x, o.y) < 29) score += 2.2;
         }
-        for(const pl of this.players){
+        for(const pl of this.players.concat(this.allies || [])){
           if(!pl || !pl.alive) continue;
           if(dist(nx, ny, pl.x, pl.y) < 27) score += 1.4;
         }
@@ -6918,6 +7199,8 @@
             if((this.mods.execute || 0) > 0 && e.hp < e.maxHp * 0.35) dmg *= 1 + 0.35 * this.mods.execute;
             if((this.mods.berserk || 0) > 0 && this.baseHp <= 1) dmg *= 1.4;
             if(this.comboFlags.cryoCrit && e.frozen > 0) dmg *= 1.5;
+            e.lastHitBy = b.owner || null;
+            if(b.owner && b.owner.isAlly) b.owner.dmgDealt = (b.owner.dmgDealt || 0) + dmg;
             this.spark(b.x,b.y,'#fff0b8',5,90);
             this.damageEnemy(e, dmg);
             if((this.mods.chain || 0) > 0 && Math.random() < this.mods.chain){
@@ -6945,12 +7228,14 @@
           }
         }
       }else{
-        for(const p of this.players){
+        for(const p of this.players.concat(this.allies || [])){
           if(!p || !p.alive) continue;
           if(Math.abs(b.x - p.x) < 14 && Math.abs(b.y - p.y) < 14){
             if(p.shield > 0 || p.spawnTimer > 0 || p.invuln > 0){
               this.spark(b.x,b.y,'#7bfff0',6,110);
               Sound.shieldHit();
+            }else if(p.isAlly){
+              this.damageAlly(p, b.damage || 1);
             }else if(this.mods.armor > 0){
               this.mods.armor--;
               this.spark(b.x,b.y,'#9d8cff',12,140);
@@ -7038,6 +7323,13 @@
         mult > 1 ? '#ffcf5c' : '#dffcff', mult > 1 ? 13 : 10);
 
       const isBoss = e.boss;
+      const killer = e.lastHitBy;
+      if(killer && killer.isAlly) killer.kills = (killer.kills || 0) + 1;
+      if(this.isMatchMode()){
+        const tag = killer ? (killer.isAlly ? killer.name : ('P' + ((killer.playerIndex || 0) + 1))) : '';
+        if(isBoss) this.pushFeed('BOSS DOWN', '#ffd166');
+        else if(tag) this.pushFeed(tag + ' ELIMINATED', '#8ee85a');
+      }
       this.explode(e.x, e.y, isBoss ? 2.2 : 1, isBoss ? '#ff8a5c' : '#ffb36b');
       if(isBoss){
         this.boss = null;
@@ -7102,6 +7394,7 @@
       this.flashColor = '#ff7a6a';
       this.addText(p.x, p.y - 16, '战车损毁', '#ff8a8f', 12);
       Sound.playerHit();
+      if(this.isMatchMode()) this.pushFeed('P' + ((p.playerIndex || 0) + 1) + ' DOWN', '#ff8a8f');
       if(this.isMatchMode() && this.match && !this.match.ended){
         p.respawnTimer = 2.2;
         if((this.gameMode === 'team' || this.gameMode === 'ranked') && !byTower){
@@ -7335,7 +7628,7 @@
     }
 
     tankNear(x,y,r){
-      for(const p of this.players){
+      for(const p of this.players.concat(this.allies || [])){
         if(p && p.alive && dist(x,y,p.x,p.y) < r) return true;
       }
       for(const e of this.enemies){
@@ -7743,7 +8036,7 @@
         }
       }
       const others = this.enemies;
-      for(const o of this.players){
+      for(const o of this.players.concat(this.allies || [])){
         if(!o || o === t || !o.alive) continue;
         if(Math.abs(x - o.x) < h + o.half - 2 && Math.abs(y - o.y) < h + o.half - 2) return false;
       }
@@ -7876,6 +8169,13 @@
             tacId:p.tacId || '', lastTacCombo:p.lastTacCombo || '',
             dashTime:p.dashTime, lastSkillCombo:p.lastSkillCombo || ''
           } : null),
+          allies:(this.allies || []).map(a => a ? {
+            index:a.allyIndex, x:a.x, y:a.y, dir:a.dir, alive:!!a.alive,
+            hp:a.hp, maxHp:a.maxHp, classId:a.classId, shield:a.shield,
+            respawnTimer:a.respawnTimer, spawnTimer:a.spawnTimer, invuln:a.invuln,
+            cd:a.cd, turretCd:a.turretCd, kills:a.kills || 0, deaths:a.deaths || 0,
+            dmgDealt:a.dmgDealt || 0
+          } : null),
           enemies:this.enemies.filter(e => e.alive).map(e => ({
             type:e.type, x:e.x, y:e.y, dir:e.dir, hp:e.hp, maxHp:e.maxHp,
             cd:e.cd, aiTimer:e.aiTimer, targetMode:e.targetMode,
@@ -8003,6 +8303,8 @@
       this.players = [];
       this.enemies = [];
       this.boss = null;
+      this.allies = [];
+      this.allyObjFlow = null;
       const savedPlayers = data.players || [];
       for(let i=0;i<this.playerCount();i++){
         const sp = savedPlayers[i];
@@ -8039,6 +8341,39 @@
           if(!p.alive) p.respawnTimer = sp.respawnTimer || 1.5;
         }
         this.players.push(p);
+      }
+      if(this.isMatchMode()){
+        const savedAllies = data.allies || [];
+        const squadN = this.squadSize();
+        for(let i=0;i<squadN;i++){
+          const sa = savedAllies[i];
+          const a = this.spawnAlly(i);
+          if(sa){
+            if(Number.isFinite(sa.x)) a.x = sa.x;
+            if(Number.isFinite(sa.y)) a.y = sa.y;
+            a.dir = sa.dir == null ? a.dir : sa.dir;
+            if(PLAYER_CLASSES[sa.classId]){
+              a.classId = sa.classId;
+              a.classCfg = PLAYER_CLASSES[sa.classId];
+            }
+            a.maxHp = clamp(sa.maxHp || a.maxHp, 1, 8);
+            a.hp = clamp(sa.hp == null ? a.maxHp : sa.hp, 0, a.maxHp);
+            a.alive = sa.alive !== false && a.hp > 0;
+            a.respawnTimer = Math.max(0, sa.respawnTimer || 0);
+            a.spawnTimer = Math.max(0, sa.spawnTimer || 0);
+            a.shield = Math.max(0, sa.shield || 0);
+            a.invuln = Math.max(0, sa.invuln || 0);
+            a.cd = Math.max(0, sa.cd || 0);
+            a.aiTimer = 0;
+            a.turretCd = Math.max(0, sa.turretCd || 0);
+            a.kills = Math.max(0, sa.kills || 0);
+            a.deaths = Math.max(0, sa.deaths || 0);
+            a.dmgDealt = Math.max(0, sa.dmgDealt || 0);
+            a.bulletCount = 0;
+            if(!a.alive) a.respawnTimer = a.respawnTimer || SQUAD_RESPAWN;
+          }
+          this.allies.push(a);
+        }
       }
       this.enemies = [];
       for(const se of (data.enemies || [])){
@@ -8300,7 +8635,7 @@
       ctx.font = '600 8px ' + FONT_NUM;
       spacedText(ctx, 'STEEL FRONTIER / TACTICAL SYSTEM', 56, 30, 2.2, 'left');
       ctx.fillStyle = 'rgba(160,205,218,.36)';
-      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.5.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
+      spacedText(ctx, 'FUTURE CONFLICT · BUILD 2.6.0 · NONCOMMERCIAL', 56, 46, 1.6, 'left');
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(160,205,218,.34)';
       ctx.fillText('SECTOR 07 · 2026', VIEW_W - 56, 30);
@@ -8724,8 +9059,24 @@
       for(const e of this.enemies){
         if(e.alive) drawTank(ctx, e, clock);
       }
+      for(const a of this.allies || []){
+        if(a && a.alive) drawTank(ctx, a, clock);
+      }
       for(const p of this.players){
         if(p && p.alive) drawTank(ctx, p, clock);
+      }
+      this.drawAllyBars(ctx);
+      for(const a of this.allies || []){
+        if(!a || a.alive) continue;
+        const spot = this.allySpawnPoint(a.allyIndex || 0);
+        ctx.save();
+        ctx.font = '700 8px ' + FONT_NUM;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(143,216,255,.85)';
+        ctx.shadowColor = 'rgba(0,0,0,.8)';
+        ctx.shadowBlur = 3;
+        ctx.fillText((a.name || 'SQUAD') + ' 重构 ' + Math.max(0, a.respawnTimer).toFixed(1) + 's', spot.x, spot.y - 18);
+        ctx.restore();
       }
       for(let i=0;i<this.players.length;i++){
         const p = this.players[i];
@@ -8751,6 +9102,7 @@
       this.drawWeather(ctx, clock);
       this.drawParticles(ctx);
       this.drawTexts(ctx);
+      this.drawKillFeed(ctx);
 
       if(!this._fieldVig){
         const fg = ctx.createRadialGradient(
@@ -8773,6 +9125,42 @@
       ctx.fillStyle = 'rgba(190,225,235,.10)';
       ctx.font = '500 6px ' + FONT_NUM;
       ctx.fillText('STEEL FRONTIER / ' + (this.modeCfg ? this.modeCfg.en : 'TACTICAL'), FIELD.x + 8, FIELD.y + FIELD.h - 6);
+      ctx.restore();
+    },
+
+    drawAllyBars(ctx){
+      for(const a of this.allies || []){
+        if(!a || !a.alive || a.spawnTimer > 0) continue;
+        const w = 24, h = 3;
+        const x = a.x - w/2, y = a.y - a.half - 11;
+        ctx.save();
+        ctx.fillStyle = 'rgba(3,10,16,.72)';
+        roundRect(ctx, x-1, y-1, w+2, h+2, 2); ctx.fill();
+        const ratio = clamp(a.hp / Math.max(1, a.maxHp), 0, 1);
+        ctx.fillStyle = a.classCfg ? a.classCfg.color : a.main;
+        roundRect(ctx, x, y, w*ratio, h, 1.5); ctx.fill();
+        ctx.restore();
+      }
+    },
+
+    drawKillFeed(ctx){
+      if(!this.isMatchMode() || !this.feed || !this.feed.length) return;
+      ctx.save();
+      ctx.textAlign = 'right';
+      ctx.font = '600 7.5px ' + FONT_UI;
+      let y = FIELD.y + 18;
+      for(const f of this.feed){
+        const a = clamp(f.life / Math.max(.001, f.maxLife), 0, 1);
+        ctx.globalAlpha = Math.min(1, a*2.2);
+        const text = tr(f.text);
+        const w = ctx.measureText(text).width + 10;
+        ctx.fillStyle = 'rgba(4,10,16,.66)';
+        roundRect(ctx, FIELD.x + FIELD.w - 12 - w, y - 9, w, 14, 7); ctx.fill();
+        ctx.fillStyle = f.color;
+        ctx.fillText(text, FIELD.x + FIELD.w - 17, y + 1);
+        y += 17;
+      }
+      ctx.globalAlpha = 1;
       ctx.restore();
     },
 
@@ -9217,7 +9605,7 @@
       const ss = String(Math.floor(time % 60)).padStart(2, '0');
       ctx.save();
       this.hudShell(ctx, x, y, w, h);
-      this.hudHeader(ctx, x, y, w, cfg.name, cfg.en, this.difficulty.en, 'MATCH · BUILD 2.4');
+      this.hudHeader(ctx, x, y, w, cfg.name, cfg.en, this.difficulty.en, '3V3 SQUAD · v' + VERSION);
       this.hudCommander(ctx, x, y, w);
 
       this.hudCard(ctx, x + 16, y + 134, w - 32, 92);
@@ -9303,7 +9691,7 @@
       this.drawSkillRow(ctx, this.players[0], x, y + 410, 0);
       if(this.mode === 'coop') this.drawSkillRow(ctx, this.players[1], x, y + 448, 1);
 
-      this.hudCard(ctx, x + 16, y + 488, w - 32, 56);
+      this.hudCard(ctx, x + 16, y + 488, w - 32, 74);
       let maxShield = 0;
       for(const pl of this.players){ if(pl && pl.alive) maxShield = Math.max(maxShield, pl.shield || 0); }
       ctx.fillStyle = maxShield > 0 ? 'rgba(169,231,223,.9)' : 'rgba(150,170,182,.84)';
@@ -9314,6 +9702,16 @@
       ctx.font = '500 6.5px ' + FONT_UI;
       ctx.fillText('击毁 ' + this.kills + (this.gameMode === 'zone' && this.zone ? ' · 区域 ' + (this.zone.controller || '中立') : ''), x + w - 26, y + 506);
       ctx.textAlign = 'left';
+      const squad = this.allies || [];
+      const squadAlive = squad.filter(a => a && a.alive).length;
+      ctx.fillStyle = 'rgba(143,216,255,.88)';
+      ctx.font = '600 7px ' + FONT_UI;
+      ctx.fillText('SQUAD ' + squadAlive + '/' + squad.length, x + 26, y + 524);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(150,170,182,.84)';
+      ctx.font = '500 6.2px ' + FONT_UI;
+      ctx.fillText(squad.map(a => !a ? '' : (a.alive ? a.name + ' ' + (a.kills || 0) + 'K' : a.name + ' ' + Math.ceil(a.respawnTimer || 0) + 's')).join(' · '), x + w - 26, y + 524);
+      ctx.textAlign = 'left';
       const hint = [];
       for(const p of this.players){
         const c = this.skillComboFor(p);
@@ -9323,7 +9721,7 @@
       }
       ctx.fillStyle = hint.length ? 'rgba(216,189,147,.9)' : 'rgba(132,152,164,.76)';
       ctx.font = '500 6.5px ' + FONT_UI;
-      ctx.fillText(hint.length ? hint.slice(0, 2).join('  /  ') : cfg.desc, x + 26, y + 524);
+      ctx.fillText(hint.length ? hint.slice(0, 2).join('  /  ') : cfg.desc, x + 26, y + 540);
       ctx.fillStyle = 'rgba(140,164,176,.55)';
       ctx.font = '500 6px ' + FONT_NUM;
       ctx.textAlign = 'right';
@@ -10141,7 +10539,7 @@
       if(this.gameModeRow){
         this.gameModeRow.querySelectorAll('.gm-btn').forEach(b => b.classList.toggle('active', b.dataset.gamemode === gm.id));
       }
-      if(this.gameModeNote) this.gameModeNote.textContent = gm.note || gm.desc;
+      if(this.gameModeNote) this.gameModeNote.textContent = (gm.note || gm.desc) + (gm.id !== 'campaign' ? ' · 3V3 SQUAD' : '');
       if(this.rankBadge){
         const ri = RankStore.info();
         const val = this.rankBadge.querySelector('b');
@@ -10831,7 +11229,8 @@
         }else{
           detail = '击杀 ' + (m.playerScore || 0) + ' : ' + (m.enemyScore || 0);
         }
-        this.overSub.textContent = gm.name + ' · ' + game.theme.name + (game.overSubEn ? ' · ' + game.overSubEn : '') + ' · ' + detail;
+        this.overSub.textContent = gm.name + ' · ' + game.theme.name + (game.overSubEn ? ' · ' + game.overSubEn : '') + ' · ' + detail
+          + ((game.allies && game.allies.length) ? ' · SQUAD ' + game.allies.map(a => a ? a.name + ' ' + (a.kills || 0) + 'K' : '').join(' / ') : '');
       }else{
         this.overSub.textContent = game.theme.name + ' · ' + (game.overSubEn ? game.overSubEn + ' · ' : '') + (game.victory ? '突破至第 ' : '坚守至第 ') + game.wave + ' 波';
       }

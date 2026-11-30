@@ -6,11 +6,11 @@
 
 **Command your war machine. Defend your core.**
 
-Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards**
+Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards**
 
-**v2.5.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.6.0** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.5.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.5.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.6.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.6.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
 ![Steel Frontier main menu, captured in v2.4: the future-warfare visual style, two-column loadout, five modes and ranks retained in v2.5](docs/media/menu.png)
 
@@ -18,7 +18,7 @@ Designed & developed by **Hublot Cheung**
 
 </div>
 
-Steel Frontier is a **source-available tank defense game for noncommercial use**, built around attacking the enemy core while protecting your own. Its future-warfare presentation combines procedurally drawn battlefields, synthesized sound and music, random maps, kill streaks, between-wave upgrades, three vehicle classes, temporary humanoid mecha transformations and tactical synergies.
+Steel Frontier is a **source-available tank defense game for noncommercial use**, built around attacking the enemy core while protecting your own. Its future-warfare presentation combines procedurally drawn battlefields, synthesized sound and music, random maps, kill streaks, between-wave upgrades, three vehicle classes, temporary humanoid mecha transformations and tactical synergies. The four match modes add **3v3 AI squad battles**.
 
 Play solo or share a keyboard with a friend. Fight through the Core Campaign, compete against AI in four other modes, save and resume a run, or submit campaign scores to an optional leaderboard server.
 
@@ -32,7 +32,7 @@ This is the full English project overview. Detailed gameplay, deployment, contri
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.5.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.5.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.6.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.6.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -105,7 +105,7 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
 
-These images were captured in **v2.4.0** and illustrate visuals and systems retained in v2.5.0. The menu image does not yet show the v2.5 language selector or sharing entry points. Capture scripts set some unit positions, ball positions or zone states and granted demonstration upgrades to make the systems visible. Characters, artwork and UI were rendered by the game, not composited or fabricated. The GIF has no audio. See [media notes (中文)](docs/media/README.md).
+These images were captured in **v2.4.0** and illustrate visuals and systems retained in v2.5.0 and v2.6.0. The menu image does not yet show the v2.5 language selector or sharing entry points, and the screenshots predate the v2.6 3v3 squad HUD and kill feed. Capture scripts set some unit positions, ball positions or zone states and granted demonstration upgrades to make the systems visible. Characters, artwork and UI were rendered by the game, not composited or fabricated. The GIF has no audio. See [media notes (中文)](docs/media/README.md).
 
 </details>
 
@@ -176,6 +176,16 @@ The game link opens the GitHub Pages browser version.
 - If one player is destroyed while the teammate is alive and shared lives remain, the battle continues and the destroyed player respawns.
 - Co-op campaign scores have a separate leaderboard category.
 
+### 3v3 tactical squad (Team Battle / Ranked / Brawl Ball / Hot Zone Breakout)
+
+- The four match modes are **3v3**: solo play adds two AI wingmen, local co-op adds one. Core Campaign remains solo/co-op without wingmen.
+- Wingmen automatically fill the classes missing from your squad. For example, an Assault player is joined by an Engineer and an Amphibious wingman.
+- Each wingman has independent health, spawn shield, fire cooldown and a **4.5-second rebuild**, and does not consume player lives. Engineer wingmen periodically deploy sentries; Amphibious wingmen can cross water.
+- Wingman AI follows the mode objective: hunt enemies in Team Battle/Ranked, contest the ball in Brawl Ball, and hold the center in Hot Zone Breakout. They fire to clear bricks when blocked.
+- In Team Battle/Ranked, wingman kills count toward your 20-kill target and destroyed wingmen grant the enemy one kill. Tower last-hits do not count.
+- The HUD shows `SQUAD 2/2`, wingman callsigns, kills and rebuild timers; wingmen have health bars on the field, and the kill feed reports eliminations, deaths and rebuilds.
+- Enemy AI and hostile towers now target wingmen as well. Easy is 3v2, Normal 3v3, Hard 3v4 and Hell 3v5.
+
 ### Core rebuild charges
 
 Player and enemy cores start with the same number of charges:
@@ -204,21 +214,21 @@ The rare **Backup Core Protocol** upgrade adds a player-core rebuild charge, cap
 
 - Each side receives **1 / 2 / 3 / 4** towers on Easy / Normal / Hard / Hell.
 - Towers have 8 durability, approximately 6.3 tiles of range and a 1.35-second firing interval. Brick walls, steel walls and cores block their beams.
-- Friendly towers target enemies; hostile towers target players. Destroyed towers automatically reconstruct after **18 seconds**.
-- Tower kills do **not** advance the 20-kill target in Team Battle or Ranked, although towers still provide fire support and some score.
+- Friendly towers target enemies; hostile towers target players and wingmen. Destroyed towers automatically reconstruct after **18 seconds**.
+- Tower kills do **not** advance the 20-kill target in Team Battle or Ranked, although towers still provide fire support and some score. Wingman kills do count.
 - In campaign mode, a core rebuild repairs that side's towers, and new waves regenerate both sides' towers with the map. Match-mode towers reconstruct independently.
 
 ### Five game modes
 
-All modes support classes, active and tactical abilities, humanoid mecha, local co-op and autosaving. Campaign additionally has wave-clear upgrades, opposing cores and online score submission.
+All modes support classes, active and tactical abilities, humanoid mecha, local co-op and autosaving. The four match modes add a 3v3 AI squad; Campaign additionally has wave-clear upgrades, opposing cores and online score submission.
 
-| Mode | Objective | Time limit | Respawns / opponents | Notes |
+| Mode | Objective | Time limit | Respawns / line-up | Notes |
 | --- | --- | --- | --- | --- |
 | **Core Campaign** | Exhaust enemy-core rebuilds while protecting your core | None | Shared lives and Revive Protocol | Three upgrade choices after clearing a wave; the only online-leaderboard mode |
-| **Team Battle** | Reach **20 kills** first | 4 minutes | Unlimited respawns after 2.2 seconds; 2–5 enemies | At timeout, kills decide the result; draws are possible; tower kills do not count |
-| **Ranked** | Team Battle rules with rank points | 4 minutes | Unlimited respawns; one more enemy than Team Battle | Win +22 RP, loss −14 RP, draw ±0; rank saved locally |
-| **Brawl Ball** | Push the ball into the enemy goal **twice** | 3 minutes | Unlimited respawns; kickoff resets after a goal | Tanks and shells can move the ball; own goals award the opponent a point |
-| **Hot Zone Breakout** | Hold the center for **45 seconds**, or lead in hold time at timeout | 4 minutes | Unlimited respawns; cleared 7 × 7 central zone | Contested occupancy pauses hold-time accumulation |
+| **Team Battle** | Reach **20 kills** first | 4 minutes | Unlimited respawns after 2.2 seconds; 3-player squad vs 2–5 enemies | At timeout, kills decide the result; draws are possible; wingman kills count, tower kills do not |
+| **Ranked** | Team Battle rules with rank points | 4 minutes | Unlimited respawns; 3-player squad vs one more enemy than Team Battle | Win +22 RP, loss −14 RP, draw ±0; rank saved locally |
+| **Brawl Ball** | Push the ball into the enemy goal **twice** | 3 minutes | Unlimited respawns; 3-player squad; kickoff resets after a goal | Tanks, wingmen and shells can move the ball; own goals award the opponent a point |
+| **Hot Zone Breakout** | Hold the center for **45 seconds**, or lead in hold time at timeout | 4 minutes | Unlimited respawns; 3-player squad; cleared 7 × 7 central zone | Contested occupancy pauses hold-time accumulation; wingmen can help capture |
 
 **Rank tiers:** Bronze (0 RP), Silver (100), Gold (200), Platinum (300), Diamond (400) and Master (500). The first five tiers have III / II / I subdivisions. `sf.rank.v1` stores rank locally; the menu and Ranked HUD show tier and RP, and results show the before/after rank and point change.
 
@@ -242,7 +252,7 @@ Choose P1 and P2 classes independently in the main menu. Each class has an activ
 ### Core assault and enemy AI
 
 - Campaign enemies prioritize the player core, using three-lane flow-field routing, clearing blocking bricks and advancing into firing positions.
-- AI objectives change with mode: hunt players in Team Battle / Ranked, contest the ball in Brawl Ball, and occupy the center in Hot Zone Breakout.
+- AI objectives change with mode: hunt players and wingmen in Team Battle / Ranked, contest the ball in Brawl Ball, and occupy the center in Hot Zone Breakout.
 - Higher difficulties increase reactions, predictive shooting, bullet dodging, coordinated fire and player-hunting behavior. Easy reacts more slowly and dodges less.
 - Enemy classes use their own abilities: charging, overdrive, aimed volleys, support shields, reinforcements and team speed boosts. Abilities and transformations have separate cooldowns.
 - Scouts flank, gunners maintain firing distance, heavy units shield the front line and nearby allies, command units summon reinforcements and provide buffs, and grunts maintain pressure.
