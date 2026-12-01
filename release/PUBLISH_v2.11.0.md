@@ -1,8 +1,9 @@
 # v2.11.0 发布记录
 
-当前状态：2026-12-01 本地构建与验证完成，待上传及线上核对。
+当前状态：2026-12-01 已完成源码推送、正式 Release 发布、附件摘要与 Pages 核对。
 
 - 版本：`v2.11.0`
+- 标签代码提交：`0dae40fe64106b826279e3c9fab7a6c2d8d3f7fb`
 - Release：https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0
 - 在线游玩：https://hublotcheung.github.io/steel-frontier/
 - 发布说明：`release/RELEASE_NOTES_v2.11.0.md`
@@ -21,3 +22,11 @@
 - 排行榜后端 15/15 通过；未在运行包包含开发依赖、认证信息或个人数据。
 
 Windows 包为 macOS 交叉构建，本次无 Windows 实机运行结果。GitHub 现有授权保留。
+
+线上核对：
+
+- Release ID `464218745`，正式公开版本；ZIP 与校验文件均为 `uploaded`。
+- GitHub ZIP digest 与上述本地 SHA-256 一致；校验文件自身摘要 `d45182b80c104ff45eb277e1cff1ab6ba4af8bfbd82ceb5c0120822eb7f729ad` 与 GitHub digest 一致。
+- Pages 部署 `46564857607` 成功，对应标签代码提交。
+- 线上 `index.html`、`i18n-data.js`、`vendor/qrcode.js` 与本地发布源码逐字节一致。
+- 后续 main 提交仅补全本记录，不移动标签或替换发布附件。
