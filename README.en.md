@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.10.0** · **6 combat protocols · 12 battlefield themes** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.11.0** · **5 upgradeable loot buffs · 12 detailed themes** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.10.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.11.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.10: tracked tank, combat protocols and map selection](docs/media/menu.png)
+![Steel Frontier v2.11: minimalist blue-white tank, spacious menu and map selection](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,7 +28,7 @@ The browser game's page, styles and main logic live in `index.html`, with transl
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.10 unifies the lobby and combat HUD in white and electric blue, with a clearly drawn tracked tank. Choose **Balanced Armor, Nano Siphon, Berserk Engine, Iron Fortress, Field Repair or Arc Chain**, independently for each local player. New tanks have 3 HP, or 4 with Iron Fortress. The HUD shows health and automatic protocol progress.
+v2.11 introduces **Nano Siphon, Berserk Engine, Iron Fortress, Field Repair and Arc Chain** as enemy loot: normal enemies drop a buff at 22%, heavy enemies at 40%, bosses at 100%. Repeated pickups upgrade each buff to level 3; all five can coexist, with independent co-op inventories. Buffs persist through respawns and waves within the run, and reset on a new game. New tanks have 3 base HP. The blue-white menu now features a minimalist tank and folded settings; the spacious HUD prioritizes objectives, health, abilities and buffs. Detailed build information is available when paused. All twelve themes gain distinct terrain, foliage, materials and banks.
 
 Choose or rotate **12 battlefield themes**, including seven new cyberpunk, wasteland, rainforest, blizzard, Jurassic, platform-adventure and superhero-inspired settings. Each adds procedural scenery and weather; the last two use original tribute designs.
 
@@ -38,7 +38,7 @@ Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** 
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.10.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.11.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -111,7 +111,7 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
 
-Menu, campaign, football and hot-zone screenshots now show **v2.10.0**. Other screenshots and the silent GIF remain historical v2.4.0 system demonstrations. Capture scripts set a few unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
+Menu, campaign, football and hot-zone screenshots now show **v2.11.0**. Other screenshots and the silent GIF remain historical v2.4.0 system demonstrations. Capture scripts set a few unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
 
 </details>
 
@@ -246,8 +246,8 @@ The rare **Backup Core Protocol** upgrade adds a player-core rebuild charge, cap
 ### Faction outlines and armor
 
 - Tank outlines identify factions at a glance: **cyan = your tank, green = AI wingman, red = enemy**; mecha keep a matching faction ring.
-- In v2.10 new tanks have **3 HP** in all five modes, or **4 HP** with Iron Fortress. Nonlethal hits grant 0.65 seconds of invulnerability.
-- Campaign lives and Revive Protocol apply once tank HP reaches zero. Match modes retain timed respawns. Protocol healing restores only tank HP, not reserve lives or core durability.
+- In v2.11 new tanks have **3 base HP** in all five modes. Loot buffs do not increase the health cap. Nonlethal hits grant 0.65 seconds of invulnerability.
+- Campaign lives and Revive Protocol apply once tank HP reaches zero. Match modes retain timed respawns. Buff healing restores only tank HP, not reserve lives or core durability.
 
 ### Five game modes
 

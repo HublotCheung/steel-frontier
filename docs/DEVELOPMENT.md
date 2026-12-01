@@ -1,14 +1,15 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.10.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.11.0**
 
-## v2.10 协议、地图与统一 HUD
+## v2.11 掉落增强、简约界面与主题材质
 
-- `PROTOCOLS` 定义六种被动战斗协议；`spawnPlayer` 初始化耐久与计时。`protocolHit` 仅由人类玩家主炮命中调用，传入扣血前截断的实际伤害；`updateProtocol` 更新狂化、冷却和自愈；`damagePlayer` 在出生护盾后、反应装甲前处理铜墙铁壁。
-- `sf.protocol1` / `sf.protocol2`、`sf.theme` 保存首页选择。存档继续使用 `sf.save.v2`，新增 `protocolIds` / `themeChoice` 和玩家协议计时；缺失字段回退均衡/轮换，旧存档已有 hp/maxHp 不变。
-- `EXPEDITIONS` 从既有材质契约派生七个主题，`THEMES` 共 12 项。`themeForWave(wave, selected)` 支持锁定主题。`drawThemeProps` 在缓存阶段绘制陈设，`drawWeather` 按主题类型绘制雨、风雪、沙尘与孢子；主题贴图全部来自本地 Canvas。
-- `UI.drawHangarTank` 绘制首页装甲坦克；`drawHUD` 统一五种模式的白蓝 HUD，保留目标/核心/塔/技能/小队并展示耐久与协议。战斗暗角/闪光裁剪到 FIELD，不污染白色 HUD。触屏按钮仅更新绘制，命中区域与逐按钮大小契约保持。
-- 调试数据 `__SF_DATA` 增加 `THEMES`、`PROTOCOLS`、`generateMap`、`themeForWave`。对应机制回归覆盖真实炮弹碰撞、过量伤害、冷却、自愈、双人存档/旧档、暂停，以及 12×5 主题/模式渲染。
+- `BUFFS` 定义五种增强；`killEnemy` 独立进行 22% / 40% / 100% 掉落判定，`POWERUPS` 注册 `buff_*`，普通补给池在注册前固定。`spawnPowerup` 避免补给重叠，`applyPowerup` 将拾取者等级提升至 3，满级转治疗与积分；保存前将道具 life 清零。
+- `buffLoadouts[2]` 保存本局双人等级，玩家 `buffs` 引用对应背包；新局重置，换波与出生保留。`protocolHit` / `updateProtocol` 保留旧方法名但按各 Buff 等级独立运算；铜墙铁壁拥有独立 `fortressCd`，不与狂化共享。
+- 存档仍用 `sf.save.v2`，保存 `buffLoadouts`、玩家 `buffMeters`、冷却与 `themeChoice`；旧 `protocolId` 仅在继续旧局时转换为一级 Buff，保留 hp/maxHp。首页不再读写协议选择。
+- `WORLD_PALETTES` 给 12 种主题定义地面、砖、植被与陈设类型。`drawThemeProps` 在缓存阶段绘制路径、地表颗粒、骨骼、蕨叶、冰晶、花丛、电路等；砖材质、钢墙和动态植被按主题分支，河岸仅绘制水域外缘。所有资产为本地 Canvas 程序绘制。
+- `UI.drawHangarTank` 为蓝白圆角简约坦克；首页配置折叠，`drawHUD` 优先目标/核心/比分/HP/技能/Buff，完整构筑与防御塔计数移至暂停详情。图鉴新增 Buff 页。触屏命中区域契约不变。
+- `__SF_DATA` 暴露 `BUFFS`、`POWERUPS`、`buffLevel` 与地图调试数据；回归覆盖真实炮弹、三级数值、掉落阈值、共存/双人/存档/重生/旧档与 12×5 渲染。
 
 ## v2.9 白色科技界面与新配乐
 

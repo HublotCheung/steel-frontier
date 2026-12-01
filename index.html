@@ -1258,6 +1258,63 @@
   @media(max-width:880px){#menu .orbital{height:210px;}}
   @media(max-width:520px){#menu .orbital{display:block;height:170px;margin:0;}#menu .orbital-label{display:none;}}
   @media(max-height:500px) and (min-width:600px){#menu .orbital{display:none;}}
+  /* v2.11 / Quiet command surface. Primary actions first, configuration on demand. */
+  #menu{background:#fbfcfe;padding:36px clamp(20px,6vw,84px);align-items:center;}
+  #menu .menu-grid{max-width:1020px;margin:auto;}
+  #menu .hero{grid-template-columns:1.3fr 1fr;position:relative;padding:0 0 30px;gap:0 40px;}
+  #menu .eyebrow{border:0;padding:0;margin:0 0 18px;font-size:10px;color:#74889b;letter-spacing:.19em;grid-column:1;}
+  #menu .hero h1{font-size:clamp(44px,5vw,70px);letter-spacing:-.025em;line-height:1.12;margin:0;font-weight:650;}
+  #menu .lead{font-size:14px;color:#7e8f9f;margin:18px 0 0;line-height:1.5;}
+  #menu .features,#menu .sub-en,#menu .hero-tags,#menu .license-chip{display:none;}
+  #menu .orbital{grid-column:2;grid-row:1/7;height:240px;margin:0;align-self:center;}
+  #menu .music-console{grid-column:1;margin-top:26px;gap:12px;}
+  #menu .music-toggle{width:34px;padding:0;min-height:30px;border:0;background:#edf4fa;justify-content:center;}
+  #musicStatus{display:none;}#menu .music-console label{font-size:8px;}
+  #menu .keyboard-guide{grid-column:1;font-size:9px;margin-top:12px;}
+  #menu .signature{margin-top:20px;font-size:6.5px;letter-spacing:.035em;grid-column:1/-1;color:#a0acb6;}
+  #menu .panel{display:flex;flex-direction:column;gap:0;padding:26px 30px;border-radius:24px;background:white;border:1px solid #e9eef4;box-shadow:0 10px 40px #254c7205;}
+  #menu .panel::before{display:none;}#menu .panel-head{order:0;margin:0 0 22px;}
+  #menu .panel-head>span:first-child{font-size:15px;font-weight:600;letter-spacing:0;}
+  #menu .panel-mode{order:1;display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:10px 24px;margin:0;padding:0;border:0;}
+  #menu .panel-mode>.field-label:first-child{grid-column:1;grid-row:1;}
+  #menu .game-mode-row{grid-column:1;grid-row:2;grid-template-columns:repeat(5,1fr);gap:4px;}
+  #menu .gm-btn{height:46px;background:#f5f7fa;border:1px solid transparent;border-radius:10px;font-size:10px;padding:5px;}
+  #menu .gm-btn.active{background:#eaf3fd;color:#1679ce;border-color:#d3e6fa;box-shadow:none;}
+  #menu .gm-btn small{display:none;}#menu .gm-btn:first-child{grid-column:auto;}
+  #menu .mode-note,#menu #themeNote{display:none;}
+  #menu .panel-mode>label[for=themeSelect]{grid-column:2;grid-row:1;margin:0;}
+  #themeSelect{grid-column:2;grid-row:2;height:46px;background:#f5f7fa;border-color:transparent;font-size:11px;}
+  #menu .field-label{letter-spacing:0;font-size:10px;color:#81909f;margin:14px 0 9px;}
+  #menu .panel-mode .field-label,#menu .panel-mode .field-label:not(:first-child){margin:0;}
+  .loadout-settings{order:2;border-top:1px solid #edf0f4;margin-top:24px;padding-top:16px;}
+  .loadout-settings>summary{font-size:11px;color:#55718b;cursor:pointer;padding:5px 0;}
+  #menu .loadout-settings .panel-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:16px 0 6px;}
+  #menu .loadout-settings .panel-col{padding:0;border:0;margin:0;}
+  #menu .panel-actions{order:3;display:grid;grid-template-columns:1fr auto;gap:8px 24px;border:0;margin-top:20px;padding:0;}
+  #menu .btn-primary{width:210px;border-radius:14px;height:48px;font-size:13px;box-shadow:none;}
+  #menu .menu-tools{gap:5px;margin:0;align-self:center;}
+  #menu .tool-btn{border:0;background:transparent;padding:5px 8px;color:#8291a0;min-height:30px;font-size:10px;}
+  #menu .feedback-link{font-size:8px;color:#9aa6b1;margin:0;}.feedback-link span{display:none!important;}
+  #menu .micro{display:none;}
+  @media(max-width:880px){
+    #menu{padding:24px;}#menu .hero h1{font-size:52px;}#menu .panel{padding:24px;}
+    #menu .panel-mode{grid-template-columns:1fr;}#menu .game-mode-row{grid-column:1;grid-row:2;}
+    #menu .panel-mode>label[for=themeSelect]{grid-column:1;grid-row:3;margin-top:8px;}#themeSelect{grid-column:1;grid-row:4;}
+  }
+  @media(max-width:520px){
+    #menu{padding:24px 18px;}#menu .hero{display:grid;grid-template-columns:1fr 100px;gap:0 10px;padding-bottom:22px;}
+    #menu .hero h1{font-size:39px;}#menu .eyebrow{font-size:8px;}#menu .lead{font-size:11px;}
+    #menu .orbital{display:block;height:160px;grid-row:1/5;}#menu .music-console{grid-column:1/-1;margin-top:20px;}
+    #menu .signature{font-size:6px;}#menu .panel{padding:20px 16px;border-radius:18px;}
+    #menu .game-mode-row{grid-template-columns:repeat(5,1fr);}#menu .gm-btn{font-size:9px;}
+    #menu .loadout-settings .panel-cols{grid-template-columns:1fr;gap:16px;}
+    #menu .panel-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;}
+    #menu .btn-primary{width:100%;order:0;}#menu .menu-tools{display:flex;order:1;justify-content:center;}
+  }
+  @media(max-height:500px) and (min-width:600px){
+    #menu .hero{padding-bottom:20px;}#menu .hero h1{font-size:38px;}#menu .orbital{height:150px;}
+    #menu .lead,#menu .signature,#menu .keyboard-guide{display:none;}#menu .music-console{grid-column:1;margin-top:12px;}
+  }
 </style>
 </head>
 <body>
@@ -1282,10 +1339,10 @@
   <div id="menu" class="screen">
     <div class="menu-grid">
       <section class="hero">
-        <div class="eyebrow"><span class="dot"></span>TACTICAL COMMAND · FUTURE CONFLICT · 2026</div>
+        <div class="eyebrow">STEEL FRONTIER</div>
         <h1>钢铁前线</h1>
         <div class="sub-en">STEEL FRONTIER</div>
-        <p class="lead">未来战场已上线。<br>驾驶<b>三种座驾</b>守住核心，以<b>机甲与战术联动</b>反推战线。<br>五种模式、双方防御塔与更聪明的敌军正在等待指令。</p>
+        <p class="lead">出发，发现下一片战场。</p>
         <div class="features">
           <div class="feature"><b>12</b><span>战场主题</span></div>
           <div class="feature"><b>06</b><span>战斗协议</span></div>
@@ -1295,7 +1352,7 @@
         <div class="hero-tags">
           <span>未来战争</span><span>核心攻防</span><span>五模式</span><span>防御塔</span><span>3V3 SQUAD</span><span>非商业专有</span>
         </div>
-        <div class="orbital" aria-hidden="true"><canvas id="hangarTank" width="720" height="360"></canvas><div class="orbital-label">SF—01 / MAIN BATTLE TANK<br>TRACKED · ARMORED · READY</div></div>
+        <div class="orbital" aria-hidden="true"><canvas id="hangarTank" width="720" height="360"></canvas></div>
         <div class="music-console" data-i18n-skip>
           <button id="musicToggle" class="music-toggle" aria-label="音乐 / Music" aria-pressed="true"><span class="music-meter" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicStatus">PLAY · DAYBREAK PARADE</span></button>
           <label title="音乐音量 / Music volume">VOL <input id="musicVolume" type="range" min="0" max="100" step="5" aria-label="音乐音量 / Music volume" value="40"></label>
@@ -1306,10 +1363,11 @@
           <span><kbd>P</kbd> 暂停存档</span>
           <span><kbd>M</kbd> 静音</span>
         </div></details>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.10.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.11.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
       </section>
       <section class="panel">
-        <div class="panel-head"><span>战备配置</span><span class="panel-head-right"><select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language"></select><em>LOADOUT · 01</em></span></div>
+        <div class="panel-head"><span>准备出发</span><span class="panel-head-right"><select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language"></select></span></div>
+        <details class="loadout-settings"><summary>座驾、难度与双人</summary>
         <div class="panel-cols">
           <div class="panel-col">
             <label class="field-label" for="playerName">指挥官代号</label>
@@ -1336,14 +1394,6 @@
               </div>
             </div>
             <div class="class-note" id="classNote">突击型：猛虎机甲 · 战术 导弹巢</div>
-            <label class="field-label" for="protocolSelect">战斗协议 · 自动触发</label>
-            <select id="protocolSelect" class="loadout-select"></select>
-            <div id="protocolNote" class="loadout-note"></div>
-            <div id="p2ProtocolWrap" class="hidden">
-              <label class="field-label" for="protocolSelect2">P2 战斗协议</label>
-              <select id="protocolSelect2" class="loadout-select"></select>
-              <div id="protocolNote2" class="loadout-note"></div>
-            </div>
           </div>
           <div class="panel-col">
             <label class="field-label">战场难度</label>
@@ -1365,9 +1415,9 @@
               <span>最高波次<b id="menuWave">0</b></span>
             </div>
             <div class="record-note" id="recordNote">正常难度记录</div>
-            <button id="continueBtn" class="continue-btn hidden">继续上次对局 <small id="continueMeta"></small></button>
           </div>
         </div>
+        </details>
         <div class="panel-mode">
           <label class="field-label">游戏模式</label>
           <div class="game-mode-row" id="gameModeRow">
@@ -1384,6 +1434,7 @@
         </div>
         <div class="panel-actions">
           <button id="startBtn" class="btn-primary">进入战场</button>
+          <button id="continueBtn" class="continue-btn hidden">继续上次对局 <small id="continueMeta"></small></button>
           <div class="micro">按 ENTER 部署 · 本地双人：P2 方向键 + ENTER</div>
           <div class="menu-tools">
             <button id="codexBtn" class="tool-btn">改装图鉴</button>
@@ -1516,6 +1567,7 @@
         <button class="codex-tab active" data-tab="upgrades">强化改装</button>
         <button class="codex-tab" data-tab="combos">组合技</button>
         <button class="codex-tab" data-tab="skills">战术技能</button>
+        <button class="codex-tab" data-tab="buffs">战场增强</button>
       </div>
       <div id="codexBody"></div>
       <button id="codexClose" class="btn-ghost" style="margin-top:16px">返回</button>
@@ -1633,7 +1685,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.10.0';
+  const VERSION = '2.11.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1793,14 +1845,39 @@
   function themeForWave(wave, selected){
     return THEMES.find(t => t.id === selected) || THEMES[(Math.max(1, wave) - 1) % THEMES.length];
   }
-  const PROTOCOLS = {
-    balanced:{name:'均衡装甲', en:'BALANCED', color:'#1689e8', desc:'3 点耐久，移动速度 +6%。'},
-    siphon:{name:'纳米吸血', en:'SIPHON', color:'#cb426e', desc:'主炮对敌军造成累计 8 点有效伤害，回复 1 点耐久。满血不储存。'},
-    rage:{name:'狂化引擎', en:'BERSERK', color:'#cf681e', desc:'主炮命中 4 次后狂化 5 秒：伤害 +50%，射击间隔 -20%；结束后冷却 12 秒。'},
-    fortress:{name:'铜墙铁壁', en:'FORTRESS', color:'#487abb', desc:'4 点耐久，移动速度 -8%；格挡一次伤害，12 秒后恢复格挡。'},
-    repair:{name:'战地自愈', en:'REPAIR', color:'#258963', desc:'连续 6 秒未受到有效伤害后，每 4 秒回复 1 点耐久。'},
-    arc:{name:'雷霆连锁', en:'ARC LINK', color:'#8660bb', desc:'主炮命中 5 次后，向 140 范围内另一个敌军传导 2 点伤害。'}
+  // Hand-painted miniature palettes: terrain stays quiet; obstacles have lit tops and grounded edges.
+  const WORLD_PALETTES = {
+    industrial:['#92a8ab','#cb9a71','#b37e59','#527c66','factory'],
+    desert:['#e4c292','#d49a65','#b97b4d','#739454','dunes'],
+    snow:['#dcecf2','#a6c9d9','#7da5ba','#598a81','ice'],
+    volcano:['#716064','#b57862','#87564d','#816859','lava'],
+    neon:['#454965','#9983bb','#776798','#669baf','circuit'],
+    cyberpunk:['#37465d','#8075ad','#635b92','#4f98a6','circuit'],
+    wasteland:['#c5ae89','#aa7e5e','#86644e','#839069','wreck'],
+    rainforest:['#85ae86','#b1ac79','#888e62','#327956','fern'],
+    blizzard:['#c3dbe9','#b4d9e9','#87b1cd','#608d9e','ice'],
+    jurassic:['#a9b687','#b5ad84','#8d9068','#4b7951','fossil'],
+    mushroom:['#b9d596','#e3ab68','#bd854e','#5fa15c','mushroom'],
+    heroes:['#8b9dac','#b3a2a4','#8f858f','#538d88','reactor']
   };
+  for(const t of THEMES){
+    const [floor,brick,edge,leaf,motif]=WORLD_PALETTES[t.id];
+    t.floor=floor;t.motif=motif;t.floorGlow='rgba(255,255,235,.16)';
+    t.grid='rgba(255,255,255,.025)';t.gridBold='rgba(255,255,255,.035)';
+    t.brick={...t.brick,base:brick,alt:edge,mortar:edge,hi:'rgba(255,255,240,.4)'};
+    t.tree={...t.tree,ground:floor,colors:[leaf,leaf,'#a9c98b']};
+    if(!['volcano','neon','cyberpunk'].includes(t.id))
+      t.water={base:'#418fa6',tint:'rgba(75,175,182,.3)',wave:'rgba(219,255,251,.26)',hi:'rgba(236,255,252,.56)',spark:'#e0fff1'};
+  }
+  const BUFFS = {
+    siphon:{name:'纳米吸血', icon:'♥', color:'#d65b85', desc:'主炮每造成 8 / 6 / 4 点有效伤害，回复 1 点耐久。'},
+    rage:{name:'狂化引擎', icon:'↑', color:'#dc8a39', desc:'命中 4 次狂化：伤害 +35/50/65%，持续 4/5/6 秒；冷却 14/12/10 秒。'},
+    fortress:{name:'铜墙铁壁', icon:'◇', color:'#488bd2', desc:'格挡一次伤害，每 16 / 12 / 8 秒恢复。'},
+    repair:{name:'战地自愈', icon:'+', color:'#399d7a', desc:'6 秒未受伤后，每 5 / 4 / 3 秒修复 1 点耐久。'},
+    arc:{name:'雷霆连锁', icon:'ϟ', color:'#8c6acd', desc:'每 5 / 4 / 3 次命中向附近敌军传导 1 / 2 / 3 点伤害。'}
+  };
+  const buffLevel = (p,id) => p && p.buffs ? (p.buffs[id] || 0) : 0;
+  const cleanBuffs = data => Object.fromEntries(Object.keys(BUFFS).map(id => [id,clamp(Math.floor(Number(data && data[id]) || 0),0,3)]));
   function makeBrickHp(map){
     return map.map(row => row.map(t => t === BRICK ? 2 : 0));
   }
@@ -3066,6 +3143,7 @@
   };
   const POWER_KEYS = Object.keys(POWERUPS);
   const NORMAL_POWER_KEYS = POWER_KEYS.filter(k => k !== 'revive');
+  for(const [id,buff] of Object.entries(BUFFS)) POWERUPS['buff_'+id] = {...buff,buff:id};
   const REVIVE_MIN_WAVE = 3;
   const REVIVE_MAX_CHARGES = 1;
   const REVIVE_PITY_LIMIT = 12;
@@ -3291,6 +3369,21 @@
         ctx.lineTo(px+7,py+15);
         ctx.stroke();
       }
+      // Soft bevels and theme-specific relief remain clipped when a wall is damaged.
+      const glaze=ctx.createLinearGradient(px,py,px,py+TILE);
+      glaze.addColorStop(0,'rgba(255,255,240,.25)');glaze.addColorStop(.5,'rgba(255,255,255,0)');glaze.addColorStop(1,'rgba(39,42,47,.2)');
+      ctx.fillStyle=glaze;roundRect(ctx,px+1,py+1,TILE-2,TILE-2,4);ctx.fill();
+      if(['fern','fossil'].includes(theme.motif)){
+        ctx.fillStyle='#548456';roundRect(ctx,px+1,py+1,TILE-2,4+(h%3),2);ctx.fill();
+        ctx.fillStyle='#a8bf79';ctx.fillRect(px+4,py+2,7,1);
+        ctx.strokeStyle='#60794d';ctx.beginPath();ctx.moveTo(px+22,py+3);ctx.quadraticCurveTo(px+17,py+9,px+22,py+15);ctx.stroke();
+      }else if(theme.motif==='ice'){
+        ctx.fillStyle='#f0fafc';roundRect(ctx,px+1,py+1,TILE-2,6,3);ctx.fill();
+        ctx.fillStyle='#d7f2f7';ctx.beginPath();ctx.moveTo(px+5,py+5);ctx.lineTo(px+8,py+12);ctx.lineTo(px+10,py+5);ctx.fill();
+      }else if(theme.motif==='circuit'){
+        ctx.fillStyle='#74e4ea';ctx.fillRect(px+4,py+3,TILE-8,1.5);
+        ctx.fillStyle='#e4a3e1';ctx.fillRect(px+5,py+9,3,5);ctx.fillRect(px+11,py+9,3,5);
+      }
     };
 
     if(damagedSide >= 0 && damagedSide < 4){
@@ -3390,6 +3483,20 @@
     }
     ctx.fillStyle = 'rgba(0,0,0,.2)';
     ctx.fillRect(px+2.5,py+TILE-3.5,TILE-5,1);
+    if(['fern','fossil','ice'].includes(theme.motif)){
+      const ice=theme.motif==='ice';
+      ctx.fillStyle=ice?'#abd0e1':'#8c9c85';roundRect(ctx,px+2,py+2,TILE-4,TILE-4,5);ctx.fill();
+      ctx.fillStyle=ice?'#e5f7ff':'#c2c9a8';ctx.beginPath();ctx.moveTo(px+4,py+5);ctx.lineTo(px+17,py+3);ctx.lineTo(px+23,py+9);ctx.lineTo(px+9,py+15);ctx.closePath();ctx.fill();
+      ctx.strokeStyle=ice?'#f3ffff':'#697d68';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px+9,py+15);ctx.lineTo(px+11,py+24);ctx.moveTo(px+9,py+15);ctx.lineTo(px+4,py+5);ctx.stroke();
+      if(!ice){ctx.fillStyle='#63845e';roundRect(ctx,px+3,py+20,17,4,2);ctx.fill();}
+    }else if(theme.motif==='reactor'){
+      ctx.strokeStyle='#bddcf5';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px+14,py+14,8,0,TAU);ctx.stroke();
+      ctx.fillStyle='#e6faff';ctx.beginPath();ctx.moveTo(px+14,py+8);ctx.lineTo(px+19,py+18);ctx.lineTo(px+9,py+18);ctx.fill();
+    }else if(theme.motif==='circuit'){
+      ctx.fillStyle='#b5f5fa';ctx.fillRect(px+4,py+3,20,2);
+      ctx.fillStyle='#48728b';ctx.fillRect(px+7,py+7,14,14);
+      ctx.strokeStyle='#88e4ed';ctx.strokeRect(px+9,py+9,10,10);
+    }
   }
 
   function drawWaterTile(ctx,tx,ty,px,py,clock,theme){
@@ -3426,7 +3533,7 @@
     ctx.restore();
   }
 
-  function drawTreeTile(ctx,tx,ty,px,py,clock,theme){
+  function drawOldTreeTile(ctx,tx,ty,px,py,clock,theme){
     const tr = theme.tree;
     const h = tileHash(tx,ty);
     const sway = Math.sin(clock*0.9 + h*0.01) * 1.2;
@@ -3465,6 +3572,49 @@
     ctx.arc(px+11+sway,py+10,3.2,0,TAU);
     ctx.fill();
     ctx.restore();
+  }
+
+  function drawTreeTile(g,tx,ty,px,py,clock,theme){
+    const h=tileHash(tx,ty),s=Math.sin(clock*.8+(h%100))*.45,m=theme.motif;
+    g.save();g.translate(px+14+s,py+14);
+    const ellipse=(x,y,rx,ry,color,rot=0)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,TAU);g.fill();};
+    ellipse(2,9,12,5,'rgba(27,48,44,.23)');
+    if(m==='ice'){
+      g.fillStyle='#6c8488';g.fillRect(-2,1,4,12);
+      for(let k=2;k>=0;k--){
+        const y=-12+k*7,w=6+k*3;
+        g.fillStyle='#54857c';g.beginPath();g.moveTo(0,y-5);g.lineTo(w,y+9);g.quadraticCurveTo(0,y+13,-w,y+9);g.closePath();g.fill();
+        g.fillStyle='#eefaff';g.beginPath();g.moveTo(0,y-5);g.lineTo(w*.8,y+5);g.quadraticCurveTo(0,y+8,-w*.8,y+5);g.fill();
+      }
+    }else if(m==='dunes'||m==='wreck'){
+      g.strokeStyle='#638567';g.lineCap='round';g.lineWidth=6;g.beginPath();g.moveTo(0,9);g.lineTo(0,-10);g.moveTo(0,0);g.lineTo(-7,0);g.lineTo(-7,-5);g.moveTo(0,4);g.lineTo(7,4);g.lineTo(7,-2);g.stroke();
+      g.strokeStyle='#a7bd83';g.lineWidth=1.4;g.beginPath();g.moveTo(-1,8);g.lineTo(-1,-10);g.stroke();
+      ellipse(1,-11,3,2,'#e7b1a3');
+    }else if(m==='mushroom'){
+      g.fillStyle='#fff0cd';roundRect(g,-4,-1,8,12,3);g.fill();
+      const cap=g.createLinearGradient(0,-12,0,3);cap.addColorStop(0,h%2?'#fa9e77':'#e57d83');cap.addColorStop(1,'#c85c6d');
+      g.fillStyle=cap;g.beginPath();g.ellipse(0,-1,13,12,0,Math.PI,TAU);g.quadraticCurveTo(0,5,-13,-1);g.fill();
+      ellipse(-5,-7,3,2,'#fff3db');ellipse(6,-5,3.5,2.5,'#fff3db');
+      g.fillStyle='#bc946e';g.fillRect(-1,6,1,3);
+    }else if(m==='fern'||m==='fossil'){
+      g.fillStyle='#7c7150';g.fillRect(-2,-1,4,13);
+      for(let a=0;a<7;a++){
+        g.save();g.rotate(a*TAU/7+h%3);
+        const leaf=g.createLinearGradient(0,0,0,-17);leaf.addColorStop(0,'#2e7056');leaf.addColorStop(1,m==='fern'?'#8ac582':'#a6bc79');
+        g.fillStyle=leaf;g.beginPath();g.moveTo(0,3);g.bezierCurveTo(-9,-4,-7,-12,0,-17);g.bezierCurveTo(5,-11,7,-4,0,3);g.fill();
+        g.strokeStyle='#b8d39a88';g.lineWidth=.6;g.beginPath();g.moveTo(0,0);g.lineTo(0,-14);g.stroke();g.restore();
+      }
+      ellipse(0,-1,2,2,'#d2c087');
+    }else{
+      g.fillStyle='#7c7860';g.fillRect(-2,0,4,12);
+      for(const [x,y,r] of [[-6,1,8],[6,1,8],[0,-6,10]]){
+        const leaf=g.createRadialGradient(x-3,y-4,1,x,y,r);leaf.addColorStop(0,m==='circuit'?'#92d8ca':'#accb8e');leaf.addColorStop(1,theme.tree.colors[0]);
+        ellipse(x,y,r,r*.9,leaf);
+      }
+      ellipse(-4,-10,3,1.4,'#d3e4b780');
+      if(h%4===0){ellipse(5,0,2,2,'#efbe83');ellipse(-6,3,1.6,1.6,'#efbe83');}
+    }
+    g.restore();
   }
 
   function drawBase(ctx, game, clock){
@@ -4868,6 +5018,17 @@
     const y = p.y + bob;
     const color = POWERUPS[p.type].color;
     const blink = p.life < 4 ? (Math.sin(clock*16) > -0.2 ? 1 : 0.25) : 1;
+    if(POWERUPS[p.type].buff){
+      ctx.save();ctx.globalAlpha=blink;
+      ctx.fillStyle='rgba(19,43,60,.2)';ctx.beginPath();ctx.ellipse(p.x,p.y+12,13,4,0,0,TAU);ctx.fill();
+      ctx.translate(p.x,y);
+      ctx.fillStyle='#ffffff';ctx.shadowColor=hexA(color,.35);ctx.shadowBlur=12;
+      roundRect(ctx,-12,-14,24,28,8);ctx.fill();ctx.shadowBlur=0;
+      ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
+      ctx.fillStyle=color;ctx.font='bold 17px '+FONT_UI;ctx.textAlign='center';ctx.fillText(POWERUPS[p.type].icon,0,4);
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,10,1.4,0,TAU);ctx.fill();ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.globalAlpha = blink;
     ctx.translate(p.x,y);
@@ -5033,7 +5194,7 @@
       this.brickSide = makeBrickSide(this.map);
       this.theme = initTheme;
       this.themeChoice = Store.get('sf.theme', 'auto');
-      this.protocolIds = [Store.get('sf.protocol1','balanced'), Store.get('sf.protocol2','balanced')].map(id => PROTOCOLS[id] ? id : 'balanced');
+      this.buffLoadouts = [cleanBuffs(),cleanBuffs()];
       this.themeCache = null;
       this.themeCacheId = null;
       this.treeCanvas = null;
@@ -5169,9 +5330,10 @@
       this.layoutDrag = null;
 
       this.hudBtns = [
-        { id:'mute', x:HUD.x+16, y:HUD.y+614, w:73, h:44 },
-        { id:'pause', x:HUD.x+95, y:HUD.y+614, w:73, h:44 },
-        { id:'full', x:HUD.x+174, y:HUD.y+614, w:73, h:44 }
+        { id:'mute', x:HUD.x+16, y:HUD.y+614, w:53, h:44 },
+        { id:'pause', x:HUD.x+75, y:HUD.y+614, w:53, h:44 },
+        { id:'full', x:HUD.x+134, y:HUD.y+614, w:53, h:44 },
+        { id:'info', x:HUD.x+193, y:HUD.y+614, w:53, h:44 }
       ];
 
       this.ambient = Array.from({length:52}, () => ({
@@ -5232,6 +5394,8 @@
       Store.set('sf.paint', this.paint.id);
 
       this.score = 0; this.wave = 0; this.weaponLevel = 1;
+      this.buffLoadouts = [cleanBuffs(),cleanBuffs()];
+      this.hudDetails = false;
       this.lives = this.difficulty.lives;
       this.baseMax = this.difficulty.baseHp;
       this.baseHp = this.baseMax;
@@ -5977,13 +6141,14 @@
       }
       p.classId = index === 0 ? this.p1ClassId : this.p2ClassId;
       p.classCfg = PLAYER_CLASSES[p.classId] || PLAYER_CLASSES.assault;
-      p.protocolId = this.protocolIds[index] || 'balanced';
-      p.protocolMeter = 0;
+      p.buffs = this.buffLoadouts[index] || (this.buffLoadouts[index] = cleanBuffs());
+      p.buffMeters = {siphon:0,rage:0,arc:0};
       p.protocolCd = 0;
+      p.fortressCd = 0;
       p.rageTime = 0;
       p.repairDelay = 6;
-      p.repairTick = 4;
-      const matchHp = p.protocolId === 'fortress' ? 4 : PLAYER_MATCH_HP;
+      p.repairTick = 6-(p.buffs.repair || 1);
+      const matchHp = PLAYER_MATCH_HP;
       p.maxHp = matchHp;
       p.hp = matchHp;
       p.slowTime = 0;
@@ -6407,6 +6572,9 @@
       if(id === 'mute') this.toggleMute();
       else if(id === 'pause') this.togglePause();
       else if(id === 'full') this.toggleFullscreen();
+      else if(id === 'info'){
+        if(this.state==='playing') this.togglePause();
+      }
     }
     setHover(x,y){
       const was = this.hoverBtn;
@@ -6550,8 +6718,6 @@
 
     playerSpeedScale(p){
       let s = 1;
-      if(p.protocolId === 'balanced') s *= 1.06;
-      if(p.protocolId === 'fortress') s *= .92;
       if(p.slowTime > 0) s *= 0.55;
       if(p.phaseTime > 0) s *= 1.12;
       if(p.ultActive){
@@ -7308,7 +7474,7 @@
           power:w.power,
           owner:p,
           color:p.light,
-          damage:(mods.damage + dmgBonus) * (p.rageTime > 0 ? 1.5 : 1),
+          damage:(mods.damage + dmgBonus) * (p.rageTime > 0 ? 1.2 + .15*buffLevel(p,'rage') : 1),
           crit:mods.crit,
           pierce:mods.pierce + (this.comboFlags.railgun ? 1 : 0) + (assaultForm ? 1 : 0),
           torpedo: abyssForm
@@ -7329,7 +7495,7 @@
       }
       if(fired > 0){
         const classRate = assaultForm ? 0.85 : (p.ultActive && p.classId === 'engineer' ? 0.9 : 1);
-        p.cd = w.cd * mods.fireRate * (this.comboFlags.storm ? 0.88 : 1) * classRate * (p.rageTime > 0 ? .8 : 1);
+        p.cd = w.cd * mods.fireRate * (this.comboFlags.storm ? 0.88 : 1) * classRate * (p.rageTime > 0 ? .9-.05*buffLevel(p,'rage') : 1);
         this.shots += fired;
         this.muzzle(p.x + d.x*18, p.y + d.y*18, p.dir, p.light);
         Sound.shoot(w.power >= 2);
@@ -8242,6 +8408,10 @@
         mult > 1 ? '#ffcf5c' : '#dffcff', mult > 1 ? 13 : 10);
 
       const isBoss = e.boss;
+      if(Math.random() < (isBoss ? 1 : e.type === 'heavy' ? .4 : .22)){
+        const ids = Object.keys(BUFFS);
+        this.spawnPowerup(e.x,e.y,'buff_'+ids[randInt(0,ids.length-1)]);
+      }
       const killer = e.lastHitBy;
       if(killer && killer.isAlly) killer.kills = (killer.kills || 0) + 1;
       if(this.isMatchMode()){
@@ -8296,13 +8466,14 @@
       const wasRaging = p.rageTime > 0;
       p.rageTime = Math.max(0, (p.rageTime || 0) - dt);
       p.protocolCd = Math.max(0, (p.protocolCd || 0) - dt);
-      if(wasRaging && p.rageTime === 0) p.protocolCd = 12;
-      if(p.protocolId === 'repair'){
+      p.fortressCd = Math.max(0, (p.fortressCd || 0) - dt);
+      if(wasRaging && p.rageTime === 0) p.protocolCd = 16-2*buffLevel(p,'rage');
+      if(buffLevel(p,'repair')){
         if(p.repairDelay > 0) p.repairDelay = Math.max(0, p.repairDelay - dt);
         else if(p.hp < p.maxHp){
           p.repairTick -= dt;
-          if(p.repairTick <= 0){ p.repairTick = 4; this.healProtocol(p); }
-        }else p.repairTick = 4;
+          if(p.repairTick <= 0){ p.repairTick = 6-buffLevel(p,'repair'); this.healProtocol(p); }
+        }else p.repairTick = 6-buffLevel(p,'repair');
       }
     }
 
@@ -8315,38 +8486,41 @@
 
     protocolHit(p, target, damage){
       if(!p || p.isAlly || !p.alive || !(damage > 0)) return;
-      if(p.protocolId === 'siphon'){
-        if(p.hp >= p.maxHp){ p.protocolMeter = 0; return; }
-        p.protocolMeter += damage;
-        while(p.protocolMeter >= 8 && p.hp < p.maxHp){ p.protocolMeter -= 8; this.healProtocol(p); }
-        if(p.hp >= p.maxHp) p.protocolMeter = 0;
-      }else if(p.protocolId === 'rage' && !p.rageTime && !p.protocolCd){
-        if(++p.protocolMeter >= 4){
-          p.protocolMeter = 0; p.rageTime = 5;
-          this.addText(p.x, p.y - 26, PROTOCOLS.rage.name, '#ffb96d', 11);
+      if(buffLevel(p,'siphon')){
+        const need=10-2*buffLevel(p,'siphon');
+        p.buffMeters.siphon += damage;
+        while(p.buffMeters.siphon >= need && p.hp < p.maxHp){ p.buffMeters.siphon -= need; this.healProtocol(p); }
+        if(p.hp >= p.maxHp) p.buffMeters.siphon = 0;
+      }
+      if(buffLevel(p,'rage') && !p.rageTime && !p.protocolCd){
+        if(++p.buffMeters.rage >= 4){
+          p.buffMeters.rage = 0; p.rageTime = 3+buffLevel(p,'rage');
+          this.addText(p.x, p.y - 26, BUFFS.rage.name, '#ffb96d', 11);
         }
-      }else if(p.protocolId === 'arc'){
-        if(++p.protocolMeter >= 5){
-          p.protocolMeter = 0;
+      }
+      if(buffLevel(p,'arc')){
+        if(++p.buffMeters.arc >= 6-buffLevel(p,'arc')){
+          p.buffMeters.arc = 0;
           const next = this.enemies.filter(e => e.alive && e !== target && dist(target.x,target.y,e.x,e.y) <= 140)
             .sort((a,b) => dist(target.x,target.y,a.x,a.y) - dist(target.x,target.y,b.x,b.y))[0];
           if(next){
             next.lastHitBy = p;
             this.arcChain(target.x,target.y,next.x,next.y,'#aebdff');
-            this.damageEnemy(next, 2);
+            this.damageEnemy(next, buffLevel(p,'arc'));
           }
         }
       }
     }
 
-    protocolStatus(p){
+    buffStatus(p,id){
       if(!p || !p.alive) return '—';
-      if(p.rageTime > 0) return p.rageTime.toFixed(1) + 's ↑';
-      if(p.protocolCd > 0) return Math.ceil(p.protocolCd) + 's';
-      if(p.protocolId === 'siphon') return Math.floor(p.protocolMeter) + '/8';
-      if(p.protocolId === 'rage') return p.protocolMeter + '/4';
-      if(p.protocolId === 'arc') return p.protocolMeter + '/5';
-      if(p.protocolId === 'repair' && p.hp < p.maxHp) return Math.ceil(p.repairDelay + p.repairTick) + 's';
+      if(id==='rage' && p.rageTime > 0) return p.rageTime.toFixed(1) + 's ↑';
+      if(id==='rage' && p.protocolCd > 0) return Math.ceil(p.protocolCd) + 's';
+      if(id==='fortress' && p.fortressCd > 0) return Math.ceil(p.fortressCd) + 's';
+      if(id==='siphon') return Math.floor(p.buffMeters.siphon) + '/' +(10-2*buffLevel(p,id));
+      if(id==='rage') return p.buffMeters.rage + '/4';
+      if(id==='arc') return p.buffMeters.arc + '/' +(6-buffLevel(p,id));
+      if(id==='repair' && p.hp < p.maxHp) return Math.ceil(p.repairDelay + p.repairTick) + 's';
       return 'READY';
     }
 
@@ -8357,11 +8531,11 @@
         Sound.shieldHit();
         return;
       }
-      if(p.protocolId === 'fortress' && !p.protocolCd){
-        p.protocolCd = 12;
+      if(buffLevel(p,'fortress') && !p.fortressCd){
+        p.fortressCd = 20-4*buffLevel(p,'fortress');
         p.invuln = .4;
         this.spark(p.x, p.y, '#8fc9ff', 14, 130);
-        this.addText(p.x, p.y - 26, PROTOCOLS.fortress.name, '#8fc9ff', 10);
+        this.addText(p.x, p.y - 26, BUFFS.fortress.name, '#8fc9ff', 10);
         Sound.shieldHit();
         return;
       }
@@ -8375,7 +8549,7 @@
         return;
       }
       p.repairDelay = 6;
-      p.repairTick = 4;
+      p.repairTick = 6-buffLevel(p,'repair');
       p.hp = Math.max(0, (p.hp == null ? 1 : p.hp) - Math.max(1, dmg || 1));
       p.flash = 1;
       if(p.hp <= 0){ this.killPlayer(p, byTower); return; }
@@ -8830,7 +9004,7 @@
       const chosenType = type || this.rollPowerupType();
       const isFree = (cx,cy) => {
         const t = this.map[cy][cx];
-        return t === EMPTY;
+        return t === EMPTY && !this.powerups.some(pu => pu.life>0 && Math.floor((pu.x-FIELD.x)/TILE)===cx && Math.floor((pu.y-FIELD.y)/TILE)===cy);
       };
       if(!isFree(tx,ty)){
         let found = false;
@@ -8864,7 +9038,20 @@
       this.spark(pu.x, pu.y, POWERUPS[type].color, 14, 130);
       this.addText(pu.x, pu.y - 14, POWERUPS[type].name, POWERUPS[type].color, 11);
 
-      if(type === 'star'){
+      if(POWERUPS[type].buff){
+        const id=POWERUPS[type].buff,old=buffLevel(picker,id);
+        if(old<3){
+          picker.buffs[id]=old+1;
+          if(id==='repair') picker.repairTick=6-picker.buffs[id];
+          if(id==='fortress') picker.fortressCd=Math.min(picker.fortressCd,20-4*picker.buffs[id]);
+          this.addText(pu.x,pu.y-32,'Lv.'+picker.buffs[id],POWERUPS[type].color,14);
+        }else{
+          this.healProtocol(picker);this.score+=150;
+          this.addText(pu.x,pu.y-32,'MAX · +150',POWERUPS[type].color,11);
+        }
+        pu.life=0;
+        this.saveGame(true);
+      }else if(type === 'star'){
         if(this.weaponLevel < 4){
           this.weaponLevel++;
           for(const pl of this.players) pl.weapon = this.weaponLevel;
@@ -9174,13 +9361,13 @@
           kills:this.kills, shots:this.shots, hits:this.hits, powerCount:this.powerCount,
           maxCombo:this.maxCombo, recycleCounter:this.recycleCounter,
           themeId:(this.theme || THEMES[0]).id,
-          themeChoice:this.themeChoice, protocolIds:this.protocolIds,
+          themeChoice:this.themeChoice, buffLoadouts:this.buffLoadouts,
           map:this.map, brickHp:this.brickHp, brickSide:this.brickSide,
           players:this.players.map(p => p ? {
             index:p.playerIndex, x:p.x, y:p.y, dir:p.dir, alive:!!p.alive,
             weapon:p.weapon, shield:p.shield, respawnTimer:p.respawnTimer, droneCd:p.droneCd,
             hp:p.hp, maxHp:p.maxHp, slowTime:p.slowTime || 0,
-            protocolId:p.protocolId, protocolMeter:p.protocolMeter, protocolCd:p.protocolCd,
+            buffs:p.buffs, buffMeters:p.buffMeters, protocolCd:p.protocolCd, fortressCd:p.fortressCd,
             rageTime:p.rageTime, repairDelay:p.repairDelay, repairTick:p.repairTick,
             classId:p.classId, skillCd:p.skillCd, ultCd:p.ultCd, ultTime:p.ultTime,
             ultActive:!!p.ultActive, phaseTime:p.phaseTime, invuln:p.invuln, autoCd:p.autoCd,
@@ -9244,7 +9431,10 @@
       this.p2ClassId = PLAYER_CLASSES[data.p2ClassId] ? data.p2ClassId : (PLAYER_CLASSES[this.p2ClassId] ? this.p2ClassId : 'engineer');
       this.wave = data.wave;
       this.themeChoice = data.themeChoice || 'auto';
-      this.protocolIds = [0,1].map(i => PROTOCOLS[(data.protocolIds || [])[i]] ? data.protocolIds[i] : 'balanced');
+      this.buffLoadouts = [0,1].map(i => {
+        const sp=(data.players||[])[i]||{},legacy=BUFFS[sp.protocolId] ? {[sp.protocolId]:1} : {};
+        return cleanBuffs((data.buffLoadouts||[])[i] || sp.buffs || legacy);
+      });
       this.theme = THEMES.find(t => t.id === data.themeId) || themeForWave(this.wave);
       this.map = data.map.map(row => row.slice());
       this.mapVersion++;
@@ -9352,12 +9542,13 @@
           p.ultActive = !!sp.ultActive && p.ultTime > 0;
           p.phaseTime = Math.max(0, sp.phaseTime || 0);
           p.invuln = Math.max(0, sp.invuln || 0);
-          p.protocolId = PROTOCOLS[sp.protocolId] ? sp.protocolId : 'balanced';
-          p.protocolMeter = clamp(Number(sp.protocolMeter) || 0, 0, 8);
-          p.protocolCd = clamp(Number(sp.protocolCd) || 0, 0, 12);
-          p.rageTime = clamp(Number(sp.rageTime) || 0, 0, 5);
+          p.buffs = this.buffLoadouts[p.playerIndex];
+          p.buffMeters = Object.fromEntries(['siphon','rage','arc'].map(id => [id,clamp(Number((sp.buffMeters||{})[id])||0,0,8)]));
+          p.fortressCd = clamp(Number(sp.fortressCd ?? (sp.protocolId==='fortress'?sp.protocolCd:0)) || 0,0,16);
+          p.protocolCd = clamp(Number(sp.protocolCd) || 0, 0, 14);
+          p.rageTime = clamp(Number(sp.rageTime) || 0, 0, 6);
           p.repairDelay = sp.repairDelay == null ? 6 : clamp(Number(sp.repairDelay) || 0, 0, 6);
-          p.repairTick = sp.repairTick == null ? 4 : clamp(Number(sp.repairTick) || 0, 0, 4);
+          p.repairTick = sp.repairTick == null ? 5 : clamp(Number(sp.repairTick) || 0, 0, 6);
           p.autoCd = sp.autoCd == null ? 0.8 : sp.autoCd;
           p.lastSkillCombo = sp.lastSkillCombo || '';
           p.tacCd = Math.max(0, sp.tacCd || 0);
@@ -9511,7 +9702,7 @@
       if(!this._vig){
         const g = this.ctx.createRadialGradient(VIEW_W/2, VIEW_H/2, VIEW_H*0.32, VIEW_W/2, VIEW_H/2, VIEW_H*0.85);
         g.addColorStop(0,'rgba(0,0,0,0)');
-        g.addColorStop(1,'rgba(0,0,0,.5)');
+        g.addColorStop(1,'rgba(0,0,0,.16)');
         this._vig = g;
       }
       if(!this._bgGlow){
@@ -9727,7 +9918,7 @@
       return this.themeCache;
     },
 
-    drawThemeProps(g, theme){
+    drawOldThemeProps(g, theme){
       if(!theme.motif) return;
       const rng=mulberry32(theme.id.split('').reduce((n,c)=>n*31+c.charCodeAt(0),7));
       g.save();g.beginPath();g.rect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);g.clip();
@@ -9776,6 +9967,83 @@
         g.restore();
       }
       g.restore();
+    },
+
+    drawThemeProps(g,theme){
+      const rng=mulberry32(theme.id.split('').reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),17));
+      const m=theme.motif,natural=['fern','fossil','mushroom','dunes','ice','wreck'].includes(m);
+      g.save();g.beginPath();g.rect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);g.clip();
+      // Repaint the substrate so every biome has its own landscape, rather than an industrial grid.
+      g.fillStyle=theme.floor;g.fillRect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);
+      for(let i=0;i<65;i++){
+        const x=FIELD.x+rng()*FIELD.w,y=FIELD.y+rng()*FIELD.h,r=10+rng()*45;
+        g.fillStyle=i%2?'rgba(255,255,235,.06)':'rgba(40,67,51,.035)';
+        g.beginPath();g.ellipse(x,y,r*1.5,r*.6,rng(),0,TAU);g.fill();
+      }
+      // Broad paths reveal the three lanes without adding new collision geometry.
+      for(const col of [4,12,19]){
+        const x=FIELD.x+col*TILE;
+        g.strokeStyle=natural?'rgba(245,234,191,.20)':'rgba(216,231,240,.10)';g.lineWidth=33;
+        g.beginPath();g.moveTo(x,FIELD.y);g.bezierCurveTo(x-15,FIELD.y+200,x+17,FIELD.y+420,x,FIELD.y+FIELD.h);g.stroke();
+        if(!natural){g.strokeStyle='#dbeff33b';g.lineWidth=1;g.setLineDash([7,15]);g.stroke();g.setLineDash([]);}
+      }
+      for(let i=0;i<220;i++){
+        const x=FIELD.x+rng()*FIELD.w,y=FIELD.y+rng()*FIELD.h;
+        g.fillStyle=natural?'rgba(255,253,218,.25)':'rgba(204,223,234,.16)';
+        g.beginPath();g.ellipse(x,y,1+rng()*2,.6,0,0,TAU);g.fill();
+        if(natural&&i%3===0){g.strokeStyle='rgba(51,89,56,.18)';g.lineWidth=.7;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y-3);g.moveTo(x,y);g.lineTo(x+1,y-4);g.stroke();}
+      }
+      // Flat environmental illustrations remain visibly separate from raised, collidable cover.
+      for(let i=0;i<22;i++){
+        g.save();g.translate(FIELD.x+25+rng()*(FIELD.w-50),FIELD.y+30+rng()*(FIELD.h-60));g.rotate((rng()-.5)*.8);
+        const oval=(x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill();};
+        g.lineWidth=1.5;g.strokeStyle='#f5f3d56b';
+        if(m==='fossil'){
+          if(i%2===0){
+            g.strokeStyle='#ede4bc';g.lineWidth=3;g.beginPath();g.moveTo(-17,2);g.quadraticCurveTo(0,-5,19,1);g.stroke();
+            for(let k=-12;k<15;k+=5){g.lineWidth=2;g.beginPath();g.ellipse(k,1,3,7,0,-1.5,1.3);g.stroke();}
+            oval(20,0,6,4,'#ede4bc');oval(22,-1,1.5,1,'#87916b');
+          }else{for(let k=0;k<3;k++){g.save();g.translate(k*9,k*13);oval(0,0,3,4,'#637d624a');for(let j=-1;j<=1;j++){g.fillStyle='#637d624a';g.beginPath();g.moveTo(j*2,-2);g.lineTo(j*4,-8);g.lineTo(j*2+2,-2);g.fill();}g.restore();}}
+        }else if(m==='fern'){
+          oval(0,0,24,10,'#487e7133');g.strokeStyle='#a9c886';g.lineWidth=1;
+          for(let k=-1;k<=1;k+=2){g.save();g.rotate(k*.5);g.beginPath();g.moveTo(0,10);g.lineTo(0,-18);g.stroke();for(let j=0;j<5;j++){oval(-4,-14+j*4,5,1.7,'#b1d09680');oval(4,-14+j*4,5,1.7,'#b1d09680');}g.restore();}
+          oval(18,8,2,2,'#f3d0a3');oval(21,5,2,2,'#eebcaf');
+        }else if(m==='ice'){
+          oval(0,0,25,11,'#effaff66');
+          g.strokeStyle='#80b1cd88';g.beginPath();g.moveTo(-18,-4);g.lineTo(-3,0);g.lineTo(6,14);g.moveTo(-3,0);g.lineTo(9,-10);g.lineTo(22,-6);g.stroke();
+          g.fillStyle='#f9ffff';g.beginPath();g.moveTo(-7,1);g.lineTo(0,-16);g.lineTo(7,1);g.closePath();g.fill();
+          g.fillStyle='#9ccce080';g.beginPath();g.moveTo(0,-16);g.lineTo(0,4);g.lineTo(7,1);g.fill();
+        }else if(m==='mushroom'){
+          oval(0,0,24,12,'#8db76955');
+          for(let j=0;j<4;j++){const x=j*9-12,y=Math.sin(j)*6;for(let a=0;a<5;a++){oval(x+Math.cos(a*TAU/5)*2,y+Math.sin(a*TAU/5)*2,1.8,1.8,i%2?'#fff5ce':'#f5bac3');}oval(x,y,1.2,1.2,'#dfa950');}
+          if(i%3===0){g.strokeStyle='#e7b753';g.lineWidth=3;g.beginPath();g.ellipse(15,-14,3,6,0,0,TAU);g.stroke();g.strokeStyle='#fff0b8';g.lineWidth=1;g.stroke();}
+        }else if(m==='wreck'||m==='dunes'){
+          g.strokeStyle='#f3dfb477';for(let k=0;k<3;k++){g.beginPath();g.ellipse(0,k*5,24-k*3,6,0,Math.PI,TAU);g.stroke();}
+          if(m==='wreck'){g.save();g.rotate(.4);g.fillStyle='#8a786d66';roundRect(g,-14,-5,28,10,3);g.fill();g.strokeStyle='#e4c198';g.strokeRect(-9,-3,7,6);g.strokeRect(2,-3,7,6);g.restore();}
+          else{oval(-12,8,6,3,'#b39473');oval(-13,7,4,1.2,'#edcea1');}
+        }else if(m==='circuit'){
+          g.strokeStyle='#7de9ed66';g.lineWidth=1;g.beginPath();g.moveTo(-24,8);g.lineTo(-5,8);g.lineTo(4,-1);g.lineTo(26,-1);g.stroke();
+          g.fillStyle='#b3a4e947';roundRect(g,-12,-15,23,6,2);g.fill();
+          g.strokeStyle='#90e3f3';g.strokeRect(23,-4,6,6);g.fillStyle='#dcafd2';g.fillRect(-24,6,4,4);
+        }else if(m==='reactor'){
+          g.strokeStyle='#dceaf078';g.lineWidth=2;g.beginPath();g.arc(0,0,20,0,TAU);g.stroke();
+          g.strokeStyle='#679cc0';g.lineWidth=4;g.beginPath();g.arc(0,0,14,0,TAU);g.stroke();
+          g.fillStyle='#d7f3fc';g.beginPath();g.moveTo(0,-8);g.lineTo(8,5);g.lineTo(-8,5);g.fill();
+          for(let k=-1;k<=1;k++){g.fillStyle='#dce5e855';g.fillRect(k*8-2,25,4,13);}
+        }else if(m==='lava'){
+          g.strokeStyle='#e7a46c';g.lineWidth=2;g.beginPath();g.moveTo(-20,-14);g.lineTo(-9,0);g.lineTo(5,4);g.lineTo(18,18);g.stroke();
+          oval(-11,5,6,4,'#564d53');oval(-12,3,4,2,'#8c797b');
+        }else{
+          g.strokeStyle='#e0d5ae88';g.strokeRect(-16,-8,32,16);g.strokeStyle='#506c7466';
+          for(let k=-10;k<14;k+=5){g.beginPath();g.moveTo(k,-5);g.lineTo(k,5);g.stroke();}
+          g.fillStyle='#e3b96f88';g.fillRect(-20,12,12,3);
+        }
+        g.restore();
+      }
+      // Subtle light wash unifies each miniature world.
+      const light=g.createLinearGradient(FIELD.x,FIELD.y,FIELD.x+FIELD.w,FIELD.y+FIELD.h);
+      light.addColorStop(0,'rgba(255,253,230,.10)');light.addColorStop(1,'rgba(31,53,73,.07)');
+      g.fillStyle=light;g.fillRect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);g.restore();
     },
 
     buildThemeCache(theme){
@@ -10128,6 +10396,12 @@
           const px = FIELD.x + x*TILE, py = FIELD.y + y*TILE;
           if(type === WATER){
             drawWaterTile(ctx, x, y, px, py, clock, theme);
+            // Connected banks: only exposed edges receive foam and a shallow shoreline.
+            ctx.save();ctx.strokeStyle=theme.motif==='lava'?'#ffca85':'#e8f5d0';ctx.lineWidth=2;ctx.beginPath();
+            for(const [dx,dy,a,b,c,d] of [[0,-1,0,1,TILE,1],[1,0,TILE-1,0,TILE-1,TILE],[0,1,0,TILE-1,TILE,TILE-1],[-1,0,1,0,1,TILE]]){
+              if(this.map[y+dy]?.[x+dx]!==WATER){ctx.moveTo(px+a,py+b);ctx.lineTo(px+c,py+d);}
+            }
+            ctx.stroke();ctx.restore();
           }else if(type === TREE){
             trees.push([x,y,px,py]);
           }else if(type === BRICK){
@@ -10170,7 +10444,7 @@
         if(p && p.alive){
           drawTank(ctx, p, clock);
           ctx.save();
-          if(p.rageTime>0 || (p.protocolId==='fortress' && !p.protocolCd)){
+          if(p.rageTime>0 || (buffLevel(p,'fortress') && !p.fortressCd)){
             ctx.strokeStyle=p.rageTime>0?'#ffad63':'#8bc8ff';ctx.lineWidth=1.4;
             ctx.beginPath();ctx.arc(p.x,p.y,23+Math.sin(clock*5),0,TAU);ctx.stroke();
           }
@@ -10889,6 +11163,71 @@
     },
 
     drawHUD(){
+      const c=this.ctx,x=HUD.x,y=HUD.y,w=HUD.w;
+      c.save();this.hudShell(c,x,y,w,HUD.h);
+      const text=(s,dy,size=10,color='#263c50',align='left',dx=26,max=w-52)=>{
+        c.textAlign=align;c.font='500 '+size+'px '+FONT_UI;c.fillStyle=color;c.fillText(s,x+dx,y+dy,max);
+      };
+      const rule=dy=>{c.strokeStyle='#e9eef3';c.lineWidth=1;c.beginPath();c.moveTo(x+26,y+dy);c.lineTo(x+w-26,y+dy);c.stroke();};
+      const bar=(dy,a,b,color)=>{c.fillStyle='#e8eef4';roundRect(c,x+26,y+dy,w-52,5,3);c.fill();
+        c.fillStyle=color;roundRect(c,x+26,y+dy,(w-52)*clamp(a/Math.max(1,b),0,1),5,3);c.fill();};
+      text(this.modeCfg.name,43,21,'#1b334c');
+      text((this.theme||THEMES[0]).name,65,9,'#8794a2');
+      const match=this.isMatchMode(),m=this.match||{},cfg=this.modeCfg,time=Math.ceil(Math.max(0,m.timeLeft||0));
+      let score=fmt(this.score);
+      if(match)score=this.gameMode==='football'?(m.goals||[0,0]).join(' : '):
+        this.gameMode==='zone'?Math.floor(this.zone.holdP)+' : '+Math.floor(this.zone.holdE):(m.playerScore||0)+' : '+(m.enemyScore||0);
+      text(score,118,32,'#203e59','left',26,w-128);
+      text(match?String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0'):'W'+String(this.wave).padStart(2,'0'),
+        115,16,'#177cce','right',w-26,78);
+      text(match?'我方  /  敌方':'得分',142,8,'#8392a0');rule(165);
+      if(match){
+        text(cfg.desc,196,10);
+        const value=this.gameMode==='zone'?this.zone.holdP:this.gameMode==='football'?(m.goals||[0])[0]:(m.playerScore||0);
+        const target=cfg.hold||cfg.goals||cfg.killTarget;
+        text(Math.floor(value)+' / '+target,227,18,'#177cce');bar(244,value,target,'#248dda');
+        text('击毁 '+this.kills+' · SQUAD '+(this.allies||[]).filter(a=>a.alive).length+'/'+(this.allies||[]).length,276,9,'#7e8f9f');
+      }else{
+        text('我方核心',195,10);text(this.baseHp+'/'+this.baseMax,195,12,'#177cce','right',w-26);
+        bar(209,this.baseHp,this.baseMax,'#3399df');
+        text('敌方核心',245,10);text(this.enemyBaseHp+'/'+this.enemyBaseMax,245,12,'#c47889','right',w-26);
+        bar(259,this.enemyBaseHp,this.enemyBaseMax,'#d8909f');
+        text('重建 ×'+this.coreCharges+' · 敌核剩余 '+(this.enemyCoreDestroyLimit-this.enemyCoreDestroyed),280,8,'#8492a0');
+      }
+      rule(302);
+      this.players.forEach((p,i)=>{
+        if(!p)return;const base=330+i*126,cf=p.classCfg,sk=cf.tactical;
+        text('P'+(i+1)+' · '+cf.name,base,10,'#36546d','left',26,142);
+        text((p.alive?p.hp:0)+'/'+p.maxHp+' HP',base,11,'#177cce','right',w-26,64);
+        const skills=[
+          [i?' /':'Q',cf.skill.icon,cf.skill.name,p.skillCd,cf.skill.cd,false],
+          [i?'.':'R',cf.ult.icon,cf.ult.name,p.ultActive?p.ultTime:p.ultCd,cf.ult.cd,p.ultActive],
+          [i?',':'E',sk.icon,sk.name,p.tacActive?p.tacTime:p.tacCd,sk.cd,p.tacActive]
+        ];
+        skills.forEach((a,n)=>{const dx=26+n*70;c.textAlign='left';
+          this.drawAbilityIcon(c,x+dx,y+base+12,32,a[0],a[1],'#168ad8',a[3],a[4],a[5],p.alive,0);
+          text(a[2],base+57,7,'#8291a0','left',dx,64);
+        });
+        const active=Object.entries(BUFFS).filter(([id])=>buffLevel(p,id));
+        if(!active.length)text('击毁敌军，拾取增强',base+88,9,'#95a1ac');
+        active.forEach(([id,b],j)=>{
+          const dx=26+j*43;
+          c.fillStyle=hexA(b.color,.09);roundRect(c,x+dx,y+base+68,37,27,7);c.fill();
+          text(b.icon+' '+buffLevel(p,id),base+85,11,b.color,'left',dx+5,29);
+          text(b.name,base+107,6.5,'#7d8f9e','left',dx,39);
+        });
+      });
+      if(this.players.length===1){
+        const p=this.players[0],active=Object.keys(BUFFS).filter(id=>buffLevel(p,id));
+        active.forEach((id,i)=>text(tr(BUFFS[id].name)+'  Lv.'+buffLevel(p,id)+'   '+this.buffStatus(p,id),475+i*18,9,'#8392a0'));
+      }
+      text(match?'复苏 2.2s':'装甲储备 '+this.lives+' · 火力 Lv.'+this.weaponLevel,589,8,'#7c8fa0');
+      this.drawHudButtons(c);
+      text('© HUBLOT CHEUNG',HUD.h-5,5.5,'#a2acb5','center',w/2);
+      c.restore();
+    },
+
+    drawProtocolHUD(){
       const c = this.ctx, x = HUD.x, y = HUD.y, w = HUD.w;
       c.save();
       this.hudShell(c,x,y,w,HUD.h);
@@ -10960,10 +11299,10 @@
       label('PROTOCOL / 战斗协议',485);
       this.players.forEach((p,i)=>{
         if(!p)return;
-        const pr=PROTOCOLS[p.protocolId]||PROTOCOLS.balanced,dy=505+i*33;
+        const pr={name:'增强',color:'#1689e8'},dy=505+i*33;
         text('P'+(i+1)+' · '+pr.name,x+26,y+dy,9,pr.color,'left',w-106);
         text((p.alive?p.hp:0)+'/'+p.maxHp+' HP',x+w-26,y+dy,9,'#28475e','right',65);
-        text(this.protocolStatus(p)+(p.shield>0?' · 护盾 '+p.shield.toFixed(1)+'s':''),x+26,y+dy+14,8,'#60788e');
+        text((p.shield>0?'护盾 '+p.shield.toFixed(1)+'s':''),x+26,y+dy+14,8,'#60788e');
       });
       if(this.mode!=='coop'){
         const active=Object.keys(this.comboFlags||{}).filter(k=>this.comboFlags[k]).length;
@@ -11121,7 +11460,7 @@
     },
 
     drawHudButtons(ctx){
-      const labels = { mute:'音效', pause:'暂停', full:'全屏' };
+      const labels = { mute:'音效', pause:'暂停', full:'全屏', info:'详情' };
       for(const b of this.hudBtns){
         const hovered = this.hoverBtn === b.id;
         ctx.fillStyle = hovered ? '#e1f0ff' : '#f1f6fb';
@@ -11232,6 +11571,8 @@
       }else if(id === 'pause'){
         ctx.fillRect(cx-5, cy-6, 3.4, 12);
         ctx.fillRect(cx+1.6, cy-6, 3.4, 12);
+      }else if(id==='info'){
+        ctx.font='600 15px '+FONT_UI;ctx.textAlign='center';ctx.fillText('i',cx,cy+5);
       }else{
         const s = 6;
         ctx.beginPath();
@@ -11760,21 +12101,6 @@
       };
       themeSelect.addEventListener('change', updateTheme);
       updateTheme();
-      [0,1].forEach(index => {
-        const select = document.getElementById(index ? 'protocolSelect2' : 'protocolSelect');
-        Object.entries(PROTOCOLS).forEach(([id,p]) => {
-          const option = document.createElement('option');
-          option.value = id; option.textContent = p.name; select.appendChild(option);
-        });
-        select.value = game.protocolIds[index];
-        const update = () => {
-          game.protocolIds[index] = select.value;
-          Store.set('sf.protocol' + (index+1), select.value);
-          document.getElementById(index ? 'protocolNote2' : 'protocolNote').textContent = tr(PROTOCOLS[select.value].desc);
-        };
-        select.addEventListener('change', update);
-        update();
-      });
       this.drawHangarTank();
       this.classRow1 = document.getElementById('classRow1');
       this.classRow2 = document.getElementById('classRow2');
@@ -12015,6 +12341,30 @@
     },
 
     drawHangarTank(){
+      const canvas=document.getElementById('hangarTank'),g=canvas.getContext('2d');
+      g.clearRect(0,0,720,360);g.save();g.translate(365,186);g.rotate(-.48);
+      const box=(x,y,w,h,r,fill)=>{g.fillStyle=fill;roundRect(g,x,y,w,h,r);g.fill();};
+      g.shadowColor='#3475ac20';g.shadowBlur=30;g.shadowOffsetY=12;
+      box(-75,-88,150,179,36,'#e7f0f9');g.shadowBlur=0;g.shadowOffsetY=0;
+      for(const side of [-1,1]){
+        box(side<0?-73:46,-87,27,174,13,'#167dcb');
+        for(let i=0;i<8;i++)box(side<0?-68:51,-74+i*20,17,3,1.5,'#ffffff40');
+      }
+      const body=g.createLinearGradient(-48,-80,48,90);body.addColorStop(0,'#ffffff');body.addColorStop(1,'#e1edf8');
+      box(-48,-84,96,170,22,body);g.strokeStyle='#c7ddef';g.lineWidth=1;g.stroke();
+      box(-25,51,50,5,2.5,'#c6dced');box(-25,61,50,4,2,'#d5e4f0');
+      box(-8,-144,16,111,6,'#d5e8f8');box(-4,-140,8,95,3,'#ffffff');box(-10,-147,20,12,4,'#1686d7');
+      g.shadowColor='#2565971e';g.shadowBlur=12;g.shadowOffsetY=5;
+      box(-34,-42,68,72,21,'#ffffff');g.shadowBlur=0;g.shadowOffsetY=0;
+      g.strokeStyle='#d6e4ef';g.stroke();
+      box(-20,12,40,4,2,'#168ce4');
+      g.fillStyle='#eaf3fc';g.beginPath();g.arc(0,-12,14,0,TAU);g.fill();
+      g.strokeStyle='#c6def1';g.lineWidth=1;g.stroke();
+      box(-36,-72,8,4,2,'#71baff');box(28,-72,8,4,2,'#71baff');
+      g.restore();
+    },
+
+    drawLegacyHangarTank(){
       const canvas = document.getElementById('hangarTank'), g = canvas.getContext('2d');
       g.clearRect(0,0,720,360);
       const poly = (pts,fill,stroke) => {
@@ -12078,7 +12428,6 @@
     },
 
     syncModeUI(){
-      document.getElementById('p2ProtocolWrap').classList.toggle('hidden', this.selectedMode !== 'coop');
       if(this.p2ClassWrap) this.p2ClassWrap.classList.toggle('hidden', this.selectedMode !== 'coop');
       this.updateClassNote();
       const gm = GAME_MODES[this.selectedGameMode] || GAME_MODES.campaign;
@@ -12138,7 +12487,7 @@
 
     closeSettings(){
       this.hideAll();
-      this.showMenu();
+      this.showMenu(true);
     },
 
     syncSettingsUI(){
@@ -12187,18 +12536,20 @@
       if(this.shareEl) this.shareEl.classList.add('hidden');
     },
 
-    showMenu(){
+    showMenu(preserveSelection=false){
       this.hideAll();
       document.getElementById('stage').classList.add('menu-open');
       Sound.setMusicScene('menu');
       this.menuEl.classList.remove('hidden');
-      this.nameInput.value = this.game.commander;
-      this.selectedColor = this.game.paint.id;
-      this.selectedDiff = this.game.difficultyId;
-      this.selectedMode = this.game.mode;
-      this.selectedGameMode = GAME_MODES[this.game.gameMode] ? this.game.gameMode : 'campaign';
-      this.selectedClass1 = this.game.p1ClassId;
-      this.selectedClass2 = this.game.p2ClassId;
+      if(!preserveSelection){
+        this.nameInput.value = this.game.commander;
+        this.selectedColor = this.game.paint.id;
+        this.selectedDiff = this.game.difficultyId;
+        this.selectedMode = this.game.mode;
+        this.selectedGameMode = GAME_MODES[this.game.gameMode] ? this.game.gameMode : 'campaign';
+        this.selectedClass1 = this.game.p1ClassId;
+        this.selectedClass2 = this.game.p2ClassId;
+      }
       document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('active', b.dataset.id === this.selectedColor));
       document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === this.selectedDiff));
       if(this.modeRow) this.modeRow.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === this.selectedMode));
@@ -12223,6 +12574,11 @@
         '\n组合技：' + (combos.length ? combos.join(' · ') : '尚未激活') +
         '\n技能联动：' + (skillCombos.length ? skillCombos.join(' · ') : '尚未满足条件') +
         '\n战术联动：' + (tacCombos.length ? tacCombos.join(' · ') : '尚未满足条件');
+      this.modsSummary.textContent += '\n\n'+tr('击败敌军拾取增强，同类拾取升级，最高 Lv.3。')+'\n'+this.game.players.map((p,i)=>
+        'P'+(i+1)+' · '+(Object.entries(BUFFS).filter(([id])=>buffLevel(p,id)).map(([id,b])=>
+          tr(b.name)+' Lv.'+buffLevel(p,id)+' · '+this.game.buffStatus(p,id)+'\n'+tr(b.desc)).join('\n')||tr('尚未拾取增强'))).join('\n\n');
+      const towers=this.game.defenseTowers||[];
+      this.modsSummary.textContent+='\n\n'+tr('防御塔 我方')+' '+towers.filter(t=>t.team==='player'&&t.hp>0).length+' · '+tr('敌方')+' '+towers.filter(t=>t.team!=='player'&&t.hp>0).length;
     },
 
     hidePause(){
@@ -12621,11 +12977,14 @@
 
     closeCodex(){
       this.codexEl.classList.add('hidden');
-      this.showMenu();
+      this.showMenu(true);
     },
 
     renderCodex(){
-      if(this.codexTab === 'combos'){
+      if(this.codexTab === 'buffs'){
+        this.codexBody.innerHTML='<p>'+tr('击败敌军拾取增强，同类拾取升级，最高 Lv.3。')+'</p><p>'+tr('普通敌军 22% · 重装 40% · 首领必掉；本局持续，双人独立。')+'</p><div class="codex-grid">'+
+          Object.values(BUFFS).map(b=>'<div class="combo-card" style="--c:'+b.color+'"><div class="cc-name">'+b.icon+' '+tr(b.name)+'</div><div class="cc-req">Lv.1 / Lv.2 / Lv.3</div><div class="cc-desc">'+tr(b.desc)+'</div></div>').join('')+'</div>';
+      }else if(this.codexTab === 'combos'){
         this.codexBody.innerHTML = '<div class="codex-grid">' + COMBOS.map(c =>
           '<div class="combo-card" style="--c:' + c.color + '">' +
             '<div class="cc-name">' + c.name + '</div>' +
@@ -12695,7 +13054,7 @@
 
     closeLeaderboard(){
       this.leaderboardEl.classList.add('hidden');
-      this.showMenu();
+      this.showMenu(true);
     },
 
     async loadLeaderboard(){
@@ -12891,11 +13250,6 @@
         theme.value = this.game.themeChoice;
         const t = THEMES.find(t => t.id === theme.value);
         document.getElementById('themeNote').textContent = tr(t ? (t.desc || t.name) : '每波切换主题；也可锁定喜爱的战场。');
-        [0,1].forEach(i => {
-          const id=this.game.protocolIds[i],select=document.getElementById(i?'protocolSelect2':'protocolSelect');
-          select.value=id;
-          document.getElementById(i?'protocolNote2':'protocolNote').textContent=tr(PROTOCOLS[id].desc);
-        });
       }
       if(this.game.defaultName && this.nameInput &&
          (!this.nameInput.value || this.nameInput.value === this.game.commander)){
@@ -12965,7 +13319,7 @@
   window.__STEEL = game;
   window.__SF_UI = UI;
   window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS,
-    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input, Sound, THEMES, PROTOCOLS, generateMap, themeForWave,
+    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input, Sound, THEMES, BUFFS, POWERUPS, buffLevel, generateMap, themeForWave,
     GAME_MODES, GAME_MODE_ORDER, MATCH_ENEMY_COUNT, DEFENSE_TOWER_COUNT, DEFENSE_TOWER_HP, DEFENSE_TOWER_RANGE, DEFENSE_TOWER_CD, DEFENSE_TOWER_RESPAWN, ZONE_RADIUS,
     RANK_TIERS, RANK_KEY, RANK_WIN, RANK_LOSS, rankInfo, RankStore };
 

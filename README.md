@@ -8,11 +8,11 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.10.0** · **6 种战斗协议 · 12 种地图主题** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.11.0** · **5 种可升级掉落 Buff · 12 种精绘主题** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.10.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.11.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.10：全新履带坦克、战斗协议与地图选择](docs/media/menu.png)
+![钢铁前线 v2.11：蓝白极简坦克、留白首页与主题选择](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,13 +26,13 @@ Designed & developed by **Hublot Cheung**
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.10 将首页与战斗 HUD 统一为简洁白蓝风格，重绘履带坦克，加入六种战斗协议和十二种可选地图。配乐保留首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM）。首次点击或按键解锁声音；音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。默认音乐音量为 40%，已有设置保留，支持离线游玩。
+v2.11 首页采用蓝白极简坦克与留白布局，座驾、难度、双人设置默认折叠。战斗 HUD 优先显示核心/比分、耐久、技能与增强，完整构筑放在暂停详情。十二种地图增加分主题地面、植被、材质与河岸细节。配乐保留首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM）。首次点击或按键解锁声音；音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。默认音乐音量为 40%，已有设置保留，支持离线游玩。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [v2.10.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.10.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.11.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -71,7 +71,7 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ## 一局战斗如何进行
 
-v2.10 可在首页选择**纳米吸血、狂化引擎、铜墙铁壁、战地自愈、雷霆连锁或均衡装甲**，本地双人分别配置。战役与比赛模式的新战车通常为 3 点耐久，铜墙铁壁为 4 点；协议自动触发，HUD 显示计量、冷却和血量。
+击败敌军有概率掉落**纳米吸血、狂化引擎、铜墙铁壁、战地自愈、雷霆连锁**：普通敌军 22%、重装 40%、首领必掉。拾取获得一级，同类重复拾取升至三级；五种可同时持有，本地双人独立，本局重生/换波保留，开新局清空。首页不再预选战斗协议。战车基础耐久 3 点，Buff 不改变耐久上限；图鉴新增「战场增强」说明。
 
 地图可锁定或自动轮换，共 **12 个主题**，新增电子赛博、末世废土、热带雨林、极寒风暴、侏罗纪遗境、蘑菇跃境与英雄集结。后两者采用原创程序绘制的冒险/超级英雄致敬元素。
 
@@ -107,7 +107,7 @@ v2.10 可在首页选择**纳米吸血、狂化引擎、铜墙铁壁、战地自
 
 ![v2.4 占点突围模式：中心 HOT ZONE、守卫进度、玻璃 HUD 与双方防御塔](docs/media/hot-zone.png)
 
-首页、战役、足球和占点截图已更新为 v2.10.0；其余截图/GIF 为 v2.4.0 历史机制展示。截图脚本固定少量单位位置与状态以便观察，全部画面由游戏实际渲染，GIF 无音轨。详见 [素材说明](docs/media/README.md)。
+首页、战役、足球和占点截图已更新为 v2.11.0；其余截图/GIF 为 v2.4.0 历史机制展示。截图脚本固定少量单位位置与状态以便观察，全部画面由游戏实际渲染，GIF 无音轨。详见 [素材说明](docs/media/README.md)。
 
 </details>
 
@@ -246,8 +246,8 @@ v2.10 可在首页选择**纳米吸血、狂化引擎、铜墙铁壁、战地自
 ### 阵营识别与装甲
 
 - 坦克描边直接表示阵营：**青色 = 我方玩家，绿色 = AI 僚机，红色 = 敌军**；机甲形态保留阵营识别环。
-- v2.10 起五种模式的新战车通常拥有 **3 点耐久**，铜墙铁壁为 **4 点**；敌方炮弹、防御塔与范围伤害逐点扣减，存活时获得 0.65 秒受击无敌。
-- 战役在战车耐久耗尽后消耗生命/复活协议；比赛模式按原计时重生。HUD 和场内血条显示耐久，协议恢复不会增加生命储备或核心耐久。
+- v2.11 五种模式的新战车拥有 **3 点基础耐久**；敌方炮弹、防御塔与范围伤害逐点扣减，存活时获得 0.65 秒受击无敌。
+- 战役在战车耐久耗尽后消耗生命/复活协议；比赛模式按原计时重生。HUD 和场内血条显示耐久，Buff 治疗不会增加生命储备或核心耐久。
 
 ### 五种游戏模式
 
