@@ -1,7 +1,8 @@
 # v2.14.0 发布记录
 
-状态：2026-12-01 构建、验证与双语素材完成；GitHub 推送和发布待执行。
+状态：2026-12-01 源码、标签、双语素材、正式 Release 和 Pages 均已发布，线上文件与附件摘要核对通过。
 
+- 标签代码提交：`579dfca4b6530a65ce46d22c08ac78e576cdb23a`
 - 在线游玩：https://hublotcheung.github.io/steel-frontier/
 - Release：https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0
 - 发布说明：`release/RELEASE_NOTES_v2.14.0.md`
@@ -23,3 +24,11 @@
 - 旧根目录 12 张截图及 1 段 GIF 已移除；当前两份 README 均使用对应语言的 v2.14 素材。
 
 Windows 为 macOS 交叉构建，未在真实 Windows 硬件运行；手机图为 Chrome 视口模拟。现有 GitHub 授权保留。
+
+线上核对：
+
+- Release ID `464523332`，正式公开版本；ZIP 与 SHA-256 文件状态均为 `uploaded`。
+- GitHub ZIP digest 与上述本地 SHA-256 一致；校验文件 digest 为 `cd508bccd34d591c4b02ca61f1fcd920837a8088744704d80c6757389313c729`，同样匹配本地文件。
+- Pages 部署 `46615003502` 成功，对应标签代码提交。
+- 线上 `index.html`、`i18n-data.js`、`vendor/qrcode.js` 以及 `docs/media/en/theme-jurassic.png`、`docs/media/zh-CN/theme-jurassic.png` 均与本地发布文件逐字节一致。
+- 后续 main 提交仅补全本发布记录，不移动标签、不替换附件。
