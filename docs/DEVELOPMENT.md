@@ -1,6 +1,15 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.11.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.12.0**
+
+## v2.12 打击反馈与视口适配
+
+- `armorImpact(t, hit, heavy)` 接入 `damageEnemy`、`damagePlayer`、`damageAlly`；主炮传入碰撞点与方向。新增 `ember`、`impact`、`fireball` 粒子，`explode` 增加金属碎片与烟尘；`addParticle` 入队即限制 500 个，`updateParticles` 负责衰减/扩散/过期。
+- `Sound.armorImpact` 组合噪声、低频三角波和金属余音，间隔至少 45ms；`Sound.explode` 组合爆裂、主体、低频与尾声，间隔至少 55ms。静音/音频尚未解锁时不调度；音源结束后断开临时音频节点。原配乐保持。
+- `resizeCanvas` 读取 `visualViewport`（回退 innerWidth/Height）并扣除 body 的 safe-area padding，按 `min(width/1000,height/740)` 计算 `--battle-width/height`。CSS 同比例应用既有 `--stage-zoom`。window/visualViewport resize、orientationchange、body ResizeObserver 覆盖视口变化。
+- Canvas backing store 按显示尺寸与设备像素比采样，倍率限制 .5–2；输入仍按实际 Canvas DOMRect 映射 1000×740，不改变场内坐标或触控命中契约。
+- `UI.drawHangarTank` 使用 1440×720 backing store 绘制大幅斜视战车，CSS 分桌面/手机竖屏/横屏布局，图形等比例展示。
+- 对应回归验证真实炮弹命中特效坐标、敌我击毁、音频调度/静音/限频、粒子上限/过期；七种视口、非对称安全区、横竖屏变化与触屏射击。
 
 ## v2.11 掉落增强、简约界面与主题材质
 

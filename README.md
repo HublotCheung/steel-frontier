@@ -8,11 +8,11 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.11.0** · **5 种可升级掉落 Buff · 12 种精绘主题** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.12.0** · **强化打击反馈 · 手机等比例适配 · 5 种掉落 Buff · 12 种主题** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.11.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.12.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.12.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.11：蓝白极简坦克、留白首页与主题选择](docs/media/menu.png)
+![钢铁前线 v2.12：放大的陶瓷白与冰蓝未来坦克](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,13 +26,13 @@ Designed & developed by **Hublot Cheung**
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.11 首页采用蓝白极简坦克与留白布局，座驾、难度、双人设置默认折叠。战斗 HUD 优先显示核心/比分、耐久、技能与增强，完整构筑放在暂停详情。十二种地图增加分主题地面、植被、材质与河岸细节。配乐保留首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM）。首次点击或按键解锁声音；音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。默认音乐音量为 40%，已有设置保留，支持离线游玩。
+v2.12 首页采用更大的陶瓷白、银蓝装甲坦克，保留留白布局与折叠设置。命中增加定向装甲火花、局部闪光与分层金属音效；击毁增加火团、碎片、烟尘、冲击环与爆炸音效。手机横屏按当前可用视口及安全区等比例适配，不裁切或拉伸战场。配乐保留首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM）。首次点击或按键解锁声音；音乐按钮与音量滑块独立控制配乐，`M` 控制全部声音。默认音乐音量为 40%，已有设置保留，支持离线游玩。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [v2.11.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.11.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.12.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.12.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -107,7 +107,7 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ![v2.4 占点突围模式：中心 HOT ZONE、守卫进度、玻璃 HUD 与双方防御塔](docs/media/hot-zone.png)
 
-首页、战役、足球和占点截图已更新为 v2.11.0；其余截图/GIF 为 v2.4.0 历史机制展示。截图脚本固定少量单位位置与状态以便观察，全部画面由游戏实际渲染，GIF 无音轨。详见 [素材说明](docs/media/README.md)。
+首页、战役、足球和占点截图已更新为 v2.12.0，新增命中/击毁反馈与手机横屏截图；其余截图/GIF 为 v2.4.0 历史机制展示。截图脚本固定少量单位位置与状态以便观察，全部画面由游戏实际渲染，GIF 无音轨。详见 [素材说明](docs/media/README.md)。
 
 </details>
 
