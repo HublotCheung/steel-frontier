@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.12.0** · **Stronger combat feedback · Proportional mobile fit · 5 loot buffs · 12 themes** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.13.0** · **Visible upgrades · 45-second cosmetic rotation · Physical loot · Open loadout console** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.12.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.12.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.13.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.12: larger porcelain-white and ice-blue futuristic tank](docs/media/menu.png)
+![Steel Frontier v2.13: modern tank proportions and an open loadout console](docs/media/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,7 +28,9 @@ The browser game's page, styles and main logic live in `index.html`, with transl
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.12 adds directional armor sparks, contact flashes and layered impact audio. Destruction now produces fire plumes, metal debris, smoke, shockwaves and layered explosion sound. Landscape phones fit the entire game proportionally inside the live viewport and safe areas. A larger porcelain-white and ice-blue tank anchors the minimalist menu.
+v2.13 makes gameplay configuration directly visible and redraws the original tank around modern hull, turret, barrel and track proportions. All 25 upgrades have installation cues and equipment or activation effects; 12 loot types use animated physical modules. Automatic themes rotate every 45 seconds of active play without changing battle progress, core counters, tower health or damaged walls. Each theme has tower skins, while metallic armor, terrain grain, fine vegetation, track marks and scorch marks add surface detail. Non-core modes clear core fortifications, including restored saves.
+
+Directional sparks, explosions, layered audio and proportional phone fitting remain. All artwork is locally rendered Canvas geometry; no online asset service is required to play.
 
 **Nano Siphon, Berserk Engine, Iron Fortress, Field Repair and Arc Chain** remain enemy loot: normal enemies drop a buff at 22%, heavy enemies at 40%, bosses at 100%. Repeats upgrade to level 3, all five can coexist, and co-op inventories are independent. Buffs persist through respawns and waves within the run, then reset on a new game. New tanks have 3 base HP.
 
@@ -40,7 +42,7 @@ Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** 
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.12.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.12.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.13.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -113,7 +115,7 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
 
-Menu, campaign, football and hot-zone screenshots now show **v2.12.0**, with additional combat-feedback and landscape-phone captures. Other screenshots and the silent GIF remain historical v2.4.0 demonstrations. Capture scripts set a few unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
+Menu, campaign, football, hot-zone and phone captures show **v2.13.0**, with a twelve-theme tower comparison. Combat-feedback captures remain v2.12; other screenshots and the silent GIF are historical v2.4 demonstrations. Capture scripts set unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
 
 </details>
 

@@ -1337,6 +1337,41 @@
     #menu .hero{grid-template-columns:1fr 1fr;min-height:190px;}
     #menu .orbital{display:block;height:190px;grid-column:2;grid-row:1/6;}
   }
+  /* v2.13 — an open mission console, with every gameplay choice in view. */
+  #menu{background:radial-gradient(ellipse at 72% 10%,#dfeaf4 0,transparent 45%),#f5f7fa;align-items:flex-start;}
+  #menu .menu-grid{max-width:1160px;}
+  #menu .hero{grid-template-columns:.85fr 1.4fr;min-height:330px;gap:0 18px;}
+  #menu .hero h1{font-size:clamp(42px,5.3vw,76px);font-weight:650;letter-spacing:-.045em;}
+  #menu .eyebrow{color:#46627c;letter-spacing:.3em;}
+  #menu .orbital{height:340px;filter:drop-shadow(0 20px 16px #21394f12);}
+  #menu .lead{max-width:310px;color:#637588;line-height:1.8;}
+  #menu .panel{padding:26px 32px;box-shadow:0 18px 60px #2c4e6b0a;border-color:#fff;}
+  #menu .panel-mode{grid-template-columns:1fr 260px;}
+  #menu .mode-note{display:block;grid-column:1;grid-row:3;color:#657d92;font-size:10px;}
+  #menu #themeNote{display:block;grid-column:2;grid-row:3;color:#657d92;font-size:10px;line-height:1.6;}
+  #menu .loadout-settings{margin-top:18px;padding-top:4px;}
+  #menu .loadout-settings .panel-cols{grid-template-columns:1fr 1fr;gap:42px;}
+  #menu .field-label{color:#4d6378;font-size:11px;}
+  #menu .class-btn,#menu .diff-btn,#menu .mode-btn{min-height:42px;border-radius:9px;}
+  #menu .panel-actions{background:#f7f9fc;padding:16px;border-radius:16px;margin-top:16px;}
+  #menu .tool-btn{color:#4b6580;background:white;border:1px solid #e3eaf2;border-radius:8px;}
+  #menu .btn-primary{background:#176ed5;color:white;box-shadow:0 5px 14px #1466d124;}
+  #menu .record,#menu .record-note,#menu .rank-badge{display:none;}
+  @media(max-width:880px){
+    #menu .panel-mode{grid-template-columns:1fr;}
+    #menu .mode-note{grid-row:3;}#menu .panel-mode>label[for=themeSelect]{grid-row:4;}
+    #themeSelect{grid-row:5;}#menu #themeNote{grid-column:1;grid-row:6;}
+    #menu .loadout-settings .panel-cols{gap:24px;}
+  }
+  @media(max-width:520px){
+    #menu .hero{grid-template-columns:1fr;min-height:0;}#menu .orbital{height:215px;grid-column:1;grid-row:4;}
+    #menu .hero h1{font-size:46px;}#menu .panel{padding:20px 16px;}
+    #menu .loadout-settings .panel-cols{grid-template-columns:1fr;gap:12px;}
+    #menu .panel-actions{padding:12px 8px;}#menu .menu-tools{flex-wrap:wrap;}
+  }
+  @media(max-height:500px) and (min-width:600px){
+    #menu .hero{min-height:210px;}#menu .orbital{height:215px;grid-column:2;grid-row:1/6;}
+  }
 </style>
 </head>
 <body>
@@ -1385,11 +1420,11 @@
           <span><kbd>P</kbd> 暂停存档</span>
           <span><kbd>M</kbd> 静音</span>
         </div></details>
-        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.12.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
+        <div class="signature">DESIGNED &amp; DEVELOPED BY <b>HUBLOT CHEUNG</b> · V2.13.0 · © 2026 <span class="license-chip">非商业专有 · POLYFORM 1.0.0</span></div>
       </section>
       <section class="panel">
         <div class="panel-head"><span>准备出发</span><span class="panel-head-right"><select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language"></select></span></div>
-        <details class="loadout-settings"><summary>座驾、难度与双人</summary>
+        <section class="loadout-settings" aria-label="座驾、难度与双人">
         <div class="panel-cols">
           <div class="panel-col">
             <label class="field-label" for="playerName">指挥官代号</label>
@@ -1439,7 +1474,7 @@
             <div class="record-note" id="recordNote">正常难度记录</div>
           </div>
         </div>
-        </details>
+        </section>
         <div class="panel-mode">
           <label class="field-label">游戏模式</label>
           <div class="game-mode-row" id="gameModeRow">
@@ -1707,7 +1742,7 @@
   /* ============================================================
      0. 常量与工具
   ============================================================ */
-  const VERSION = '2.12.0';
+  const VERSION = '2.13.0';
   const VIEW_W = 1000, VIEW_H = 740;
   const COLS = 24, ROWS = 24, TILE = 28;
   const TANK_UNIT = TILE;          // 坦克车体大小 = 1 个砖块单元，所有行进/破坏最小单元
@@ -1869,14 +1904,14 @@
   }
   // Hand-painted miniature palettes: terrain stays quiet; obstacles have lit tops and grounded edges.
   const WORLD_PALETTES = {
-    industrial:['#92a8ab','#cb9a71','#b37e59','#527c66','factory'],
-    desert:['#e4c292','#d49a65','#b97b4d','#739454','dunes'],
+    industrial:['#798b8c','#a6927c','#766652','#48634f','factory'],
+    desert:['#c5ac86','#b29470','#87704f','#73805a','dunes'],
     snow:['#dcecf2','#a6c9d9','#7da5ba','#598a81','ice'],
     volcano:['#716064','#b57862','#87564d','#816859','lava'],
     neon:['#454965','#9983bb','#776798','#669baf','circuit'],
     cyberpunk:['#37465d','#8075ad','#635b92','#4f98a6','circuit'],
     wasteland:['#c5ae89','#aa7e5e','#86644e','#839069','wreck'],
-    rainforest:['#85ae86','#b1ac79','#888e62','#327956','fern'],
+    rainforest:['#657e65','#929377','#717758','#385b46','fern'],
     blizzard:['#c3dbe9','#b4d9e9','#87b1cd','#608d9e','ice'],
     jurassic:['#a9b687','#b5ad84','#8d9068','#4b7951','fossil'],
     mushroom:['#b9d596','#e3ab68','#bd854e','#5fa15c','mushroom'],
@@ -3636,14 +3671,19 @@
       ellipse(-5,-7,3,2,'#fff3db');ellipse(6,-5,3.5,2.5,'#fff3db');
       g.fillStyle='#bc946e';g.fillRect(-1,6,1,3);
     }else if(m==='fern'||m==='fossil'){
-      g.fillStyle='#7c7150';g.fillRect(-2,-1,4,13);
-      for(let a=0;a<7;a++){
-        g.save();g.rotate(a*TAU/7+h%3);
-        const leaf=g.createLinearGradient(0,0,0,-17);leaf.addColorStop(0,'#2e7056');leaf.addColorStop(1,m==='fern'?'#8ac582':'#a6bc79');
-        g.fillStyle=leaf;g.beginPath();g.moveTo(0,3);g.bezierCurveTo(-9,-4,-7,-12,0,-17);g.bezierCurveTo(5,-11,7,-4,0,3);g.fill();
-        g.strokeStyle='#b8d39a88';g.lineWidth=.6;g.beginPath();g.moveTo(0,0);g.lineTo(0,-14);g.stroke();g.restore();
+      g.fillStyle='#665e45';g.fillRect(-2,-1,4,13);
+      for(let a=0;a<9;a++){
+        g.save();g.rotate(a*TAU/9+(h%7)*.3);
+        const length=12+((h>>a)&7);
+        g.strokeStyle='#314e37';g.lineWidth=2;g.beginPath();g.moveTo(0,3);g.lineTo(1,-length);g.stroke();
+        for(let j=0;j<6;j++){
+          const y=-length+j*2.6,w=1+j*.45;
+          ellipse(-w*.7,y,w+1,1.4,a%3===0?'#7b9a61':'#4f764e',-.65);
+          ellipse(w*.7+1,y+1,w+1,1.4,a%3===0?'#638654':'#395e43',.65);
+        }
+        g.strokeStyle='#9ba87888';g.lineWidth=.5;g.beginPath();g.moveTo(0,1);g.lineTo(1,-length);g.stroke();g.restore();
       }
-      ellipse(0,-1,2,2,'#d2c087');
+      ellipse(0,-1,2,2,'#5c744b');
     }else{
       g.fillStyle='#7c7860';g.fillRect(-2,0,4,12);
       for(const [x,y,r] of [[-6,1,8],[6,1,8],[0,-6,10]]){
@@ -4628,9 +4668,9 @@
     // 车体
     const bodyW = S*0.66;
     const bg = ctx.createLinearGradient(-bodyW/2,-half*0.9,bodyW/2,half*0.85);
-    bg.addColorStop(0, t.light);
-    bg.addColorStop(0.42, t.main);
-    bg.addColorStop(1, t.dark);
+    bg.addColorStop(0, t.team==='player'?'#c2cdd4':'#b1aaa0');
+    bg.addColorStop(0.42, t.team==='player'?'#8096a3':'#897c70');
+    bg.addColorStop(1, '#44525a');
     if(t.team === 'player'){
       ctx.shadowColor = hexA(t.main, .45);
       ctx.shadowBlur = 6;
@@ -4730,9 +4770,9 @@
     // 炮塔
     const turretR = isBoss ? 7.6 : (isHeavy ? 7 : 6.2);
     const tg = ctx.createRadialGradient(-2,-2,1,0,0,turretR+3);
-    tg.addColorStop(0,t.light);
-    tg.addColorStop(0.55,t.main);
-    tg.addColorStop(1,t.dark);
+    tg.addColorStop(0,'#d5dce0');
+    tg.addColorStop(0.55,t.team==='player'?'#8cabb9':'#a18c7a');
+    tg.addColorStop(1,'#4e606b');
     ctx.fillStyle = tg;
     ctx.beginPath(); ctx.arc(0,0,turretR,0,TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,.4)';
@@ -4947,6 +4987,13 @@
     ctx.save();
     ctx.translate(b.x,b.y);
     ctx.rotate(b.dir * Math.PI/2);
+    if(b.team==='player'){
+      ctx.strokeStyle=b.chill?'#85dcf4':b.pierce?'#c1a0f1':'#dfbd79';
+      ctx.lineWidth=b.damage>1?3:1.4;
+      ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(0,b.pierce?30:18);ctx.stroke();
+      if(b.visualFreeze){drawModule(ctx,'freeze',0,12,8,'#d3f1ff',0);}
+      if(b.visualChain){ctx.strokeStyle='#94dcf0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(-7,7);ctx.lineTo(-3,10);ctx.lineTo(-6,18);ctx.stroke();}
+    }
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = hexA(b.color, 0.14);
     ctx.beginPath(); ctx.ellipse(0,0,7.5,13,0,0,TAU); ctx.fill();
@@ -5052,7 +5099,108 @@
     ctx.restore();
   }
 
+  const MODULE_VISUALS = {
+    damage:['ammo','加粗金色弹芯'],firerate:['vent','炮塔冷却灯'],multishot:['twin','实体双联炮管'],
+    speed:['engine','尾部推进焰'],shield:['shield','分片护罩'],armor:['armor','侧面反应装甲'],
+    pierce:['rail','贯穿长尾'],magnet:['magnet','物资牵引弧'],crit:['target','目标准星与暴击斩线'],
+    drop:['radar','雷达扇形扫描'],freeze:['ice','冰蓝弹迹与结晶'],life:['chassis','备用车体重构投影'],
+    repair:['core','核心装甲拼片'],coreCharge:['core','备用核心晶体'],weapon:['ammo','主炮口火力刻度'],
+    drone:['drone','旋翼僚机与攻击弹迹'],thorns:['spike','抵挡时尖刺爆裂'],execute:['target','低血量处决标记'],
+    recycle:['wrench','回收碎片维修光束'],slowAura:['ice','六角低温场'],berserk:['engine','危急红色引擎脉冲'],
+    chain:['bolt','分叉电弧弹迹'],skillCd:['clock','旋转冷却刻度'],transformPlus:['battery','车体电容电荷'],
+    supply:['wrench','核心维修工具与光束'],
+    star:['ammo','弹药舱'],grenade:['bomb','引信手雷'],wrench:['wrench','机械维修工具'],
+    revive:['chip','重构芯片'],buff_siphon:['siphon','回流能量'],buff_rage:['engine','引擎火焰'],
+    buff_fortress:['armor','装甲片闭合'],buff_repair:['wrench','自愈工具'],buff_arc:['bolt','连锁闪电'],
+    storm:['twin','多束齐射'],cryoCrit:['ice','冰晶碎裂'],reactive:['spike','装甲刺阵'],
+    railgun:['rail','高能贯穿束'],phoenix:['core','核心重构护罩'],greed:['magnet','物资牵引'],
+    swarm:['drone','无人机齐射'],
+    blaze:['engine','灼烧冲刺尾迹'],twin:['twin','双塔展开'],abyss:['shield','潮汐冲击'],
+    frost:['ice','哨戒冰晶'],ram:['spike','冲锋刺阵'],swarmSub:['drone','潜航无人机齐射'],
+    tigerMissile:['ammo','肩部导弹齐射'],magnetFortress:['magnet','电击磁场'],
+    abyssAirstrike:['ice','冰霜空袭'],railMissile:['rail','磁轨加速弹迹'],
+    gravityStrike:['magnet','引力收束'],saturation:['bomb','覆盖轰炸'],
+    skill_assault:['engine','冲刺尾焰'],skill_engineer:['twin','哨戒塔展开'],skill_amphibious:['shield','相位潮汐'],
+    ult_assault:['chassis','猛虎机甲展开'],ult_engineer:['armor','堡垒机甲展开'],ult_amphibious:['chassis','深渊机甲展开'],
+    tac_missile:['ammo','追踪导弹'],tac_magnet:['magnet','磁场牵引'],tac_air:['bomb','空袭标记'],
+    enemy_grunt:['spike','臂刃展开'],enemy_scout:['engine','机翼展开'],enemy_gunner:['twin','肩炮展开'],
+    enemy_heavy:['armor','盾臂展开'],enemy_boss:['chassis','巨像展开']
+  };
+  // Physical silhouettes shared by loot, installation animations and the compact loadout ribbon.
+  function drawModule(ctx,id,x,y,size,color,time=0){
+    const kind=(MODULE_VISUALS[id]||[id])[0];
+    ctx.save();ctx.translate(x,y);ctx.scale(size/24,size/24);
+    ctx.strokeStyle=color;ctx.fillStyle='#d9e3ea';ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.lineCap='round';
+    const line=(pts,fill)=>{ctx.beginPath();pts.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));if(fill)ctx.closePath();if(fill)ctx.fill();ctx.stroke();};
+    const box=(a,b,w,h)=>{roundRect(ctx,a,b,w,h,2);ctx.fill();ctx.stroke();};
+    if(['ammo','rail','twin'].includes(kind)){
+      for(const a of kind==='twin'?[-5,5]:[0]){
+        ctx.fillStyle='#a78a51';box(a-3,-5,6,15);ctx.fillStyle='#f6d788';
+        line([[a-3,-5],[a,-12],[a+3,-5]],true);
+        ctx.fillStyle='#ece4c6';ctx.fillRect(a-1,-3,2,9);
+      }
+      if(kind==='rail'){line([[-7,10],[-7,-8]]);line([[7,10],[7,-8]]);}
+    }else if(['armor','shield','core'].includes(kind)){
+      ctx.fillStyle=kind==='core'?'#c6d6df':'#8d9ca9';
+      line([[-10,-8],[0,-12],[10,-8],[8,5],[0,12],[-8,5]],true);
+      ctx.fillStyle=color;line([[0,-8],[5,-4],[4,4],[0,8],[-4,4],[-5,-4]],true);
+      if(kind==='core'){ctx.strokeStyle='#fff';line([[0,-6],[0,6]]);line([[-4,0],[4,0]]);}
+    }else if(kind==='engine'||kind==='vent'||kind==='battery'){
+      box(-8,-9,16,17);ctx.fillStyle='#334652';ctx.fillRect(-5,-6,10,11);
+      ctx.strokeStyle=color;for(let i=0;i<3;i++)line([[-4,-4+i*3],[4,-4+i*3]]);
+      if(kind==='engine'){ctx.fillStyle=color;line([[-5,9],[0,16+Math.sin(time*16)*3],[5,9]],true);}
+      if(kind==='battery'){ctx.fillStyle=color;ctx.fillRect(-3,-13,6,3);}
+    }else if(kind==='magnet'){
+      ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,8,0,Math.PI);ctx.stroke();
+      line([[-8,0],[-8,-9]]);line([[8,0],[8,-9]]);
+      ctx.strokeStyle='#e4eff5';ctx.lineWidth=3;line([[-8,-6],[-8,-9]]);line([[8,-6],[8,-9]]);
+    }else if(kind==='target'||kind==='radar'||kind==='clock'){
+      ctx.fillStyle='#314853';ctx.beginPath();ctx.arc(0,0,10,0,TAU);ctx.fill();ctx.stroke();
+      if(kind==='radar'){ctx.rotate(time);ctx.fillStyle=hexA(color,.5);line([[0,0],[0,-9],[8,-4]],true);}
+      else if(kind==='clock'){line([[0,-7],[0,0],[5,3]]);ctx.fillStyle=color;box(-3,-14,6,3);}
+      else for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);line([[0,-14],[0,-6]]);}
+    }else if(kind==='ice'||kind==='spike'){
+      for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);line([[0,0],[0,-12]]);line([[-4,-8],[0,-4],[4,-8]]);}
+    }else if(kind==='bolt'){
+      ctx.fillStyle=color;line([[2,-13],[-8,2],[-1,2],[-3,13],[9,-3],[2,-3]],true);
+    }else if(kind==='siphon'){
+      ctx.fillStyle=color;line([[0,-13],[-8,0],[-6,8],[0,11],[6,8],[8,0]],true);
+      ctx.strokeStyle='#fff';line([[-3,1],[-3,5],[0,7]]);
+    }else if(kind==='wrench'){
+      ctx.rotate(-.6+Math.sin(time*3)*.12);ctx.lineWidth=6;line([[0,10],[0,-4]]);
+      ctx.lineWidth=3;line([[-6,-11],[-6,-5],[0,-2],[6,-5],[6,-11]]);
+      ctx.fillStyle='#314853';ctx.beginPath();ctx.arc(0,9,2,0,TAU);ctx.fill();
+    }else if(kind==='bomb'){
+      ctx.fillStyle='#596f5a';box(-7,-7,14,17);ctx.fillStyle='#bfc7b9';box(-3,-12,6,5);
+      line([[3,-12],[9,-10],[9,-3]]);ctx.fillStyle=color;ctx.fillRect(-5,-1,10,3);
+    }else if(kind==='chassis'||kind==='drone'){
+      if(kind==='chassis'){ctx.fillStyle='#34434e';box(-12,-10,5,21);box(7,-10,5,21);}
+      else for(const a of [-1,1])for(const b of [-1,1]){
+        line([[0,0],[a*10,b*8]]);ctx.save();ctx.translate(a*10,b*8);ctx.rotate(time*10);
+        ctx.lineWidth=2;line([[-5,0],[5,0]]);ctx.restore();
+      }
+      ctx.fillStyle='#b8c8d2';box(-6,-8,12,17);ctx.fillStyle=color;box(-3,-4,6,7);line([[0,-3],[0,-15]]);
+    }else{
+      box(-8,-8,16,16);for(let i=-6;i<=6;i+=4){line([[i,-12],[i,-8]]);line([[i,8],[i,12]]);}
+      ctx.fillStyle=color;ctx.fillRect(-4,-4,8,8);
+    }
+    ctx.restore();
+  }
+
   function drawPowerup(ctx,p,clock){
+    const def=POWERUPS[p.type],bob=Math.sin(clock*3+p.phase)*3;
+    ctx.save();ctx.globalAlpha=p.life<4?(Math.sin(clock*16)>-.2?1:.3):1;
+    ctx.fillStyle='rgba(15,25,32,.3)';ctx.beginPath();ctx.ellipse(p.x,p.y+15,12-bob*.4,4,0,0,TAU);ctx.fill();
+    ctx.translate(p.x,p.y+bob);ctx.rotate(Math.sin(clock*1.5+p.phase)*.12);
+    ctx.fillStyle='#243541';roundRect(ctx,-15,-15,30,32,5);ctx.fill();
+    ctx.fillStyle='#e2e9ec';roundRect(ctx,-15,-17,30,29,5);ctx.fill();
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.stroke();
+    for(const a of [-11,11]){ctx.fillStyle=def.color;ctx.fillRect(a-1,-11,2,5);ctx.fillRect(a-1,5,2,3);}
+    drawModule(ctx,p.type==='freeze'?'clock':p.type,0,-2,20,def.color,clock);
+    ctx.restore();
+  }
+
+  function drawLegacyPowerup(ctx,p,clock){
     const bob = Math.sin(clock*3 + p.phase) * 3;
     const y = p.y + bob;
     const color = POWERUPS[p.type].color;
@@ -5204,6 +5352,7 @@
       this.color = opt.color || (team === 'player' ? '#7bfff0' : '#ff8a5c');
       this.damage = opt.damage || 1;
       this.crit = opt.crit || 0;
+      this.visualFreeze=!!opt.visualFreeze;this.visualChain=!!opt.visualChain;
       this.pierce = opt.pierce || 0;
       this.chill = opt.chill || 0;
       this.torpedo = !!opt.torpedo;
@@ -5414,6 +5563,7 @@
     }
 
     start(name, paintId, diffId, mode, p1Class, p2Class, gameMode){
+      this.themeRemaining=45;this.themeNotice=0;this.moduleFx=[];this.visualCooldowns={};this.groundMarks=[];this.lastModule=null;
       Sound.init(); Sound.resume();
       if(diffId) this.setDifficulty(diffId);
       this.mode = mode === 'coop' ? 'coop' : 'solo';
@@ -5493,7 +5643,8 @@
       if(this.reviveLockWaves > 0) this.reviveLockWaves--;
       this.reviveDroppedThisWave = false;
       this.coreRebuildFx = 0;
-      this.theme = themeForWave(n, this.themeChoice);
+      if(n===1||this.themeChoice!=='auto') this.theme = themeForWave(n, this.themeChoice);
+      this.groundMarks=[];
       const gen = generateMap((Math.random() * 1e9) | 0, this.theme);
       this.map = gen.map; this.mask = gen.mask;
       this.mapVersion++;
@@ -5604,6 +5755,8 @@
         if(x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
         this.map[y][x] = EMPTY;
         this.mask[y][x] = 0;
+        if(this.brickHp?.[y])this.brickHp[y][x]=0;
+        if(this.brickSide?.[y])this.brickSide[y][x]=-1;
       };
       for(const [x,y] of BASE_RING) clear(x,y);
       for(const [x,y] of ENEMY_RING) clear(x,y);
@@ -6648,6 +6801,7 @@
 
     update(dt){
       this.time += dt;
+      this.updateVisuals(dt);
       if(this.banner){
         this.banner.t += dt;
         if(this.banner.t > this.banner.dur) this.banner = null;
@@ -6915,6 +7069,7 @@
       }
       const combo = this.skillComboFor(p);
       if(combo) this.showSkillCombo(combo, p);
+      if(p.skillCd>0)this.moduleEvent('skill_'+p.classId,p);
       this.saveGame(true);
       return true;
     }
@@ -6961,6 +7116,7 @@
     }
 
     activateTactical(p, combo){
+      this.moduleEvent('tac_'+p.tacId,p);
       const sk = p.classCfg.tactical;
       p.tacActive = true;
       p.tacTime = sk.duration;
@@ -6997,6 +7153,7 @@
     }
 
     showTacticalCombo(combo, p){
+      if(combo)this.moduleEvent(combo.id,p);
       if(!combo || p.lastTacCombo === combo.id) return;
       p.lastTacCombo = combo.id;
       this.score += 500;
@@ -7315,6 +7472,8 @@
       const cfg = p.classCfg;
       const cdMul = (1 - (this.mods.skillCd || 0)) * (p.classId === 'engineer' ? 0.9 : 1);
       p.ultActive = true;
+      this.moduleEvent('ult_'+p.classId,p);
+      if(this.mods.transformPlus)this.moduleEvent('transformPlus',p);
       p.ultTime = cfg.ult.duration + (this.mods.transformPlus || 0);
       p.ultCd = cfg.ult.cd * cdMul;
       p.ultFlash = 0.8;
@@ -7385,6 +7544,7 @@
 
     showSkillCombo(combo, p){
       if(!combo) return;
+      this.moduleEvent(combo.id,p);
       if(p.lastSkillCombo === combo.id) return;
       p.lastSkillCombo = combo.id;
       this.score += 500;
@@ -7512,6 +7672,7 @@
           color:p.light,
           damage:(mods.damage + dmgBonus) * (p.rageTime > 0 ? 1.2 + .15*buffLevel(p,'rage') : 1),
           crit:mods.crit,
+          visualFreeze:mods.freeze>0,visualChain:mods.chain>0,
           pierce:mods.pierce + (this.comboFlags.railgun ? 1 : 0) + (assaultForm ? 1 : 0),
           torpedo: abyssForm
         }));
@@ -7530,6 +7691,8 @@
         this.addText(p.x, p.y - 22, '鱼雷齐射', '#5ce1ff', 8);
       }
       if(fired > 0){
+        if(this.comboFlags.storm)this.moduleEvent('storm',p);
+        if(this.comboFlags.railgun)this.moduleEvent('railgun',p);
         const classRate = assaultForm ? 0.85 : (p.ultActive && p.classId === 'engineer' ? 0.9 : 1);
         p.cd = w.cd * mods.fireRate * (this.comboFlags.storm ? 0.88 : 1) * classRate * (p.rageTime > 0 ? .9-.05*buffLevel(p,'rage') : 1);
         this.shots += fired;
@@ -7560,6 +7723,7 @@
         p.droneCd = rate / (1 + 0.3 * ((this.mods.drone || 1) - 1));
         const e = this.nearestEnemyTo(p.x, p.y, 300);
         if(!e) continue;
+        if(this.comboFlags.swarm)this.moduleEvent('swarm',p);
         const dx = e.x - p.x, dy = e.y - p.y;
         const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
         const d = DIRS[dir];
@@ -7997,6 +8161,7 @@
       e.transformedOnce = true;
       e.formTime = form.duration || 8;
       e.formName = form.name;
+      this.moduleEvent('enemy_'+e.type,e);
       e.formScale = e.boss ? 1.2 : 1.1;
       e.transformT = 0.5;
       e.main = form.color;
@@ -8325,12 +8490,13 @@
             this.hits++;
             let dmg = b.damage || 1;
             if(b.crit && Math.random() < b.crit){
+              this.moduleEvent('crit',e);
               dmg *= 2;
               this.addText(e.x, e.y - 22, '暴击', '#ffcf5c', 10);
             }
-            if((this.mods.execute || 0) > 0 && e.hp < e.maxHp * 0.35) dmg *= 1 + 0.35 * this.mods.execute;
-            if((this.mods.berserk || 0) > 0 && this.baseHp <= 1) dmg *= 1.4;
-            if(this.comboFlags.cryoCrit && e.frozen > 0) dmg *= 1.5;
+            if((this.mods.execute || 0) > 0 && e.hp < e.maxHp * 0.35){dmg *= 1 + 0.35 * this.mods.execute;this.moduleEvent('execute',e);}
+            if((this.mods.berserk || 0) > 0 && this.baseHp <= 1){dmg *= 1.4;this.moduleEvent('berserk',b.owner);}
+            if(this.comboFlags.cryoCrit && e.frozen > 0){dmg *= 1.5;this.moduleEvent('cryoCrit',e);}
             e.lastHitBy = b.owner || null;
             if(b.owner && b.owner.isAlly) b.owner.dmgDealt = (b.owner.dmgDealt || 0) + dmg;
             this.spark(b.x,b.y,'#fff0b8',5,90);
@@ -8340,6 +8506,7 @@
             if((this.mods.chain || 0) > 0 && Math.random() < this.mods.chain){
               const other = this.nearestEnemyTo(e.x, e.y, 120);
               if(other && other !== e){
+                this.moduleEvent('chain',other,null,e);
                 this.arcChain(e.x, e.y, other.x, other.y, '#9fe8ff');
                 this.damageEnemy(other, 1 + this.mods.chain * 2);
                 this.addText(other.x, other.y - 26, '电弧', '#9fe8ff', 9);
@@ -8347,6 +8514,7 @@
             }
             if(this.mods.freeze > 0 && e.alive && Math.random() < this.mods.freeze){
               e.frozen = Math.max(e.frozen, 1.5);
+              this.moduleEvent('freeze',e);
               this.addText(e.x, e.y - 32, '冻结', '#9fd0ff', 9);
             }
             if(b.chill && e.alive){
@@ -8387,6 +8555,7 @@
     }
 
     thornsBurst(p){
+      if(this.mods.thorns)this.moduleEvent(this.comboFlags.reactive?'reactive':'thorns',p);
       if((this.mods.thorns || 0) <= 0) return;
       const combo = !!this.comboFlags.reactive;
       const radius = combo ? 78 : 58;
@@ -8415,6 +8584,144 @@
       this.flowDirty = true;
       this.debris(tx,ty);
       this.debris(tx,ty);
+    }
+
+    rotateVisualTheme(){
+      // Appearance only. Never call map generation, wave setup or tower construction here.
+      const index=THEMES.findIndex(t=>t.id===this.theme.id);
+      this.theme=THEMES[(index+1)%THEMES.length];
+      this.themeCache=null;this.themeCacheId=null;
+      this.themeNotice=3;
+    }
+
+    updateVisuals(dt){
+      if(this.state!=='playing') return;
+      if(this.themeChoice==='auto'){
+        this.themeRemaining=(this.themeRemaining??45)-dt;
+        if(this.themeRemaining<=0){this.rotateVisualTheme();this.themeRemaining+=45;}
+      }
+      this.themeNotice=Math.max(0,(this.themeNotice||0)-dt);
+      this.moduleFx=(this.moduleFx||[]).filter(f=>(f.life-=dt)>0);
+      this.visualCooldowns=this.visualCooldowns||{};
+      for(const id in this.visualCooldowns)this.visualCooldowns[id]=Math.max(0,this.visualCooldowns[id]-dt);
+      this.groundMarks=(this.groundMarks||[]).filter(m=>(m.life-=dt)>0);
+      for(const p of [...this.players,...this.enemies,...(this.allies||[])]){
+        if(!p.alive)continue;
+        if(!p.trackPoint||dist(p.x,p.y,p.trackPoint.x,p.trackPoint.y)>9){
+          if(p.trackPoint)this.groundMarks.push({x:p.x,y:p.y,dir:p.dir,life:18,type:'track'});
+          p.trackPoint={x:p.x,y:p.y};
+        }
+      }
+      if(this.groundMarks.length>240)this.groundMarks.splice(0,this.groundMarks.length-240);
+    }
+
+    moduleEvent(id,unit,level,source){
+      const [group,key]=id.split('_'),cls=PLAYER_CLASSES[key];
+      const extra=group==='skill'?cls?.skill:group==='ult'?cls?.ult:group==='tac'?TACTICAL_SKILLS[key]:group==='enemy'?ENEMY_FORMS[key]:null;
+      const def=UPGRADE_MAP[id]||POWERUPS[id]||COMBOS.find(c=>c.id===id)||SKILL_COMBOS.find(c=>c.id===id)||TACTICAL_COMBOS.find(c=>c.id===id)||extra;
+      const color=def?.color||'#78bded',name=def?.name||id;
+      unit=unit||this.players[0];if(!unit)return;
+      this.visualCooldowns=this.visualCooldowns||{};
+      if(!level&&this.visualCooldowns[id]>0)return;
+      this.visualCooldowns[id]=1.2;
+      this.moduleFx=this.moduleFx||[];
+      this.moduleFx.push({id,x:unit.x,y:unit.y,source:source?{x:source.x,y:source.y}:null,life:1.6,color});
+      if(this.moduleFx.length>24)this.moduleFx.shift();
+      this.lastModule={name:(unit.team==='player'&&!unit.isAlly?'P'+((unit.playerIndex||0)+1)+' · ':'')+name+(level?' Lv.'+level:''),color,until:this.time+3};
+      this.addText(unit.x,unit.y-36,name+(level?' Lv.'+level:''),color,9);
+    }
+
+    drawGroundMarks(ctx){
+      ctx.save();
+      for(const m of this.groundMarks||[]){
+        ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.dir*Math.PI/2);
+        ctx.globalAlpha=Math.min(1,m.life/5)*.24;ctx.fillStyle='#222a27';
+        if(m.type==='scorch'){
+          for(let i=0;i<7;i++){ctx.rotate(.9);ctx.beginPath();ctx.ellipse(5,0,m.size,3,0,0,TAU);ctx.fill();}
+        }else{ctx.fillRect(-12,-3,5,5);ctx.fillRect(7,-3,5,5);}
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    drawModuleEffects(ctx,clock){
+      ctx.save();
+      // Live equipment has functional geometry; transient effects show actual activation.
+      for(const p of this.players){
+        if(!p.alive)continue;
+        const m=this.mods;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.dir*Math.PI/2);
+        if(m.multishot){ctx.fillStyle='#687986';ctx.fillRect(-8,-24,4,17);ctx.fillRect(4,-24,4,17);ctx.fillStyle='#e6edf2';ctx.fillRect(-7,-24,1,15);ctx.fillRect(5,-24,1,15);}
+        if(m.armor||buffLevel(p,'fortress')){
+          ctx.fillStyle=buffLevel(p,'fortress')&&!p.fortressCd?'#80baf0':'#82929e';
+          for(const x of [-18,14])for(let y=-9;y<12;y+=7){ctx.fillRect(x,y,4,5);ctx.strokeStyle='#d8e3e9';ctx.strokeRect(x,y,4,5);}
+        }
+        if(m.speed>1||p.rageTime>0||(m.berserk&&this.baseHp<=1)){
+          for(const x of [-7,7]){
+            ctx.fillStyle=p.rageTime>0||this.baseHp<=1?'#ec914b':'#86cbea';
+            ctx.beginPath();ctx.moveTo(x-3,14);ctx.lineTo(x,23+Math.sin(clock*24)*4);ctx.lineTo(x+3,14);ctx.fill();
+          }
+        }
+        if(m.fireRate<1){ctx.fillStyle=p.cd>0?'#efa562':'#98d6f2';for(let x=-5;x<=5;x+=5)ctx.fillRect(x,8,2,3);}
+        if(m.skillCd||m.transformPlus){drawModule(ctx,m.transformPlus?'transformPlus':'skillCd',16,12,10,'#91d6ec',clock);}
+        ctx.restore();
+        if(m.shield&&p.shield>0){
+          ctx.strokeStyle='#bde9f4';ctx.lineWidth=2;for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(p.x,p.y,25,i*TAU/6+.06,(i+1)*TAU/6-.06);ctx.stroke();}
+        }
+        if(m.slowAura){
+          ctx.strokeStyle='rgba(178,221,240,.65)';ctx.lineWidth=1;ctx.beginPath();
+          for(let i=0;i<=6;i++){const a=i*TAU/6+clock*.1,x=p.x+Math.cos(a)*72,y=p.y+Math.sin(a)*72;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+        }
+        if(m.drop){
+          ctx.save();ctx.translate(p.x,p.y);ctx.rotate(clock*.9);ctx.fillStyle='rgba(163,215,124,.12)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,70,0,.7);ctx.closePath();ctx.fill();ctx.restore();
+        }
+        if(m.magnet)for(const pu of this.powerups){
+          if(dist(p.x,p.y,pu.x,pu.y)>80)continue;
+          ctx.strokeStyle=hexA(POWERUPS[pu.type].color,.65);ctx.setLineDash([3,5]);ctx.lineDashOffset=-clock*20;
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+pu.x)/2+12,(p.y+pu.y)/2-12,pu.x,pu.y);ctx.stroke();ctx.setLineDash([]);
+        }
+        if(m.crit||m.execute){
+          const target=this.nearestEnemyTo(p.x,p.y,160);
+          if(target){const low=m.execute&&target.hp<target.maxHp*.35;ctx.strokeStyle=low?'#e65861':'#dec180';ctx.lineWidth=1;
+            for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.beginPath();ctx.moveTo(target.x+a*10,target.y+b*17);ctx.lineTo(target.x+a*17,target.y+b*17);ctx.lineTo(target.x+a*17,target.y+b*10);ctx.stroke();}
+          }
+        }
+      }
+      if(this.modeCfg.core){
+        const n=Math.min(4,(this.upgradeLevels.repair||0)+(this.upgradeLevels.coreCharge||0));
+        for(let i=0;i<n;i++)drawModule(ctx,i<2?'repair':'coreCharge',BASE_CENTER.x+(i-1.5)*15,BASE_CENTER.y+22,12,'#edc96e',clock);
+      }
+      for(const f of this.moduleFx||[]){
+        const t=1-f.life/1.6,scale=18+Math.sin(t*Math.PI)*12;
+        ctx.globalAlpha=Math.min(1,f.life*3);
+        const x=f.source?lerp(f.source.x,f.x,Math.min(1,t*2)):f.x;
+        const y=f.source?lerp(f.source.y,f.y,Math.min(1,t*2)):f.y-28-t*20;
+        if(f.source){ctx.strokeStyle=hexA(f.color,.5);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(f.source.x,f.source.y);ctx.lineTo(x,y);ctx.stroke();}
+        drawModule(ctx,f.id,x,y,scale,f.color,clock);
+        const kind=MODULE_VISUALS[f.id]?.[0];
+        if(['ice','spike','armor','core'].includes(kind)){
+          for(let i=0;i<6;i++){const a=i*TAU/6;drawModule(ctx,f.id,f.x+Math.cos(a)*(20+t*25),f.y+Math.sin(a)*(20+t*25),8,f.color,clock);}
+        }
+        if(kind==='target'||kind==='rail'){ctx.strokeStyle=f.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(f.x-22*t,f.y+22*t);ctx.lineTo(f.x+22*t,f.y-22*t);ctx.stroke();}
+      }
+      ctx.restore();
+    }
+
+    drawLoadoutRibbon(ctx){
+      const active=UPGRADES.filter(u=>this.upgradeLevels[u.id]);
+      ctx.save();
+      // Dedicated band below the field; no overlap with either player's HUD.
+      if(active.length){
+        const page=Math.floor(this.time/5)%Math.ceil(active.length/8);
+        active.slice(page*8,page*8+8).forEach((u,i)=>{
+          drawModule(ctx,u.id,32+i*28,721,15,u.color,this.clock);
+          ctx.fillStyle='#536c80';ctx.font='7px '+FONT_NUM;ctx.textAlign='center';ctx.fillText(this.upgradeLevels[u.id],41+i*28,734);
+        });
+      }
+      ctx.textAlign='left';ctx.font='9px '+FONT_UI;
+      if(this.lastModule&&this.lastModule.until>this.time){ctx.fillStyle='#36546e';ctx.fillText(tr(this.lastModule.name),280,726,390);}
+      if(this.themeNotice>0){ctx.fillStyle='rgba(242,247,251,.92)';roundRect(ctx,FIELD.x+12,FIELD.y+12,210,28,8);ctx.fill();ctx.fillStyle='#36546e';ctx.fillText(tr(this.theme.name),FIELD.x+24,FIELD.y+30,182);}
+      ctx.restore();
     }
 
     damageEnemy(e, dmg, impact){
@@ -8454,6 +8761,8 @@
         else if(tag) this.pushFeed(tag + ' ELIMINATED', '#8ee85a');
       }
       this.explode(e.x, e.y, isBoss ? 2.2 : 1, isBoss ? '#ff8a5c' : '#ffb36b');
+      this.groundMarks=this.groundMarks||[];
+      this.groundMarks.push({x:e.x,y:e.y,dir:0,life:25,type:'scorch',size:isBoss?24:14});
       if(isBoss){
         this.boss = null;
         this.shake = 22;
@@ -8487,6 +8796,7 @@
           this.recycleCounter = 0;
           if(this.baseHp < this.baseMax){
             this.baseHp++;
+            this.moduleEvent('recycle',BASE_CENTER,null,e);
             this.repairBaseRing();
             this.addText(BASE_CENTER.x, BASE_CENTER.y - 40, '战场回收 · 核心 +1', '#8ee85a', 11);
             this.spark(BASE_CENTER.x, BASE_CENTER.y, '#8ee85a', 12, 90);
@@ -8511,9 +8821,10 @@
       }
     }
 
-    healProtocol(p){
+    healProtocol(p, visualId='buff_repair', source){
       if(!p || !p.alive || p.hp >= p.maxHp) return;
       p.hp = Math.min(p.maxHp, p.hp + 1);
+      this.moduleEvent(visualId,p,null,source);
       this.addText(p.x, p.y - 26, '+1 HP', '#81f3bd', 11);
       this.spark(p.x, p.y, '#81f3bd', 10, 75);
     }
@@ -8523,12 +8834,13 @@
       if(buffLevel(p,'siphon')){
         const need=10-2*buffLevel(p,'siphon');
         p.buffMeters.siphon += damage;
-        while(p.buffMeters.siphon >= need && p.hp < p.maxHp){ p.buffMeters.siphon -= need; this.healProtocol(p); }
+        while(p.buffMeters.siphon >= need && p.hp < p.maxHp){ p.buffMeters.siphon -= need; this.healProtocol(p,'buff_siphon',target); }
         if(p.hp >= p.maxHp) p.buffMeters.siphon = 0;
       }
       if(buffLevel(p,'rage') && !p.rageTime && !p.protocolCd){
         if(++p.buffMeters.rage >= 4){
           p.buffMeters.rage = 0; p.rageTime = 3+buffLevel(p,'rage');
+          this.moduleEvent('buff_rage',p);
           this.addText(p.x, p.y - 26, BUFFS.rage.name, '#ffb96d', 11);
         }
       }
@@ -8538,6 +8850,7 @@
           const next = this.enemies.filter(e => e.alive && e !== target && dist(target.x,target.y,e.x,e.y) <= 140)
             .sort((a,b) => dist(target.x,target.y,a.x,a.y) - dist(target.x,target.y,b.x,b.y))[0];
           if(next){
+            this.moduleEvent('buff_arc',next,null,target);
             next.lastHitBy = p;
             this.arcChain(target.x,target.y,next.x,next.y,'#aebdff');
             this.damageEnemy(next, buffLevel(p,'arc'));
@@ -8566,6 +8879,7 @@
         return;
       }
       if(buffLevel(p,'fortress') && !p.fortressCd){
+        this.moduleEvent('buff_fortress',p);
         p.fortressCd = 20-4*buffLevel(p,'fortress');
         p.invuln = .4;
         this.spark(p.x, p.y, '#8fc9ff', 14, 130);
@@ -8574,6 +8888,7 @@
         return;
       }
       if(this.mods.armor > 0){
+        this.moduleEvent('armor',p);
         this.mods.armor--;
         this.spark(p.x, p.y, '#9d8cff', 12, 140);
         this.addText(p.x, p.y - 20, '反应装甲', '#9d8cff', 10);
@@ -8696,6 +9011,7 @@
           }
           this.spark(BASE_CENTER.x, BASE_CENTER.y, '#fff2c8', 36, 220);
           if(this.comboFlags.phoenix){
+            this.moduleEvent('phoenix',BASE_CENTER);
             for(const pl of this.players){
               if(pl && pl.alive) pl.shield = Math.max(pl.shield, 4);
             }
@@ -8944,6 +9260,7 @@
       UI.hideReward();
       Sound.powerup();
       this.startWave(this.wave + 1);
+      this.moduleEvent(up.id,['repair','coreCharge','supply'].includes(up.id)?BASE_CENTER:this.players[0],this.upgradeLevels[up.id]);
       this.refreshCombos(false);
       this.saveGame();
     }
@@ -8960,6 +9277,7 @@
       this.comboFlags = flags;
       if(silent) return;
       for(const c of newly){
+        this.moduleEvent(c.id,this.players[0],1);
         this.comboAnnounced[c.id] = true;
         this.score += 1000;
         this.addText(FIELD.x + FIELD.w/2, FIELD.y + FIELD.h*0.5, '组合技 +1000', c.color, 15);
@@ -9066,6 +9384,8 @@
 
     applyPowerup(type, pu, picker){
       picker = picker || this.players[0];
+      this.moduleEvent(type,picker,POWERUPS[type].buff?Math.min(3,buffLevel(picker,POWERUPS[type].buff)+1):1,pu);
+      if(this.comboFlags.greed)this.moduleEvent('greed',picker,null,pu);
       this.powerCount++;
       Sound.powerup();
       this.spark(pu.x, pu.y, POWERUPS[type].color, 14, 130);
@@ -9421,6 +9741,7 @@
           kills:this.kills, shots:this.shots, hits:this.hits, powerCount:this.powerCount,
           maxCombo:this.maxCombo, recycleCounter:this.recycleCounter,
           themeId:(this.theme || THEMES[0]).id,
+          themeRemaining:this.themeRemaining??45,
           themeChoice:this.themeChoice, buffLoadouts:this.buffLoadouts,
           map:this.map, brickHp:this.brickHp, brickSide:this.brickSide,
           players:this.players.map(p => p ? {
@@ -9496,6 +9817,8 @@
         return cleanBuffs((data.buffLoadouts||[])[i] || sp.buffs || legacy);
       });
       this.theme = THEMES.find(t => t.id === data.themeId) || themeForWave(this.wave);
+      this.themeRemaining=clamp(Number.isFinite(data.themeRemaining)?data.themeRemaining:45,.01,45);
+      this.moduleFx=[];this.visualCooldowns={};this.groundMarks=[];this.lastModule=null;this.themeNotice=0;
       this.map = data.map.map(row => row.slice());
       this.mapVersion++;
       this.flowCache = {};
@@ -9518,6 +9841,7 @@
         if(t !== BRICK) return 0;
         return (this.brickHp[y] && this.brickHp[y][x] > 1) ? 15 : 1;
       }));
+      if(!this.modeCfg.core)this.stripMatchArena();
       this.score = data.score || 0;
       this.time = data.time || 0;
       this.scoreSubmitted = false;
@@ -9807,6 +10131,7 @@
 
       this.drawFieldFrame();
       this.drawHUD();
+      this.drawLoadoutRibbon(this.ctx);
       this.drawCombo();
       this.drawBossBar();
       this.drawBanner();
@@ -10035,15 +10360,21 @@
       g.save();g.beginPath();g.rect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);g.clip();
       // Repaint the substrate so every biome has its own landscape, rather than an industrial grid.
       g.fillStyle=theme.floor;g.fillRect(FIELD.x,FIELD.y,FIELD.w,FIELD.h);
+      // Final substrate grain belongs here: this pass replaces the old cached floor.
+      for(let i=0;i<5600;i++){
+        const x=FIELD.x+rng()*FIELD.w,y=FIELD.y+rng()*FIELD.h;
+        g.fillStyle=i%3?'rgba(20,29,25,.12)':'rgba(240,236,219,.18)';
+        g.fillRect(x,y,.5+rng()*2,.5+rng());
+      }
       for(let i=0;i<65;i++){
         const x=FIELD.x+rng()*FIELD.w,y=FIELD.y+rng()*FIELD.h,r=10+rng()*45;
-        g.fillStyle=i%2?'rgba(255,255,235,.06)':'rgba(40,67,51,.035)';
+        g.fillStyle=i%2?'rgba(255,255,235,.025)':'rgba(40,67,51,.025)';
         g.beginPath();g.ellipse(x,y,r*1.5,r*.6,rng(),0,TAU);g.fill();
       }
       // Broad paths reveal the three lanes without adding new collision geometry.
       for(const col of [4,12,19]){
         const x=FIELD.x+col*TILE;
-        g.strokeStyle=natural?'rgba(245,234,191,.20)':'rgba(216,231,240,.10)';g.lineWidth=33;
+        g.strokeStyle=natural?'rgba(245,234,191,.09)':'rgba(216,231,240,.07)';g.lineWidth=33;
         g.beginPath();g.moveTo(x,FIELD.y);g.bezierCurveTo(x-15,FIELD.y+200,x+17,FIELD.y+420,x,FIELD.y+FIELD.h);g.stroke();
         if(!natural){g.strokeStyle='#dbeff33b';g.lineWidth=1;g.setLineDash([7,15]);g.stroke();g.setLineDash([]);}
       }
@@ -10387,8 +10718,16 @@
       const tg = this.treeCanvas.getContext('2d');
       tg.setTransform(scale,0,0,scale,0,0);
       tg.clearRect(0,0,FIELD.w,FIELD.h);
+      const theme=this.theme||THEMES[0];
+      if(this.treeSpriteTheme!==theme.id){this.treeSpriteTheme=theme.id;this.treeSprites=new Map();}
       for(const [x,y] of trees){
-        drawTreeTile(tg, x, y, x*TILE, y*TILE, clock, this.theme || THEMES[0]);
+        const hash=tileHash(x,y),key=(hash>>>0)%32;
+        if(!this.treeSprites.has(key)){
+          const sprite=document.createElement('canvas');sprite.width=sprite.height=72;
+          const sg=sprite.getContext('2d');sg.scale(1.5,1.5);drawTreeTile(sg,x,y,10,10,0,theme);
+          this.treeSprites.set(key,sprite);
+        }
+        tg.drawImage(this.treeSprites.get(key),x*TILE-10+Math.sin(clock*.8+hash%100)*.45,y*TILE-10,48,48);
       }
 
       const inTrees = this.playerInTrees();
@@ -10447,6 +10786,7 @@
       const theme = this.theme || THEMES[0];
       const cache = this.getThemeCache(theme);
       ctx.drawImage(cache.floor, FIELD.x, FIELD.y, FIELD.w, FIELD.h);
+      this.drawGroundMarks(ctx);
 
       const trees = [];
       for(let y=0;y<ROWS;y++){
@@ -10547,6 +10887,7 @@
 
       if(trees.length) this.drawTreeLayer(ctx, trees, clock);
       this.drawDrones(ctx, clock);
+      this.drawModuleEffects(ctx,clock);
       this.drawWeather(ctx, clock);
       this.drawParticles(ctx);
       this.drawTexts(ctx);
@@ -10756,6 +11097,7 @@
         ctx.save();
         ctx.translate(t.x, t.y);
         if(!alive){
+          ctx.globalAlpha=.35;this.drawTowerSkin(ctx,t,clock);ctx.globalAlpha=1;
           ctx.fillStyle = 'rgba(12,20,28,.8)';
           ctx.beginPath(); ctx.arc(0,0,8,0,TAU); ctx.fill();
           ctx.strokeStyle = 'rgba(120,140,155,.35)';
@@ -10770,14 +11112,15 @@
           continue;
         }
         const pulse = .55 + Math.sin(clock*3 + t.phase)*.12;
+        this.drawTowerSkin(ctx,t,clock);
         ctx.fillStyle = 'rgba(4,10,16,.65)';
         ctx.beginPath(); ctx.arc(0, 3, 10.5, 0, TAU); ctx.fill();
         ctx.strokeStyle = hexA(t.color, pulse);
         ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(0, 3, 10.5, 0, TAU); ctx.stroke();
         const base = ctx.createLinearGradient(-7,-8,7,8);
-        base.addColorStop(0, lighten(t.color,.35));
-        base.addColorStop(1, darken(t.color,.55));
+        base.addColorStop(0, lighten(this.theme.brick.base,.3));
+        base.addColorStop(1, darken(this.theme.brick.alt,.3));
         ctx.fillStyle = base;
         roundRect(ctx, -6.5, -7, 13, 13, 2.5); ctx.fill();
         ctx.strokeStyle = 'rgba(0,0,0,.5)';
@@ -10830,6 +11173,47 @@
         ctx.textAlign = 'left';
         ctx.restore();
       }
+    },
+
+    drawTowerSkin(ctx,t,clock){
+      const theme=this.theme,id=theme.id;
+      ctx.save();
+      ctx.fillStyle='rgba(15,24,27,.28)';ctx.beginPath();ctx.ellipse(2,7,18,10,0,0,TAU);ctx.fill();
+      ctx.fillStyle=darken(theme.brick.alt,.15);roundRect(ctx,-13,-9,26,23,3);ctx.fill();
+      ctx.fillStyle=theme.brick.base;roundRect(ctx,-13,-12,26,22,3);ctx.fill();
+      ctx.strokeStyle=lighten(theme.brick.base,.25);ctx.lineWidth=1;ctx.stroke();
+      const line=(pts,c,w=2)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();};
+      if(id==='industrial'){
+        for(let x=-12;x<12;x+=5)line([[x,8],[x+3,4]],'#dbc16a',2);
+        ctx.fillStyle='#64737b';ctx.fillRect(-17,-6,4,12);ctx.fillRect(13,-6,4,12);
+      }else if(id==='desert'){
+        ctx.fillStyle='#c0ab85';for(const x of [-16,10])for(let y=-10;y<12;y+=7){roundRect(ctx,x,y,7,5,2);ctx.fill();}
+      }else if(id==='snow'||id==='blizzard'){
+        ctx.fillStyle=id==='snow'?'#eff3f3':'#b8dcea';
+        for(const x of [-15,12]){ctx.beginPath();ctx.moveTo(x,-17);ctx.lineTo(x+4,5);ctx.lineTo(x-3,6);ctx.closePath();ctx.fill();}
+        ctx.fillRect(-13,-12,26,3);if(id==='blizzard'){line([[-17,8],[-10,0],[-17,-8]],'#74b4cd');line([[17,8],[10,0],[17,-8]],'#74b4cd');}
+      }else if(id==='volcano'){
+        for(const x of [-16,12]){ctx.fillStyle='#4d4546';ctx.fillRect(x,-10,4,20);line([[x+1,-7],[x+2,0],[x+1,8]],'#e69859',2);}
+      }else if(id==='neon'||id==='cyberpunk'){
+        for(const x of [-17,14]){ctx.fillStyle='#293c50';ctx.fillRect(x,-14,3,25);line([[x,-12],[x,9]],id==='neon'?'#c393e7':'#68c4d2',1);}
+        if(id==='cyberpunk'){ctx.strokeStyle='#66c3d5';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-17,12,4,0,0,TAU);ctx.stroke();}
+      }else if(id==='wasteland'){
+        ctx.fillStyle='#806754';ctx.save();ctx.rotate(.25);ctx.fillRect(-16,-7,5,18);ctx.restore();line([[10,-12],[16,-3],[12,10]],'#ac8564',4);
+      }else if(id==='rainforest'){
+        line([[-15,10],[-11,-4],[-16,-12]],'#4c6e45',3);line([[15,10],[12,-4],[17,-10]],'#557b4c',3);
+        for(const [x,y] of [[-16,-6],[15,-4],[-14,5]]){ctx.fillStyle='#638457';ctx.beginPath();ctx.ellipse(x,y,5,2,-.7,0,TAU);ctx.fill();}
+      }else if(id==='jurassic'){
+        line([[-17,10],[-15,-12],[-9,-16]],'#d9ceae',3);line([[17,10],[15,-12],[9,-16]],'#d9ceae',3);
+        for(const x of [-17,17])line([[x,0],[x*.7,-3]],'#dfd4b8');
+      }else if(id==='mushroom'){
+        for(const x of [-15,15]){ctx.fillStyle='#eee2c2';ctx.fillRect(x-1,0,3,9);ctx.fillStyle='#c07862';ctx.beginPath();ctx.ellipse(x,-1,6,4,0,Math.PI,TAU);ctx.fill();ctx.fillStyle='#f5e4c9';ctx.fillRect(x-1,-4,2,2);}
+      }else if(id==='heroes'){
+        ctx.fillStyle='#8b9cae';for(const a of [-1,1]){ctx.beginPath();ctx.moveTo(a*10,-10);ctx.lineTo(a*19,-4);ctx.lineTo(a*15,10);ctx.lineTo(a*10,5);ctx.fill();}
+        drawModule(ctx,'core',0,8,10,'#84d3e0',clock);
+      }
+      // Team stripe is retained across all material skins.
+      ctx.fillStyle=t.team==='enemy'?'#e66b75':'#6bb6e9';ctx.fillRect(-7,9,14,2);
+      ctx.restore();
     },
 
     drawParticles(ctx){
@@ -11250,7 +11634,7 @@
       const bar=(dy,a,b,color)=>{c.fillStyle='#e8eef4';roundRect(c,x+26,y+dy,w-52,5,3);c.fill();
         c.fillStyle=color;roundRect(c,x+26,y+dy,(w-52)*clamp(a/Math.max(1,b),0,1),5,3);c.fill();};
       text(this.modeCfg.name,43,21,'#1b334c');
-      text((this.theme||THEMES[0]).name,65,9,'#8794a2');
+      text((this.theme||THEMES[0]).name+(this.themeChoice==='auto'?' · '+Math.ceil(this.themeRemaining??45)+'s':''),65,9,'#8794a2');
       const match=this.isMatchMode(),m=this.match||{},cfg=this.modeCfg,time=Math.ceil(Math.max(0,m.timeLeft||0));
       let score=fmt(this.score);
       if(match)score=this.gameMode==='football'?(m.goals||[0,0]).join(' : '):
@@ -12175,7 +12559,7 @@
         game.themeChoice = themeSelect.value;
         Store.set('sf.theme',game.themeChoice);
         const selected = THEMES.find(t => t.id === game.themeChoice);
-        document.getElementById('themeNote').textContent = tr(selected ? (selected.desc || selected.name) : '每波切换主题；也可锁定喜爱的战场。');
+        document.getElementById('themeNote').textContent = tr(selected ? (selected.desc || selected.name) : '每 45 秒切换外观，保留战局进度。');
       };
       themeSelect.addEventListener('change', updateTheme);
       updateTheme();
@@ -12419,6 +12803,70 @@
     },
 
     drawHangarTank(){
+      const canvas=document.getElementById('hangarTank'),g=canvas.getContext('2d');
+      canvas.width=1440;canvas.height=720;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,720,360);
+      // Original orthographic model: real track separation, a low hull and an independent turret.
+      const P=(x,y,z)=>[395+x*.88-y*.64,232+x*.25+y*.37-z*.9];
+      const poly=(pts,color)=>{
+        g.beginPath();pts.map(v=>P(...v)).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+        g.fillStyle=color;g.fill();g.strokeStyle='#41586b40';g.lineWidth=.8;g.lineJoin='round';g.stroke();
+      };
+      const prism=(outline,z,h,top,side)=>{
+        for(let i=0;i<outline.length;i++){
+          const a=outline[i],b=outline[(i+1)%outline.length];
+          poly([[...a,z],[...b,z],[...b,z+h],[...a,z+h]],side);
+        }
+        poly(outline.map(([x,y])=>[x,y,z+h]),top);
+      };
+      const line=(pts,color,w=1)=>{
+        g.beginPath();pts.map(v=>P(...v)).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=color;g.lineWidth=w;g.stroke();
+      };
+      const shadow=g.createRadialGradient(393,262,5,393,262,225);shadow.addColorStop(0,'#20364a35');shadow.addColorStop(1,'#20364a00');
+      g.fillStyle=shadow;g.beginPath();g.ellipse(393,272,242,65,.12,0,TAU);g.fill();
+      const track=(y)=>{
+        prism([[-171,y-17],[157,y-17],[178,y-7],[178,y+10],[150,y+18],[-150,y+18],[-176,y+7],[-176,y-5]],0,39,'#46525b','#26343e');
+        for(let i=0;i<7;i++){
+          const [x,v]=P(-137+i*46,y+19,20);
+          g.fillStyle='#73818b';g.beginPath();g.ellipse(x,v,17,17,.04,0,TAU);g.fill();g.strokeStyle='#192d3c';g.lineWidth=3;g.stroke();
+          g.fillStyle='#b3bdc2';g.beginPath();g.ellipse(x,v,7,8,0,0,TAU);g.fill();
+          g.fillStyle='#394b57';g.beginPath();g.arc(x,v,3,0,TAU);g.fill();
+        }
+        for(let x=-158;x<164;x+=13){line([[x,y+20,1],[x+5,y+20,8]],'#80909a',2);line([[x,y-15,40],[x,y+14,40]],'#87949c',1.5);}
+      };
+      track(-71);
+      prism([[-164,-65],[157,-65],[177,-43],[173,45],[150,67],[-164,67],[-185,45],[-185,-43]],25,38,'#d4dce0','#71828d');
+      poly([[-185,-43,63],[-130,-54,78],[-124,54,78],[-185,45,63]],'#b8c5ce');
+      poly([[-130,-54,78],[150,-54,63],[150,54,63],[-124,54,78]],'#e3e8ea');
+      track(72);
+      // Segmented side skirts leave the road wheels visible.
+      for(let x=-148;x<158;x+=51){
+        prism([[x,55],[x+46,55],[x+46,94],[x,94]],35,25,'#d9e0e3','#94a4af');
+        line([[x+6,95,55],[x+37,95,55]],'#eff3f6',1.3);
+      }
+      prism([[-163,-95],[162,-95],[162,-52],[-163,-52]],52,10,'#c5cfd5','#83949e');
+      for(let i=0;i<11;i++)line([[88+i*5,-41,65],[88+i*5,35,65]],'#74848c',2);
+      for(const y of [-45,45]){prism([[-184,y-8],[-169,y-8],[-169,y+8],[-184,y+8]],49,9,'#405768','#667a8a');line([[-185,y-6,56],[-185,y+6,56]],'#ecf8ff',3);}
+      // Turret ring and sharply faceted composite armor.
+      prism([[-71,-38],[40,-48],[94,-25],[93,37],[26,53],[-74,34]],68,13,'#889da9','#536b79');
+      prism([[-81,-34],[-46,-54],[66,-45],[101,-15],[95,27],[43,52],[-57,40],[-87,17]],80,32,'#e6ecee','#899ba8');
+      poly([[-81,-34,112],[-46,-54,112],[66,-45,112],[44,-24,124],[-40,-28,124]],'#f4f6f7');
+      poly([[-87,17,112],[-57,40,112],[43,52,112],[37,24,124],[-45,17,124]],'#c4d0d8');
+      // Armored gun mantlet, thermal sleeve and dark muzzle aperture.
+      prism([[-103,-13],[-66,-13],[-66,13],[-103,13]],84,26,'#b2c1cb','#617989');
+      prism([[-314,-5],[-101,-5],[-101,5],[-314,5]],96,9,'#d7e0e5','#708593');
+      for(const x of [-280,-215,-155])line([[x,-5,105],[x,5,105],[x,5,96]],'#607784',2);
+      prism([[-331,-8],[-310,-8],[-310,8],[-331,8]],93,15,'#aabcc8','#4a6273');
+      poly([[-332,-5,96],[-332,5,96],[-332,5,104],[-332,-5,104]],'#132837');
+      prism([[6,-19],[39,-19],[39,12],[6,12]],114,6,'#9aaebc','#5b7485');
+      prism([[-47,-30],[-25,-30],[-25,-16],[-47,-16]],121,10,'#bdcdd7','#507184');
+      line([[-47,-30,126],[-25,-30,126]],'#178fe0',3);
+      line([[66,24,114],[71,24,173]],'#526c7e',1.4);
+      line([[-145,96,48],[-94,96,48]],'#208cda',3);
+      const [tx,ty]=P(-35,95,46);g.fillStyle='#4f6575';g.font='600 9px '+FONT_NUM;g.fillText('SF / 01',tx,ty);
+      g.fillStyle='#657d91';g.font='9px '+FONT_NUM;g.textAlign='right';g.fillText('SF—01  /  MULTIROLE ARMORED PLATFORM',678,337);
+    },
+
+    drawV212HangarTank(){
       const canvas=document.getElementById('hangarTank'),g=canvas.getContext('2d');
       canvas.width=1440;canvas.height=720;g.setTransform(2,0,0,2,0,0);
       g.clearRect(0,0,720,360);g.save();
@@ -13087,13 +13535,14 @@
     renderCodex(){
       if(this.codexTab === 'buffs'){
         this.codexBody.innerHTML='<p>'+tr('击败敌军拾取增强，同类拾取升级，最高 Lv.3。')+'</p><p>'+tr('普通敌军 22% · 重装 40% · 首领必掉；本局持续，双人独立。')+'</p><div class="codex-grid">'+
-          Object.values(BUFFS).map(b=>'<div class="combo-card" style="--c:'+b.color+'"><div class="cc-name">'+b.icon+' '+tr(b.name)+'</div><div class="cc-req">Lv.1 / Lv.2 / Lv.3</div><div class="cc-desc">'+tr(b.desc)+'</div></div>').join('')+'</div>';
+          Object.entries(BUFFS).map(([id,b])=>'<div class="combo-card" style="--c:'+b.color+'"><div class="cc-name">'+b.icon+' '+tr(b.name)+'</div><div class="cc-req">Lv.1 / Lv.2 / Lv.3</div><div class="cc-desc">'+tr(b.desc)+'</div><div class="cc-req">'+tr('战斗识别')+' · '+tr(MODULE_VISUALS['buff_'+id][1])+'</div></div>').join('')+'</div>';
       }else if(this.codexTab === 'combos'){
         this.codexBody.innerHTML = '<div class="codex-grid">' + COMBOS.map(c =>
           '<div class="combo-card" style="--c:' + c.color + '">' +
             '<div class="cc-name">' + c.name + '</div>' +
             '<div class="cc-req">' + c.reqText + '</div>' +
             '<div class="cc-desc">' + c.desc + '</div>' +
+            '<div class="cc-req">' + tr('战斗识别') + ' · ' + tr(MODULE_VISUALS[c.id][1]) + '</div>' +
           '</div>'
         ).join('') + '</div>';
       }else if(this.codexTab === 'skills'){
@@ -13114,6 +13563,7 @@
               '<div class="cc-name">' + c.name + '</div>' +
               '<div class="cc-req">' + c.reqText + '</div>' +
               '<div class="cc-desc">' + c.desc + '</div>' +
+              '<div class="cc-req">' + tr('战斗识别') + ' · ' + tr(MODULE_VISUALS[c.id][1]) + '</div>' +
             '</div>'
           ).join('') + '</div>' +
           '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">战术联动</div>' +
@@ -13122,6 +13572,7 @@
               '<div class="cc-name">' + c.name + '</div>' +
               '<div class="cc-req">' + c.reqText + '</div>' +
               '<div class="cc-desc">' + c.desc + '</div>' +
+              '<div class="cc-req">' + tr('战斗识别') + ' · ' + tr(MODULE_VISUALS[c.id][1]) + '</div>' +
             '</div>'
           ).join('') + '</div>' +
           '<div style="margin:14px 0 8px;font-size:10px;letter-spacing:.14em;color:#8fa8b9">敌方机甲变形</div>' +
@@ -13141,7 +13592,7 @@
             '<div class="ci-icon">' + u.icon + '</div>' +
             '<div><div class="ci-name">' + u.name + '</div>' +
             '<div class="ci-meta">' + u.rarity + ' · ' + (u.max > 10 ? '可重复补给' : '最多 ' + u.max + ' 级') + '</div>' +
-            '<div class="ci-desc">' + u.desc + '</div></div>' +
+            '<div class="ci-desc">' + u.desc + '</div><div class="ci-meta">' + tr('战斗识别') + ' · ' + tr(MODULE_VISUALS[u.id][1]) + '</div></div>' +
           '</div>'
         ).join('') + '</div>';
       }
@@ -13353,7 +13804,7 @@
       if(theme){
         theme.value = this.game.themeChoice;
         const t = THEMES.find(t => t.id === theme.value);
-        document.getElementById('themeNote').textContent = tr(t ? (t.desc || t.name) : '每波切换主题；也可锁定喜爱的战场。');
+        document.getElementById('themeNote').textContent = tr(t ? (t.desc || t.name) : '每 45 秒切换外观，保留战局进度。');
       }
       if(this.game.defaultName && this.nameInput &&
          (!this.nameInput.value || this.nameInput.value === this.game.commander)){
@@ -13437,7 +13888,7 @@
   window.__STEEL = game;
   window.__SF_UI = UI;
   window.__SF_DATA = { PLAYER_CLASSES, SKILL_COMBOS, TACTICAL_SKILLS, TACTICAL_COMBOS, ENEMY_FORMS, ENEMY_TYPES, COMBOS, UPGRADES, AI_TUNING, DIFFICULTIES, FIELD, BASE_CENTER, ENEMY_BASE_CENTER, TILE, ROWS, COLS,
-    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input, Sound, THEMES, BUFFS, POWERUPS, buffLevel, generateMap, themeForWave,
+    Controls, TOWER_TYPES, PLAYER_MATCH_HP, Input, Sound, THEMES, BUFFS, POWERUPS, MODULE_VISUALS, drawModule, drawPowerup, BASE_RING, ENEMY_RING, BASE_TILES, ENEMY_BASE_TILES, buffLevel, generateMap, themeForWave,
     GAME_MODES, GAME_MODE_ORDER, MATCH_ENEMY_COUNT, DEFENSE_TOWER_COUNT, DEFENSE_TOWER_HP, DEFENSE_TOWER_RANGE, DEFENSE_TOWER_CD, DEFENSE_TOWER_RESPAWN, ZONE_RADIUS,
     RANK_TIERS, RANK_KEY, RANK_WIN, RANK_LOSS, rankInfo, RankStore };
 

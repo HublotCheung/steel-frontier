@@ -64,5 +64,28 @@
     ['每 5 / 4 / 3 次命中向附近敌军传导 1 / 2 / 3 点伤害。','每 5 / 4 / 3 次命中向附近敵軍傳導 1 / 2 / 3 點傷害。','每 5 / 4 / 3 次命中向附近敵軍傳導 1 / 2 / 3 點傷害。','Every 5 / 4 / 3 hits, arc to a nearby enemy for 1 / 2 / 3 damage.','5 / 4 / 3命中ごとに近くの敵へ1 / 2 / 3ダメージ。','5 / 4 / 3회 명중마다 주변 적에게 피해 1 / 2 / 3 전도.','Tous les 5 / 4 / 3 impacts, inflige 1 / 2 / 3 dégâts à un ennemi proche.','Каждые 5 / 4 / 3 попадания наносят 1 / 2 / 3 урона соседнему врагу.','Cada 5 / 4 / 3 impactos, causa 1 / 2 / 3 de daño a un enemigo cercano.','كل 5 / 4 / 3 إصابات، انقل 1 / 2 / 3 ضرر إلى عدو قريب.']
   ];
   lootText.forEach(row=>expeditionLangs.forEach((lang,i)=>{tables[lang][row[0]]=row[i+1];}));
+  const visualText = [
+    ['每 45 秒切换外观，保留战局进度。','每 45 秒切換外觀，保留戰局進度。','每 45 秒轉外觀，保留戰局進度。','Appearance changes every 45s; battle progress stays.','45秒ごとに外観変更。戦況は維持。','45초마다 외형 변경. 전투 진행은 유지됩니다.','Apparence toutes les 45 s ; progression conservée.','Облик меняется каждые 45 с; ход боя сохраняется.','Aspecto cada 45 s; el progreso se conserva.','يتغير المظهر كل 45 ثانية مع حفظ تقدم المعركة.'],
+    ['战斗识别','戰鬥識別','戰鬥識別','Combat cue','戦闘エフェクト','전투 효과','Effet en combat','Эффект в бою','Efecto de combate','المؤثر القتالي']
+  ];
+  visualText.forEach(row=>expeditionLangs.forEach((lang,i)=>{tables[lang][row[0]]=row[i+1];}));
+  // English is the established fallback for new technical descriptions in other locales.
+  Object.assign(tables.en,{
+    '加粗金色弹芯':'Heavy golden projectile core','炮塔冷却灯':'Turret cooling indicators','实体双联炮管':'Physical twin barrels',
+    '尾部推进焰':'Rear thruster flames','分片护罩':'Segmented shield','侧面反应装甲':'Side reactive armor',
+    '贯穿长尾':'Long piercing tracer','物资牵引弧':'Curved supply tether','目标准星与暴击斩线':'Target brackets and critical slash',
+    '雷达扇形扫描':'Sweeping radar sector','冰蓝弹迹与结晶':'Ice tracers and crystals','备用车体重构投影':'Spare chassis projection',
+    '核心装甲拼片':'Core armor assembly','备用核心晶体':'Reserve core crystals','主炮口火力刻度':'Gun power indicators',
+    '旋翼僚机与攻击弹迹':'Rotor drones and attack tracers','抵挡时尖刺爆裂':'Spikes burst on block','低血量处决标记':'Low-health execution brackets',
+    '回收碎片维修光束':'Reclaimed fragments and repair beam','六角低温场':'Hexagonal frost field','危急红色引擎脉冲':'Emergency red engine pulse',
+    '分叉电弧弹迹':'Forked electric tracer','旋转冷却刻度':'Rotating cooldown dial','车体电容电荷':'Hull capacitor charge',
+    '核心维修工具与光束':'Core repair tool and beam','回流能量':'Returning energy','引擎火焰':'Engine flames','装甲片闭合':'Closing armor plates',
+    '自愈工具':'Repair tool','连锁闪电':'Chain lightning','多束齐射':'Multiple firing trails','冰晶碎裂':'Shattering ice crystals',
+    '装甲刺阵':'Reactive spike array','高能贯穿束':'High-energy piercing beam','核心重构护罩':'Rebuilt core shield',
+    '物资牵引':'Supply tether','无人机齐射':'Drone volley','灼烧冲刺尾迹':'Burning dash trail','双塔展开':'Twin turret deployment',
+    '潮汐冲击':'Tidal shockwave','哨戒冰晶':'Sentry ice crystals','冲锋刺阵':'Charge spike array','潜航无人机齐射':'Submerged drone volley',
+    '肩部导弹齐射':'Shoulder missile volley','电击磁场':'Electric magnetic field','冰霜空袭':'Frost airstrike','磁轨加速弹迹':'Rail-accelerated tracer',
+    '引力收束':'Gravity contraction','覆盖轰炸':'Saturation bombing'
+  });
   window.SF_I18N = { languages, tables, patterns, patternsPost, s2t };
 })();

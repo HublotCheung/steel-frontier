@@ -1,6 +1,17 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.12.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.13.0**
+
+## v2.13 战斗识别与纯外观轮换
+
+- `rotateVisualTheme()` 仅更新 `theme`、`themeCache`、`themeCacheId` 和提示时长。不能调用地图/波次/核心/塔的初始化路径。`updateVisuals(dt)` 只在有效战斗中减少 `themeRemaining`，默认 45 秒，固定主题停用；新局重置、换波延续、存档恢复。
+- `MODULE_VISUALS` 记录图形类别和图鉴说明，`drawModule` 绘制弹芯/引擎/装甲/磁铁/雷达/冰晶/无人机等实体轮廓。`moduleEvent` 对接获取、有效命中、治疗、格挡、组合与技能，限制 24 个特效并对重复提示限频；`drawModuleEffects` 绘制车体设备、实际触发动画与收束轨迹。
+- `drawPowerup` 复用对应实体轮廓，使用浮动、摆动、机械运动、阴影与过期闪烁；`drawLoadoutRibbon` 在场地下方 706–740 区域显示轮播改装，避免占用双人 HUD。
+- `drawTowerSkin` 包含十二种主题装饰与材料，红/蓝底条标识阵营，武器形状仍由原塔类型决定；塔残骸也保留主题材质。
+- `drawThemeProps` 的最终地表重绘后增加确定性颗粒；坦克车体改银灰/棕灰金属色，阵营边框保持。细叶植被按主题缓存最多 32 张精灵再绘制摆动，不逐帧重画叶片。`groundMarks` 最多 240 个、18–25 秒过期，换波和读档清空；不进入战局存档。
+- `stripMatchArena` 同步清理 map/mask/brickHp/brickSide，非核心模式恢复旧档也调用。核心战役的新波次规则保持，不能用换波模拟换肤。
+- 首页移除关键配置的 details 容器，`UI.drawHangarTank` 使用原创正交投影几何，参考来源与逐项视觉覆盖见 [设计说明](VISUAL_UPGRADE_v2.13.md)。
+- 可复现浏览器回归：启动根目录 HTTP 服务后运行 `PLAYWRIGHT_MODULE=/path/to/playwright SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/test-visual.cjs`。可通过 `CHROME_PATH` 指定 Chrome。测试包含五模式十二主题状态深比较、暂停/存档计时、旧档清理、真实改装/拾取/技能与不同视口。
 
 ## v2.12 打击反馈与视口适配
 
