@@ -1,6 +1,10 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.13.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.14.0**
+
+v2.14 场景由 `drawEnvironmentProp` 的十二主题独立造型库和 `drawThemeProps` 的确定性选址组成。地标/副地标各一处，其余四种陈设至多两处。选址只读地图和塔位置；缓存按主题与地图对象身份更新，砖块损伤不会触发每帧重建。所有造型均为 Canvas 程序图形，无新增图片依赖。设计说明见 [ENVIRONMENT_v2.14.md](ENVIRONMENT_v2.14.md)。
+
+双语采集：设置 `SF_TEST_URL`、`PLAYWRIGHT_MODULE`，运行 `node desktop/scripts/capture-visual.cjs`。该脚本固定随机种子、暂停自动帧循环，通过游戏原有函数设置展示场景；同一状态切换 `zh-CN`/`en` 后分别截图，输出到 `docs/media/<语言>/`。GIF 帧临时保存到系统临时目录，用 `python3 desktop/scripts/encode-media.py <帧目录>`（需要 Pillow）编码。两份 README 分别引用对应语言，素材索引记录截图与对照表区别。
 
 ## v2.13 战斗识别与纯外观轮换
 

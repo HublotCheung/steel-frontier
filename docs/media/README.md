@@ -1,27 +1,50 @@
-# 游戏素材
+# v2.14.0 游戏素材 · Bilingual gallery
 
-`menu.png`、`battle.png`、`football.png`、`hot-zone.png`、`mobile-landscape.png` 和 `mobile-menu.png` 为 v2.13.0 本地 Chrome 运行截图。`desktop/scripts/capture-visual.cjs` 固定敌我位置、清理中央观察区域，通过真实拾取函数给予吸血/狂化/铜墙铁壁一级 Buff，应用五项改装并放置四种实体掉落；清除提示并暂停画面。战役图通过真实伤害函数触发敌军击毁。`tower-skins.png` 调用实际防御塔绘制函数生成十二主题对照，上排为四种塔，下排为敌方底座。手机图为 Chrome 390×844 / 844×390 模拟视口。
+所有素材均由当前 v2.14.0 游戏运行时重新生成。每种语言 **24 张 PNG + 1 段五秒 GIF**，同一战局状态分别切换简体中文与英文；无后期文字覆盖。旧版本根目录截图与动图已经移除。源代码与素材版权属于 **Hublot Cheung**，适用根目录 PolyForm Noncommercial 1.0.0 许可。
 
-`combat-feedback.png` 保留 v2.12，展示固定场景的命中和击毁特效。其余图片/GIF 保留 v2.4，属于历史机制展示。所有图形均由游戏代码绘制；对照表并非完整战局截图。
+All assets were recaptured from v2.14.0. Each language contains **24 PNGs and one five-second GIF**, rendered from the same simulation state with the corresponding in-game language. Text is not replaced afterward. Previous screenshots and GIFs have been removed from this directory's root. © 2026 Hublot Cheung; noncommercial use only.
 
-| 文件 | 内容 |
-| --- | --- |
-| `menu.png` | v2.13.0 首页，现代坦克结构与展开的关键配置 |
-| `battle.png` | v2.13.0 雨林战役，细叶植被、材质、实体掉落与改装 |
-| `tower-skins.png` | v2.13.0 十二主题四种塔及敌方底座对照 |
-| `mobile-menu.png` | v2.13.0 手机竖屏，配置和开始按钮 |
-| `combat-feedback.png` | v2.12.0 左侧装甲命中火花、右侧击毁爆炸 |
-| `mobile-landscape.png` | v2.13.0 844×390 手机横屏模拟，完整画面等比例适配 |
-| `enemy-mecha.png` | 五种敌方限时机甲：赤刃、疾影、炮击、攻城、指挥巨像 |
-| `tactical.png` | 磁场领域 + 自动导弹的“磁轨导弹”战术联动 |
-| `air-support.png` | 空中支援锁定敌方核心、炸弹下落与“饱和打击”联动 |
-| `theme-volcano.png` | 熔岩工厂主题，熔岩裂缝、余烬粒子、堡垒机甲与顶部敌方核心 |
-| `football.png` | v2.13.0 蘑菇跃境足球，双方球门、比分，无核心堡垒 |
-| `hot-zone.png` | v2.13.0 英雄集结占点，主题塔身、中心区域与白蓝 HUD |
-| `gameplay.gif` | 双人合作中的移动、炮塔、人形机甲、导弹、磁场与敌方核心重建短片段，无音轨 |
+## 实机截图 / Runtime screenshots
 
-地图为随机生成，每次游玩可能不同。PNG 使用原始界面画面；GIF 缩小并量化颜色以控制体积。素材版权属于 Hublot Cheung，适用根目录 PolyForm Noncommercial 1.0.0 许可。
+| 场景 / Scene | 简体中文 | English |
+| --- | --- | --- |
+| 首页 / Menu | [查看](zh-CN/menu.png) | [View](en/menu.png) |
+| 雨林战役 / Rainforest campaign | [查看](zh-CN/battle.png) | [View](en/battle.png) |
+| 五种敌方机甲 / Five enemy forms | [查看](zh-CN/enemy-mecha.png) | [View](en/enemy-mecha.png) |
+| 磁轨导弹联动 / Rail Missile synergy | [查看](zh-CN/tactical.png) | [View](en/tactical.png) |
+| 空袭核心 / Airstrike on enemy core | [查看](zh-CN/air-support.png) | [View](en/air-support.png) |
+| 命中与击毁 / Armor hit and destruction | [查看](zh-CN/combat-feedback.png) | [View](en/combat-feedback.png) |
+| 蘑菇足球 / Mushroom Brawl Ball | [查看](zh-CN/football.png) | [View](en/football.png) |
+| 英雄占点 / Hero Hot Zone | [查看](zh-CN/hot-zone.png) | [View](en/hot-zone.png) |
+| 手机横屏 / Phone landscape | [查看](zh-CN/mobile-landscape.png) | [View](en/mobile-landscape.png) |
+| 手机首页 / Phone menu | [查看](zh-CN/mobile-menu.png) | [View](en/mobile-menu.png) |
+| 手机配置 / Phone configuration | [查看](zh-CN/mobile-menu-config.png) | [View](en/mobile-menu-config.png) |
+| 塔身对照 / Tower comparison | [查看](zh-CN/tower-skins.png) | [View](en/tower-skins.png) |
+| 五秒运行片段 / Five-second simulation | [播放](zh-CN/gameplay.gif) | [Play](en/gameplay.gif) |
 
----
+## 十二主题 / Twelve environments
 
-© 2026 **Hublot Cheung** · Steel Frontier / 钢铁前线 · PolyForm Noncommercial 1.0.0 · 严禁商业用途。
+| 主题 / Theme | 简体中文 | English |
+| --- | --- | --- |
+| 工业废墟 / Industrial | [查看](zh-CN/theme-industrial.png) | [View](en/theme-industrial.png) |
+| 赤沙油田 / Desert | [查看](zh-CN/theme-desert.png) | [View](en/theme-desert.png) |
+| 极寒雪原 / Frostline | [查看](zh-CN/theme-snow.png) | [View](en/theme-snow.png) |
+| 熔岩工厂 / Magma | [查看](zh-CN/theme-volcano.png) | [View](en/theme-volcano.png) |
+| 霓虹都市 / Neon City | [查看](zh-CN/theme-neon.png) | [View](en/theme-neon.png) |
+| 电子赛博 / Cyber District | [查看](zh-CN/theme-cyberpunk.png) | [View](en/theme-cyberpunk.png) |
+| 末世废土 / Afterfall | [查看](zh-CN/theme-wasteland.png) | [View](en/theme-wasteland.png) |
+| 热带雨林 / Emerald Canopy | [查看](zh-CN/theme-rainforest.png) | [View](en/theme-rainforest.png) |
+| 极寒风暴 / Whiteout | [查看](zh-CN/theme-blizzard.png) | [View](en/theme-blizzard.png) |
+| 侏罗纪遗境 / Primal Reserve | [查看](zh-CN/theme-jurassic.png) | [View](en/theme-jurassic.png) |
+| 蘑菇跃境 / Mushroom Circuit | [查看](zh-CN/theme-mushroom.png) | [View](en/theme-mushroom.png) |
+| 英雄集结 / Aegis Initiative | [查看](zh-CN/theme-heroes.png) | [View](en/theme-heroes.png) |
+
+## 采集方式 / Capture method
+
+`desktop/scripts/capture-visual.cjs` 在 Chrome 中固定随机种子并停止自动帧循环。截图在暂停的战局上渲染，语言切换不推进模拟。十二主题截图保留生成地图，并将单位放在通过碰撞检查的通行区域。机制展示仅打开中央观察区，通过真实拾取、改装、机甲、战术和伤害函数设置展示状态。不是未干预的玩家战绩录像。
+
+The capture script fixes the random seed and stops automatic animation frames. Switching languages does not advance the simulation. Theme screenshots retain the generated map and position units on collision-checked ground. Mechanic demonstrations open a central inspection area and invoke real pickup, upgrade, transformation, tactical and damage functions. These are staged demonstrations, not recordings of an unmodified player session.
+
+塔身对照图直接调用游戏绘制函数拼排，不是完整战场截图。手机图使用 Chrome 390×844 / 844×390 视口模拟，未表示真实手机硬件测试。桌面截图 1440×1120；塔身图 1200×780。GIF 从同一段模拟每 100ms 采样一次，中英各 50 帧、800×592、无音轨；通过 `encode-media.py` 与 Pillow 缩放量化编码。
+
+The tower sheet arranges actual game renderer output and is not a full battlefield capture. Phone images use simulated Chrome viewports, not physical phone hardware. Desktop captures are 1440×1120; the tower sheet is 1200×780. Each silent GIF contains 50 frames sampled every 100ms from the same simulation, resized to 800×592 and palette-encoded with Pillow.

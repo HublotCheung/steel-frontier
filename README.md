@@ -8,11 +8,11 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.13.0** · **可视化改装 · 45 秒无重置换肤 · 实体掉落 · 开放战备台** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.14.0** · **十二主题独立地标 · 恐龙骨架重绘 · 全套中英文实机素材** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.13.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.14.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.13：独立炮塔与双履带坦克，开放战备台](docs/media/menu.png)
+![钢铁前线 v2.14 中文首页：独立炮塔与双履带坦克，开放战备台](docs/media/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,7 +26,9 @@ Designed & developed by **Hublot Cheung**
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.13 首页以原创现代坦克与开放战备台展示全部关键配置。25 项改装拥有对应安装图形、实体设备或战斗触发反馈；12 种掉落为浮动机械模块。自动主题每 45 秒有效战斗时间换肤，保留核心次数、塔血量、砖墙损坏和整场进度；各主题配有不同塔身。画面增加金属装甲、地表纹理、履带印、焦痕与细叶植被，非核心模式清除核心堡垒。参见[视觉升级说明](docs/VISUAL_UPGRADE_v2.13.md)。
+v2.14 重绘十二主题的 72 种环境造型。每张地图以一处主地标、一处副地标和少量分散陈设组成；侏罗纪拥有大头短臂、曲腿长尾的兽脚类骨架，以及带颈盾和三角的角龙头骨。雪原冰湖、风暴冰隙、沙丘砂岩、城市斑马线、赛博芯片、雨林板根和蘑菇花圃各有独立轮廓。陈设只读地图选址，不修改碰撞或战局。全部截图和动图重新采集，提供对应中文与英文版本。参见[场景设计](docs/ENVIRONMENT_v2.14.md)和[双语素材索引](docs/media/README.md)。
+
+保留开放战备台、25 项可视化改装、12 种实体掉落及十二主题塔身。自动主题每 45 秒有效战斗时间换肤，保留核心次数、塔血量、砖墙损坏和整场进度；非核心模式无核心堡垒。
 
 保留命中/击毁的火花、爆炸与分层音效，手机横屏完整等比例显示。首页 **Daybreak Parade**（96 BPM）与战斗 **Blue Sky Advance**（112 BPM）配乐支持独立音量；首次点击或按键解锁声音，`M` 控制全部声音。默认音乐音量 40%，已有设置保留，支持离线游玩。
 
@@ -34,7 +36,7 @@ v2.13 首页以原创现代坦克与开放战备台展示全部关键配置。25
 
 ### Windows 便携版
 
-1. 在 [v2.13.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.14.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -90,32 +92,34 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 - 核心被摧毁时，只要还有**核心重建次数**，就自动重建并继续战斗，同时触发金色冲击波、闪屏、震屏与短暂冻结敌军。总摧毁次数 = 重建次数 + 1，并按难度提高。
 - 敌方在战场顶部拥有自己的核心；玩家可击穿砖环并摧毁敌方核心。敌方核心与玩家核心拥有相同的重建次数，次数耗尽即获得胜利。
 
-![双人合作战斗画面：工兵堡垒机甲与突击猛虎机甲、磁场领域、敌方攻城机甲与指挥巨像](docs/media/battle.png)
+![v2.14 雨林战役：板根、苔木、蕨类、实体掉落与改装](docs/media/zh-CN/battle.png)
+
+![v2.14 侏罗纪遗境：兽脚类骨架、角龙头骨、蛋巢与三趾足迹](docs/media/zh-CN/theme-jurassic.png)
 
 <details>
 <summary><strong>查看机甲战斗动图、敌方五种机甲、战术技能与熔岩工厂主题</strong>（点击展开）</summary>
 
-![双人合作中的移动、炮塔、人形机甲、导弹与磁场领域](docs/media/gameplay.gif)
+![v2.14 侏罗纪双人机甲、炮塔、导弹与磁场的五秒运行片段](docs/media/zh-CN/gameplay.gif)
 
-![五种敌方机甲：赤刃、疾影、炮击、攻城与指挥巨像](docs/media/enemy-mecha.png)
+![五种敌方机甲：赤刃、疾影、炮击、攻城与指挥巨像](docs/media/zh-CN/enemy-mecha.png)
 
-![磁场领域与自动导弹的磁轨导弹联动](docs/media/tactical.png)
+![磁场领域与自动导弹的磁轨导弹联动](docs/media/zh-CN/tactical.png)
 
-![空中支援锁定敌方核心并投下炸弹](docs/media/air-support.png)
+![空中支援锁定敌方核心并投下炸弹](docs/media/zh-CN/air-support.png)
 
-![熔岩工厂主题：发光裂缝、熔岩水面、余烬粒子、机甲与顶部敌方核心](docs/media/theme-volcano.png)
+![熔岩工厂主题：分叉熔岩缝、玄武岩、火山口和散热废件](docs/media/zh-CN/theme-volcano.png)
 
-![v2.4 绿茵足球模式：玻璃 HUD、上下球门、中央足球、双方防御塔与比分](docs/media/football.png)
+![v2.14 蘑菇主题足球：上下球门、中央足球、主题防御塔与比分](docs/media/zh-CN/football.png)
 
-![v2.4 占点突围模式：中心 HOT ZONE、守卫进度、玻璃 HUD 与双方防御塔](docs/media/hot-zone.png)
+![v2.14 英雄主题占点：中心区域、守卫进度、白蓝 HUD 与防御塔](docs/media/zh-CN/hot-zone.png)
 
-首页、战役、足球、占点及手机截图更新为 v2.13.0，另附十二主题塔身对照。命中/击毁反馈截图保留 v2.12，其余截图/GIF 为 v2.4 历史机制展示。截图固定少量单位位置与状态以便观察，全部画面由游戏实际渲染，GIF 无音轨。详见 [素材说明](docs/media/README.md)。
+所有展示素材均来自 **v2.14.0**，中文与英文使用相同场景状态分别渲染。每种语言包含 24 张 PNG 与一段五秒无声 GIF，涵盖十二主题、首页、战役、技能、机甲、命中/击毁、足球、占点及手机界面。主题截图保留生成地图；机制展示固定单位位置并清理局部观察区域。塔身对照表调用游戏绘制函数生成。详见 [双语素材索引](docs/media/README.md)。
 
 </details>
 
 ## 界面与视觉
 
-- v2.4–v2.7 采用未来战争科技风：近黑石墨背景、低饱和冰蓝/薄荷强调、银灰文字、半透明玻璃面板与统一圆角；v2.7 加入阵营描边与操作/画面设置面板。
+- 当前界面采用白蓝战备台与留白 HUD；战场使用低饱和微缩场景、主题地标与有材质细节的掩体。阵营描边、操作及画面设置可自定义。
 - 主菜单/封面为双列战备配置与全宽模式选择；桌面端一屏完成模式、难度、座驾、段位与开始；移动端单列滚动，并在竖屏进入战斗时提示旋转横屏。
 - HUD、暂停、改装卡片、结算、图鉴、排行榜、反馈页与开机启动页共用同一套字体、间距与按钮语言。
 - 所有界面、战场、HUD、加载页、结算、文档、源码文件头与安装包元数据均保留 **Hublot Cheung** 签名/版权标识；请勿删除或弱化。

@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.13.0** · **Visible upgrades · 45-second cosmetic rotation · Physical loot · Open loadout console** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.14.0** · **12 distinct environments · Redesigned dinosaur fossils · Complete bilingual media** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.13.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.14.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.13: modern tank proportions and an open loadout console](docs/media/menu.png)
+![Steel Frontier v2.14 English menu: modern tank proportions and an open loadout console](docs/media/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,7 +28,9 @@ The browser game's page, styles and main logic live in `index.html`, with transl
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.13 makes gameplay configuration directly visible and redraws the original tank around modern hull, turret, barrel and track proportions. All 25 upgrades have installation cues and equipment or activation effects; 12 loot types use animated physical modules. Automatic themes rotate every 45 seconds of active play without changing battle progress, core counters, tower health or damaged walls. Each theme has tower skins, while metallic armor, terrain grain, fine vegetation, track marks and scorch marks add surface detail. Non-core modes clear core fortifications, including restored saves.
+v2.14 redraws all twelve environments with 72 distinct scenery designs. Each map combines one main landmark, one secondary landmark and a restrained set of smaller props. Jurassic scenery includes a large theropod skeleton with a massive skull, short arms, bent hindlimbs and tapered tail, plus a horned ceratopsian skull. Ice lakes, storm crevasses, sandstone dunes, city crossings, circuit chips, rainforest roots and mushroom gardens each have their own silhouettes. Placement reads the map without changing collisions or battle state. Every screenshot and GIF has been recaptured in matching Chinese and English versions; see the [bilingual gallery](docs/media/README.md).
+
+The open loadout console, 25 visible upgrades, 12 physical loot types and theme-specific towers remain. Automatic themes rotate every 45 seconds of active play while preserving core counters, tower health, damaged walls and battle progress. Non-core modes have no core fortifications.
 
 Directional sparks, explosions, layered audio and proportional phone fitting remain. All artwork is locally rendered Canvas geometry; no online asset service is required to play.
 
@@ -42,7 +44,7 @@ Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** 
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.13.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.13.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.14.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -96,32 +98,34 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 - A destroyed player core automatically rebuilds while charges remain, accompanied by a golden shockwave, screen effects and a brief enemy freeze. Total destructions needed to exhaust a core equal its rebuild charges plus one.
 - The enemy core sits at the top of the campaign battlefield. Break through its protective ring and exhaust its rebuilds to win.
 
-![Local co-op battle with Fortress and Tiger Mecha, a magnetic field, enemy Siege Mecha and Command Colossus](docs/media/battle.png)
+![v2.14 rainforest campaign with buttress roots, mossy logs, ferns, physical loot and upgrades](docs/media/en/battle.png)
+
+![v2.14 Primal Reserve with a theropod skeleton, ceratopsian skull, nests and three-toed tracks](docs/media/en/theme-jurassic.png)
 
 <details>
 <summary><strong>View mecha gameplay, enemy forms, tactical abilities and additional modes</strong></summary>
 
-![Local co-op movement, sentries, humanoid mecha, missiles and magnetic fields](docs/media/gameplay.gif)
+![Five seconds of v2.14 Jurassic co-op simulation with mecha, sentries, missiles and magnetic fields](docs/media/en/gameplay.gif)
 
-![Five enemy mecha forms: Crimson Blade, Swift, Artillery, Siege and Command Colossus](docs/media/enemy-mecha.png)
+![Five enemy mecha forms: Crimson Blade, Swift, Artillery, Siege and Command Colossus](docs/media/en/enemy-mecha.png)
 
-![Rail Missile synergy between Magnetic Field and homing missiles](docs/media/tactical.png)
+![Rail Missile synergy between Magnetic Field and homing missiles](docs/media/en/tactical.png)
 
-![Airstrike targeting the enemy core](docs/media/air-support.png)
+![Airstrike targeting the enemy core](docs/media/en/air-support.png)
 
-![Magma Factory with glowing cracks, lava-colored water, embers, mecha and the enemy core](docs/media/theme-volcano.png)
+![Magma Factory with branching fissures, basalt columns, a crater and cooling hardware](docs/media/en/theme-volcano.png)
 
-![Brawl Ball: glass HUD, opposing goals, a central ball, defensive towers and the score display](docs/media/football.png)
+![v2.14 mushroom Brawl Ball: opposing goals, a central ball, themed towers and score display](docs/media/en/football.png)
 
-![Hot Zone Breakout: the central capture zone, hold progress, glass HUD and defensive towers](docs/media/hot-zone.png)
+![v2.14 hero Hot Zone: capture area, hold progress, white and blue HUD and themed towers](docs/media/en/hot-zone.png)
 
-Menu, campaign, football, hot-zone and phone captures show **v2.13.0**, with a twelve-theme tower comparison. Combat-feedback captures remain v2.12; other screenshots and the silent GIF are historical v2.4 demonstrations. Capture scripts set unit positions and states; all visuals come directly from the running game. See [media notes (中文)](docs/media/README.md).
+All media shows **v2.14.0**. Chinese and English images render the same scene state with the corresponding in-game language. Each language includes 24 PNGs and a five-second silent GIF, covering all twelve themes, menu, campaign, abilities, mecha, combat feedback, football, hot zone and phone layouts. Theme captures retain the generated map; mechanic demonstrations set unit positions and open a small inspection area. The tower comparison uses actual game drawing functions. See the [bilingual media index](docs/media/README.md).
 
 </details>
 
 ## Interface and visual design
 
-- Versions 2.4–2.7 use a future-warfare style: near-black graphite backgrounds, restrained ice-blue and mint accents, silver-gray text, translucent panels and consistent rounded corners; v2.7 adds faction outlines and a tactical control/display settings panel.
+- The current interface uses a white and blue loadout console and spacious HUD. Battlefields combine restrained miniature scenery, distinct landmarks and textured cover. Faction outlines, controls and display settings are customizable.
 - The desktop menu combines a two-column loadout with a full-width mode selector. Mobile uses a scrolling single column and prompts portrait users to rotate when entering battle.
 - The HUD, pause menu, upgrade cards, results, codex, leaderboards, feedback and startup screen share typography, spacing and button styles.
 - **Hublot Cheung** attribution appears across the interface, battlefield, HUD, loading and results screens, documentation, source headers and package metadata. Preserve these notices.
