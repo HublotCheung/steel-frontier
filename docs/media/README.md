@@ -1,8 +1,8 @@
-# v2.14.0 游戏素材 · Bilingual gallery
+# v2.15.0 游戏素材 · Bilingual gallery
 
-所有素材均由当前 v2.14.0 游戏运行时重新生成。每种语言 **24 张 PNG + 1 段五秒 GIF**，同一战局状态分别切换简体中文与英文；无后期文字覆盖。旧版本根目录截图与动图已经移除。源代码与素材版权属于 **Hublot Cheung**，适用根目录 PolyForm Noncommercial 1.0.0 许可。
+所有素材均由当前 v2.15.0 游戏运行时重新生成。每种语言 **29 张 PNG + 1 段五秒 GIF**，同一战局状态分别切换简体中文与英文；无后期文字覆盖。旧版本根目录截图与动图已经移除。源代码与素材版权属于 **Hublot Cheung**，适用根目录 PolyForm Noncommercial 1.0.0 许可。
 
-All assets were recaptured from v2.14.0. Each language contains **24 PNGs and one five-second GIF**, rendered from the same simulation state with the corresponding in-game language. Text is not replaced afterward. Previous screenshots and GIFs have been removed from this directory's root. © 2026 Hublot Cheung; noncommercial use only.
+All assets were recaptured from v2.15.0. Each language contains **29 PNGs and one five-second GIF**, rendered from the same simulation state with the corresponding in-game language. Text is not replaced afterward. Previous screenshots and GIFs have been removed from this directory's root. © 2026 Hublot Cheung; noncommercial use only.
 
 ## 实机截图 / Runtime screenshots
 
@@ -20,6 +20,11 @@ All assets were recaptured from v2.14.0. Each language contains **24 PNGs and on
 | 手机首页 / Phone menu | [查看](zh-CN/mobile-menu.png) | [View](en/mobile-menu.png) |
 | 手机配置 / Phone configuration | [查看](zh-CN/mobile-menu-config.png) | [View](en/mobile-menu-config.png) |
 | 塔身对照 / Tower comparison | [查看](zh-CN/tower-skins.png) | [View](en/tower-skins.png) |
+| 技能前摇 / Enemy warning | [查看](zh-CN/enemy-warning.png) | [View](en/enemy-warning.png) |
+| 零件支援 / Tower support | [查看](zh-CN/tower-support.png) | [View](en/tower-support.png) |
+| 三路改装 / Upgrade routes | [查看](zh-CN/upgrade-routes.png) | [View](en/upgrade-routes.png) |
+| 战后复盘 / Battle review | [查看](zh-CN/battle-review.png) | [View](en/battle-review.png) |
+| 画质设置 / Graphics settings | [查看](zh-CN/graphics-settings.png) | [View](en/graphics-settings.png) |
 | 五秒运行片段 / Five-second simulation | [播放](zh-CN/gameplay.gif) | [Play](en/gameplay.gif) |
 
 ## 十二主题 / Twelve environments
@@ -43,7 +48,7 @@ All assets were recaptured from v2.14.0. Each language contains **24 PNGs and on
 
 `desktop/scripts/capture-visual.cjs` 在 Chrome 中固定随机种子并停止自动帧循环。截图在暂停的战局上渲染，语言切换不推进模拟。十二主题截图保留生成地图，并将单位放在通过碰撞检查的通行区域。机制展示仅打开中央观察区，通过真实拾取、改装、机甲、战术和伤害函数设置展示状态。不是未干预的玩家战绩录像。
 
-The capture script fixes the random seed and stops automatic animation frames. Switching languages does not advance the simulation. Theme screenshots retain the generated map and position units on collision-checked ground. Mechanic demonstrations open a central inspection area and invoke real pickup, upgrade, transformation, tactical and damage functions. These are staged demonstrations, not recordings of an unmodified player session.
+The capture script fixes both the run seed and cosmetic random seed and stops automatic animation frames. Switching languages does not advance the simulation. Theme screenshots retain the generated map and position units on collision-checked ground. Mechanic demonstrations open a central inspection area and invoke real pickup, upgrade, transformation, tactical and damage functions. The battle-review capture uses fixture statistics to demonstrate the report. These are staged demonstrations, not recordings of an unmodified player session.
 
 塔身对照图直接调用游戏绘制函数拼排，不是完整战场截图。手机图使用 Chrome 390×844 / 844×390 视口模拟，未表示真实手机硬件测试。桌面截图 1440×1120；塔身图 1200×780。GIF 从同一段模拟每 100ms 采样一次，中英各 50 帧、800×592、无音轨；通过 `encode-media.py` 与 Pillow 缩放量化编码。
 

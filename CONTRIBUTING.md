@@ -32,7 +32,7 @@
 ## 代码约定
 
 - 以现有文件风格为准；JavaScript 使用现有两空格缩进，避免全文件格式化造成噪声。
-- 游戏逻辑与界面优先修改根目录 `index.html`，多语言词条修改 `i18n-data.js`，不要编辑生成的 `desktop/app/index.html` 或 `desktop/app/i18n-data.js`。
+- 游戏逻辑修改 `src/` 中对应模块，样式修改 `styles/game.css`，页面结构修改 `index.html`；基础词典位于 `i18n-data.js`，v2.15 新增词条位于 `src/i18n.js`。不要编辑生成的 `desktop/app/index.html` 或 `desktop/app/i18n-data.js`。
 - 排行榜后端位于 `server/`，保持 Node.js 20+、Express、SQLite 和现有 API 契约；数据库默认不预置任何成绩。
 - 平衡数值集中在现有配置对象中（`DIFFICULTIES`、`UPGRADES`、`COMBOS`、`POWERUPS`、`ENEMY_TYPES`）。
 - 存档结构变更必须提升 `v` 或提供兼容处理，避免旧存档导致白屏；提交前测试“保存 → 刷新 → 继续”。

@@ -1,6 +1,32 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.14.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.15.0**
+
+## v2.15 模块架构与稳定模拟
+
+`index.html` 按依赖顺序加载 classic scripts；共享 lexical scope 保留旧函数契约，不依赖前端框架。离线构建按相同顺序合并到私有 IIFE，并用 Terser 压缩；移除控制流/字符串重混淆及其依赖。新增模块时同步 HTML 引用即可。
+
+| 文件 | 职责 |
+| --- | --- |
+| `src/engine.js` | `FixedStepClock`、`BattleRandom`、`BulletGrid` |
+| `src/config.js` / `content.js` / `entities.js` | 常量、主题、改装、车辆与敌人配置 |
+| `src/game.js` / `strategy.js` | 战斗模拟、三路改装、塔资源与技能预警 |
+| `src/persistence.js` | 保存、恢复、缺失字段兼容 |
+| `src/map.js` / `terrain.js` | 地图生成、连续地表/水域、细叶与接触阴影 |
+| `src/render.js` / `sprites.js` | 场景缓存、实体、特效与 HUD |
+| `src/input.js` / `settings.js` | 操作、触屏、画质与本地配置 |
+| `src/i18n.js` / `ui.js` | 翻译运行时、v2.15 十语词条与 DOM 界面 |
+| `src/audio.js` / `leaderboard.js` / `utils.js` / `boot.js` | 音频、排行榜、工具、启动及主循环 |
+| `styles/game.css` | 全部页面样式与响应式布局 |
+
+- `FixedStepClock` 固定 1/60 秒、每帧最多追赶 6 步，页面隐藏后重置累计时间，避免补算后台战斗。
+- `BattleRandom` 只供战斗和地图使用；特效使用独立随机流。新存档记录种子和状态，旧档补默认值。渲染或画质变化不消耗战斗随机数。
+- `BulletGrid` 用扫掠 AABB 查候选，按原数组顺序排序，再运行原精确相交检测；保留高速弹、穿透与互抵判定顺序。
+- 主题缓存只保留当前与下一主题；空闲时预热下一主题，地图身份或画质变化后重建。墙体接触阴影在动态层读取当前地图，销毁不留下旧阴影。
+- 流畅档限制 DPR ≤ 1、缓存 1×、粒子 180、履带痕迹 80、天气取 1/3；精细档保留原上限。两档都运行完整 60Hz 逻辑。
+- `strategy.js` 集中管理三路改装、联动预览、零件开销、塔操作与敌方预警绘制；`persistence.js` 保存对应资源、战报、超载和技能前摇。
+
+回归入口为 `desktop/scripts/test-{visual,engine,strategy,display}.cjs`，共同接受 `PLAYWRIGHT_MODULE`、`CHROME_PATH` 和 `SF_TEST_URL`。分别在源码服务器与正式合并包服务器运行；性能方法、原始 JSON 和验证边界见 [OPTIMIZATION_v2.15.md](OPTIMIZATION_v2.15.md)。
 
 v2.14 场景由 `drawEnvironmentProp` 的十二主题独立造型库和 `drawThemeProps` 的确定性选址组成。地标/副地标各一处，其余四种陈设至多两处。选址只读地图和塔位置；缓存按主题与地图对象身份更新，砖块损伤不会触发每帧重建。所有造型均为 Canvas 程序图形，无新增图片依赖。设计说明见 [ENVIRONMENT_v2.14.md](ENVIRONMENT_v2.14.md)。
 
@@ -47,16 +73,16 @@ v2.14 场景由 `drawEnvironmentProp` 的十二主题独立造型库和 `drawThe
 
 ## 技术边界
 
-- `index.html` 是浏览器版的唯一运行入口，包含内联 CSS、Canvas 2D 游戏逻辑、存档、排行榜客户端、Web Audio 合成音乐与音效。
+- `index.html` 是浏览器版的页面入口，按依赖顺序引用 `styles/game.css` 与 `src/*.js`。
 - `i18n-data.js` 保存十语词典、简繁映射、动态数字模板与语言元数据；`vendor/qrcode.js` 为分享二维码库。
 - 游戏单机运行不需要外部图像、字体、音频服务或后端。
 - `server/` 是独立的 Express + SQLite 排行榜服务，可由同一个 Node 进程同时托管根目录游戏。
 - `desktop/app/main.js` 负责 Electron 窗口、单实例、数据目录、窗口尺寸持久化、`sf:resize` / `sf:fullscreen` IPC 与外部邮件链接；`desktop/app/preload.js` 通过 `contextBridge` 暴露受限的 `window.sfDesktop`。
-- `desktop/scripts/build-app.js` 从根目录读取 HTML，压缩样式并混淆脚本，写入 `desktop/app/index.html`，并复制 `i18n-data.js` 与 `vendor/qrcode.js`。
+- `desktop/scripts/build-app.js` 从根目录读取 HTML 及其引用的本地模块，将样式与 JS 合并压缩到 `desktop/app/index.html`，并复制 `i18n-data.js` 与 `vendor/qrcode.js`。
 - `desktop/app/index.html` 是生成物，不应手工修改或提交。
 - 所有源码文件头、HTML meta、package 元数据与可执行文件属性必须保留 `Hublot Cheung` 版权信息；不得删除界面/战场/HUD/文档签名。
 
-代码采用单文件游戏实现，没有前端框架或模块打包器。新增功能优先遵循现有区块划分，避免为了目录结构而重写运行逻辑。
+代码按职责分文件，没有前端框架。浏览器直接加载源码模块，桌面构建使用项目内的小型合并器。新增功能遵循模块边界，改动后同时检查源码与合并构建。
 
 ## 环境与运行
 
@@ -82,7 +108,7 @@ npm test         # Node 内置测试，使用临时数据库
 
 ## 源码导航
 
-可在 `index.html` 中搜索以下标识，不必依赖易变化的行号：
+可在 `src/` 中搜索以下标识，不必依赖易变化的行号：
 
 | 标识 | 负责内容 |
 | --- | --- |
@@ -158,14 +184,14 @@ npm test         # Node 内置测试，使用临时数据库
 
 ## v2.5 多语言、分享与 GitHub Pages
 
-- `i18n-data.js` 通过 `window.SF_I18N` 暴露 `languages`、`tables`、`patterns`、`patternsPost`、`s2t`；`index.html` 中的运行时构建 `tr()`、短语表与正则模板。
+- `i18n-data.js` 通过 `window.SF_I18N` 暴露 `languages`、`tables`、`patterns`、`patternsPost`、`s2t`；`src/i18n.js` 构建 `tr()`、短语表与正则模板。
 - 中文源文本作为键；`tables[lang]` 直接保存译文的完整映射。繁體中文由 OpenCC 全文转换，粵語额外做用词替换。
 - DOM 文本节点首次出现时记录原文，语言切换时重新翻译；动态插入的节点由 `MutationObserver` 捕获。`placeholder`、`title`、`aria-label`、`alt` 同步翻译。
 - Canvas 通过包装 `fillText`、`strokeText`、`measureText` 翻译所有绘制文本；`spacedText` 会先翻译整句再逐字绘制。
 - 动态数字文案使用 `patterns`（先于短语替换，如波次/排名/上传状态）与 `patternsPost`（后置量词，如秒/级/次/名）两阶段正则模板。
 - 阿拉伯语设置 `document.documentElement.dir='rtl'`，RTL 样式集中在 `html[dir="rtl"]` 区块；Canvas 在 `lang==='ar'` 时设置 `direction='rtl'`。
 - 分享面板写入 `UI.openShare()`；二维码使用 `qrcode-generator` 生成；战绩卡片使用 1200×630 Canvas 绘制，支持下载或 Web Share 文件。
-- GitHub Pages 使用 **main 分支根目录**，公开地址 `https://hublotcheung.github.io/steel-frontier/`。发布后需确认 `index.html`、`i18n-data.js` 与 `vendor/qrcode.js` 均可公网访问。
+- GitHub Pages 使用 **main 分支根目录**，公开地址 `https://hublotcheung.github.io/steel-frontier/`。发布后需确认 `index.html`、全部 `src/*.js`、`styles/game.css`、`i18n-data.js` 与 `vendor/qrcode.js` 均可公网访问。
 
 ## 桌面构建
 
@@ -177,7 +203,7 @@ npm install
 npm run build:app
 ```
 
-`build:app` 会输出 `desktop/app/index.html`。混淆用于发布加工，不是安全边界或源码保密承诺；本项目源码以 PolyForm Noncommercial 1.0.0 非商业专有许可公开，严禁商业用途。
+`build:app` 会输出 `desktop/app/index.html`。v2.15 使用合并与标准压缩，不再重混淆；本项目源码以 PolyForm Noncommercial 1.0.0 非商业专有许可公开，严禁商业用途。
 
 ### Windows x64
 
@@ -246,6 +272,8 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 
 ## 制作 Windows 便携 ZIP
 
+v2.15 可使用 `node desktop/scripts/package-portable.cjs /absolute/staged/project`。先在指定目录完成 `desktop` 的 Windows 构建；脚本核对 ASAR 的允许文件、版本及内容，附带许可证与说明，生成并校验 ZIP，输出到当前仓库 `release/`。需要系统 `zip` / `unzip`。正式入口为 439,551 字节，约比 v2.14 的 2,958,032 字节小 85%，不含词典、二维码库或 Electron 本体。
+
 构建完成后，将 `desktop/dist/win-unpacked/` 整个目录放入 `SteelFrontier/` 顶层，附带 LICENSE.txt、EULA.md 与便携说明，再压缩。Linux 环境可使用 `zip`：
 
 ```bash
@@ -266,7 +294,7 @@ sha256sum release/SteelFrontier-Windows-x64-Portable.zip | sed 's#release/##' > 
 
 ## 发布约定
 
-1. 同步版本号：`index.html` 的 `VERSION`、`desktop/package.json`、`desktop/app/main.js` 的 About 版本、README、CHANGELOG、EULA 与便携说明；确认 LICENSE/EULA 与包元数据一致。
+1. 同步版本号：`src/config.js` 的 `VERSION`、`index.html` 签名、`desktop/package.json` 与 lockfile、README、CHANGELOG 与便携说明；Electron 从包元数据读取版本，确认 LICENSE/EULA 与包元数据一致。
 2. 执行相关手工检查，在目标系统验证桌面包；运行后端测试。
 3. 创建 ZIP 和 SHA-256 文件。ZIP 作为 Release 附件上传，不纳入 Git；校验文件保存在 `release/`。
 4. 将源码、文档和校验文件提交并推送到 `main`；不要强推。

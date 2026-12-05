@@ -3,7 +3,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const JavaScriptObfuscator = require('javascript-obfuscator');
 const { minify } = require('html-minifier-terser');
 
 (async () => {
@@ -12,51 +11,23 @@ const { minify } = require('html-minifier-terser');
   const outDir = path.join(root, 'app');
   const outPath = path.join(outDir, 'index.html');
 
+  const project = path.dirname(srcPath);
   const src = fs.readFileSync(srcPath, 'utf8');
-  const match = src.match(/<script>([\s\S]*)<\/script>/);
-  if (!match) throw new Error('Game script not found in ' + srcPath);
-
-  const obfuscated = JavaScriptObfuscator.obfuscate(match[1], {
-    compact: true,
-    controlFlowFlattening: true,
-    controlFlowFlatteningThreshold: 0.12,
-    deadCodeInjection: true,
-    deadCodeInjectionThreshold: 0.03,
-    debugProtection: false,
-    disableConsoleOutput: true,
-    identifierNamesGenerator: 'hexadecimal',
-    log: false,
-    numbersToExpressions: false,
-    renameGlobals: false,
-    selfDefending: false,
-    simplify: true,
-    splitStrings: true,
-    splitStringsChunkLength: 6,
-    stringArray: true,
-    stringArrayCallsTransform: true,
-    stringArrayCallsTransformThreshold: 0.5,
-    stringArrayEncoding: ['base64'],
-    stringArrayIndexShift: true,
-    stringArrayRotate: true,
-    stringArrayShuffle: true,
-    stringArrayWrappersCount: 2,
-    stringArrayWrappersChainedCalls: true,
-    stringArrayWrappersParametersMaxCount: 4,
-    stringArrayWrappersType: 'function',
-    stringArrayThreshold: 0.75,
-    transformObjectKeys: false,
-    unicodeEscapeSequence: false,
-    seed: 20261128
-  }).getObfuscatedCode();
-
-  if (obfuscated.includes('</script>')) throw new Error('Unexpected script terminator in obfuscated code');
-
-  const merged = src.replace(/<script>[\s\S]*<\/script>/, '<script>\n' + obfuscated + '\n</script>');
+  const sources = [...src.matchAll(/<script src="(src\/[^"]+\.js)"><\/script>/g)];
+  if (!sources.length) throw new Error('No runtime modules in ' + srcPath);
+  const code = sources.map(([,file]) => fs.readFileSync(path.join(project,file),'utf8')).join('\n;\n');
+  if (code.includes('</script>')) throw new Error('Unexpected script terminator in source');
+  // Same ordered modules as the browser; one private scope in the offline build.
+  // Hot loops intentionally avoid control-flow/string decoding transformations.
+  let merged = src.replace(/<script src="src\/[^"]+\.js"><\/script>/g,'');
+  merged = merged.replace('</body>','<script>(function(){\n'+code+'\n})();</script>\n</body>');
+  merged = merged.replace(/<link rel="stylesheet" href="(styles\/[^"]+)">/g,(_,file)=>
+    '<style>'+fs.readFileSync(path.join(project,file),'utf8')+'</style>');
   const output = await minify(merged, {
     collapseWhitespace: true,
     removeComments: true,
     minifyCSS: true,
-    minifyJS: false,
+    minifyJS: {compress:{passes:2},mangle:true},
     removeAttributeQuotes: false,
     removeEmptyAttributes: false,
     keepClosingSlash: true,
@@ -73,7 +44,7 @@ const { minify } = require('html-minifier-terser');
     fs.mkdirSync(path.join(outDir, 'vendor'), { recursive: true });
     fs.copyFileSync(qrSrc, path.join(outDir, 'vendor', 'qrcode.js'));
   }
-  console.log('Built ' + outPath + ' (' + output.length + ' bytes)');
+  console.log('Built ' + outPath + ' (' + Buffer.byteLength(output) + ' bytes)');
 })().catch(err => {
   console.error(err);
   process.exit(1);

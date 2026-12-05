@@ -1,8 +1,8 @@
-/* v2.14: actual runtime captures. Both languages share the exact same scene state. */
+/* v2.15: actual runtime captures. Both languages share the exact same scene state. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const output=path.resolve(__dirname,'../../docs/media');
-const frames=fs.mkdtempSync(path.join(os.tmpdir(),'sf-v214-frames-'));
+const frames=fs.mkdtempSync(path.join(os.tmpdir(),'sf-v215-frames-'));
 const langs=['zh-CN','en'];
 const selected=new Set((process.env.SF_CAPTURE_ONLY||'').split(',').filter(Boolean));
 const wants=name=>!selected.size||selected.has(name);
@@ -33,8 +33,8 @@ const wants=name=>!selected.size||selected.has(name);
     await page.setViewportSize({width:1440,height:1120});await page.locator('#startBtn').click();
     const setup=async(theme='jurassic',mode='campaign',scene='battle')=>{
       await page.evaluate(({theme,mode,scene})=>{
-        let seed=214031;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-        const g=__STEEL,d=__SF_DATA;g.themeChoice=theme;g.isTouch=false;
+        let seed=215031;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+        const g=__STEEL,d=__SF_DATA;g.nextRunSeed=215031;g.themeChoice=theme;g.isTouch=false;
         const coop=['tactical','air-support','gameplay'].includes(scene);
         g.start('COMMANDER','cyan','normal',coop?'coop':'solo','assault',scene==='air-support'?'amphibious':'engineer',mode);
         g.enemies=[];g.powerups=[];g.particles=[];g.texts=[];g.clock=12;g.time=12;g.banner=null;
@@ -99,6 +99,27 @@ const wants=name=>!selected.size||selected.has(name);
     ]){await setup(theme,mode,scene);await capture(scene);}
     const themes=await page.evaluate(()=>__SF_DATA.THEMES.map(t=>t.id));
     for(const theme of themes){await setup(theme,'campaign','theme-'+theme);await capture('theme-'+theme);}
+    await setup('industrial');
+    await page.evaluate(()=>{
+      const g=__STEEL;g.enemies.forEach(e=>{e.skillPending=true;e.skillWindup=.65;e.skillDir=2;});
+    });await capture('enemy-warning');
+    await setup('jurassic');
+    await page.evaluate(()=>{
+      const g=__STEEL,t=g.defenseTowers.find(t=>t.team==='player'),p=g.players[0];
+      p.x=t.x;p.y=t.y-45;p.spawnTimer=0;t.hp=1;g.salvage=12;g.state='playing';
+      g.towerAction('repair');g.towerAction('boost');g.state='paused';
+    });await capture('tower-support');
+    await page.evaluate(()=>{
+      const g=__STEEL;g.state='playing';g.waveCleared=true;g.upgradeLevels.firerate=2;
+      g.openReward();
+    });await capture('upgrade-routes');
+    await setup('industrial');
+    await page.evaluate(()=>{
+      const g=__STEEL;g.battleReport={damageTaken:9,coreHits:3,salvageEarned:12,towerRepairs:2,towerBoosts:1};
+      g.kills=18;g.score=3600;g.state='gameover';__SF_UI.showGameOver(g);
+    });await capture('battle-review');
+    await page.evaluate(()=>__SF_UI.openSettings());await capture('graphics-settings');
+    await page.evaluate(()=>__SF_UI.hideAll());
     // Contact sheet uses live tower rendering; it is explicitly documented as a comparison.
     for(const lang of wants('tower-skins')?langs:[]){
       const sheet=await page.evaluate(lang=>{
@@ -107,7 +128,7 @@ const wants=name=>!selected.size||selected.has(name);
         const x=c.getContext('2d');x.fillStyle='#eef2f5';x.fillRect(0,0,c.width,c.height);
         x.fillStyle='#253e54';x.font='600 25px "PingFang SC",sans-serif';
         x.fillText(lang==='en'?'STEEL FRONTIER / 12 THEME TOWER SKINS':'钢铁前线 / 十二主题防御塔外观',30,43);
-        x.font='12px sans-serif';x.fillStyle='#728698';x.fillText(lang==='en'?'GATLING · FROST · CANNON · REPAIR / v2.14.0 / © 2026 HUBLOT CHEUNG':'机炮 · 霜冻 · 重炮 · 维修 / v2.14.0 / © 2026 HUBLOT CHEUNG',30,68);
+        x.font='12px sans-serif';x.fillStyle='#728698';x.fillText(lang==='en'?'GATLING · FROST · CANNON · REPAIR / v2.15.0 / © 2026 HUBLOT CHEUNG':'机炮 · 霜冻 · 重炮 · 维修 / v2.15.0 / © 2026 HUBLOT CHEUNG',30,68);
         d.THEMES.forEach((theme,i)=>{
           const px=24+i%4*294,py=91+Math.floor(i/4)*222;x.fillStyle=theme.floor;x.fillRect(px,py,276,204);
           x.fillStyle=['neon','cyberpunk','volcano'].includes(theme.id)?'#ffffff':'#203e49';x.font='600 15px "PingFang SC",sans-serif';x.fillText(lang==='en'?theme.en:theme.name,px+15,py+26);
@@ -124,7 +145,7 @@ const wants=name=>!selected.size||selected.has(name);
     for(let frame=0;wants('gameplay')&&frame<50;frame++){
       await page.evaluate(()=>{
         const g=__STEEL;g.state='playing';
-        for(let k=0;k<3;k++)g.update(1/30);
+        for(let k=0;k<6;k++)g.update(1/60);
         g.banner=null;g.shake=0;g.state='paused';
       });
       for(const lang of langs){
@@ -135,6 +156,6 @@ const wants=name=>!selected.size||selected.has(name);
     assert.deepEqual(errors,[]);
     const names=fs.readdirSync(path.join(output,'en')).filter(n=>n.endsWith('.png'));
     assert.deepEqual(names,fs.readdirSync(path.join(output,'zh-CN')).filter(n=>n.endsWith('.png')));
-    console.log(JSON.stringify({version:'2.14.0',pngPerLanguage:names.length,frames,frameCount:wants('gameplay')?50:0,durationMs:wants('gameplay')?5000:0,errors},null,2));
+    console.log(JSON.stringify({version:'2.15.0',pngPerLanguage:names.length,frames,frameCount:wants('gameplay')?50:0,durationMs:wants('gameplay')?5000:0,errors},null,2));
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

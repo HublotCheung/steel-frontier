@@ -8,11 +8,11 @@
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.14.0** · **十二主题独立地标 · 恐龙骨架重绘 · 全套中英文实机素材** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v2.15.0** · **轻量引擎 · 连续地形 · 三路改装 · 塔防资源决策** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.14.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.15.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.14 中文首页：独立炮塔与双履带坦克，开放战备台](docs/media/zh-CN/menu.png)
+![钢铁前线 v2.15 中文首页：独立炮塔与双履带坦克，开放战备台](docs/media/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -22,11 +22,13 @@ Designed & developed by **Hublot Cheung**
 
 本作品源码公开以便学习、审阅与社区协作，但**严禁任何商业用途**，全部版权与署名归 **Hublot Cheung** 所有。许可条款见 [LICENSE.txt](LICENSE.txt) 与 [EULA.md](EULA.md)。
 
-浏览器版的页面、样式与游戏逻辑集中在 `index.html` 中，多语言数据位于 `i18n-data.js`，分享二维码库位于 `vendor/qrcode.js`；桌面版使用 Electron 封装。排行榜后端位于 `server/`，基于 Express + SQLite，可独立部署，也可与游戏同域托管。游戏内不包含任何预置或伪造的排行榜成绩。
+浏览器入口为 `index.html`，样式位于 `styles/`，引擎、战斗、表现、存档与界面按职责拆分在 `src/`；多语言数据位于 `i18n-data.js`，分享二维码库位于 `vendor/qrcode.js`。桌面版将运行模块压缩合并后使用 Electron 封装。排行榜后端位于 `server/`，基于 Express + SQLite，可独立部署，也可与游戏同域托管。游戏内不包含任何预置或伪造的排行榜成绩。
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.14 重绘十二主题的 72 种环境造型。每张地图以一处主地标、一处副地标和少量分散陈设组成；侏罗纪拥有大头短臂、曲腿长尾的兽脚类骨架，以及带颈盾和三角的角龙头骨。雪原冰湖、风暴冰隙、沙丘砂岩、城市斑马线、赛博芯片、雨林板根和蘑菇花圃各有独立轮廓。陈设只读地图选址，不修改碰撞或战局。全部截图和动图重新采集，提供对应中文与英文版本。参见[场景设计](docs/ENVIRONMENT_v2.14.md)和[双语素材索引](docs/media/README.md)。
+v2.15 在十二主题独立地标上增加连续地面、水域与河岸、细叶植被、随掩体损毁消失的接触阴影及哑光装甲。清波改装提供火力/控制/生存三条路线并预览即将激活的联动；击杀回收零件，可靠近友塔按 **T 维修、Y 超载**，或点击 HUD 按钮。敌方技能先显示 0.65 秒预警，战后报告给出承伤、核心受击和塔支援统计。
+
+引擎使用 60Hz 固定逻辑步长、独立战斗随机流、子弹空间分区和下一主题预热；“操作与画面”新增精细/流畅画质，流畅档只减少装饰。固定场景 Chrome 实测：四个样板主题的缓存生成中位耗时约 35–37ms → 2.6–2.9ms，绘制约 2.4–2.6ms → 0.7–0.8ms；不代表真实手机或 Windows 帧率。详见[性能与验收记录](docs/OPTIMIZATION_v2.15.md)及[全套双语素材](docs/media/README.md)。
 
 保留开放战备台、25 项可视化改装、12 种实体掉落及十二主题塔身。自动主题每 45 秒有效战斗时间换肤，保留核心次数、塔血量、砖墙损坏和整场进度；非核心模式无核心堡垒。
 
@@ -36,7 +38,7 @@ v2.14 重绘十二主题的 72 种环境造型。每张地图以一处主地标�
 
 ### Windows 便携版
 
-1. 在 [v2.14.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v2.15.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -92,14 +94,14 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 - 核心被摧毁时，只要还有**核心重建次数**，就自动重建并继续战斗，同时触发金色冲击波、闪屏、震屏与短暂冻结敌军。总摧毁次数 = 重建次数 + 1，并按难度提高。
 - 敌方在战场顶部拥有自己的核心；玩家可击穿砖环并摧毁敌方核心。敌方核心与玩家核心拥有相同的重建次数，次数耗尽即获得胜利。
 
-![v2.14 雨林战役：板根、苔木、蕨类、实体掉落与改装](docs/media/zh-CN/battle.png)
+![v2.15 雨林战役：板根、苔木、蕨类、实体掉落与改装](docs/media/zh-CN/battle.png)
 
-![v2.14 侏罗纪遗境：兽脚类骨架、角龙头骨、蛋巢与三趾足迹](docs/media/zh-CN/theme-jurassic.png)
+![v2.15 侏罗纪遗境：兽脚类骨架、角龙头骨、蛋巢与三趾足迹](docs/media/zh-CN/theme-jurassic.png)
 
 <details>
 <summary><strong>查看机甲战斗动图、敌方五种机甲、战术技能与熔岩工厂主题</strong>（点击展开）</summary>
 
-![v2.14 侏罗纪双人机甲、炮塔、导弹与磁场的五秒运行片段](docs/media/zh-CN/gameplay.gif)
+![v2.15 侏罗纪双人机甲、炮塔、导弹与磁场的五秒运行片段](docs/media/zh-CN/gameplay.gif)
 
 ![五种敌方机甲：赤刃、疾影、炮击、攻城与指挥巨像](docs/media/zh-CN/enemy-mecha.png)
 
@@ -109,11 +111,13 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ![熔岩工厂主题：分叉熔岩缝、玄武岩、火山口和散热废件](docs/media/zh-CN/theme-volcano.png)
 
-![v2.14 蘑菇主题足球：上下球门、中央足球、主题防御塔与比分](docs/media/zh-CN/football.png)
+![v2.15 蘑菇主题足球：上下球门、中央足球、主题防御塔与比分](docs/media/zh-CN/football.png)
 
-![v2.14 英雄主题占点：中心区域、守卫进度、白蓝 HUD 与防御塔](docs/media/zh-CN/hot-zone.png)
+![v2.15 英雄主题占点：中心区域、守卫进度、白蓝 HUD 与防御塔](docs/media/zh-CN/hot-zone.png)
 
-所有展示素材均来自 **v2.14.0**，中文与英文使用相同场景状态分别渲染。每种语言包含 24 张 PNG 与一段五秒无声 GIF，涵盖十二主题、首页、战役、技能、机甲、命中/击毁、足球、占点及手机界面。主题截图保留生成地图；机制展示固定单位位置并清理局部观察区域。塔身对照表调用游戏绘制函数生成。详见 [双语素材索引](docs/media/README.md)。
+![三路改装与联动预览](docs/media/zh-CN/upgrade-routes.png)
+
+所有展示素材均来自 **v2.15.0**，中文与英文使用相同场景状态分别渲染。每种语言包含 29 张 PNG 与一段五秒无声 GIF，涵盖十二主题、首页、战役、技能、机甲、命中/击毁、足球、占点、手机界面和新增策略机制。主题截图保留生成地图；机制展示固定单位位置、战报统计并清理局部观察区域。塔身对照表调用游戏绘制函数生成。详见 [双语素材索引](docs/media/README.md)。
 
 </details>
 
@@ -381,12 +385,12 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ## 从源码构建
 
-浏览器开发直接编辑根目录 `index.html`；多语言词条在 `i18n-data.js`，二维码库在 `vendor/qrcode.js`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络；`build:app` 会把 `i18n-data.js` 与 `vendor/qrcode.js` 一并复制进桌面包。
+浏览器开发按职责编辑 `src/`、`styles/game.css` 和页面入口 `index.html`；原词典在 `i18n-data.js`，v2.15 新词条在 `src/i18n.js`，二维码库在 `vendor/qrcode.js`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络；`build:app` 按 HTML 引用顺序合并模块，并复制词典与二维码库。
 
 ```bash
 cd desktop
 npm install
-npm run build:app    # 压缩 HTML/CSS，混淆游戏脚本
+npm run build:app    # 合并模块并压缩 HTML/CSS/JS
 npm run build:win    # 生成 Windows x64 目录包
 ```
 
@@ -405,7 +409,9 @@ npm start
 
 ```text
 steel-frontier/
-├── index.html                 # 页面、样式、Canvas 游戏、存档与排行榜客户端
+├── index.html                 # 页面结构与有序脚本入口
+├── src/                       # 引擎、配置、战斗、绘制、存档与界面
+├── styles/game.css            # 响应式界面样式
 ├── i18n-data.js               # 十语词典、简繁映射、数字模板与 RTL 语言元数据
 ├── vendor/qrcode.js           # qrcode-generator 1.4.4（MIT），分享二维码
 ├── desktop/                   # Electron 桌面封装与构建脚本

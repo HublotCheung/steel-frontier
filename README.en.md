@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.14.0** · **12 distinct environments · Redesigned dinosaur fossils · Complete bilingual media** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v2.15.0** · **Lighter engine · Continuous terrain · Upgrade routes · Tower resource decisions** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.14.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.15.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.14 English menu: modern tank proportions and an open loadout console](docs/media/en/menu.png)
+![Steel Frontier v2.15 English menu: modern tank proportions and an open loadout console](docs/media/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -24,11 +24,15 @@ Play solo or share a keyboard with a friend. Fight through the Core Campaign, co
 
 The source is public for learning, review and community collaboration. **Commercial use is prohibited.** Copyright and attribution remain with **Hublot Cheung**; see [LICENSE.txt](LICENSE.txt) and [EULA.md](EULA.md).
 
-The browser game's page, styles and main logic live in `index.html`, with translations in `i18n-data.js` and the QR library in `vendor/qrcode.js`. Electron provides the desktop wrapper. The optional Express + SQLite backend in `server/` can run separately or serve the game and API from the same origin. Leaderboards contain submitted scores, not preloaded demo results.
+The browser entry is `index.html`, with styles in `styles/` and engine, combat, rendering, persistence and UI modules in `src/`. Translation data lives in `i18n-data.js` and the QR library in `vendor/qrcode.js`. Electron wraps a combined, minified offline build. The optional Express + SQLite backend in `server/` can run separately or serve the game and API from the same origin. Leaderboards contain submitted scores, not preloaded demo results.
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.14 redraws all twelve environments with 72 distinct scenery designs. Each map combines one main landmark, one secondary landmark and a restrained set of smaller props. Jurassic scenery includes a large theropod skeleton with a massive skull, short arms, bent hindlimbs and tapered tail, plus a horned ceratopsian skull. Ice lakes, storm crevasses, sandstone dunes, city crossings, circuit chips, rainforest roots and mushroom gardens each have their own silhouettes. Placement reads the map without changing collisions or battle state. Every screenshot and GIF has been recaptured in matching Chinese and English versions; see the [bilingual gallery](docs/media/README.md).
+v2.15 adds continuous ground, water and riverbanks, fine foliage, cover contact shadows and matte armor to the twelve distinct environments. Between-wave choices cover Firepower, Control and Survival routes and preview newly unlocked synergies. Kills recover salvage; move near a friendly tower and press **T to repair or Y to overdrive**, or use the HUD buttons. Enemy abilities show a 0.65-second warning. Post-battle feedback tracks damage taken, core hits and tower support.
+
+Each run starts with 3 salvage, capped at 12; normal kills grant 1 and bosses grant 3. Repair costs 3 and restores half maximum tower health, including destroyed towers. Overdrive costs 5 and runs tower attack/repair cooldowns at 1.6× speed for 10 seconds. Co-op shares salvage and either player's proximity enables support.
+
+The engine now uses a 60Hz fixed simulation step, an independent battle random stream, spatial bullet queries and next-theme prewarming. Detailed/Performance graphics presets affect decoration only. In fixed-scene Chrome measurements, median cache generation across four themes fell from roughly 35–37ms to 2.6–2.9ms, and rendering from 2.4–2.6ms to 0.7–0.8ms. These are not physical phone or Windows frame-rate claims. See the [performance and verification record](docs/OPTIMIZATION_v2.15.md) and [bilingual gallery](docs/media/README.md).
 
 The open loadout console, 25 visible upgrades, 12 physical loot types and theme-specific towers remain. Automatic themes rotate every 45 seconds of active play while preserving core counters, tower health, damaged walls and battle progress. Non-core modes have no core fortifications.
 
@@ -44,7 +48,7 @@ Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** 
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.14.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.14.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.15.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -98,14 +102,14 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 - A destroyed player core automatically rebuilds while charges remain, accompanied by a golden shockwave, screen effects and a brief enemy freeze. Total destructions needed to exhaust a core equal its rebuild charges plus one.
 - The enemy core sits at the top of the campaign battlefield. Break through its protective ring and exhaust its rebuilds to win.
 
-![v2.14 rainforest campaign with buttress roots, mossy logs, ferns, physical loot and upgrades](docs/media/en/battle.png)
+![v2.15 rainforest campaign with buttress roots, mossy logs, ferns, physical loot and upgrades](docs/media/en/battle.png)
 
-![v2.14 Primal Reserve with a theropod skeleton, ceratopsian skull, nests and three-toed tracks](docs/media/en/theme-jurassic.png)
+![v2.15 Primal Reserve with a theropod skeleton, ceratopsian skull, nests and three-toed tracks](docs/media/en/theme-jurassic.png)
 
 <details>
 <summary><strong>View mecha gameplay, enemy forms, tactical abilities and additional modes</strong></summary>
 
-![Five seconds of v2.14 Jurassic co-op simulation with mecha, sentries, missiles and magnetic fields](docs/media/en/gameplay.gif)
+![Five seconds of v2.15 Jurassic co-op simulation with mecha, sentries, missiles and magnetic fields](docs/media/en/gameplay.gif)
 
 ![Five enemy mecha forms: Crimson Blade, Swift, Artillery, Siege and Command Colossus](docs/media/en/enemy-mecha.png)
 
@@ -115,11 +119,13 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Magma Factory with branching fissures, basalt columns, a crater and cooling hardware](docs/media/en/theme-volcano.png)
 
-![v2.14 mushroom Brawl Ball: opposing goals, a central ball, themed towers and score display](docs/media/en/football.png)
+![v2.15 mushroom Brawl Ball: opposing goals, a central ball, themed towers and score display](docs/media/en/football.png)
 
-![v2.14 hero Hot Zone: capture area, hold progress, white and blue HUD and themed towers](docs/media/en/hot-zone.png)
+![v2.15 hero Hot Zone: capture area, hold progress, white and blue HUD and themed towers](docs/media/en/hot-zone.png)
 
-All media shows **v2.14.0**. Chinese and English images render the same scene state with the corresponding in-game language. Each language includes 24 PNGs and a five-second silent GIF, covering all twelve themes, menu, campaign, abilities, mecha, combat feedback, football, hot zone and phone layouts. Theme captures retain the generated map; mechanic demonstrations set unit positions and open a small inspection area. The tower comparison uses actual game drawing functions. See the [bilingual media index](docs/media/README.md).
+![Upgrade routes and synergy preview](docs/media/en/upgrade-routes.png)
+
+All media shows **v2.15.0**. Chinese and English images render the same scene state with the corresponding in-game language. Each language includes 29 PNGs and a five-second silent GIF, covering all twelve themes, menu, campaign, abilities, mecha, combat feedback, football, hot zone, phone layouts and the new strategy features. Theme captures retain the generated map; mechanic demonstrations set unit positions and report statistics and open a small inspection area. The tower comparison uses actual game drawing functions. See the [bilingual media index](docs/media/README.md).
 
 </details>
 
@@ -383,12 +389,12 @@ The mouse operates menus, cards and HUD buttons; it does not aim the tank. Switc
 
 ## Build from source
 
-Edit `index.html` for the browser game, `i18n-data.js` for translations and `vendor/qrcode.js` only when maintaining the bundled QR dependency. Desktop builds require Node.js, npm and network access for dependencies and Electron. `build:app` also copies the translation data and QR library into the desktop app.
+Edit the relevant `src/` module, `styles/game.css` or the page structure in `index.html`. Base translations live in `i18n-data.js`, with v2.15 additions in `src/i18n.js`; edit `vendor/qrcode.js` only when maintaining the QR dependency. Desktop builds require Node.js, npm and network access for dependencies and Electron. `build:app` combines modules in HTML order and copies the translation data and QR library.
 
 ```bash
 cd desktop
 npm install
-npm run build:app    # Minify HTML/CSS and obfuscate the game script
+npm run build:app    # Combine modules and minify HTML/CSS/JS
 npm run build:win    # Build the Windows x64 application directory
 ```
 
@@ -407,7 +413,9 @@ npm start
 
 ```text
 steel-frontier/
-├── index.html                 # UI, Canvas game, saves and leaderboard client
+├── index.html                 # Page structure and ordered script entry
+├── src/                       # Engine, config, combat, rendering, saves and UI
+├── styles/game.css            # Responsive interface styles
 ├── i18n-data.js               # Ten-language dictionaries, templates and RTL metadata
 ├── vendor/qrcode.js           # qrcode-generator 1.4.4 (MIT), used for sharing
 ├── desktop/                   # Electron wrapper and build scripts
