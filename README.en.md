@@ -8,11 +8,11 @@
 
 Humanoid mecha · Core assault AI · Tactical abilities · 25 upgrades · 19 synergies · 5 game modes · **3v3 squad** · **four tower types** · Defensive towers · Local co-op · Online leaderboards · **10 languages** · **Shareable QR codes and scorecards** · **Custom mobile/desktop controls**
 
-**v2.15.0** · **Lighter engine · Continuous terrain · Upgrade routes · Tower resource decisions** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
+**v3.0.0 · FAULTLINE** · **Three sectors · Relay capture · Command support · Tactical radar** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 portable build · Play on GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v2.15.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v3.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v3.0.0) · [Gameplay guide (中文)](docs/GAMEPLAY.md) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Steel Frontier v2.15 English menu: modern tank proportions and an open loadout console](docs/media/en/menu.png)
+![Steel Frontier v3.0: hangar, mission briefing and command support selection](docs/media/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -28,11 +28,17 @@ The browser entry is `index.html`, with styles in `styles/` and engine, combat, 
 
 This is the full English project overview. Detailed gameplay, deployment, contribution and release-history documents are currently primarily in Chinese; the essential rules, controls and build steps are included below.
 
-v2.15 adds continuous ground, water and riverbanks, fine foliage, cover contact shadows and matte armor to the twelve distinct environments. Between-wave choices cover Firepower, Control and Survival routes and preview newly unlocked synergies. Kills recover salvage; move near a friendly tower and press **T to repair or Y to overdrive**, or use the HUD buttons. Enemy abilities show a 0.65-second warning. Post-battle feedback tracks damage taken, core hits and tower support.
+v3.0 **Faultline** rebuilds the campaign around forward facilities. Foundry, Spillway and Citadel combine authored routes with seeded cover. Hold A/B for **4 seconds** to capture a relay. Mixed presence freezes capture; enemies can reclaim facilities. Allied relays produce energy and salvage, creating a choice between core defense, flank pressure and resources.
+
+Choose **Orbital Strike, Field Repair or EMP Suppression** before deployment. At **60 energy**, press **C** or tap the HUD to call support after a 1.1-second warning. Strike damages enemies and breaks ordinary brick cover; Repair restores allied armor and towers with a brief player shield; EMP freezes all enemies and cancels ability windups. The new hangar, graphite briefing screen, amber commands, radar and relay markers make those decisions visible. The other four modes retain their own rules.
+
+![v3.0 relay ownership and orbital strike warning](docs/media/en/frontline.png)
+
+Firepower/Control/Survival upgrade routes, synergy previews, **T repair / Y overdrive**, enemy warnings and battle reports remain. See the [research and design record](docs/REDESIGN_v3.0.md) and [verification record](docs/VERIFICATION_v3.0.md).
 
 Each run starts with 3 salvage, capped at 12; normal kills grant 1 and bosses grant 3. Repair costs 3 and restores half maximum tower health, including destroyed towers. Overdrive costs 5 and runs tower attack/repair cooldowns at 1.6× speed for 10 seconds. Co-op shares salvage and either player's proximity enables support.
 
-The engine now uses a 60Hz fixed simulation step, an independent battle random stream, spatial bullet queries and next-theme prewarming. Detailed/Performance graphics presets affect decoration only. In fixed-scene Chrome measurements, median cache generation across four themes fell from roughly 35–37ms to 2.6–2.9ms, and rendering from 2.4–2.6ms to 0.7–0.8ms. These are not physical phone or Windows frame-rate claims. See the [performance and verification record](docs/OPTIMIZATION_v2.15.md) and [bilingual gallery](docs/media/README.md).
+The engine retains its 60Hz fixed simulation, independent battle random stream, spatial queries and theme prewarming. A bounded flow cache supports multiple relay targets. Performance graphics affects decoration only. In this release's fixed Chrome scenes, median rendering was about 0.9ms across four themes, with P95 at 1.2–1.6ms. These CPU call timings are not device frame-rate claims. See the [raw measurements](docs/benchmarks/v3.0-chrome.json).
 
 The open loadout console, 25 visible upgrades, 12 physical loot types and theme-specific towers remain. Automatic themes rotate every 45 seconds of active play while preserving core counters, tower health, damaged walls and battle progress. Non-core modes have no core fortifications.
 
@@ -48,7 +54,7 @@ Music remains **Daybreak Parade** (96 BPM) in the menu and **Blue Sky Advance** 
 
 ### Windows portable build
 
-1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v2.15.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0).
+1. Download `SteelFrontier-Windows-x64-Portable.zip` from the [v3.0.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v3.0.0).
 2. **Extract the entire archive** to a writable directory, keeping the complete `SteelFrontier` folder.
 3. Run `SteelFrontier.exe`, enter a commander name, select a paint scheme, difficulty and game mode, and deploy.
 
@@ -102,14 +108,14 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 - A destroyed player core automatically rebuilds while charges remain, accompanied by a golden shockwave, screen effects and a brief enemy freeze. Total destructions needed to exhaust a core equal its rebuild charges plus one.
 - The enemy core sits at the top of the campaign battlefield. Break through its protective ring and exhaust its rebuilds to win.
 
-![v2.15 rainforest campaign with buttress roots, mossy logs, ferns, physical loot and upgrades](docs/media/en/battle.png)
+![v3.0 rainforest campaign with tactical radar and relay facilities](docs/media/en/battle.png)
 
-![v2.15 Primal Reserve with a theropod skeleton, ceratopsian skull, nests and three-toed tracks](docs/media/en/theme-jurassic.png)
+![v3.0 Primal Reserve with distinctive scenery and relay facilities](docs/media/en/theme-jurassic.png)
 
 <details>
 <summary><strong>View mecha gameplay, enemy forms, tactical abilities and additional modes</strong></summary>
 
-![Five seconds of v2.15 Jurassic co-op simulation with mecha, sentries, missiles and magnetic fields](docs/media/en/gameplay.gif)
+![Five seconds of v3.0 co-op simulation with relay capture and command support](docs/media/en/gameplay.gif)
 
 ![Five enemy mecha forms: Crimson Blade, Swift, Artillery, Siege and Command Colossus](docs/media/en/enemy-mecha.png)
 
@@ -119,19 +125,19 @@ GitHub Pages hosts the static game, **not this backend**. For leaderboards on th
 
 ![Magma Factory with branching fissures, basalt columns, a crater and cooling hardware](docs/media/en/theme-volcano.png)
 
-![v2.15 mushroom Brawl Ball: opposing goals, a central ball, themed towers and score display](docs/media/en/football.png)
+![v3.0 mushroom Brawl Ball: opposing goals, a central ball, themed towers and score display](docs/media/en/football.png)
 
-![v2.15 hero Hot Zone: capture area, hold progress, white and blue HUD and themed towers](docs/media/en/hot-zone.png)
+![v3.0 hero Hot Zone: capture area, hold progress, tactical HUD and themed towers](docs/media/en/hot-zone.png)
 
 ![Upgrade routes and synergy preview](docs/media/en/upgrade-routes.png)
 
-All media shows **v2.15.0**. Chinese and English images render the same scene state with the corresponding in-game language. Each language includes 29 PNGs and a five-second silent GIF, covering all twelve themes, menu, campaign, abilities, mecha, combat feedback, football, hot zone, phone layouts and the new strategy features. Theme captures retain the generated map; mechanic demonstrations set unit positions and report statistics and open a small inspection area. The tower comparison uses actual game drawing functions. See the [bilingual media index](docs/media/README.md).
+All media shows **v3.0.0**. Chinese and English images render the same scene state. Each language includes **33 PNGs and a five-second silent GIF**, covering three sectors, relays/support, twelve themes and the existing modes. Sector and theme captures retain the generated map. Mechanic demonstrations set positions, resources, ownership and report statistics and open a small inspection area. The tower comparison uses actual game drawing functions. These are staged runtime demonstrations; see the [bilingual media index](docs/media/README.md).
 
 </details>
 
 ## Interface and visual design
 
-- The current interface uses a white and blue loadout console and spacious HUD. Battlefields combine restrained miniature scenery, distinct landmarks and textured cover. Faction outlines, controls and display settings are customizable.
+- The current interface uses a graphite briefing screen and amber command HUD with radar, relay and support status. Battlefields retain distinctive landmarks and textured cover. Faction outlines, controls and display settings are customizable.
 - The desktop menu combines a two-column loadout with a full-width mode selector. Mobile uses a scrolling single column and prompts portrait users to rotate when entering battle.
 - The HUD, pause menu, upgrade cards, results, codex, leaderboards, feedback and startup screen share typography, spacing and button styles.
 - **Hublot Cheung** attribution appears across the interface, battlefield, HUD, loading and results screens, documentation, source headers and package metadata. Preserve these notices.
@@ -389,7 +395,7 @@ The mouse operates menus, cards and HUD buttons; it does not aim the tank. Switc
 
 ## Build from source
 
-Edit the relevant `src/` module, `styles/game.css` or the page structure in `index.html`. Base translations live in `i18n-data.js`, with v2.15 additions in `src/i18n.js`; edit `vendor/qrcode.js` only when maintaining the QR dependency. Desktop builds require Node.js, npm and network access for dependencies and Electron. `build:app` combines modules in HTML order and copies the translation data and QR library.
+Edit the relevant `src/` module, `styles/` stylesheet or the page structure in `index.html`. Base translations live in `i18n-data.js`, with additions in `src/i18n.js` and `src/faultline-i18n.js`; edit `vendor/qrcode.js` only when maintaining the QR dependency. Desktop builds require Node.js, npm and network access for dependencies and Electron. `build:app` combines modules in HTML order and copies the translation data and QR library.
 
 ```bash
 cd desktop

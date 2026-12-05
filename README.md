@@ -4,15 +4,15 @@
 
 # 钢铁前线 · Steel Frontier
 
-**驾驶专属战车，守住指挥核心。**
+**断层行动：占领中继，接管战场。**
 
 人形机甲变形 · 核心攻防 AI · 战术技能组 · 25 项改装 · 19 种联动 · 5 种游戏模式 · **3V3 战术小队** · **四种防御塔** · 双方防御塔 · 本地双人 · 在线排行榜 · **10 种语言** · **分享二维码与战绩卡片** · **手机/桌面操作自定义**
 
-**v2.15.0** · **轻量引擎 · 连续地形 · 三路改装 · 塔防资源决策** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
+**v3.0.0 · FAULTLINE** · **三大战区 · 中继争夺 · 指挥支援 · 战术雷达** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 便携版 · GitHub Pages 在线游玩
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v2.15.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v3.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v3.0.0) · [玩法手册](docs/GAMEPLAY.md) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![钢铁前线 v2.15 中文首页：独立炮塔与双履带坦克，开放战备台](docs/media/zh-CN/menu.png)
+![钢铁前线 v3.0 中文首页：机库、行动简报与三种指挥支援](docs/media/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -26,9 +26,15 @@ Designed & developed by **Hublot Cheung**
 
 本页提供 [完整英文版](README.en.md)。详细玩法、部署和贡献文档目前主要使用中文；英文版 README 已涵盖主要规则、操作与构建步骤。
 
-v2.15 在十二主题独立地标上增加连续地面、水域与河岸、细叶植被、随掩体损毁消失的接触阴影及哑光装甲。清波改装提供火力/控制/生存三条路线并预览即将激活的联动；击杀回收零件，可靠近友塔按 **T 维修、Y 超载**，或点击 HUD 按钮。敌方技能先显示 0.65 秒预警，战后报告给出承伤、核心受击和塔支援统计。
+v3.0「断层行动」重做局内决策与指挥界面。铸造厂、分流河道、堡垒街区采用预设路网与种子掩体。战役中进入 A/B 区域停留 **4 秒**占领中继；敌我同时在场则停止进度，敌军也会争夺。友方控制提供能量与零件，迫使玩家在守核、侧翼与资源之间选择。
 
-引擎使用 60Hz 固定逻辑步长、独立战斗随机流、子弹空间分区和下一主题预热；“操作与画面”新增精细/流畅画质，流畅档只减少装饰。固定场景 Chrome 实测：四个样板主题的缓存生成中位耗时约 35–37ms → 2.6–2.9ms，绘制约 2.4–2.6ms → 0.7–0.8ms；不代表真实手机或 Windows 帧率。详见[性能与验收记录](docs/OPTIMIZATION_v2.15.md)及[全套双语素材](docs/media/README.md)。
+部署前选择 **轨道打击 / 战地维护 / 电磁压制**。能量达到 **60** 后按 **C** 或点击 HUD 发动，1.1 秒预警后生效。支援分别提供范围打击与破墙、全队装甲和友塔修复、全场敌军冻结。新机库、石墨色行动简报、琥珀指令、实时雷达和中继归属共同组成新版界面。其余四模式保留自身规则。
+
+![v3.0 中继归属与轨道支援预警](docs/media/zh-CN/frontline.png)
+
+保留火力/控制/生存三路改装及联动预览，击杀回收零件、**T 维修 / Y 超载**、敌人技能预警和战后复盘。设计依据与 GitHub skills 审阅见 [重做设计记录](docs/REDESIGN_v3.0.md)，验证边界见 [v3.0 验收记录](docs/VERIFICATION_v3.0.md)。
+
+引擎保留 60Hz 固定逻辑、独立战斗随机流、空间查询和主题预热；新增多目标寻路缓存，避免双中继来回重算。流畅画质只减少装饰。本次四主题 Chrome 绘制中位数约 0.9ms，P95 为 1.2–1.6ms；这是固定场景 CPU 调用测量，不代表设备帧率，见 [原始数据](docs/benchmarks/v3.0-chrome.json)。
 
 保留开放战备台、25 项可视化改装、12 种实体掉落及十二主题塔身。自动主题每 45 秒有效战斗时间换肤，保留核心次数、塔血量、砖墙损坏和整场进度；非核心模式无核心堡垒。
 
@@ -38,7 +44,7 @@ v2.15 在十二主题独立地标上增加连续地面、水域与河岸、细�
 
 ### Windows 便携版
 
-1. 在 [v2.15.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v2.15.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
+1. 在 [v3.0.0 Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v3.0.0) 下载 `SteelFrontier-Windows-x64-Portable.zip`。
 2. **完整解压**到可写目录，保留整个 `SteelFrontier` 文件夹。
 3. 双击 `SteelFrontier.exe`，输入指挥官代号、选择涂装、难度与游戏模式，开始战斗。
 
@@ -94,14 +100,14 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 - 核心被摧毁时，只要还有**核心重建次数**，就自动重建并继续战斗，同时触发金色冲击波、闪屏、震屏与短暂冻结敌军。总摧毁次数 = 重建次数 + 1，并按难度提高。
 - 敌方在战场顶部拥有自己的核心；玩家可击穿砖环并摧毁敌方核心。敌方核心与玩家核心拥有相同的重建次数，次数耗尽即获得胜利。
 
-![v2.15 雨林战役：板根、苔木、蕨类、实体掉落与改装](docs/media/zh-CN/battle.png)
+![v3.0 雨林战役与战术雷达](docs/media/zh-CN/battle.png)
 
-![v2.15 侏罗纪遗境：兽脚类骨架、角龙头骨、蛋巢与三趾足迹](docs/media/zh-CN/theme-jurassic.png)
+![v3.0 侏罗纪遗境：主题地标与中继设施](docs/media/zh-CN/theme-jurassic.png)
 
 <details>
 <summary><strong>查看机甲战斗动图、敌方五种机甲、战术技能与熔岩工厂主题</strong>（点击展开）</summary>
 
-![v2.15 侏罗纪双人机甲、炮塔、导弹与磁场的五秒运行片段](docs/media/zh-CN/gameplay.gif)
+![v3.0 双人机甲、中继占领与指挥支援五秒运行片段](docs/media/zh-CN/gameplay.gif)
 
 ![五种敌方机甲：赤刃、疾影、炮击、攻城与指挥巨像](docs/media/zh-CN/enemy-mecha.png)
 
@@ -111,19 +117,19 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ![熔岩工厂主题：分叉熔岩缝、玄武岩、火山口和散热废件](docs/media/zh-CN/theme-volcano.png)
 
-![v2.15 蘑菇主题足球：上下球门、中央足球、主题防御塔与比分](docs/media/zh-CN/football.png)
+![v3.0 蘑菇主题足球：上下球门、中央足球、主题防御塔与比分](docs/media/zh-CN/football.png)
 
-![v2.15 英雄主题占点：中心区域、守卫进度、白蓝 HUD 与防御塔](docs/media/zh-CN/hot-zone.png)
+![v3.0 英雄主题占点：中心区域、守卫进度、战术 HUD 与防御塔](docs/media/zh-CN/hot-zone.png)
 
 ![三路改装与联动预览](docs/media/zh-CN/upgrade-routes.png)
 
-所有展示素材均来自 **v2.15.0**，中文与英文使用相同场景状态分别渲染。每种语言包含 29 张 PNG 与一段五秒无声 GIF，涵盖十二主题、首页、战役、技能、机甲、命中/击毁、足球、占点、手机界面和新增策略机制。主题截图保留生成地图；机制展示固定单位位置、战报统计并清理局部观察区域。塔身对照表调用游戏绘制函数生成。详见 [双语素材索引](docs/media/README.md)。
+所有展示素材均来自 **v3.0.0**，中文与英文使用相同场景状态分别渲染。每种语言包含 **33 张 PNG 与一段五秒无声 GIF**，涵盖三大战区、中继/支援、十二主题及原有模式。战区与主题截图保留生成地图；机制展示设置单位、资源、归属和战报统计，并清理局部观察区域。塔身对照表调用游戏绘制函数生成。这些是布置过的运行演示，详见 [双语素材索引](docs/media/README.md)。
 
 </details>
 
 ## 界面与视觉
 
-- 当前界面采用白蓝战备台与留白 HUD；战场使用低饱和微缩场景、主题地标与有材质细节的掩体。阵营描边、操作及画面设置可自定义。
+- 当前界面采用石墨色行动简报与琥珀指令 HUD，包含雷达、中继和支援状态；战场保留主题地标与材质掩体。阵营描边、操作及画面设置可自定义。
 - 主菜单/封面为双列战备配置与全宽模式选择；桌面端一屏完成模式、难度、座驾、段位与开始；移动端单列滚动，并在竖屏进入战斗时提示旋转横屏。
 - HUD、暂停、改装卡片、结算、图鉴、排行榜、反馈页与开机启动页共用同一套字体、间距与按钮语言。
 - 所有界面、战场、HUD、加载页、结算、文档、源码文件头与安装包元数据均保留 **Hublot Cheung** 签名/版权标识；请勿删除或弱化。
@@ -385,7 +391,7 @@ GitHub Pages 只托管静态游戏，不运行这个后端；在线游玩时如�
 
 ## 从源码构建
 
-浏览器开发按职责编辑 `src/`、`styles/game.css` 和页面入口 `index.html`；原词典在 `i18n-data.js`，v2.15 新词条在 `src/i18n.js`，二维码库在 `vendor/qrcode.js`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络；`build:app` 按 HTML 引用顺序合并模块，并复制词典与二维码库。
+浏览器开发按职责编辑 `src/`、`styles/` 和页面入口 `index.html`；原词典在 `i18n-data.js`，新增词条在 `src/i18n.js` 和 `src/faultline-i18n.js`，二维码库在 `vendor/qrcode.js`。桌面构建需 Node.js、npm，以及首次安装依赖和下载 Electron 所需的网络；`build:app` 按 HTML 引用顺序合并模块，并复制词典与二维码库。
 
 ```bash
 cd desktop

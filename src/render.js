@@ -38,7 +38,7 @@ Object.assign(Game.prototype, {
         return;
       }
 
-      ctx.fillStyle = '#edf2f7';
+      ctx.fillStyle = '#0d1416';
       ctx.fillRect(0,0,VIEW_W,VIEW_H);
 
       ctx.save();
@@ -555,6 +555,7 @@ Object.assign(Game.prototype, {
       const theme = this.theme || THEMES[0];
       const cache = this.getThemeCache(theme);
       ctx.drawImage(cache.floor, FIELD.x, FIELD.y, FIELD.w, FIELD.h);
+      this.drawTacticalGround(ctx);
       this.drawGroundMarks(ctx);
 
       const trees = [];
@@ -661,6 +662,7 @@ Object.assign(Game.prototype, {
       this.drawTacticalProjectiles(ctx, clock);
 
       if(trees.length) this.drawTreeLayer(ctx, trees, clock);
+      this.drawFrontlineOverlay(ctx);
       this.drawDrones(ctx, clock);
       this.drawModuleEffects(ctx,clock);
       this.drawWeather(ctx, clock);
@@ -1181,11 +1183,11 @@ Object.assign(Game.prototype, {
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#56768f';
+      ctx.fillStyle = '#9bac9f';
       ctx.font = '500 7px ' + FONT_NUM;
       spacedText(ctx,'TACTICAL GRID / 24 × 24', FIELD.x + 4, FIELD.y - 8, 1.5, 'left');
       ctx.textAlign = 'right';
-      ctx.fillText('SECTOR AO-07 · HUBLOT CHEUNG', FIELD.x + FIELD.w - 4, FIELD.y - 8);
+      ctx.fillText((SECTORS.find(s=>s.id===this.sectorId)?.code||'LEGACY')+' / FAULTLINE · HUBLOT CHEUNG', FIELD.x + FIELD.w - 4, FIELD.y - 8);
       ctx.textAlign = 'left';
       ctx.restore();
     },
@@ -1337,12 +1339,12 @@ Object.assign(Game.prototype, {
       for(const b of this.hudBtns){
         if(b.id==='repairTower'||b.id==='boostTower')continue;
         const hovered = this.hoverBtn === b.id;
-        ctx.fillStyle = hovered ? '#e1f0ff' : '#f1f6fb';
+        ctx.fillStyle = hovered ? '#33483a' : '#22322b';
         roundRect(ctx, b.x, b.y, b.w, b.h, 12); ctx.fill();
-        ctx.strokeStyle = hovered ? '#008cff' : '#dce7f0';
+        ctx.strokeStyle = hovered ? '#c5b07f' : '#405346';
         ctx.lineWidth = 1; ctx.stroke();
         this.drawHudBtnIcon(ctx, b.id, b.x + b.w/2, b.y + 16);
-        ctx.fillStyle = hovered ? '#087dd2' : '#48687f';
+        ctx.fillStyle = hovered ? '#edd5a5' : '#bdcdbb';
         ctx.font = '500 7.5px ' + FONT_UI;
         ctx.textAlign = 'center';
         ctx.fillText(labels[b.id], b.x + b.w/2, b.y + 37);
@@ -1386,7 +1388,7 @@ Object.assign(Game.prototype, {
     drawAbilityIcon(ctx, x, y, s, key, icon, color, cd, maxCd, active, alive, flash){
       if(LANG==='en' && icon==='哨')icon='S'; // Sentry glyph is not a standalone dictionary word.
       ctx.save();
-      ctx.fillStyle = alive ? '#e4effa' : '#edf0f3';
+      ctx.fillStyle = alive ? '#2d4538' : '#26312c';
       roundRect(ctx, x, y, s, s, 8); ctx.fill();
       ctx.strokeStyle = active
         ? 'rgba(216,189,147,.78)'
@@ -1397,12 +1399,12 @@ Object.assign(Game.prototype, {
         ctx.fillStyle = 'rgba(216,189,147,.10)';
         roundRect(ctx, x + 1, y + 1, s - 2, s - 2, 7); ctx.fill();
       }
-      ctx.fillStyle = alive ? '#17699d' : '#899aa9';
+      ctx.fillStyle = alive ? '#c7e3bd' : '#899aa9';
       ctx.font = '600 11px ' + FONT_UI;
       ctx.textAlign = 'center';
       ctx.fillText(icon, x + s/2, y + s/2 + 4, s - 6);
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#52748f';
+      ctx.fillStyle = '#d9c08d';
       ctx.font = '500 5.5px ' + FONT_NUM;
       ctx.fillText(key, x + 3, y + 8);
       if(cd > 0.02){
@@ -1419,7 +1421,7 @@ Object.assign(Game.prototype, {
 
     drawHudBtnIcon(ctx, id, cx, cy){
       ctx.save();
-      const color = this.hoverBtn === id ? '#087dd2' : '#48687f';
+      const color = this.hoverBtn === id ? '#edd5a5' : '#bdcdbb';
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
       ctx.lineWidth = 1.3;

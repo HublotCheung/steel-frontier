@@ -54,6 +54,8 @@ const Input = {
           game.toggleMute();
         } else if(e.code === 'KeyF'){
           game.toggleFullscreen();
+        } else if(e.code === 'KeyC'){
+          game.useCommand();
         } else if(e.code === 'KeyT'){
           game.towerAction('repair');
         } else if(e.code === 'KeyY'){

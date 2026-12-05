@@ -204,6 +204,8 @@ class Game {
       BattleRandom.state=this.runSeed;
       this.salvage=3;
       this.battleReport=this.freshReport();
+      this.commandEnergy=35;
+      this.commandId=COMMAND_SUPPORTS[Store.get('sf.command','strike')]?Store.get('sf.command','strike'):'strike';
       this.themeRemaining=45;this.themeNotice=0;this.moduleFx=[];this.visualCooldowns={};this.groundMarks=[];this.lastModule=null;
       Sound.init(); Sound.resume();
       if(diffId) this.setDifficulty(diffId);
@@ -288,6 +290,8 @@ class Game {
       this.groundMarks=[];
       const gen = generateMap((BattleRandom.next() * 1e9) | 0, this.theme);
       this.map = gen.map; this.mask = gen.mask;
+      this.sectorId=gen.sectorId;
+      this.initFrontline();
       this.mapVersion++;
       this.flowCache = {};
       this.flowDists = null;
@@ -337,6 +341,8 @@ class Game {
       this.theme = themeForWave(1 + (this.modeCfg.modeIndex || 0) * 2, this.themeChoice);
       const gen = generateMap((BattleRandom.next() * 1e9) | 0, this.theme);
       this.map = gen.map; this.mask = gen.mask;
+      this.sectorId=gen.sectorId;
+      this.relays=[];this.commandPending=null;
       this.stripMatchArena();
       this.mapVersion++;
       this.flowCache = {};
@@ -1394,6 +1400,7 @@ class Game {
     }
 
     hudHit(x,y){
+      if(this.gameMode==='campaign'&&x>=HUD.x+16&&x<=HUD.x+HUD.w-16&&y>=HUD.y+480&&y<=HUD.y+526)return 'command';
       for(const b of this.hudBtns){
         if(x >= b.x && x <= b.x+b.w && y >= b.y && y <= b.y+b.h) return b.id;
       }
@@ -1406,6 +1413,7 @@ class Game {
       else if(id === 'full') this.toggleFullscreen();
       else if(id === 'repairTower') this.towerAction('repair');
       else if(id === 'boostTower') this.towerAction('boost');
+      else if(id === 'command') this.useCommand();
       else if(id === 'info'){
         if(this.state==='playing') this.togglePause();
       }
@@ -1485,6 +1493,7 @@ class Game {
       this.updateDrones(dt);
       this.updateTurrets(dt);
       this.updateDefenseTowers(dt);
+      this.updateFrontline(dt);
       this.updateWeather(dt);
       if(this.reviveSpawnShield > 0) this.reviveSpawnShield = Math.max(0, this.reviveSpawnShield - dt);
       if(this.coreRebuildFx > 0) this.coreRebuildFx = Math.max(0, this.coreRebuildFx - dt);
@@ -2563,10 +2572,14 @@ class Game {
       const tx = clamp(Math.floor((x - FIELD.x) / TILE), 0, COLS-1);
       const ty = clamp(Math.floor((y - FIELD.y) / TILE), 0, ROWS-1);
       const key = tx + ',' + ty;
-      if(!this.objFlow || this.objFlow.key !== key || this.objFlow.version !== this.mapVersion){
-        this.objFlow = { key, version:this.mapVersion, dist:this.buildFlow(tx, ty) };
+      if(this.objectiveFlowVersion!==this.mapVersion){
+        this.flowCache={};this.objectiveFlowVersion=this.mapVersion;
       }
-      return this.objFlow.dist;
+      if(!this.flowCache[key]){
+        if(Object.keys(this.flowCache).length>=16)this.flowCache={};
+        this.flowCache[key]=this.buildFlow(tx,ty);
+      }
+      return this.flowCache[key];
     }
 
     enemyObjectivePoint(e){
@@ -2672,7 +2685,7 @@ class Game {
       if(this.modeCfg.core && focus && (coreHot || (e.huntBias && ai.coord > .35))){
         if(dist(e.x, e.y, focus.x, focus.y) < (coreHot ? 280 : 190)) chase = focus;
       }
-      const matchPoint = this.isMatchMode() ? this.enemyObjectivePoint(e) : null;
+      const matchPoint = this.isMatchMode() ? this.enemyObjectivePoint(e) : this.relayObjective(e);
       const flow = matchPoint ? this.flowTo(matchPoint.x, matchPoint.y) : this.flowFor(e.lane);
       const reverse = (e.dir + 2) % 4;
       let bestDir = e.dir, bestScore = Infinity;
@@ -2690,7 +2703,7 @@ class Game {
         }else{
           const f = flow ? flow[ty][tx] : Infinity;
           score = Number.isFinite(f) ? f : 60;
-          if(this.modeCfg.core){
+          if(this.modeCfg.core&&!matchPoint){
             score += Math.abs(nx - BASE_CENTER.x) * .012 + Math.abs(ny - BASE_CENTER.y) * .004;
           }else if(this.gameMode === 'football' && this.ball){
             score += Math.abs(nx - this.ball.x) * .002;
@@ -3370,11 +3383,11 @@ class Game {
         const page=Math.floor(this.time/5)%Math.ceil(active.length/8);
         active.slice(page*8,page*8+8).forEach((u,i)=>{
           drawModule(ctx,u.id,32+i*28,721,15,u.color,this.clock);
-          ctx.fillStyle='#536c80';ctx.font='7px '+FONT_NUM;ctx.textAlign='center';ctx.fillText(this.upgradeLevels[u.id],41+i*28,734);
+          ctx.fillStyle='#adbcab';ctx.font='7px '+FONT_NUM;ctx.textAlign='center';ctx.fillText(this.upgradeLevels[u.id],41+i*28,734);
         });
       }
       ctx.textAlign='left';ctx.font='9px '+FONT_UI;
-      if(this.lastModule&&this.lastModule.until>this.time){ctx.fillStyle='#36546e';ctx.fillText(tr(this.lastModule.name),280,726,390);}
+      if(this.lastModule&&this.lastModule.until>this.time){ctx.fillStyle='#c6d4bd';ctx.fillText(tr(this.lastModule.name),280,726,390);}
       if(this.themeNotice>0){ctx.fillStyle='rgba(242,247,251,.92)';roundRect(ctx,FIELD.x+12,FIELD.y+12,210,28,8);ctx.fill();ctx.fillStyle='#36546e';ctx.fillText(tr(this.theme.name),FIELD.x+24,FIELD.y+30,182);}
       ctx.restore();
     }

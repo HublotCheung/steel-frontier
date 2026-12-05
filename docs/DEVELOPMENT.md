@@ -1,6 +1,15 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v2.15.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v3.0.0**
+
+## v3.0 断层行动模块
+
+- `src/frontline.js`：战役中继状态机、收益、指挥支援、旧档迁移。由固定更新步长推进；主题渲染不写战斗状态。
+- `src/faultline-visual.js`：道路标记、中继实体与进度、支援预警、雷达及新版 HUD，在通用绘制模块之后加载。
+- `src/faultline-i18n.js`：十语新增词条，在翻译运行时初始化之前合并；`styles/faultline.css` 为新版菜单样式。
+- `src/map.js`：三大战区及种子掩体；`flowTo` 缓存最多 16 个目标，以 `mapVersion` 统一失效，避免中继敌人来回重建流场。
+- 新存档的 `frontline` 字段保存战区、支援、能量、设施及待执行前摇。旧档保留原地图，只在可达地块建立中继，继续使用 `sf.save.v2`。
+- 新回归为 `test-frontline.cjs` 与 `test-faultline-ui.cjs`。与原四组测试均支持源码和合并包 URL。设计及验证见 [REDESIGN_v3.0.md](REDESIGN_v3.0.md) / [VERIFICATION_v3.0.md](VERIFICATION_v3.0.md)。
 
 ## v2.15 模块架构与稳定模拟
 
@@ -272,7 +281,7 @@ Electron 启用了 `contextIsolation`、沙箱与 `webSecurity`，关闭 Node �
 
 ## 制作 Windows 便携 ZIP
 
-v2.15 可使用 `node desktop/scripts/package-portable.cjs /absolute/staged/project`。先在指定目录完成 `desktop` 的 Windows 构建；脚本核对 ASAR 的允许文件、版本及内容，附带许可证与说明，生成并校验 ZIP，输出到当前仓库 `release/`。需要系统 `zip` / `unzip`。正式入口为 439,551 字节，约比 v2.14 的 2,958,032 字节小 85%，不含词典、二维码库或 Electron 本体。
+使用 `node desktop/scripts/package-portable.cjs /absolute/staged/project`。先在指定目录完成 `desktop` 的 Windows 构建；脚本核对 ASAR 的允许文件、版本及内容，附带许可证与说明，生成并校验 ZIP，输出到当前仓库 `release/`。需要系统 `zip` / `unzip`。v3.0 正式入口为 465,992 字节，不含词典、二维码库或 Electron 本体。
 
 构建完成后，将 `desktop/dist/win-unpacked/` 整个目录放入 `SteelFrontier/` 顶层，附带 LICENSE.txt、EULA.md 与便携说明，再压缩。Linux 环境可使用 `zip`：
 

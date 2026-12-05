@@ -24,6 +24,7 @@ Object.assign(Game.prototype, {
           v:2, version:VERSION, savedAt:Date.now(),
           runSeed:this.runSeed, randomState:BattleRandom.state,
           salvage:this.salvage,battleReport:this.battleReport,
+          frontline:{sectorId:this.sectorId,relays:this.relays,energy:this.commandEnergy,commandId:this.commandId,pending:this.commandPending},
           mode:this.mode, gameMode:this.gameMode,
           difficultyId:this.difficultyId, paintId:this.paint.id, commander:this.commander, defaultName:!!this.defaultName,
           p1ClassId:this.p1ClassId, p2ClassId:this.p2ClassId,
@@ -71,7 +72,7 @@ Object.assign(Game.prototype, {
             offsetX:e.offsetX, offsetY:e.offsetY, volley:e.volley, spawnTimer:e.spawnTimer,
             skillCd:e.skillCd, transformed:!!e.transformed, transformedOnce:!!e.transformedOnce,
             formTime:e.formTime || 0, hasteTime:e.hasteTime,
-            chargeTime:e.chargeTime, shield:e.shield, shieldHits:e.shieldHits,
+            chargeTime:e.chargeTime, shield:e.shield, shieldHits:e.shieldHits,frozen:e.frozen||0,
             lane:e.lane, role:e.role, huntBias:!!e.huntBias
             ,skillPending:!!e.skillPending,skillWindup:e.skillWindup||0,skillDir:e.skillDir??e.dir
           })),
@@ -310,6 +311,7 @@ Object.assign(Game.prototype, {
         e.skillCd = Math.max(0, se.skillCd == null ? 4 : se.skillCd);
         e.hasteTime = Math.max(0, se.hasteTime || 0);
         e.chargeTime = Math.max(0, se.chargeTime || 0);
+        e.frozen = clamp(Number.isFinite(se.frozen)?se.frozen:0,0,60);
         e.skillPending=!!se.skillPending;
         e.skillWindup=clamp(se.skillWindup||0,0,.65);
         e.skillDir=Number.isInteger(se.skillDir)?clamp(se.skillDir,0,3):e.dir;
@@ -385,6 +387,7 @@ Object.assign(Game.prototype, {
       // Constructors used during restoration may consume randomness. Restore last.
       this.runSeed=Number.isFinite(data.runSeed)?data.runSeed>>>0:215;
       BattleRandom.state=Number.isFinite(data.randomState)?data.randomState>>>0:this.runSeed;
+      this.restoreFrontline(data.frontline);
       this.saveGame(true);
       return true;
     },

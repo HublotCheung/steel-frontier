@@ -67,7 +67,7 @@ const isReserved = (x,y) => {
     return map;
   }
 
-  function generateMap(seed, theme){
+  function generateScatterMap(seed, theme){
     const gen = (theme && theme.gen) || THEMES[0].gen;
     let result = null;
     for(let attempt=0; attempt<80 && !result; attempt++){
@@ -141,6 +141,47 @@ const isReserved = (x,y) => {
     })();
 
     return { map, mask: makeBrickMask(map) };
+  }
+
+  const SECTORS = [
+    {id:'foundry',name:'铸造厂',code:'FT-01'},
+    {id:'spillway',name:'分流河道',code:'SW-02'},
+    {id:'citadel',name:'堡垒街区',code:'CT-03'}
+  ];
+  const RELAY_CELLS = [[6,12],[17,12]];
+  function generateMap(seed, theme){
+    const rng=mulberry32(seed),sector=SECTORS[(seed>>>0)%SECTORS.length];
+    const map=Array.from({length:ROWS},()=>Array(COLS).fill(EMPTY));
+    const rect=(x,y,w,h,t)=>{
+      for(let row=y;row<y+h;row++)for(let col=x;col<x+w;col++)
+        if(row>=0&&row<ROWS&&col>=0&&col<COLS)map[row][col]=t;
+    };
+    if(sector.id==='foundry'){
+      for(const y of [3,8,14,18])for(const x of [4,8,14,18]){
+        rect(x,y,2,3,BRICK);
+        if(y===8||y===14)rect(x,y,1,1,STEEL);
+      }
+      for(const x of [0,22]){rect(x,8,2,3,WATER);rect(x,14,2,3,TREE);}
+    }else if(sector.id==='spillway'){
+      rect(0,9,24,2,WATER);rect(0,15,24,2,WATER);
+      for(const x of [4,8,14,18])for(const y of [3,7,13,18])rect(x,y,2,2,BRICK);
+      for(const x of [0,22])rect(x,11,2,3,TREE);
+    }else{
+      for(const y of [3,8,14,18]){
+        for(const x of [4,14]){rect(x,y,6,1,BRICK);rect(x,y,1,3,STEEL);rect(x+5,y,1,3,BRICK);}
+      }
+      for(const x of [0,22]){rect(x,9,2,2,TREE);rect(x,15,2,2,TREE);}
+    }
+    // Paired cover variations preserve the authored routes and both flanks.
+    for(const [x,y] of [[5,4],[8,9],[4,15],[8,19]]){
+      if(rng()<.5)for(const col of [x,COLS-1-x])map[y][col]=TREE;
+    }
+    for(const x of [1,11,21])rect(x,4,2,19,EMPTY);
+    for(const y of [6,11,17,20])rect(0,y,24,2,EMPTY);
+    for(const [x,y] of RELAY_CELLS)rect(x-1,y-1,3,3,EMPTY);
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(isReserved(x,y))map[y][x]=EMPTY;
+    stampEnemyBase(map);stampPlayerBase(map);
+    return {map,mask:makeBrickMask(map),sectorId:sector.id};
   }
 
   /* ============================================================

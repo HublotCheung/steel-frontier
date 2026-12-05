@@ -66,12 +66,12 @@ Object.assign(Game.prototype,{
   },
   drawTowerActions(ctx){
     const x=HUD.x,y=HUD.y;
-    ctx.save();ctx.textAlign='left';ctx.font='500 9px '+FONT_UI;ctx.fillStyle='#657f94';
+    ctx.save();ctx.textAlign='left';ctx.font='500 9px '+FONT_UI;ctx.fillStyle='#9fb09f';
     ctx.fillText(tr('回收零件')+' '+(this.salvage||0)+'/12 · '+tr('靠近友方塔'),x+26,y+546,HUD.w-52);
     for(const [i,action,label,key,cost] of [[0,'repair','维修防御塔','T',3],[1,'boost','防御塔超载','Y',5]]){
       const enabled=this.salvage>=cost&&!!this.towerActionTarget(action);
-      ctx.fillStyle=enabled?'#e0f0fb':'#eff2f5';roundRect(ctx,x+26+i*108,y+556,102,26,6);ctx.fill();
-      ctx.fillStyle=enabled?'#147ec2':'#8796a3';ctx.font='500 8px '+FONT_UI;
+      ctx.fillStyle=enabled?'#3b4d38':'#22312b';roundRect(ctx,x+26+i*108,y+556,102,26,3);ctx.fill();
+      ctx.fillStyle=enabled?'#e7d4a1':'#9dad9b';ctx.font='500 8px '+FONT_UI;
       ctx.fillText(key+' '+tr(label)+' · '+cost,x+32+i*108,y+573,90);
     }
     ctx.restore();

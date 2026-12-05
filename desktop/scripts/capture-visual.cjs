@@ -1,8 +1,8 @@
-/* v2.15: actual runtime captures. Both languages share the exact same scene state. */
+/* v3.0: actual runtime captures. Both languages share the exact same scene state. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const output=path.resolve(__dirname,'../../docs/media');
-const frames=fs.mkdtempSync(path.join(os.tmpdir(),'sf-v215-frames-'));
+const frames=fs.mkdtempSync(path.join(os.tmpdir(),'sf-v3-frames-'));
 const langs=['zh-CN','en'];
 const selected=new Set((process.env.SF_CAPTURE_ONLY||'').split(',').filter(Boolean));
 const wants=name=>!selected.size||selected.has(name);
@@ -34,13 +34,13 @@ const wants=name=>!selected.size||selected.has(name);
     const setup=async(theme='jurassic',mode='campaign',scene='battle')=>{
       await page.evaluate(({theme,mode,scene})=>{
         let seed=215031;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-        const g=__STEEL,d=__SF_DATA;g.nextRunSeed=215031;g.themeChoice=theme;g.isTouch=false;
+        const g=__STEEL,d=__SF_DATA;g.nextRunSeed=scene.startsWith('sector-')?300+Number(scene.at(-1)):215031;g.themeChoice=theme;g.isTouch=false;
         const coop=['tactical','air-support','gameplay'].includes(scene);
         g.start('COMMANDER','cyan','normal',coop?'coop':'solo','assault',scene==='air-support'?'amphibious':'engineer',mode);
         g.enemies=[];g.powerups=[];g.particles=[];g.texts=[];g.clock=12;g.time=12;g.banner=null;
         // Only demonstration combat fixtures open this small inspection area.
         // The twelve theme captures retain the complete generated battlefield.
-        if(!scene.startsWith('theme')){
+        if(!scene.startsWith('theme')&&!scene.startsWith('sector')){
           for(let y=8;y<=16;y++)for(let x=6;x<=17;x++){g.map[y][x]=0;g.mask[y][x]=0;g.brickHp[y][x]=0;}
         }
         g.players.forEach((p,i)=>{p.x=320+i*100;p.y=480;p.dir=0;p.spawnTimer=p.shield=p.invuln=0;});
@@ -55,7 +55,7 @@ const wants=name=>!selected.size||selected.has(name);
           const e=g.enemies.at(-1);e.spawnTimer=e.shield=0;e.dir=2;
           if(scene==='enemy-mecha'){g.transformEnemy(e);e.transformT=e.flash=0;}
         });
-        if(scene.startsWith('theme')){
+        if(scene.startsWith('theme')||scene.startsWith('sector')){
           for(const unit of [...g.players,...g.enemies]){
             let best=null,score=Infinity;
             for(let row=3;row<21;row++)for(let col=2;col<22;col++){
@@ -79,6 +79,12 @@ const wants=name=>!selected.size||selected.has(name);
           g.players[1].y=220;g.useTactical(0);g.useTactical(1);
           for(let i=0;i<30;i++)g.updateTactical(.033);
         }
+        if(scene==='frontline'||scene==='gameplay'){
+          const a=g.relays[0],b=g.relays[1];
+          Object.assign(p,{x:a.x,y:a.y});a.progress=scene==='gameplay'?.8:1;a.owner=scene==='gameplay'?null:'player';
+          b.progress=-1;b.owner='enemy';g.commandId='strike';g.commandEnergy=100;
+          if(scene==='frontline'){g.useCommand();g.commandPending.time=.65;}
+        }
         if(scene==='combat-feedback'){
           g.enemies=[];g.spawnEnemy('heavy',{x:280,y:340});g.spawnEnemy('heavy',{x:460,y:340});
           const [a,b]=g.enemies;a.spawnTimer=a.shield=b.spawnTimer=b.shield=0;a.hp=a.maxHp=8;
@@ -89,6 +95,8 @@ const wants=name=>!selected.size||selected.has(name);
       },{theme,mode,scene});
     };
     await setup('rainforest');await capture('battle');
+    await setup('industrial','campaign','frontline');await capture('frontline');
+    for(let n=0;n<3;n++){await setup('industrial','campaign','sector-'+n);await capture('sector-'+n);}
     await page.setViewportSize({width:844,height:390});
     await page.evaluate(()=>{__STEEL.isTouch=true;});await capture('mobile-landscape');
     await page.setViewportSize({width:1440,height:1120});
@@ -128,7 +136,7 @@ const wants=name=>!selected.size||selected.has(name);
         const x=c.getContext('2d');x.fillStyle='#eef2f5';x.fillRect(0,0,c.width,c.height);
         x.fillStyle='#253e54';x.font='600 25px "PingFang SC",sans-serif';
         x.fillText(lang==='en'?'STEEL FRONTIER / 12 THEME TOWER SKINS':'钢铁前线 / 十二主题防御塔外观',30,43);
-        x.font='12px sans-serif';x.fillStyle='#728698';x.fillText(lang==='en'?'GATLING · FROST · CANNON · REPAIR / v2.15.0 / © 2026 HUBLOT CHEUNG':'机炮 · 霜冻 · 重炮 · 维修 / v2.15.0 / © 2026 HUBLOT CHEUNG',30,68);
+        x.font='12px sans-serif';x.fillStyle='#728698';x.fillText(lang==='en'?'GATLING · FROST · CANNON · REPAIR / v3.0.0 / © 2026 HUBLOT CHEUNG':'机炮 · 霜冻 · 重炮 · 维修 / v3.0.0 / © 2026 HUBLOT CHEUNG',30,68);
         d.THEMES.forEach((theme,i)=>{
           const px=24+i%4*294,py=91+Math.floor(i/4)*222;x.fillStyle=theme.floor;x.fillRect(px,py,276,204);
           x.fillStyle=['neon','cyberpunk','volcano'].includes(theme.id)?'#ffffff':'#203e49';x.font='600 15px "PingFang SC",sans-serif';x.fillText(lang==='en'?theme.en:theme.name,px+15,py+26);
@@ -143,6 +151,7 @@ const wants=name=>!selected.size||selected.has(name);
     // One deterministic live simulation, rendered in both languages after every fixed step.
     await page.setViewportSize({width:1000,height:740});await setup('jurassic','campaign','gameplay');
     for(let frame=0;wants('gameplay')&&frame<50;frame++){
+      if(frame===15)await page.evaluate(()=>{__STEEL.state='playing';__STEEL.useCommand();});
       await page.evaluate(()=>{
         const g=__STEEL;g.state='playing';
         for(let k=0;k<6;k++)g.update(1/60);
@@ -156,6 +165,6 @@ const wants=name=>!selected.size||selected.has(name);
     assert.deepEqual(errors,[]);
     const names=fs.readdirSync(path.join(output,'en')).filter(n=>n.endsWith('.png'));
     assert.deepEqual(names,fs.readdirSync(path.join(output,'zh-CN')).filter(n=>n.endsWith('.png')));
-    console.log(JSON.stringify({version:'2.15.0',pngPerLanguage:names.length,frames,frameCount:wants('gameplay')?50:0,durationMs:wants('gameplay')?5000:0,errors},null,2));
+    console.log(JSON.stringify({version:'3.0.0',pngPerLanguage:names.length,frames,frameCount:wants('gameplay')?50:0,durationMs:wants('gameplay')?5000:0,errors},null,2));
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

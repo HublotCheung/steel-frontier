@@ -1,14 +1,18 @@
-# v2.15.0 游戏素材 · Bilingual gallery
+# v3.0.0 游戏素材 · Bilingual gallery
 
-所有素材均由当前 v2.15.0 游戏运行时重新生成。每种语言 **29 张 PNG + 1 段五秒 GIF**，同一战局状态分别切换简体中文与英文；无后期文字覆盖。旧版本根目录截图与动图已经移除。源代码与素材版权属于 **Hublot Cheung**，适用根目录 PolyForm Noncommercial 1.0.0 许可。
+所有素材均由当前 v3.0.0 游戏运行时重新生成。每种语言 **33 张 PNG + 1 段五秒 GIF**，同一战局状态分别切换简体中文与英文；无后期文字覆盖。源代码与素材版权属于 **Hublot Cheung**，适用根目录 PolyForm Noncommercial 1.0.0 许可。
 
-All assets were recaptured from v2.15.0. Each language contains **29 PNGs and one five-second GIF**, rendered from the same simulation state with the corresponding in-game language. Text is not replaced afterward. Previous screenshots and GIFs have been removed from this directory's root. © 2026 Hublot Cheung; noncommercial use only.
+All assets were recaptured from v3.0.0. Each language contains **33 PNGs and one five-second GIF**, rendered from the same simulation state. Text is not replaced afterward. © 2026 Hublot Cheung; noncommercial use only.
 
 ## 实机截图 / Runtime screenshots
 
 | 场景 / Scene | 简体中文 | English |
 | --- | --- | --- |
 | 首页 / Menu | [查看](zh-CN/menu.png) | [View](en/menu.png) |
+| 中继与轨道支援 / Relays and orbital support | [查看](zh-CN/frontline.png) | [View](en/frontline.png) |
+| 铸造厂 / Foundry | [查看](zh-CN/sector-0.png) | [View](en/sector-0.png) |
+| 分流河道 / Spillway | [查看](zh-CN/sector-1.png) | [View](en/sector-1.png) |
+| 堡垒街区 / Citadel | [查看](zh-CN/sector-2.png) | [View](en/sector-2.png) |
 | 雨林战役 / Rainforest campaign | [查看](zh-CN/battle.png) | [View](en/battle.png) |
 | 五种敌方机甲 / Five enemy forms | [查看](zh-CN/enemy-mecha.png) | [View](en/enemy-mecha.png) |
 | 磁轨导弹联动 / Rail Missile synergy | [查看](zh-CN/tactical.png) | [View](en/tactical.png) |
@@ -45,6 +49,10 @@ All assets were recaptured from v2.15.0. Each language contains **29 PNGs and on
 | 英雄集结 / Aegis Initiative | [查看](zh-CN/theme-heroes.png) | [View](en/theme-heroes.png) |
 
 ## 采集方式 / Capture method
+
+v3.0 新增三张战区图，保留完整生成地图。中继/支援展示预设双方归属和能量，再调用真实支援函数；GIF 预设 A 点 80% 占领进度并放置玩家，通过模拟完成占领，在第 15 帧呼叫支援。不是未经干预的玩家录像。
+
+The three sector captures preserve their generated maps. The relay/support scene sets ownership and energy, then invokes the actual command function. The GIF starts with A at 80% capture and a player on site, completes capture through simulation, and requests support at frame 15. It is a staged demonstration.
 
 `desktop/scripts/capture-visual.cjs` 在 Chrome 中固定随机种子并停止自动帧循环。截图在暂停的战局上渲染，语言切换不推进模拟。十二主题截图保留生成地图，并将单位放在通过碰撞检查的通行区域。机制展示仅打开中央观察区，通过真实拾取、改装、机甲、战术和伤害函数设置展示状态。不是未干预的玩家战绩录像。
 

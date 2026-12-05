@@ -141,6 +141,13 @@ function scoreRank(score){
       };
       themeSelect.addEventListener('change', updateTheme);
       updateTheme();
+      const commandRow=document.getElementById('commandRow');
+      const selectCommand=id=>{
+        Store.set('sf.command',COMMAND_SUPPORTS[id]?id:'strike');
+        commandRow.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.command===Store.get('sf.command'))));
+      };
+      commandRow.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selectCommand(b.dataset.command)));
+      selectCommand(Store.get('sf.command')||'strike');
       this.drawHangarTank();
       this.classRow1 = document.getElementById('classRow1');
       this.classRow2 = document.getElementById('classRow2');
@@ -390,6 +397,16 @@ function scoreRank(score){
     drawHangarTank(){
       const canvas=document.getElementById('hangarTank'),g=canvas.getContext('2d');
       canvas.width=1440;canvas.height=720;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,720,360);
+      // Original hangar floor: projected service platform and painted bay markings.
+      g.fillStyle='#101a1d';g.fillRect(0,0,720,360);
+      g.strokeStyle='#30413f';g.lineWidth=1;
+      for(let i=-6;i<14;i++){g.beginPath();g.moveTo(i*80,0);g.lineTo(i*80+400,360);g.stroke();}
+      for(let i=0;i<9;i++){g.beginPath();g.moveTo(0,i*65);g.lineTo(720,i*65-180);g.stroke();}
+      g.fillStyle='#1f302f';g.beginPath();g.moveTo(74,245);g.lineTo(384,105);g.lineTo(679,225);g.lineTo(380,350);g.closePath();g.fill();
+      g.strokeStyle='#ae9460';g.setLineDash([18,9]);g.stroke();g.setLineDash([]);
+      g.fillStyle='#b8c8bd';g.font='11px monospace';g.fillText('SF / ARMORED DIVISION',24,30);
+      g.fillStyle='#8ba79c';g.fillText('BAY 03   //   READY',24,49);
+      g.fillStyle='#edbf76';g.font='bold 52px monospace';g.fillText('03',606,69);
       // Original orthographic model: real track separation, a low hull and an independent turret.
       const P=(x,y,z)=>[395+x*.88-y*.64,232+x*.25+y*.37-z*.9];
       const poly=(pts,color)=>{
@@ -465,6 +482,7 @@ function scoreRank(score){
       if(this.p2ClassWrap) this.p2ClassWrap.classList.toggle('hidden', this.selectedMode !== 'coop');
       this.updateClassNote();
       const gm = GAME_MODES[this.selectedGameMode] || GAME_MODES.campaign;
+      document.getElementById('commandLoadout')?.classList.toggle('hidden',gm.id!=='campaign');
       if(this.modeRow){
         this.modeRow.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === this.selectedMode));
       }
