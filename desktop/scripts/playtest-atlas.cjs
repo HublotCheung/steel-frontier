@@ -9,13 +9,21 @@ for(const l of languages){await lang.selectOption(l);assert.equal(await p.locato
   const title=await p.locator('[data-value="football"] b').textContent();assert(title.length>1);if(!['zh-CN','zh-TW','yue','en'].includes(l))assert.notEqual(title,'Armored football');
   assert.equal(await p.locator('html').getAttribute('dir'),l==='ar'?'rtl':'ltr');}
 await p.reload();assert.equal(await lang.inputValue(),'ar');await lang.selectOption('zh-CN');
+assert((await p.locator('h1').textContent()).startsWith('钢铁前线'));
+await p.locator('.ic-rig-switch').click();assert.equal(await p.locator('.ic-rig-switch').getAttribute('aria-pressed'),'true');
 await p.locator('#ic-local').click();await p.locator('[data-crew="1"]').click();await pick('chassis2','engineer');await pick('support2','emp');await p.locator('[data-crew="0"]').click();await pick('chassis','scout');
 await pick('theme','jurassic');await pick('rule','ranked');assert(await p.locator('[data-value="ranked"] .ic-rank').isVisible());await p.evaluate(()=>__IRON.root.scrollTop=0);await p.screenshot({path:path.join(out,'menu.png')});
 await p.locator('[data-share="game"]').click();const d=p.locator('.ic-share-dialog');assert(await d.locator('canvas').isVisible());
 for(const name of ['保存二维码','保存卡片']){const download=p.waitForEvent('download');await d.getByText(name,{exact:true}).click();const data=fs.readFileSync(await (await download).path());assert.equal(data.toString('ascii',1,4),'PNG');}
 await d.getByText('关闭',{exact:true}).click();
 for(const rule of ['siege','ranked','deathmatch','football','zone']){await pick('rule',rule);await p.locator('#ic-launch-config').click();assert.deepEqual(await p.evaluate(()=>[__IRON.state.rule,...__IRON.state.tanks.slice(0,2).map(t=>t.chassis)]),[rule,'scout','engineer']);
-  if(rule==='zone'){await p.evaluate(()=>{const a=__IRON,s=a.state,b=s.patches.find(p=>p.type==='brush');s.tanks[0].x=b.points.reduce((n,v)=>n+v[0],0)/12;s.tanks[0].y=b.points.reduce((n,v)=>n+v[1],0)/12;a.paused=true;a.render();});await p.waitForTimeout(160);await p.screenshot({path:path.join(out,'brush.png')});}
+  if(rule==='siege'){
+    await p.keyboard.press('q');await p.waitForFunction(()=>__IRON.state.tanks[0].dashCd>0);
+    await p.waitForFunction(()=>/[1-9]\.\d{2}s/.test(document.querySelector('[data-action="dash"] .ic-cd')?.textContent||''));
+    await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.energy[0]=100;__IRON.state.tanks[0].actionCd=0;});await p.keyboard.press('c');
+    await p.waitForFunction(()=>__IRON.state.orders.some(o=>o.team===0));await p.waitForFunction(()=>__IRON.state.effects.some(e=>e.type==='order-strike'));
+  }
+  if(rule==='zone'){await p.evaluate(()=>{const a=__IRON,s=a.state,b=s.patches.find(p=>p.type==='brush');s.tanks[0].x=b.points.reduce((n,v)=>n+v[0],0)/b.points.length;s.tanks[0].y=b.points.reduce((n,v)=>n+v[1],0)/b.points.length;a.paused=true;a.render();});await p.waitForTimeout(160);await p.screenshot({path:path.join(out,'brush.png')});}
   if(rule==='football'){await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.score[0]=1;Object.assign(__IRON.state.ball,{x:480,y:60});});await p.locator('#ic-again').waitFor();
     await p.locator('#ic-over [data-share="result"]').click();assert((await d.locator('textarea').inputValue()).includes('2 : 0'));await p.screenshot({path:path.join(out,'report.png')});await d.getByText('关闭',{exact:true}).click();await p.locator('#ic-again').click();}
   else await p.locator('#ic-exit').click();}

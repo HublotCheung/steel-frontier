@@ -133,7 +133,7 @@
       }
     }
     teamMod(team,k){return this.s.tanks.filter(p=>p.team===team).reduce((n,p)=>n+this.mod(p,k),0);}
-    effect(x,y,type='hit',team=-1){this.s.effects.push({id:this.nextId++,x,y,type,team,ttl:type==='boom'?.55:.2});}
+    effect(x,y,type='hit',team=-1){this.s.effects.push({id:this.nextId++,x,y,type,team,ttl:type.startsWith('order-')?.65:type==='boom'?.55:.2});}
     blocked(x,y,r=14,flight=false,projectile=false){
       if(x<r+16||x>W-r-16||y<r+16||y>H-r-16)return true;
       return (!flight&&this.s.covers.some(b=>b.hp>0&&World.intersects(b.points,x,y,r)))||(!flight&&!projectile&&World.hazard(this.s,x,y,r));
@@ -287,7 +287,7 @@
       b.ttl=0;
     }
     damageCover(b,damage,team,owner=-1,breach=false){
-      if(b.armored&&!breach)return;
+      if(b.permanent||(b.armored&&!breach))return;
       if(b.hp<=0)return;b.hp=Math.max(0,b.hp-damage);
       if(b.hp>0)return;
       this.s.terrainRevision++;this.effect(b.x+b.w/2,b.y+b.h/2,'boom',team);
@@ -373,14 +373,14 @@
         o.ttl-=dt;if(o.ttl>0)continue;
         if(o.type==='repair'){
           for(const p of [...s.tanks,...s.towers,...s.cores])if(p.team===o.team&&p.hp>0&&dist(p,o)<100)p.hp=Math.min(p.maxHp,p.hp+80);
-          this.effect(o.x,o.y,'repair',o.team);
+          this.effect(o.x,o.y,'order-repair',o.team);
         }else{
           if(o.type==='strike')for(const b of s.covers)if(Math.hypot(b.x+b.w/2-o.x,b.y+b.h/2-o.y)<100)this.damageCover(b,100,o.team,o.owner);
           for(const p of this.targets(o.team))if(dist(p,o)<90){
             this.hurt(p,o.type==='strike'?85:15,o.team,o.owner);
             if(o.type==='emp')p.stun=2.5;
           }
-          this.effect(o.x,o.y,o.type==='emp'?'emp':'boom',o.team);
+          this.effect(o.x,o.y,'order-'+o.type,o.team);
         }
       }
       s.orders=s.orders.filter(o=>o.ttl>0);

@@ -120,7 +120,7 @@ fs.mkdirSync(out,{recursive:true});
       await g.keyboard.down('a');await g.waitForTimeout(300);await g.keyboard.up('a');await p.waitForFunction(x=>__IRON.state.tanks[1].x<x-20,before);
       await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.tanks[1].ult=100;});
       await g.keyboard.press('x');await p.waitForFunction(()=>__IRON.state.tanks[1].mech>0);
-      await p.evaluate(()=>__IRON.sim.damageCover(__IRON.state.covers.find(b=>!b.armored),999,0));
+      await p.evaluate(()=>__IRON.sim.damageCover(__IRON.state.covers.find(b=>b.material==='brick'),999,0));
       for(const g of guests)await g.waitForFunction(()=>__IRON.state.covers.some(b=>b.hp===0));
       await p.screenshot({path:path.join(out,'network.png')});
       await guests[2].locator('#ic-exit').click();await p.waitForFunction(()=>!__IRON.state.tanks[3].human);

@@ -1,7 +1,7 @@
 // Paired in-engine captures. Seed and fixed-step input are identical across locales.
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const out=path.resolve(__dirname,'../../docs/media/v8.1'),scenes=[
+const out=path.resolve(__dirname,'../../docs/media/v8.2'),scenes=[
   ['foundry','siege','solo'],['desert','deathmatch','solo'],['frost','ranked','solo'],
   ['jurassic','siege','local'],['arcade','football','solo'],['cyber','zone','solo'],['dwarf','siege','solo']
 ];
@@ -13,6 +13,13 @@ try{for(const lang of ['zh-CN','en']){
   const dir=path.join(out,lang);fs.mkdirSync(dir,{recursive:true});
   const shot=name=>p.screenshot({path:path.join(dir,name+'.png'),animations:'disabled'});
   await p.evaluate(()=>__IRON.root.scrollTop=0);await shot('menu');
+  await p.click('#ic-solo');await p.click('.ic-rig-switch');
+  for(const [chassis,support] of [['assault','strike'],['engineer','repair'],['scout','emp']]){
+    await p.click(`[data-pick="chassis"][data-value="${chassis}"]`);await p.click(`[data-pick="support"][data-value="${support}"]`);
+    await p.waitForTimeout(150);
+    await p.locator('.ic-hangar').screenshot({path:path.join(dir,'rig-'+chassis+'.png')});
+    await p.locator('#ic-support-preview').screenshot({path:path.join(dir,'order-'+support+'.png')});
+  }
   for(const [theme,rule,mode] of scenes){
     await p.evaluate(([theme,rule,mode])=>{const a=__IRON;a.theme=theme;a.rule=rule;a.chassis=theme==='dwarf'?'engineer':'assault';a.start(mode);a.paused=true;
       const sim=a.sim;sim.nextPhase();sim.setInput(0,{x:0,y:-1,fire:true});for(let i=0;i<95;i++)sim.tick();

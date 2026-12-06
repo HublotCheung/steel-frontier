@@ -14,30 +14,19 @@
       for(let i=0;i<(Controls.data.quality==='low'?600:2600);i++)this.rect(i%3?p.grain:p.road,random()*960,random()*576,2+Math.floor(random()*3),2);
       const c=this.ctx;c.lineJoin='round';c.lineCap='round';
       FieldScenery.ground(c,s,p,random);
-      for(const route of s.routes||[]){
-        for(const [color,width] of [[p.grain,68],[p.road,53]]){
-          c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(...route[0]);
-          for(let i=1;i<route.length-1;i++){const a=route[i],b=route[i+1];c.quadraticCurveTo(...a,(a[0]+b[0])/2,(a[1]+b[1])/2);}
-          c.lineTo(...route.at(-1));c.stroke();
-        }
-        c.save();c.setLineDash([3,8]);c.strokeStyle=p.edge+'44';c.lineWidth=3;
-        for(const dx of [-9,9]){c.save();c.translate(dx,0);c.beginPath();c.moveTo(...route[0]);
-          for(let i=1;i<route.length-1;i++){const a=route[i],b=route[i+1];c.quadraticCurveTo(...a,(a[0]+b[0])/2,(a[1]+b[1])/2);}c.lineTo(...route.at(-1));c.stroke();c.restore();}
-        c.restore();
-      }
       for(const b of s.patches||[]){
         const col=SiegeWorld.SURFACES[b.type].color;
         this.polygon(col,b.points);c.strokeStyle=p.edge;c.lineWidth=b.river?5:1;c.stroke();
         c.save();this.path(b.points);c.clip();
         FieldScenery.skin(c,b,random);
-        if(b.type==='brush'){
+        if(b.unit&&SiegeWorld.foliage(b.type)){FieldScenery.flora(c,b,random,s.theme);}else if(b.type==='brush'){
           const xs=b.points.map(a=>a[0]),ys=b.points.map(a=>a[1]);
           for(let i=0;i<180;i++){
             const x=Math.min(...xs)+random()*(Math.max(...xs)-Math.min(...xs)),y=Math.min(...ys)+random()*(Math.max(...ys)-Math.min(...ys));
             this.polygon(i%3?'#779452':'#304b38',[[x-3,y],[x-5,y-9],[x,y-3],[x+3,y-12],[x+3,y]]);
           }
         }
-        if(Controls.data.quality!=='low')for(let i=0;i<240;i++){
+        if(Controls.data.quality!=='low')for(let i=0;i<(b.unit?5:240);i++){
           const x=random()*960,y=random()*576;
           c.strokeStyle=b.type==='lava'?'#efb36266':b.type==='water'?'#b1e1d955':p.light+'44';
           c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+5,y-3,x+12,y);c.stroke();
@@ -106,6 +95,7 @@
     }
     cover(b,p){
       const {x,y,w,h}=b;
+      if(b.unit){FieldScenery.wall(this.ctx,b,p);return;}
       if(b.points){
         const c=this.ctx;
         this.polygon('#14231c55',b.points.map(([x,y])=>[x+7,y+9]));
@@ -158,21 +148,7 @@
       if(p.leap)c.translate(0,-Math.sin(p.leap.t/.6*Math.PI)*35);
       c.rotate(p.dir);
       if(p.mech>0){
-        const deploy=Math.min(1,(12-p.mech)*3),step=Math.sin(t*9)*4;
-        c.scale(.75+deploy*.35,.75+deploy*.35);
-        for(const side of [-1,1]){
-          this.rect(col.dark,-26+step*side,side*15-5,20,10);
-          this.rect(col.light,-29+step*side,side*15-5,10,5);
-          this.rect(col.body,-12,side*19-7,21,14);
-          this.rect(accent,-7,side*25-3,style==='scout'?25:15,6);
-          if(style==='scout')this.polygon('#accce9',[[0,side*16],[-24,side*38],[16,side*23]]);
-          if(style==='engineer'){this.rect('#d9b873',12,side*24-4,18,8);this.rect('#90f3d1',26,side*26-2,5,5);}
-          if(style==='assault')this.rect('#b2bbb0',7,side*20-5,28,10);
-        }
-        this.polygon(col.dark,[[-18,-12],[9,-13],[19,0],[9,13],[-18,12]]);
-        this.rect(col.body,-13,-10,25,20);this.rect(col.light,-12,-10,21,4);
-        this.rect(accent,4,-6,12,12);this.rect('#102b31',12,-4,5,8);
-        if(Controls.data.quality==='high'){c.strokeStyle=accent;c.lineWidth=1.5;c.beginPath();c.arc(0,0,38+Math.sin(t*5)*3,0,Math.PI*1.5);c.stroke();}
+        ArmoryArt.rig(c,style,col,t,p.mech,p.dir,Controls.data.quality==='high');
       }else if(style==='assault'){
         for(const side of [-1,1]){this.rect('#17241f',-24,side*16-6,46,12);for(let i=-22;i<20;i+=6)this.rect('#819080',i,side*16-5,3,9);}
         this.polygon(col.dark,[[-23,-13],[15,-13],[25,-6],[25,6],[15,13],[-23,13]]);
@@ -308,9 +284,10 @@
       c.drawImage(this.cache,0,0);
       if(Controls.data.quality==='high'){
         for(const b of s.patches||[]){
+          if(!['puddle','water','lava','ice'].includes(b.type))continue;
           c.save();this.path(b.points);c.clip();
           c.globalAlpha=.3;c.fillStyle=b.type==='lava'?'#ffc86a':'#dbebd3';
-          for(let i=0;i<35;i++){const x=(i*29+s.time*(b.type==='lava'?6:14))%960,y=250+(i*17)%76;c.fillRect(x,y,9,1);}
+          for(let i=0;i<(b.unit?3:35);i++){const x=b.unit?b.points[0][0]+(i*7+s.time*6)%24:(i*29+s.time*14)%960,y=b.unit?b.points[0][1]+(i*11)%24:250+(i*17)%76;c.fillRect(x,y,9,1);}
           c.restore();
         }
       }
@@ -365,9 +342,10 @@
         this.rect('#53685a',b.x-4,b.y-7,8,10);this.rect('#fff3c3',b.x-8,b.y-9,4,4);
       }
       for(const o of s.orders){
+        ArmoryArt.command(c,o.type,o.x,o.y,1-o.ttl/1.1,1.75,Controls.data.quality==='high');
         c.strokeStyle=o.type==='repair'?'#b0f1bc':'#f5bd7b';c.lineWidth=2;c.setLineDash([6,5]);
         c.beginPath();c.arc(o.x,o.y,o.type==='repair'?100:90,0,Math.PI*2);c.stroke();c.setLineDash([]);
-        c.font='bold 11px monospace';c.textAlign='center';c.fillStyle='#fff1c2';c.fillText(o.type.toUpperCase()+' '+Math.max(0,o.ttl).toFixed(1),o.x,o.y-10);
+        c.font='bold 11px monospace';c.textAlign='center';c.fillStyle='#fff1c2';c.fillText(o.type.toUpperCase()+' '+Math.max(0,o.ttl).toFixed(2),o.x,o.y-10);
       }
       for(const b of s.bullets){
         c.save();c.translate(Math.round(b.x),Math.round(b.y));c.rotate(Math.atan2(b.vy,b.vx));
@@ -375,6 +353,7 @@
         this.rect('#fff4c4',-4,-2,8,4);c.restore();
       }
       for(const e of s.effects){
+        if(e.type.startsWith('order-')){ArmoryArt.command(c,e.type.slice(6),e.x,e.y,.65+.35*(1-e.ttl/.65),2.2,Controls.data.quality==='high');continue;}
         if(e.type==='emp'||e.type==='transform'){
           c.strokeStyle=e.type==='emp'?'#b5b8f9':'#a9ebdc';c.lineWidth=3;
           for(const radius of [20,40,65]){c.beginPath();c.arc(e.x,e.y,radius*(1.2-e.ttl),0,Math.PI*2);c.stroke();}continue;

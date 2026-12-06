@@ -6,7 +6,7 @@ const FieldScenery=(()=>{
     desert:['desert:2','desert:1','desert:0','desert:3','desert:4','desert:5'],
     frost:['blizzard:1','snow:1','blizzard:2','snow:4','snow:5','blizzard:3'],
     jurassic:['jurassic:0','jurassic:1','rainforest:2','jurassic:3','jurassic:2','rainforest:5'],
-    arcade:['mushroom:0','mushroom:1','mushroom:5','mushroom:3','mushroom:2','mushroom:4'],
+    arcade:['mushroom:5','mushroom:3','mushroom:5','mushroom:3','mushroom:2','mushroom:4'],
     cyber:['cyberpunk:0','neon:1','neon:2','cyberpunk:2','neon:4','cyberpunk:5'],
     dwarf:['forge:0','volcano:2','volcano:3','industrial:4','volcano:4','industrial:1']
   };
@@ -66,5 +66,36 @@ const FieldScenery=(()=>{
       c.stroke();
     }c.restore();
   }
-  return {plate,ground,skin};
+  function flora(c,b,rng,theme){
+    const [x,y]=b.points[0];c.save();c.translate(x,y);
+    const rect=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
+    const leaf=(pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();};
+    for(let i=0;i<3;i++){
+      const X=4+(i*8+rng()*4)%20,Y=8+(i*6+rng()*4)%15;
+      if(b.type==='forest'){
+        rect('#44392d',X-2,Y,4,9);leaf([[X-8,Y+4],[X-7,Y-3],[X-4,Y-4],[X-3,Y-10],[X+3,Y-12],[X+7,Y-5],[X+9,Y+2],[X+3,Y+5]],'#213e39');
+        leaf([[X-7,Y],[X-3,Y-7],[X+2,Y-10],[X+5,Y-4],[X+1,Y-1]],theme==='frost'?'#b8d8c9':'#79a16b');rect('#547957',X+1,Y-2,5,3);
+      }else if(b.type==='mushroom'){
+        rect('#baa783',X-2,Y,5,8);rect('#f6deaa',X-2,Y,2,6);
+        leaf([[X-8,Y],[X-6,Y-5],[X-2,Y-9],[X+3,Y-9],[X+8,Y-3],[X+8,Y],[X+3,Y+2]],i%2?'#b87790':'#bd6356');
+        rect('#f5dbaa',X-4,Y-5,3,2);rect('#f5dbaa',X+2,Y-7,2,2);rect('#794e55',X-5,Y,11,2);
+      }else for(let j=0;j<6;j++){const n=X+(j%3)*3-4,m=Y+j%2*4;leaf([[n-2,m],[n-4,m-8],[n,m-3],[n+2,m-11],[n+2,m]],j%2?'#719850':'#91ac64');}
+    }c.restore();
+  }
+  function wall(c,b,p){
+    const {x,y,w,h}=b,brick=b.material==='brick',steel=b.permanent;
+    const r=(col,a,d,w,h)=>{c.fillStyle=col;c.fillRect(x+a,y+d,w,h);};
+    if(!b.hp){for(let i=0;i<6;i++)r(i%2?'#a87f65':'#66594b',(i*7)%20,(i*13)%21,4,2);return;}
+    r('#19252370',3,4,w,h);r(brick?'#523c35':'#353e42',0,-3,w,h+3);
+    if(brick){for(let row=0;row<3;row++)for(let col=-1;col<2;col++){
+      const left=col*12+(row%2)*6,start=Math.max(left,0),width=Math.min(w,left+11)-start;if(width<=0)continue;
+      r((row+col)%2?'#b47c58':'#9e654e',start,row*8-2,width,7);r('#dca582',start,row*8-2,width,1);}
+      if(b.hp<b.maxHp){c.strokeStyle='#492c29';c.lineWidth=2;c.beginPath();c.moveTo(x+9,y);c.lineTo(x+14,y+8);c.lineTo(x+8,y+13);c.lineTo(x+11,y+22);c.stroke();}
+    }else{
+      r(steel?'#66767b':'#877f67',1,-3,w-2,h-1);r(steel?'#b5c8c3':'#d1bc8d',2,-3,w-4,3);
+      r('#424d50',4,3,16,12);for(let k=0;k<3;k++)r(steel?'#91a4a5':'#beab75',6,5+k*3,12,1);
+      for(const a of [2,19])for(const d of [1,17])r('#d9d6b9',a,d,2,2);
+    }
+  }
+  return {plate,ground,skin,flora,wall};
 })();

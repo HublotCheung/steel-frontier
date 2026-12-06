@@ -1,5 +1,5 @@
 钢铁前线 · STEEL FRONTIER
-v8.1.0 — 战地地图集 / Field Atlas · Windows x64 便携版
+v8.2.0 — 战地地图集 / Field Atlas · Windows x64 便携版
 
 完整解压 ZIP，保留整个 SteelFrontier 文件夹，运行 SteelFrontier.exe。
 Windows 10 / 11 x64，无需安装 Node.js。单人/同屏无需外网。
@@ -27,13 +27,13 @@ Xbox/PlayStation/Nintendo 按浏览器标准物理位置映射，非标准设备
 保留较温和 AI，真人队伍的支援和零件预算受到保护。
 离线自动存档 sf.siege.save.v8；可继续 v7 对局，旧存档原件保留。
 本机排位积分 sf.rank.v1 保留；胜 +22 / 负 −14，非服务器认证排名。
-联机协议 9，所有玩家需更新到 v8。
+联机协议 10，所有玩家需更新到 v8。
 公共 PeerJS 信令与 WebRTC；受限网络可能需自建 TURN。
 房主离开终止对局，客端离开由 AI 接管；不支持中途加入或主机迁移。
 
 Windows 包为 macOS 交叉构建，未执行 Windows 真机测试，未签名。
 浏览器模拟 Gamepad 测试不代表实体手柄/驱动验证。
-完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.1.0.md
+完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.2.0.md
 在线游玩：https://hublotcheung.github.io/steel-frontier/
 
 Designed & developed by Hublot Cheung

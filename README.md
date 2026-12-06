@@ -8,11 +8,11 @@
 
 三种座驾 · 人形机甲 · 33 件 LV5 装备 · 五种作战规则 · **七种主题地貌** · **六种防御塔** · 同屏对战 · 2–4 人联机 · **十种语言** · **二维码与战绩卡**
 
-**v8.1.0** · **战地地图集：主题地标与中英实机画廊** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
+**v8.2.0** · **三种人形机甲 · 单元地形与隐蔽 · 指挥支援演出** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v8.1.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.1.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v8.2.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![双人战备台与远古雨林预览](docs/media/v8.1/zh-CN/menu.png)
+![双人战备台与远古雨林预览](docs/media/v8.2/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -20,15 +20,15 @@ Designed & developed by **Hublot Cheung**
 
 《钢铁前线》是一款非商业坦克对抗游戏。选择单人、同屏或联机，再决定本局是拆核心、打歼灭、推球还是守点。三种底盘、六种防御塔和轮间改装共用同一套战斗系统。
 
-本次美术更新沿用 v2.14 的考察地标：铸造厂阀门、油田井架、极地中继站、兽脚类化石、蘑菇花园和雨城芯片。矮人熔炉新增铆接锻锤。地标用有限色阶和低分辨率像素绘制，车辙、浅水纹与熔岩裂线沿现有地图铺设。装饰不参与碰撞、瞄准或胜负。
+新战场不再铺两条弯道。水池、熔岩、草丛、树林、蘑菇与墙体按局部单元组合。砖墙可逐块击碎，强化合金可被泰坦大招震碎，钢制堡垒不可摧毁。进入草丛、树林或蘑菇丛，敌车与防御塔会失去锁定；近身也不能识破，盲射仍可命中。旧存档续玩保留原有地形，新局使用新版单元。
 
-游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v8.1.0.md)与[许可](LICENSE.txt)。
+游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v8.2.0.md)与[许可](LICENSE.txt)。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.1.0) 下载 Windows x64 便携 ZIP。
+1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0) 下载 Windows x64 便携 ZIP。
 2. 完整解压到可写目录，保留整个文件夹。
 3. 运行 `SteelFrontier.exe`。无需安装 Node.js；更新或迁移前保留旁边的 `SteelFrontierData`。
 
@@ -50,30 +50,36 @@ http://localhost:8000/
 
 **选择部署方式 → 作战规则 → 地图与座驾 → 指挥支援 → 出击。** 首轮准备 10 秒，交战 75 秒，轮间整备 5 秒。靠近己方建造位发展防线；击破增援取得装备，按本局目标决定何时推进。
 
-![钢铁铸造厂：阀门井与装甲攻城](docs/media/v8.1/zh-CN/foundry.png)
+![钢铁铸造厂：阀门井与装甲攻城](docs/media/v8.2/zh-CN/foundry.png)
 
-![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v8.1/zh-CN/jurassic.png)
+![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v8.2/zh-CN/jurassic.png)
 
 <details>
 <summary><strong>查看其他主题、模式与战绩卡</strong></summary>
 
-![同屏机甲在化石发掘场推进的两秒实机片段](docs/media/v8.1/zh-CN/gameplay.gif)
+| 座驾大招 | 机甲预览 | 指挥支援示例（可独立选择） |
+|---|---|---|
+| 泰坦 · 盾与重炮 | ![泰坦](docs/media/v8.2/zh-CN/rig-assault.png) | ![轨道打击](docs/media/v8.2/zh-CN/order-strike.png) |
+| 工匠 · 吊臂与机械钳 | ![工匠](docs/media/v8.2/zh-CN/rig-engineer.png) | ![维修无人机](docs/media/v8.2/zh-CN/order-repair.png) |
+| 天隼 · 分翼与长枪 | ![天隼](docs/media/v8.2/zh-CN/rig-scout.png) | ![电磁脉冲](docs/media/v8.2/zh-CN/order-emp.png) |
 
-![流沙前哨：井架遗迹与团队歼灭](docs/media/v8.1/zh-CN/desert.png)
+![同屏机甲在化石发掘场推进的两秒实机片段](docs/media/v8.2/zh-CN/gameplay.gif)
 
-![极地裂谷：冰封中继站与攻城排位](docs/media/v8.1/zh-CN/frost.png)
+![流沙前哨：井架遗迹与团队歼灭](docs/media/v8.2/zh-CN/desert.png)
 
-![矮人熔炉：锻锤与熔岩池](docs/media/v8.1/zh-CN/dwarf.png)
+![极地裂谷：冰封中继站与攻城排位](docs/media/v8.2/zh-CN/frost.png)
 
-![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v8.1/zh-CN/arcade.png)
+![矮人熔炉：锻锤与熔岩池](docs/media/v8.2/zh-CN/dwarf.png)
 
-![霓虹雨城：芯片阵列与占点突围](docs/media/v8.1/zh-CN/cyber.png)
+![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v8.2/zh-CN/arcade.png)
 
-![手机横屏：雨城中继点](docs/media/v8.1/zh-CN/mobile.png)
+![霓虹雨城：芯片阵列与占点突围](docs/media/v8.2/zh-CN/cyber.png)
 
-![联机房间：建房与加入入口](docs/media/v8.1/zh-CN/room.png)
+![手机横屏：雨城中继点](docs/media/v8.2/zh-CN/mobile.png)
 
-![装甲足球：结算与二维码战绩卡](docs/media/v8.1/zh-CN/report.png)
+![联机房间：建房与加入入口](docs/media/v8.2/zh-CN/room.png)
+
+![装甲足球：结算与二维码战绩卡](docs/media/v8.2/zh-CN/report.png)
 
 </details>
 
@@ -219,7 +225,7 @@ steel-frontier/
 ├── vendor/
 ├── desktop/
 ├── server/
-├── docs/media/v8.1/{zh-CN,en}/
+├── docs/media/v8.2/{zh-CN,en}/
 ├── release/
 ├── README.md / README.en.md
 └── LICENSE.txt / EULA.md

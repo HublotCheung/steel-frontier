@@ -1,12 +1,12 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.1.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.2.0**
 
 v8.1 地图绘制：`siege-landmarks.js` 提供原项目地标画法，`siege-scenery.js` 编排主题、车辙附近地表和液体材质；不写入模拟。使用本地服务器和 `desktop/scripts/capture-field-atlas.cjs` 重采双语画廊；可选 `SF_FRAME_DIR` 输出动图帧。
 
 ## v8 当前验证入口
 
-`src/siege-world.js` 定义主题地貌、视野和碰撞。`src/siege-sim.js` 提供统一计分接口；主战场、小地图和射击逻辑使用同一隐蔽判断。`src/siege-locales.js` 是离线语言表，`src/siege-share.js` 使用随包的 `vendor/qrcode.js` 绘制 PNG。桌面包使用与浏览器相同的入口顺序。存档版本 8，联机协议 9。
+`src/siege-world.js` 定义主题地貌、视野和碰撞。`src/siege-sim.js` 提供统一计分接口；主战场、小地图和射击逻辑使用同一隐蔽判断。`src/siege-locales.js` 是离线语言表，`src/siege-share.js` 使用随包的 `vendor/qrcode.js` 绘制 PNG。桌面包使用与浏览器相同的入口顺序。存档版本 8，联机协议 10。
 
 在根目录运行 `node desktop/scripts/test-mech.cjs`。启动静态服务器后，设置 `SF_TEST_URL` 为服务器地址，运行 `node desktop/scripts/playtest-atlas.cjs` 和 `node desktop/scripts/playtest-mech.cjs`；浏览器自动化需要 Playwright 与 Chrome。`playtest-atlas.cjs` 支持通过 `CHROME_PATH` 指定 Chrome。旧版本测试记录与指令保留在下方，历史规则不适用于 v8。
 

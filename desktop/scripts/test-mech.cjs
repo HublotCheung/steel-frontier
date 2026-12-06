@@ -13,8 +13,8 @@ test('seven biomes: reproducible organic polygons, random seeds and connected ob
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
     const a=World.generate(seed,theme),b=World.generate(seed,theme);
     assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
-    assert(a.patches.every(p=>p.points.length>=12&&!('w' in p)));
-    assert(a.covers.every(c=>c.points?.length>=12));
+    assert(a.patches.every(p=>p.points.length===4&&p.unit===24&&!('w' in p)));
+    assert(a.covers.every(c=>c.points?.length===4&&c.unit===24));
     assert.equal(a.bridges.length,0);assert(!a.patches.some(p=>p.river));
     const sim=new SiegeSim({seed,theme});
     for(const p of sim.s.tanks)assert(!sim.blocked(p.x,p.y,p.r),'spawn must be usable');
@@ -26,7 +26,7 @@ test('seven biomes: reproducible organic polygons, random seeds and connected ob
 test('water and lava block ground movement while projectiles cross',()=>{
   for(const theme of ['frost','dwarf']){
     const sim=arena();Object.assign(sim.s,World.generate(99,theme));sim.s.covers=[];
-    const b=sim.s.patches.find(b=>['water','lava'].includes(b.type)),x=b.points.reduce((n,a)=>n+a[0],0)/12,y=b.points.reduce((n,a)=>n+a[1],0)/12;
+    const b=sim.s.patches.find(b=>['water','lava'].includes(b.type)),x=b.points.reduce((n,a)=>n+a[0],0)/b.points.length,y=b.points.reduce((n,a)=>n+a[1],0)/b.points.length;
     assert(World.hazard(sim.s,x,y,14));assert(sim.blocked(x,y,14));assert(!sim.blocked(x,y,2,false,true));
   }
 });
@@ -109,11 +109,22 @@ test('three restored rules score independently of core HP',()=>{
     sim.tick();assert.equal(s.phase,'over',rule);assert.equal(s.winner,0);
   }
 });
-test('brush prevents long-range locks, point-blank detection remains possible',()=>{
+test('brush prevents long-range locks, close enemy still concealed until leaving foliage',()=>{
   const sim=arena(),s=sim.s,[a,b]=s.tanks;s.towers=[];s.covers=[];s.tanks.slice(2).forEach(p=>p.hp=0);
   s.patches=[{type:'brush',points:[[295,210],[330,210],[330,270],[295,270]]}];
   Object.assign(a,{x:140,y:240,autoFire:true});Object.assign(b,{x:310,y:240});
   assert(!World.visible(s,a,b));assert(!World.visible(s,b,a));sim.autoAttack(a,false);assert.equal(a.autoTarget,null);
-  a.x=220;assert(World.visible(s,a,b));sim.autoAttack(a,false);assert.equal(a.autoTarget,b.id);
+  a.x=220;assert(!World.visible(s,a,b));b.x=337;assert(World.visible(s,a,b));sim.autoAttack(a,false);assert.equal(a.autoTarget,b.id);
 });
-console.log(`${checks} Field Atlas contract suites passed`);
+test('shells break brick units, bunker survives mech breach; forests and caps hide point blank',()=>{
+  const sim=arena(),s=sim.s,brick=s.covers.find(b=>b.material==='brick'),wall=s.covers.find(b=>b.permanent);
+  const b={x:brick.x+12,y:brick.y+12,vx:0,vy:0,ttl:1,damage:100,team:0,owner:0,id:155};
+  s.bullets=[b];sim.tick();assert.equal(brick.hp,0);assert(!sim.blocked(b.x,b.y,1,false,true));
+  sim.damageCover(wall,9999,0,0,true);assert(wall.hp>0);assert(sim.blocked(wall.x+12,wall.y+12,1));
+  for(const [theme,type] of [['jurassic','forest'],['arcade','mushroom']]){
+    const w=World.generate(17,theme),patch=w.patches.find(p=>p.type===type),[x,y]=patch.points[0];
+    assert(!World.visible(w,{x:x-1,y:y+12,team:1},{x:x+12,y:y+12,team:0}));
+    assert.equal(w.routes.length,0);
+  }
+});
+console.log(`${checks} Steel Frontier contract suites passed`);

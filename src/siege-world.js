@@ -12,6 +12,8 @@
   };
   const SURFACES={sand:{zh:'沙地 · 减速 18%',en:'Sand · 18% slow',color:'#bc9d64',speed:.82},
     brush:{zh:'草丛 · 隐蔽 / 近距视野',en:'Brush · concealed / short sight',color:'#3d6347',speed:.9},
+    forest:{zh:'树林 · 隐蔽',en:'Grove · concealed',color:'#395944',speed:.9},
+    mushroom:{zh:'蘑菇林 · 隐蔽',en:'Spore grove · concealed',color:'#56654a',speed:.9},
     puddle:{zh:'浅水洼 · 可涉水',en:'Puddle · fordable',color:'#729d99',speed:.75},
     swamp:{zh:'沼泽 · 减速 42%',en:'Swamp · 42% slow',color:'#3e6250',speed:.58},
     water:{zh:'深河 · 需要桥梁或穿越技能',en:'River · bridge or traversal required',color:'#527f8b',speed:1},
@@ -22,22 +24,23 @@
     const keys=Object.keys(THEMES),theme=THEMES[requested]?requested:keys[Math.floor(random()*keys.length)],def=THEMES[theme];
     rng=(rng^Math.imul(keys.indexOf(theme)+1,2246822519))>>>0||1;
     const covers=[],patches=[],props=[],bridges=[],routes=[];
-    const blob=(x,y,rx,ry)=>Array.from({length:12},(_,i)=>{
-      const a=i*Math.PI/6,k=.78+random()*.22;return [x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k];
-    });
-    const ecology={foundry:['lava','sand','sand'],desert:['sand','brush','puddle'],frost:['ice','water','ice'],
-      jurassic:['brush','swamp','puddle','brush'],arcade:['brush','puddle','sand'],cyber:['puddle','water','puddle'],dwarf:['lava','sand','lava']}[theme];
-    for(const side of [-1,1]){
-      const lane=480+side*(155+random()*130);
-      routes.push([[480,510],[lane,390],[lane+side*45,280],[lane,180],[480,64]]);
-      const count=4+Math.floor(random()*3);
-      for(let i=0;i<count;i++){
-        const x=480+side*(130+random()*252),y=207+(i+random()*.45)*162/count;
-        const type=ecology[i%ecology.length];
-        patches.push({type,points:blob(x,y,44+random()*50,24+random()*27)});
-        if(i%2===0){
-          const w=31+random()*22,h=22+random()*19;
-          covers.push({x:x-w/2,y:y-h/2,w,h,points:blob(x,y,w/2,h/2),material:def.material,armored:i===0,hp:120,maxHp:120});
+    const ecology={foundry:['lava','sand','puddle'],desert:['sand','brush','puddle'],frost:['ice','water','forest'],
+      jurassic:['forest','swamp','brush','puddle'],arcade:['mushroom','brush','puddle'],cyber:['puddle','water','brush'],dwarf:['lava','sand','lava']}[theme];
+    const unit=24,rect=(x,y)=>[[x,y],[x+unit,y],[x+unit,y+unit],[x,y+unit]];
+    // Only interactive features use cells. Keep the middle and both goal mouths open.
+    for(let side=0;side<2;side++){
+      const offset=Math.floor(random()*ecology.length);
+      for(let i=0;i<4;i++){
+        const x=(side*20+3+(i%2)*8+Math.floor(random()*3))*unit,y=(8+Math.floor(i/2)*5+Math.floor(random()*2))*unit;
+        const type=ecology[(i+offset)%ecology.length],cols=2+Math.floor(random()*2),lean=random()<.5?1:0;
+        for(let row=0;row<2;row++)for(let col=0;col<cols;col++){
+          if(row===1&&col===cols-1&&random()<.55)continue;
+          patches.push({type,unit,points:rect(x+(col+row*lean)*unit,y+row*unit)});
+        }
+        const flank=random()<.55,n=2+Math.floor(random()*2);
+        for(let k=0;k<n;k++){const bx=flank?x-unit:x+k*unit,by=flank?y+k*unit:y-unit;
+          covers.push({x:bx,y:by,w:unit,h:unit,points:rect(bx,by),material:i===0&&k===0?'bunker':i===2&&k===0?'alloy':'brick',
+            permanent:i===0&&k===0,armored:i===2&&k===0,hp:96,maxHp:96,unit});
         }
       }
     }
@@ -64,14 +67,16 @@
   const onBridge=(s,p,r=0)=>(s.bridges||[]).some(b=>Math.abs(p.x-b.x)<=b.w/2-r&&Math.abs(p.y-b.y)<=b.h/2-r);
   const surface=(s,p)=>onBridge(s,p)?undefined:(s.patches||[]).find(b=>contains(b.points,p.x,p.y));
   const hazard=(s,x,y,r=0)=>!onBridge(s,{x,y},r)&&(s.patches||[]).some(b=>['water','lava'].includes(b.type)&&intersects(b.points,x,y,r));
-  const inBrush=(s,p)=>(s.patches||[]).some(b=>b.type==='brush'&&contains(b.points,p.x,p.y));
+  const foliage=type=>['forest','mushroom','brush'].includes(type);
+  const inBrush=(s,p)=>(s.patches||[]).some(b=>foliage(b.type)&&contains(b.points,p.x,p.y));
   const sight=112;
   function visible(s,viewer,target){
     if(!viewer||target.team===viewer.team)return true;
     const near=Math.hypot(viewer.x-target.x,viewer.y-target.y)<=sight;
-    return near||(!inBrush(s,viewer)&&!inBrush(s,target));
+    if(inBrush(s,target))return false;
+    return near||!inBrush(s,viewer);
   }
-  const api={THEMES,SURFACES,generate,surface,contains,intersects,hazard,onBridge,inBrush,visible,sight};
+  const api={THEMES,SURFACES,generate,surface,contains,intersects,hazard,onBridge,inBrush,visible,sight,foliage};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.SiegeWorld=api;
 })(typeof window==='undefined'?globalThis:window);
