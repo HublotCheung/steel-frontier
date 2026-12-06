@@ -1,6 +1,35 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v4.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v5.0.0**
+
+## v5.0 当前构建与验证
+
+`index.html` 仅加载 utils、engine（固定步长）、siege-profile、audio、siege-sim/render/net/app、boot 与本地 PeerJS。旧 Game/Input/UI/地图与翻译文件留作历史源码，不进入新版运行时。
+
+- `siege-sim.js`：五规则、上下阵地、24px 网格寻路、座驾、塔、改装、中继支援、球、计分；DOM-free CommonJS 测试接口。
+- `siege-profile.js`：画质、新版离线存档、旧积分沿用及结算幂等。保存状态、RNG 和 nextId；不存输入按键和网络连接。
+- `siege-net.js`：协议 5，房主规则/主题，连接白名单座驾/支援，60Hz 模拟与 15Hz 快照。
+- `siege-render.js`：三主题静态材质、纵向道路、按 y 遮挡、各规则目标；不会修改模拟或消耗随机流。
+- `test-united.cjs`：13 组纯模拟契约，包括 12 改装、三塔、五模式 AI、完整恢复与本地积分。
+- `playtest-united.cjs`：15 组合真实同屏输入、五模式开火/改装、建造支援/读档、低画质、两语言、手机触控、四端联机/版本拒绝/槽位和状态伪造。
+
+```sh
+python3 -m http.server 8000
+node desktop/scripts/test-united.cjs
+# 在另一个终端运行；PLAYWRIGHT_MODULE / CHROME_PATH 可指定本机安装。
+SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-united.cjs
+npm ci --prefix desktop
+npm run build:app --prefix desktop
+SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-united.cjs
+npm run build:win --prefix desktop
+node desktop/scripts/package-portable.cjs
+```
+
+`SF_TEST_OUT` 指定截图/JSON 目录，默认在系统临时目录。`SF_SKIP_NET=1` 只跳过联机测试。file:// 检查拦截所有 HTTP(S) 并要求零外部请求。
+
+打包只允许七个 ASAR 文件（package.json、main/preload/index、图标、PeerJS 和许可），删除旧构建生成的翻译/二维码库。Windows 在其他平台可交叉构建，但不能据此声称 Windows 真机测试。发布检查见 [v5 验收](VERIFICATION_v5.0.md)。
+
+以下章节为历史架构，旧回归脚本应在相应版本标签执行；不能用它们测试 v5 的新入口。
 
 ## v4.0 装甲攻城模块
 

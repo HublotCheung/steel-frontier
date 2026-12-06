@@ -16,11 +16,12 @@
       this.rect(p.ground,0,0,960,576);
       let rnd=817;const random=()=>{rnd=(rnd*1664525+1013904223)>>>0;return rnd/4294967296;};
       for(let i=0;i<(Controls.data.quality==='low'?600:2600);i++)this.rect(i%3?p.grain:p.road,random()*960,random()*576,2+Math.floor(random()*3),2);
-      for(const y of [128,288,448]){
-        this.rect(p.road,24,y-33,912,66);this.rect(p.edge,24,y+32,912,2);
-        for(let x=40;x<930;x+=48){this.rect(p.ground,x,y-26,24,2);this.rect(p.ground,x,y+25,24,2);}
-        for(let x=48;x<920;x+=7){this.rect(p.ground,x,y-16,3,3);this.rect(p.ground,x,y+14,3,3);}
+      for(const x of [192,480,768]){
+        this.rect(p.road,x-34,24,68,528);this.rect(p.edge,x+33,24,2,528);
+        for(let y=40;y<540;y+=48){this.rect(p.ground,x-27,y,2,24);this.rect(p.ground,x+25,y,2,24);}
+        for(let y=48;y<530;y+=7){this.rect(p.ground,x-16,y,3,3);this.rect(p.ground,x+14,y,3,3);}
       }
+      for(const y of [136,288,440]){this.rect(p.road,40,y-20,880,40);this.rect(p.edge,40,y+19,880,1);}
       // Quiet neutral zone, no persistent range circles or environmental labels.
       for(const x of [24,920]){
         this.rect(p.edge,x,20,16,536);this.rect(p.side,x,20,12,534);
@@ -31,7 +32,7 @@
         for(let x=40;x<930;x+=32)this.rect(p.light,x,y,4,3);
       }
       // Theme-specific material edges stay outside the three combat lanes.
-      for(const y of [34,516])for(const x of [92,220,636,764]){
+      for(const y of [34,516])for(const x of [64,288,596,824]){
         if(s.theme==='foundry'){
           this.rect('#343e37',x+3,y+6,83,23);this.rect('#858574',x,y,80,18);
           this.rect('#b1b097',x,y,80,3);this.rect('#4e5a4d',x,y+13,80,5);
@@ -70,6 +71,8 @@
         this.rect('#171f1e',x,y,5,7);this.rect('#687168',x,y,4,2);this.rect('#414a43',x,y+3,3,2);
       }
       this.rect(pal.dark,-19,-10,37,20);this.rect(pal.body,-18,-10,34,17);
+      if(p.chassis==='engineer'){this.rect('#cdb477',-19,-14,10,4);this.rect('#cdb477',-19,10,10,4);}
+      if(p.chassis==='scout'){this.rect(pal.stripe,-21,-6,3,12);}
       this.rect(pal.light,-17,-10,30,3);this.rect(pal.dark,-17,5,32,3);
       this.rect(pal.light,9,-7,5,13);this.rect(pal.stripe,-13,-10,4,19);
       this.rect('#18241f',-20,-9,3,18);this.rect('#a0a58d',-20,-8,2,5);
@@ -90,6 +93,7 @@
         c.font='bold 10px ui-monospace,monospace';c.textAlign='center';c.fillStyle='#172621';c.fillRect(p.x-14,p.y+24,28,13);
         c.fillStyle=pal.stripe;c.fillText((p.human?'P':'AI')+(p.id+1),p.x,p.y+34);
         if(p.inv>0){c.strokeStyle=pal.stripe;c.lineWidth=1;c.strokeRect(p.x-24,p.y-22,47,44);}
+        if(p.stun>0){c.fillStyle='#c6e8ed';c.fillText('EMP',p.x,p.y-33);}
       }
     }
     bar(x,y,w,h,v,color){this.rect('#202a28',x-1,y-1,w+2,h+2);this.rect(color,x,y,Math.max(0,w*v),h);}
@@ -132,6 +136,20 @@
       const c=this.ctx,p=THEMES[s.theme]||THEMES.foundry;c.imageSmoothingEnabled=false;
       if(!this.cache||this.cacheTheme!==s.theme)this.terrain(s);
       c.drawImage(this.cache,0,0);
+      // Objective markings are quiet ground decals; units and cover draw above them.
+      if(s.rule==='football'){
+        c.strokeStyle='#c6c8a67a';c.lineWidth=2;c.strokeRect(410,54,140,468);
+        c.beginPath();c.moveTo(410,288);c.lineTo(550,288);c.stroke();
+        for(const base of s.cores){c.strokeStyle=TEAM[base.team].stripe;c.lineWidth=4;c.strokeRect(414,base.y-13,132,26);}
+      }else{
+        const r=s.relay;c.strokeStyle=r.contested?'#ede1b3':r.owner>=0?TEAM[r.owner].stripe:'#bbc5ac88';c.lineWidth=s.rule==='zone'?3:1;
+        c.beginPath();c.arc(r.x,r.y,r.r,0,Math.PI*2);c.stroke();
+        this.rect('#35473f',r.x-9,r.y-9,18,18);this.rect(r.owner>=0?TEAM[r.owner].stripe:'#a7b19a',r.x-5,r.y-5,10,10);
+        c.font='bold 10px ui-monospace,monospace';c.textAlign='center';c.fillStyle='#edf0ce';
+        c.fillText(r.contested?'CONTESTED':s.rule==='zone'?'CONTROL / 45s':'RELAY / ENERGY',480,370);
+      }
+      for(const base of s.cores){c.font='bold 10px ui-monospace,monospace';c.textAlign='center';c.fillStyle=TEAM[base.team].stripe;
+        c.fillText((base.team?'AMBER / NORTH':'TEAL / SOUTH')+(s.rule==='football'?' · GOAL':s.rule==='siege'?' · CORE':' · BASE'),480,base.team?18:563);}
       for(const pad of s.pads){
         if(s.towers.some(t=>t.pad===pad.id&&t.hp>0))continue;
         const near=Ironclash.dist(s.tanks[focus]||s.tanks[0],pad)<77;
@@ -141,10 +159,21 @@
         for(const dx of [-17,12])for(const dy of [-16,11])this.rect(TEAM[pad.team].stripe,pad.x+dx,pad.y+dy,5,5);
       }
       const objects=[...s.covers.map(b=>({...b,ySort:b.y+32,kind:'cover'})),
-        ...s.cores.map(b=>({...b,ySort:b.y+22,kind:'core'})),
+        ...(s.rule==='football'?[]:s.cores).map(b=>({...b,ySort:b.y+22,kind:'core'})),
         ...s.towers.filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+16,kind:'tower'})),
         ...[...s.tanks,...s.raiders].filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+15,kind:'tank'}))].sort((a,b)=>a.ySort-b.ySort);
       for(const o of objects){if(o.kind==='cover')this.cover(o,p);else if(o.kind==='core')this.core(o,s.time);else if(o.kind==='tower')this.tower(o);else this.tank(o,o.raider?.68:1);}
+      if(s.rule==='football'){
+        const b=s.ball;this.rect('#15282088',b.x-10,b.y+6,28,13);
+        c.fillStyle='#283732';c.beginPath();c.arc(b.x,b.y,14,0,Math.PI*2);c.fill();
+        c.fillStyle='#e1d5aa';c.beginPath();c.arc(b.x,b.y-2,11,0,Math.PI*2);c.fill();
+        this.rect('#53685a',b.x-4,b.y-7,8,10);this.rect('#fff3c3',b.x-8,b.y-9,4,4);
+      }
+      for(const o of s.orders){
+        c.strokeStyle=o.type==='repair'?'#b0f1bc':'#f5bd7b';c.lineWidth=2;c.setLineDash([6,5]);
+        c.beginPath();c.arc(o.x,o.y,o.type==='repair'?100:90,0,Math.PI*2);c.stroke();c.setLineDash([]);
+        c.font='bold 11px monospace';c.textAlign='center';c.fillStyle='#fff1c2';c.fillText(o.type.toUpperCase()+' '+Math.max(0,o.ttl).toFixed(1),o.x,o.y-10);
+      }
       for(const b of s.bullets){
         c.save();c.translate(Math.round(b.x),Math.round(b.y));c.rotate(Math.atan2(b.vy,b.vx));
         this.rect('#262f2677',-10,4,17,4);this.rect(b.team===0?'#8ee9df':b.team===1?'#ffc56c':'#ed8f79',-12,-2,16,4);

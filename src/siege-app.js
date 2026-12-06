@@ -15,63 +15,70 @@
   };
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   class SiegeApp{
-    constructor(legacy){
-      this.legacy=legacy;this.active=true;this.mode='menu';this.lang=window.__SF_I18N?.lang||'zh-CN';
+    constructor(){
+      this.active=true;this.mode='menu';this.lang=Store.get('sf.united.lang','zh-CN');this.rule='siege';this.chassis='assault';this.support='strike';
       this.theme='foundry';this.keys=new Set();this.touch={x:0,y:0,fire:false};this.slot=0;this.clock=0;this.netClock=0;this.uiClock=0;
       this.root=document.createElement('div');this.root.id='ironclash';this.root.dataset.i18nSkip='';
       document.body.append(this.root);this.bindInput();this.menu();
-      const back=document.createElement('button');back.id='iron-return';back.textContent='← IRONCLASH / 装甲攻城';
-      back.onclick=()=>{this.active=true;this.menu();};document.getElementById('menu').prepend(back);
       window.__IRON=this;
     }
     t(zh,en){return /^(zh|yue)/.test(this.lang)?zh:en;}
-    label(i){return (MAIN[this.lang]||MAIN.en)[i];}
+    label(i){return i===0?this.t('统一战线','United Front'):(MAIN[this.lang]||MAIN.en)[i];}
+    ruleName(rule=this.rule){const r=Ironclash.RULES[rule];return this.t(r.zh,r.en);}
+    ruleHint(rule=this.rule){const r=Ironclash.RULES[rule];return this.t(r.hint,r.hintEn);}
+    scores(){const s=this.state;return s.rule==='siege'?s.cores.map(c=>c.hp):['deathmatch','ranked'].includes(s.rule)?s.kills:s.score;}
     show(){
       this.active=true;this.root.hidden=false;document.body.classList.add('iron-active');
-      document.getElementById('stage').style.display='none';
     }
     cleanup(){this.net?.close();this.net=null;this.sim=null;this.state=null;this.previousState=null;this.waitingForHost=false;this.renderer=null;this.finished=false;this.keys.clear();this.touch={x:0,y:0,fire:false};this.paused=false;this.clock=0;this.netClock=0;this.cardKey='';this.lastFx=0;}
     menu(){
-      this.cleanup();this.show();this.mode='menu';Sound.setMusicScene('menu');
-      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 04 · IRONCLASH</span>
-        <select id="ic-lang" aria-label="Language">${Object.keys(MAIN).map(code=>`<option value="${code}" ${code===this.lang?'selected':''}>${({en:'English','zh-CN':'简体中文','zh-TW':'繁體中文',yue:'粵語',ja:'日本語',ko:'한국어',fr:'Français',ru:'Русский',es:'Español',ar:'العربية'})[code]}</option>`).join('')}</select></header>
+      SiegeProfile.save(this);this.cleanup();this.show();this.mode='menu';Sound.setMusicScene('menu');document.documentElement.lang=this.lang;
+      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 05 · UNITED FRONT</span>
+        <select id="ic-lang" aria-label="Language">${['zh-CN','en'].map(code=>`<option value="${code}" ${code===this.lang?'selected':''}>${code==='en'?'English':'简体中文'}</option>`).join('')}</select></header>
         <main class="ic-menu"><section class="ic-hero"><div class="ic-kicker">TANK WARFARE / TOWER DEFENSE / ROGUELITE</div>
-          <h1>${this.label(0)}<span>IRONCLASH</span></h1><p class="ic-lead">${this.t('筑起防线。改装座驾。击穿对手。','Build your line. Forge your tank. Break their core.')}</p>
+          <h1>${this.label(0)}<span>UNITED FRONT</span></h1><p class="ic-lead">${this.t('五种交锋，一条战线。筑防、突击、随机进化。','Five rules. One front. Build, clash, evolve.')}</p>
           <div class="ic-preview"><canvas id="ic-preview" aria-label="${this.t('原创像素战场预览','Original pixel battlefield preview')}"></canvas><span>FIELD STUDY / <b id="ic-theme-name">FOUNDRY</b></span></div>
           <div class="ic-loop"><span><b>01</b>${this.t('建造防线','BUILD')}</span><i>→</i><span><b>02</b>${this.t('双队交锋','CLASH')}</span><i>→</i><span><b>03</b>${this.t('随机改装','ADAPT')}</span></div>
-        </section><aside class="ic-brief"><div class="ic-kicker">${this.t('选择部署方式','CHOOSE DEPLOYMENT')}</div>
+          <p class="ic-rule">${this.t('金队在上，青队在下。工业、荒漠与寒区共用清晰的三路战场。','Amber north. Teal south. Three clear lanes across foundry, desert and frost.')}</p>
+        </section><aside class="ic-brief"><div class="ic-kicker">${this.t('任务配置 / 统一战场','MISSION / ONE BATTLEFIELD')}</div>
+          <label class="ic-field">${this.t('作战规则','RULE')}<select id="ic-rule">${Object.entries(Ironclash.RULES).map(([key,r])=>`<option value="${key}" ${key===this.rule?'selected':''}>${this.t(r.zh,r.en)}</option>`).join('')}</select></label>
+          <p id="ic-rule-hint" class="ic-rule">${this.ruleHint()}</p>
+          <div class="ic-loadout"><label class="ic-field">${this.t('座驾','CHASSIS')}<select id="ic-chassis">${Object.entries(Ironclash.CHASSIS).map(([key,c])=>`<option value="${key}" ${key===this.chassis?'selected':''}>${this.t(c.zh,c.en)} · ${c.hp} HP</option>`).join('')}</select></label>
+          <label class="ic-field">${this.t('指挥支援','SUPPORT')}<select id="ic-support">${[['strike','轨道打击','Strike'],['repair','战地维护','Repair'],['emp','电磁压制','EMP']].map(([k,zh,en])=>`<option value="${k}" ${k===this.support?'selected':''}>${this.t(zh,en)}</option>`).join('')}</select></label></div>
           <button class="ic-deploy" id="ic-solo"><span>01</span><div><b>${this.label(1)}</b><small>${this.t('1 位真人 + 3 位 AI · 熟悉融合规则','1 human + 3 AI · Learn the combined rules')}</small></div><em>↗</em></button>
           <button class="ic-deploy" id="ic-local"><span>02</span><div><b>${this.label(2)}</b><small>${this.t('共用键盘 · 2 位真人敌对 + 2 位 AI','Shared keyboard · 2 rival humans + 2 AI')}</small></div><em>↗</em></button>
           <button class="ic-deploy" id="ic-online"><span>03</span><div><b>${this.label(3)}</b><small>${this.t('2–4 位真人 · 空位由 AI 补齐','2–4 humans · AI fills empty slots')}</small></div><em>↗</em></button>
           <label class="ic-field">${this.t('本局战场','BATTLEFIELD')}<select id="ic-theme">${['foundry','desert','frost'].map((x,i)=>`<option value="${x}" ${x===this.theme?'selected':''}>${this.label(i+5)}</option>`).join('')}</select></label>
           <label class="ic-field">${this.t('画面细节','DETAIL')}<select id="ic-quality"><option value="high" ${Controls.data.quality==='high'?'selected':''}>${this.t('精细','High')}</option><option value="low" ${Controls.data.quality==='low'?'selected':''}>${this.t('流畅','Low')}</option></select></label>
-          <p class="ic-rule">${this.t('两队各 2 辆坦克。6 轮攻守，摧毁敌方核心获胜；时间到则比较核心耐久。每轮之间选择一项随机改装。','Two tanks per team. Six rounds. Destroy the enemy core, or finish with more core HP. Draft one random upgrade between rounds.')}</p>
+          <p class="ic-rule">${this.t('全模式共用 2v2、三类塔、六轮准备/交战与十二种随机改装。工程型建造 −20%；侦察型更快。占领中继加快支援充能。','Every rule shares 2v2, three tower types, six build/combat rounds and twelve upgrades. Engineers build for 20% less; scouts move faster. Hold the relay to charge support faster.')}</p>
+          <button class="ic-quiet" id="ic-continue" ${SiegeProfile.load()?'':'hidden'}>${this.t('继续离线对局','Continue offline match')} →</button>
+          <button class="ic-quiet" id="ic-menu-sound">${this.t('声音开关','Toggle sound')} ♪</button>
           <details class="ic-help"><summary>${this.t('操作与规则','Controls & rules')}</summary>${this.help()}</details>
-          <button class="ic-quiet" id="ic-classic">${this.label(4)} ↗</button>
-          <small class="ic-legal">V4.0.0 · POLYFORM NONCOMMERCIAL<br>${this.t('原创俯视像素美术 · 经典模式与旧存档保留','Original top-down pixel art · Classic modes & saves retained')}</small>
+          <small class="ic-legal">V5.0.0 · POLYFORM NONCOMMERCIAL<br>${this.t('原创机械像素美术 · 统一玩法 · 本机积分','Original mechanical pixel art · Unified rules · Local rating')} ${SiegeProfile.read('sf.rank.v1',{}).rp||0} RP</small>
         </aside></main>`;
-      this.root.querySelector('#ic-lang').onchange=e=>{this.lang=e.target.value;window.__SF_I18N?.setLanguage(this.lang);this.menu();};
+      this.root.querySelector('#ic-lang').onchange=e=>{this.lang=e.target.value;Store.set('sf.united.lang',this.lang);this.menu();};
+      this.root.querySelector('#ic-rule').onchange=e=>{this.rule=e.target.value;this.root.querySelector('#ic-rule-hint').textContent=this.ruleHint();this.preview();};
+      this.root.querySelector('#ic-chassis').onchange=e=>{this.chassis=e.target.value;this.preview();};
+      this.root.querySelector('#ic-support').onchange=e=>this.support=e.target.value;
+      this.root.querySelector('#ic-menu-sound').onclick=()=>this.mute();
+      this.root.querySelector('#ic-continue').onclick=()=>this.resumeSave();
       this.root.querySelector('#ic-theme').onchange=e=>{this.theme=e.target.value;this.preview();};
       this.root.querySelector('#ic-quality').onchange=e=>{Controls.data.quality=e.target.value;Controls.save();this.preview();};
       this.root.querySelector('#ic-solo').onclick=()=>this.start('solo');
       this.root.querySelector('#ic-local').onclick=()=>this.start('local');
       this.root.querySelector('#ic-online').onclick=()=>this.lobby();
-      this.root.querySelector('#ic-classic').onclick=()=>{
-        this.cleanup();this.active=false;this.root.hidden=true;document.body.classList.remove('iron-active');
-        document.getElementById('stage').style.display='';this.legacy.state='menu';UI.showMenu(true);window.dispatchEvent(new Event('resize'));
-      };
       this.preview();
     }
     preview(){
-      const sim=new Ironclash.SiegeSim({theme:this.theme});sim.s.phase='battle';
-      for(const p of sim.s.tanks){p.x=p.team?650:310;p.y=p.id<2?288:448;p.inv=0;}
-      for(const pad of sim.s.pads.filter(p=>p.id%2===0))sim.s.towers.push({...pad,pad:pad.id,type:pad.id%3,hp:180,maxHp:180,level:2,dir:pad.team?Math.PI:0});
+      const sim=new Ironclash.SiegeSim({theme:this.theme,rule:this.rule,chassis:this.chassis});sim.s.phase='battle';
+      for(const p of sim.s.tanks){p.x=p.id<2?480:p.team?768:192;p.y=p.team?210:370;p.inv=0;}
+      for(const pad of sim.s.pads.filter(p=>p.id%2===0))sim.s.towers.push({...pad,pad:pad.id,type:pad.id%3,hp:180,maxHp:180,level:2,dir:pad.team?Math.PI/2:-Math.PI/2});
       const renderer=new SiegeRenderer(this.root.querySelector('#ic-preview'));renderer.render(sim.s,{menu:true});
       this.root.querySelector('#ic-theme-name').textContent=SiegeThemes[this.theme].title;
     }
     help(){
       return `<p>P1 / ${this.t('联机','Online')}: WASD · SPACE ${this.t('开火','fire')} · Q ${this.t('冲刺','dash')} · E ${this.t('建造/升级/维修','build / upgrade / repair')} · R ${this.t('切换塔','tower type')}</p>
-        <p>P2: ↑↓←→ · ENTER · / · . · ,</p><p>${this.t('靠近己方带 + 号的建造位，按 E / . 建造。受损塔优先维修，满血塔升至最高 3 级。准备阶段不能开火。零件由队伍共享，击毁目标与轮间补给可获得。','Stand near an allied + pad to build. Damaged towers repair first; healthy towers upgrade to level 3. No firing during preparation. Team parts come from kills and round supplies.')}</p>
+        <p>P2: ↑↓←→ · ENTER · / · . · ,</p><p>${this.t('C / P2 分号：60 能量呼叫支援，1.1 秒预警；打击/电磁瞄准前方，维护作用于自身周围。同屏双方使用相同座驾与支援配置。','C / P2 semicolon: call support for 60 energy, with a 1.1s warning. Strike / EMP target ahead; repair centers on your tank. Local rivals share the selected loadout.')}</p><p>${this.t('靠近己方带 + 号的建造位，按 E / . 建造。受损塔优先维修，满血塔升至最高 3 级。准备阶段不能开火。零件由队伍共享，击毁目标与轮间补给可获得。','Stand near an allied + pad to build. Damaged towers repair first; healthy towers upgrade to level 3. No firing during preparation. Team parts come from kills and round supplies.')}</p>
         <p>${this.t('每轮 45 秒战斗；双方同时受到中立机械袭击。阵亡 5 秒后重生。新局清空改装。P / ESC 暂停离线对局。','45 seconds of combat per round; neutral machines attack both teams. Respawn after 5 seconds. Upgrades reset each match. P / ESC pauses offline matches.')}</p>`;
     }
     lobby(){
@@ -79,6 +86,7 @@
       this.root.innerHTML=`<header class="ic-mast"><b>IRONCLASH / ${this.label(3)}</b><button id="ic-back">${this.t('返回','Back')}</button></header>
         <main class="ic-lobby"><div class="ic-kicker">LIVE MULTIPLAYER / WEBRTC</div><h1>${this.t('集结你的车组','Assemble your crew')}</h1>
         <p>${this.t('房主为青队 P1，第一位加入者为金队 P2。其余依次补入两队。','Host is teal P1; first guest is amber P2. Remaining guests fill both teams in order.')}</p>
+        <p id="ic-room-rules" class="ic-rule">${this.ruleName()} · ${SiegeThemes[this.theme].title} · ${this.t('每人使用自己局前选择的座驾与支援','Each player uses their selected chassis and support')}</p>
         <div class="ic-room-actions"><button id="ic-create">${this.t('创建房间','Create room')}</button><input id="ic-code" maxlength="80" placeholder="${this.t('粘贴房间码','Paste room code')}" aria-label="Room code"><button id="ic-join">${this.t('加入','Join')}</button></div>
         <div class="ic-room-code" id="ic-room-code"></div><p id="ic-net-status" role="status">${this.t('等待创建或加入房间','Create or join a room to begin')}</p>
         <div id="ic-slots" class="ic-slots"></div><button id="ic-launch" hidden>${this.t('开始对抗','Start match')}</button>
@@ -100,6 +108,7 @@
       try{options=JSON.parse(this.root.querySelector('#ic-net-options').value||'{}');if(!options||Array.isArray(options)||typeof options!=='object')throw Error();}
       catch{this.status(this.t('网络设置需要有效的 JSON 对象','Network settings must be a valid JSON object'));return;}
       this.net?.close();this.net=new SiegeNet((type,data)=>this.netEvent(type,data));
+      this.net.config={rule:this.rule,theme:this.theme};this.net.loadout={chassis:this.chassis,support:this.support};
       this.root.querySelectorAll('#ic-create,#ic-join').forEach(b=>b.disabled=true);
       this.status(this.t('正在连接信令服务…','Connecting to signaling…'));
       try{if(host)await this.net.create(options);else await this.net.join(code,options);}
@@ -109,9 +118,10 @@
       if(type==='room'&&this.mode==='lobby'){
         this.slots=data.slots;this.slot=this.net.slot;
         const el=this.root.querySelector('#ic-room-code');el.textContent=data.code;
+        if(data.config){this.rule=data.config.rule;this.theme=data.config.theme;this.root.querySelector('#ic-room-rules').textContent=this.ruleName()+' · '+SiegeThemes[this.theme].title+' · '+this.ruleHint();}
         this.status(this.t('房间已连接 · 将上方房间码发给朋友','Room connected · Share the code above with friends'));this.drawSlots();
       }else if(type==='state'){
-        this.previousState=this.state;this.lastPacket=performance.now();this.slot=data.slot;this.state=data.state;
+        this.previousState=this.state;this.lastPacket=performance.now();this.slot=data.slot;this.state=data.state;this.matchId=data.state.matchId;
         if(this.waitingForHost){this.paused=false;this.waitingForHost=false;this.toast(this.t('连接已恢复','Connection restored'));}
         if(this.mode!=='online'){this.mode='online';this.paused=false;this.battleUI();}
       }else if(type==='input'&&this.sim)this.sim.setInput(data.slot,data.input);
@@ -134,19 +144,28 @@
     }
     start(mode,humans){
       if(mode!=='online')this.cleanup();this.show();this.mode=mode;this.slot=0;this.paused=false;
-      this.sim=new Ironclash.SiegeSim({seed:crypto.getRandomValues(new Uint32Array(1))[0],theme:this.theme,humans:humans||(mode==='local'?[0,1]:[0])});
-      this.state=this.sim.s;this.battleUI();Sound.init();
+      this.matchId=crypto.randomUUID();this.saveClock=0;
+      this.sim=new Ironclash.SiegeSim({seed:crypto.getRandomValues(new Uint32Array(1))[0],theme:this.theme,rule:this.rule,chassis:this.chassis,support:this.support,
+        loadouts:this.net?.loadouts()||{},humans:humans||(mode==='local'?[0,1]:[0])});
+      this.state=this.sim.s;this.state.matchId=this.matchId;this.battleUI();Sound.init();SiegeProfile.save(this);
       if(this.net?.host)this.net.snapshot(this.state);
+    }
+    resumeSave(){
+      const data=SiegeProfile.load();if(!data)return;
+      this.cleanup();this.show();this.mode=data.mode;this.slot=0;this.matchId=data.matchId;this.saveClock=0;
+      this.sim=Ironclash.SiegeSim.restore(data.sim);this.state=this.sim.s;this.rule=this.state.rule;this.theme=this.state.theme;
+      this.chassis=this.state.tanks[0].chassis;this.support=this.state.tanks[0].support;this.battleUI();Sound.init();
     }
     battleUI(){
       Sound.setMusicScene('battle');
       this.keys.clear();this.cardKey='';this.uiClock=1;this.root.innerHTML=`<header class="ic-hud">
-        <div class="ic-core team-0"><span>TEAL / ${this.t('青队核心','CORE')}</span><b id="ic-hp0"></b><meter id="ic-meter0" max="1600"></meter></div>
+        <div class="ic-core team-0"><span>TEAL ↓ / ${Ironclash.RULES[this.state.rule].unit}</span><b id="ic-hp0"></b><meter id="ic-meter0" max="${Ironclash.RULES[this.state.rule].target}"></meter></div>
         <div class="ic-phase"><b id="ic-phase"></b><span id="ic-clock"></span></div>
-        <div class="ic-core team-1"><span>AMBER / ${this.t('金队核心','CORE')}</span><b id="ic-hp1"></b><meter id="ic-meter1" max="1600"></meter></div>
+        <div class="ic-core team-1"><span>AMBER ↑ / ${Ironclash.RULES[this.state.rule].unit}</span><b id="ic-hp1"></b><meter id="ic-meter1" max="${Ironclash.RULES[this.state.rule].target}"></meter></div>
         <button id="ic-pause">${this.t('暂停','Pause')}</button><button id="ic-exit">${this.t('离开','Leave')}</button><button id="ic-sound" aria-label="${this.t('切换静音','Toggle sound')}">${Sound.muted?'♪ ×':'♪'}</button><button id="ic-full" aria-label="${this.t('全屏','Fullscreen')}">⛶</button></header>
         <div class="ic-field-wrap"><canvas id="ic-field" aria-label="${this.t('装甲攻城战场','Ironclash battlefield')}"></canvas></div>
-        <footer class="ic-footer"><div id="ic-player-status"></div><div class="ic-actions"><button data-action="cycle" id="ic-tower"></button><button data-action="build">${this.t('建造 / 升级','Build / upgrade')} <kbd>E</kbd></button><button data-action="dash">${this.t('冲刺','Dash')} <kbd>Q</kbd></button></div>
+        <footer class="ic-footer"><div id="ic-player-status"></div><div class="ic-actions"><button data-action="cycle" id="ic-tower"></button><button data-action="build">${this.t('建造 / 升级','Build / upgrade')} <kbd>E</kbd></button><button data-action="dash">${this.t('冲刺','Dash')} <kbd>Q</kbd></button><button data-action="support">${this.t('指挥支援','Support')} <kbd>C · 60</kbd></button></div>
+        <div class="ic-objective">${this.ruleName(this.state.rule)} · ${this.ruleHint(this.state.rule)}</div>
         <small>${this.t('移动 WASD · 开火 SPACE · 塔类型 R','Move WASD · Fire SPACE · Tower R')}<span id="ic-p2-hint"></span></small></footer>
         <div id="ic-touch"><div class="ic-dpad"><button data-hold="up">▲</button><button data-hold="left">◀</button><button data-hold="down">▼</button><button data-hold="right">▶</button></div><button class="ic-fire" data-hold="fire">${this.t('开火','FIRE')}</button></div>
         <div id="ic-cards" class="ic-cards" hidden></div><div id="ic-over" class="ic-overlay" hidden></div><div id="ic-toast" role="status"></div>`;
@@ -169,10 +188,10 @@
     pause(){
       if(this.state?.phase==='over')return;
       if(this.mode==='online'){this.toast(this.t('联机对局不能暂停','Online matches cannot pause'));return;}
-      this.paused=!this.paused;const overlay=this.root.querySelector('#ic-over');
+      this.paused=!this.paused;SiegeProfile.save(this);const overlay=this.root.querySelector('#ic-over');
       Sound.setMusicScene(this.paused?'none':'battle');
-      overlay.hidden=!this.paused;overlay.innerHTML=this.paused?`<div><h2>${this.t('对局已暂停','Match paused')}</h2><button id="ic-resume">${this.t('继续','Resume')}</button><p>${this.t('ESC / P 继续','ESC / P to resume')}</p></div>`:'';
-      if(this.paused){this.keys.clear();this.root.querySelector('#ic-resume').onclick=()=>this.pause();}
+      overlay.hidden=!this.paused;overlay.innerHTML=this.paused?`<div><h2>${this.t('对局已暂停','Match paused')}</h2><button id="ic-resume">${this.t('继续','Resume')}</button><button id="ic-save-exit">${this.t('保存并退出','Save & leave')}</button><p>${this.t('ESC / P 继续','ESC / P to resume')}</p></div>`:'';
+      if(this.paused){this.keys.clear();this.root.querySelector('#ic-resume').onclick=()=>this.pause();this.root.querySelector('#ic-save-exit').onclick=()=>this.menu();}
     }
     mute(){Sound.init();Sound.toggleMute();const b=this.root.querySelector('#ic-sound');if(b)b.textContent=Sound.muted?'♪ ×':'♪';}
     fullscreen(){const promise=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();promise?.catch(()=>this.toast(this.t('此浏览器不支持全屏，请横屏游玩','Fullscreen unavailable; rotate your device')));}
@@ -181,6 +200,7 @@
     }
     actionMessage(result){
       const msgs={pad:['靠近己方 + 建造位','Move near an allied + pad'],parts:['队伍零件不足','Not enough team parts'],max:['此塔已满级且耐久充足','Tower is fully upgraded and healthy'],cooldown:['技能尚未冷却或正在重生','Cooling down or respawning'],choice:['改装选择已失效','Upgrade choice expired']};
+      msgs.energy=['需要 60 队伍能量，占领中继加快充能','Requires 60 team energy. Hold the relay to charge faster'];msgs.phase=['交战阶段才能呼叫支援','Support is available during combat'];
       const msg=msgs[result.reason];if(msg)this.toast(this.t(...msg));
     }
     doAction(slot,kind,value){
@@ -200,8 +220,8 @@
         if(['Space','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Slash','Period','Comma'].includes(e.code))e.preventDefault();
         this.keys.add(e.code);if(e.repeat)return;
         if(e.code==='Escape'||e.code==='KeyP'){this.pause();return;}
-        const action={KeyQ:'dash',KeyE:'build',KeyR:'cycle',Slash:'dash',Period:'build',Comma:'cycle'}[e.code];
-        if(action){const p2=['Slash','Period','Comma'].includes(e.code);if(!p2||this.mode==='local')this.doAction(p2?1:this.slot,action);}
+        const action={KeyQ:'dash',KeyE:'build',KeyR:'cycle',KeyC:'support',Semicolon:'support',Slash:'dash',Period:'build',Comma:'cycle'}[e.code];
+        if(action){const p2=['Slash','Period','Comma','Semicolon'].includes(e.code);if(!p2||this.mode==='local')this.doAction(p2?1:this.slot,action);}
         const n={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2,Digit7:0,Digit8:1,Digit9:2}[e.code];
         if(n!==undefined){const p2=['Digit7','Digit8','Digit9'].includes(e.code);if(!p2||this.mode==='local')this.doAction(p2?1:this.slot,'choose',n);}
       },true);
@@ -218,6 +238,7 @@
       Sound.musicTick();
       if(['menu','lobby'].includes(this.mode))return;
       this.netClock+=dt;this.uiClock+=dt;
+      this.saveClock=(this.saveClock||0)+dt;if(this.saveClock>=10){SiegeProfile.save(this);this.saveClock=0;}
       if(!this.paused){
         if(this.mode==='online'&&!this.net.host){
           if(this.netClock>=.04){this.net.input(this.input());this.netClock=0;}
@@ -232,13 +253,14 @@
     }
     updateHUD(){
       const s=this.state;if(!s)return;
-      for(let t=0;t<2;t++){this.root.querySelector('#ic-hp'+t).textContent=Math.ceil(s.cores[t].hp);this.root.querySelector('#ic-meter'+t).value=s.cores[t].hp;}
+      const score=this.scores();
+      for(let t=0;t<2;t++){this.root.querySelector('#ic-hp'+t).textContent=s.rule==='zone'?score[t].toFixed(1):Math.ceil(score[t]);this.root.querySelector('#ic-meter'+t).value=score[t];}
       this.root.querySelector('#ic-phase').textContent=`${this.t('第','ROUND ')} ${s.round} / 6 · ${s.phase==='build'?this.t('建造 / 改装','BUILD / DRAFT'):s.phase==='over'?this.t('结束','FINISHED'):this.t('交战','COMBAT')}`;
       this.root.querySelector('#ic-clock').textContent=Math.max(0,Math.ceil(s.remaining))+'s';
       const ids=this.mode==='local'?[0,1]:[this.slot];
-      this.root.querySelector('#ic-player-status').innerHTML=ids.map(id=>{const p=s.tanks[id];return `<span class="team-${p.team}"><b>P${id+1}</b> ${p.hp>0?'HP '+Math.ceil(p.hp)+'/'+p.maxHp:this.t('重生 ','Respawn ')+Math.ceil(p.dead)+'s'} · <b>⚙ ${Math.floor(s.parts[p.team])}</b> · Q ${Math.ceil(p.dashCd)}s</span>`;}).join('');
+      this.root.querySelector('#ic-player-status').innerHTML=ids.map(id=>{const p=s.tanks[id];return `<span class="team-${p.team}"><b>P${id+1}</b> ${p.hp>0?'HP '+Math.ceil(p.hp)+'/'+p.maxHp:this.t('重生 ','Respawn ')+Math.ceil(p.dead)+'s'} · <b>⚙ ${Math.floor(s.parts[p.team])}</b> · Q ${Math.ceil(p.dashCd)}s · ${this.t('能量','ENERGY')} ${Math.floor(s.energy[p.team])}</span>`;}).join('');
       const p=s.tanks[this.slot],def=Ironclash.TOWERS[p.buildType];
-      this.root.querySelector('#ic-tower').textContent=this.t(def.zh,def.en)+' · '+Math.ceil(def.cost*Math.pow(.8,p.mods.discount||0))+' ⚙ [R]';
+      this.root.querySelector('#ic-tower').textContent=this.t(def.zh,def.en)+' · '+Math.ceil(def.cost*Math.pow(.8,p.mods.discount||0)*Ironclash.CHASSIS[p.chassis].cost)+' ⚙ [R]';
       const key=s.round+':'+ids.map(i=>s.tanks[i].chosen).join(':')+':'+s.phase;
       if(key!==this.cardKey){
         this.cardKey=key;const cards=this.root.querySelector('#ic-cards'),players=ids.map(i=>s.tanks[i]).filter(p=>!p.chosen&&s.phase==='build');
@@ -248,7 +270,9 @@
       if(s.phase==='over'&&!this.finished){
         Sound.setMusicScene('none');
         this.finished=true;const overlay=this.root.querySelector('#ic-over');overlay.hidden=false;
-        overlay.innerHTML=`<div><div class="ic-kicker">AFTER ACTION / ${s.round} ROUNDS</div><h2>${s.winner<0?this.t('平局','DRAW'):(s.winner?'AMBER':'TEAL')+' '+this.t('获胜','VICTORY')}</h2><p>${this.t('核心耐久','Core HP')} ${Math.ceil(s.cores[0].hp)} : ${Math.ceil(s.cores[1].hp)}</p><p>${this.t('击毁','Eliminations')} ${s.kills[0]} : ${s.kills[1]}</p><button id="ic-again">${this.t('返回部署','Back to deployment')}</button></div>`;
+        if(this.mode!=='online')Store.remove(SiegeProfile.saveKey);
+        const delta=s.rule==='ranked'?SiegeProfile.settle(this.matchId,s.winner,s.tanks[this.slot].team):null;
+        overlay.innerHTML=`<div><div class="ic-kicker">AFTER ACTION / ${s.round} ROUNDS</div><h2>${s.winner<0?this.t('平局','DRAW'):(s.winner?'AMBER':'TEAL')+' '+this.t('获胜','VICTORY')}</h2><p>${this.ruleName(s.rule)} · ${score.map(v=>Math.round(v*10)/10).join(' : ')} ${Ironclash.RULES[s.rule].unit}</p><p>${this.t('坦克击毁','Tank eliminations')} ${s.kills[0]} : ${s.kills[1]}</p>${delta===null?'':`<p>${this.t('本机积分（同屏计 P1）','Local rating (P1 for shared screen)')} ${delta>0?'+':''}${delta} RP</p>`}<button id="ic-again">${this.t('返回部署','Back to deployment')}</button></div>`;
         this.root.querySelector('#ic-again').onclick=()=>{this.finished=false;this.menu();};
       }
       if(performance.now()>this.toastUntil)this.root.querySelector('#ic-toast')?.classList.remove('visible');

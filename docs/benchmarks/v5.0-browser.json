@@ -1,0 +1,32 @@
+{
+  "url": "http://127.0.0.1:8151/",
+  "ruleThemes": 15,
+  "localMovement": 15,
+  "localFireAndDraft": 5,
+  "buildSupportSave": "real keys, reload and continue passed",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "mobileTouch": "passed; 390x844 and 844x390",
+  "network": {
+    "contexts": 4,
+    "publicPeerJS": true,
+    "WebRTC": "connected",
+    "hostRules": "football / desert",
+    "remoteLoadout": "scout",
+    "movement": {
+      "before": 480,
+      "host": 410.2500000000005,
+      "guest": 410.2500000000005
+    },
+    "fifthPlayer": "rejected",
+    "v4Protocol": "Version mismatch",
+    "slotSpoof": "ignored",
+    "stateSpoof": "ignored",
+    "guestLeave": "AI takeover",
+    "hostLeave": "notified"
+  },
+  "errors": [],
+  "externalRequestsBlocked": 0
+}
