@@ -1,0 +1,12 @@
+{
+  "url": "file:///Users/bytedance/Documents/Personal/Projects/TRAE/steel-frontier/desktop/app/index.html",
+  "combinations": 35,
+  "uniqueSeeds": 35,
+  "saveDraftTowerSupport": "passed",
+  "lowFps": 30,
+  "highFps": 60,
+  "sharing": "source fallback verified",
+  "mobile": "portrait / landscape, touch movement, P2 auto toggle",
+  "errors": [],
+  "externalRequests": 0
+}

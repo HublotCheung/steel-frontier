@@ -1,0 +1,7 @@
+PASS 700 maps are deterministic, symmetric and keep all lanes, spawns and pads clear
+PASS Random selection reaches all themes and keeps selected theme stable in saves
+PASS Shells demolish cover, rubble opens paths, barrels chain and damage nearby tanks
+PASS Terrain changes actual movement and damage; bridge stays safe
+PASS Six towers build, cycle, upgrade; cryo/flame/tesla effects change combat
+PASS 10 second opening, 5 second intermission, old saves migrate without changing geometry
+6 frontier suites passed

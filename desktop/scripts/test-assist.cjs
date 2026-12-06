@@ -35,7 +35,7 @@ test('Auto aim respects range, cover, spawn protection, death and stun',()=>{
   for(const condition of ['range','cover','inv','dead','stun','build','over']){
     const a=arena(),p=a.s.tanks[0],target=a.s.tanks[1];
     if(condition==='range')target.y=90;
-    if(condition==='cover')a.s.covers=[{x:450,y:290,w:64,h:32}];
+    if(condition==='cover')a.s.covers=[{x:450,y:290,w:64,h:32,hp:120,maxHp:120}];
     if(condition==='inv')target.inv=1;
     if(condition==='dead'){p.hp=0;p.dead=5;}
     if(condition==='stun')p.stun=1;

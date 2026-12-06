@@ -1,17 +1,20 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v5.1.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v6.0.0**
 
-## v5.1 当前构建与验证
+## v6 当前构建与验证
 
-`index.html` 仅加载 utils、engine（固定步长）、siege-profile、audio、siege-sim/render/net/app、boot 与本地 PeerJS。旧 Game/Input/UI/地图与翻译文件留作历史源码，不进入新版运行时。
+`index.html` 仅加载 utils、engine（固定步长）、siege-profile、audio、siege-world/sim/render/net/app、boot 与本地 PeerJS。旧 Game/Input/UI/地图与翻译文件留作历史源码，不进入新版运行时。
 
 - `siege-sim.js`：五规则、上下阵地、24px 网格寻路、座驾、塔、改装、中继支援、球、计分；DOM-free CommonJS 测试接口。
 - `siege-profile.js`：画质、新版离线存档、旧积分沿用及结算幂等。保存状态、RNG 和 nextId；不存输入按键和网络连接。
-- `siege-net.js`：协议 6，房主规则/主题，连接白名单座驾/支援/自动攻击开关，60Hz 模拟与 15Hz 快照。
-- `siege-render.js`：三主题静态材质、纵向道路、按 y 遮挡、各规则目标；不会修改模拟或消耗随机流。
+- `siege-net.js`：协议 7，房主规则/主题，连接白名单座驾/支援/自动攻击开关，60Hz 模拟与 15Hz 快照。新塔选择只接受连接绑定槽位。
+- `siege-world.js`：七主题元数据、独立种子生成器、对称地形、受保护主路/塔位/出生点及脚下地表查询。
+- `siege-render.js`：七主题程序化美术、独立静态缓存、按 y 遮挡、墙体纹理裁切；不会修改模拟或消耗随机流。30/60 FPS 调度在 app，与固定模拟解耦。
 - `test-united.cjs`：13 组纯模拟契约，包括 12 改装、三塔、五模式 AI、完整恢复与本地积分。
-- `playtest-united.cjs`：15 组合真实同屏输入、五模式开火/改装、建造支援/读档、低画质、两语言、手机触控、四端联机/版本拒绝/槽位和状态伪造。
+- `test-frontiers.cjs`：700 个地图的确定性/对称/通路/塔位与出生点、七主题随机覆盖、炮弹破坏/油桶、地表效果、六塔和状态、10/5 秒回合、旧档迁移。
+- `playtest-frontiers.cjs`：35 组合真实同屏输入、建造支援/破坏存档/改装、实测 30/60 FPS、分享回退、双语、手机触控、四端随机地图/破坏/选塔同步、满员/版本拒绝/槽位校验/断线。
+- `playtest-united.cjs`：v5 旧下拉菜单回归，请在相应标签执行；v6 使用 frontiers。
 - `test-assist.cjs`：9 组自动攻击、手动优先、AI 反应/经济、存档迁移回归。
 - `playtest-assist.cjs`：真实键鼠/触控开关、自动造成伤害、手动优先、暂停/偏好/存档、双端真实 WebRTC；受控场景通过浏览器注入。
 - `benchmark-assist.cjs`：20 种子与 v5.0.0 标签对比，隔离 AI 射击压力；不是真人胜率测试。
@@ -20,20 +23,20 @@
 python3 -m http.server 8000
 node desktop/scripts/test-united.cjs
 node desktop/scripts/test-assist.cjs
-node desktop/scripts/benchmark-assist.cjs
+node desktop/scripts/test-frontiers.cjs
 # 在另一个终端运行；PLAYWRIGHT_MODULE / CHROME_PATH 可指定本机安装。
-SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-united.cjs
+SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-frontiers.cjs
 SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-assist.cjs
 npm ci --prefix desktop
 npm run build:app --prefix desktop
-SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-united.cjs
+SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-frontiers.cjs
 npm run build:win --prefix desktop
 node desktop/scripts/package-portable.cjs
 ```
 
 `SF_TEST_OUT` 指定截图/JSON 目录，默认在系统临时目录。`SF_SKIP_NET=1` 只跳过联机测试。file:// 检查拦截所有 HTTP(S) 并要求零外部请求。
 
-打包只允许七个 ASAR 文件（package.json、main/preload/index、图标、PeerJS 和许可），删除旧构建生成的翻译/二维码库。Windows 在其他平台可交叉构建，但不能据此声称 Windows 真机测试。发布检查见 [v5 验收](VERIFICATION_v5.0.md)。
+打包只允许七个 ASAR 文件（package.json、main/preload/index、图标、PeerJS 和许可），删除旧构建生成的翻译/二维码库。Windows 在其他平台可交叉构建，但不能据此声称 Windows 真机测试。发布检查见 [v6 验收](VERIFICATION_v6.0.md)。
 
 以下章节为历史架构，旧回归脚本应在相应版本标签执行；不能用它们测试 v5 的新入口。
 

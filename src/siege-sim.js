@@ -3,6 +3,7 @@
 (function(root){
   'use strict';
   const W=960,H=576,STEP=1/60;
+  const World=typeof module!=='undefined'&&module.exports?require('./siege-world.js'):root.SiegeWorld;
   const CARDS=[
     ['bore','钨芯弹','Tungsten shells','伤害 +25%','Damage +25%','fire'],
     ['loader','自动装填','Auto loader','射击间隔 −18%','Fire interval −18%','fire'],
@@ -20,7 +21,10 @@
   const TOWERS=[
     {id:'gun',zh:'机枪塔',en:'Gun tower',cost:65,hp:180,range:224,damage:10,cd:.28},
     {id:'mortar',zh:'迫击炮',en:'Mortar',cost:95,hp:145,range:310,damage:34,cd:2.1},
-    {id:'repair',zh:'维修塔',en:'Repair tower',cost:75,hp:160,range:150,damage:0,cd:1}
+    {id:'repair',zh:'维修塔',en:'Repair tower',cost:75,hp:160,range:150,damage:0,cd:1},
+    {id:'cryo',zh:'冰霜塔',en:'Cryo tower',cost:85,hp:150,range:200,damage:8,cd:.9},
+    {id:'tesla',zh:'电弧塔',en:'Tesla tower',cost:115,hp:135,range:185,damage:19,cd:1.4},
+    {id:'flame',zh:'喷火塔',en:'Flame tower',cost:90,hp:175,range:135,damage:9,cd:.6}
   ];
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -37,16 +41,15 @@
   class SiegeSim{
     constructor({seed=1,theme='foundry',humans=[0],rule='siege',chassis='assault',support='strike',autoFire=true,loadouts={}}={}){
       this.seed=seed>>>0||1;this.rng=this.seed;this.nextId=10;this.inputs={};
-      rule=RULES[rule]?rule:'siege';theme=['foundry','desert','frost'].includes(theme)?theme:'foundry';
-      this.s={version:5,seed:this.seed,theme,rule,tick:0,time:0,round:1,phase:'build',remaining:18,winner:null,
+      rule=RULES[rule]?rule:'siege';const world=World.generate(this.seed,theme);theme=world.theme;
+      this.s={version:5,seed:this.seed,theme,rule,tick:0,time:0,round:1,phase:'build',remaining:10,winner:null,
         cores:[{id:'c0',team:0,x:480,y:512,hp:2800,maxHp:2800,r:27},{id:'c1',team:1,x:480,y:64,hp:2800,maxHp:2800,r:27}],
         parts:[180,180],tanks:[],towers:[],bullets:[],raiders:[],effects:[],kills:[0,0],damage:[0,0],
         energy:[35,35],orders:[],score:[0,0],relay:{x:480,y:288,r:64,owner:-1,contested:false},
         ball:{x:480,y:288,vx:0,vy:0,r:12,lock:0},pads:[],covers:[],waveClock:0,notice:''};
       for(let t=0;t<2;t++)for(let col=0;col<2;col++)for(let lane=0;lane<3;lane++)
         this.s.pads.push({id:this.s.pads.length,team:t,x:t?720-lane*288:240+lane*288,y:t?112+col*64:464-col*64});
-      for(const x of [304,592])for(const y of [192,352])this.s.covers.push({x,y,w:64,h:32});
-      for(const x of [64,832])for(const y of [192,352])this.s.covers.push({x,y,w:64,h:32});
+      Object.assign(this.s,world);
       for(let i=0;i<4;i++){
         const selected=loadouts[i]||{chassis,support,autoFire},c=CHASSIS[selected.chassis]?selected.chassis:'assault',def=CHASSIS[c];
         const p={id:i,team:i%2,human:humans.includes(i),chassis:c,support:['strike','repair','emp'].includes(selected.support)?selected.support:'strike',
@@ -57,11 +60,13 @@
       }
     }
     spawn(p){p.x=p.id<2?480:p.team?768:192;p.y=p.team?136:440;p.dir=p.team?Math.PI/2:-Math.PI/2;p.aimDir=p.dir;
-      p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;}
+      p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;p.slow=0;p.burn=0;}
     save(){return JSON.parse(JSON.stringify({version:5,s:this.s,rng:this.rng,nextId:this.nextId}));}
     static restore(data){
       if(data?.version!==5||data.s?.version!==5||!RULES[data.s.rule]||data.s.tanks?.length!==4||!Number.isInteger(data.rng)||!Number.isInteger(data.nextId))throw Error('Invalid v5 save');
       const sim=new SiegeSim({seed:data.s.seed});sim.s=JSON.parse(JSON.stringify(data.s));sim.rng=data.rng;sim.nextId=data.nextId;
+      sim.s.patches??=[];sim.s.props??=[];sim.s.terrainRevision??=0;
+      sim.s.covers.forEach((b,i)=>{b.id??='cover'+i;b.hp??=120;b.maxHp??=120;b.material??='steel';});
       // v5.0 saves retain their match and upgrades; new fields get explicit defaults.
       for(const p of sim.s.tanks){
         p.autoFire=p.autoFire!==false;p.aimDir=Number.isFinite(p.aimDir)?p.aimDir:p.dir;p.autoTarget??=null;
@@ -81,12 +86,12 @@
     effect(x,y,type='hit',team=-1){this.s.effects.push({id:this.nextId++,x,y,type,team,ttl:type==='boom'?.55:.2});}
     blocked(x,y,r=14){
       if(x<r+16||x>W-r-16||y<r+16||y>H-r-16)return true;
-      return this.s.covers.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h);
+      return this.s.covers.some(b=>b.hp>0&&x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h);
     }
     move(p,x,y,dt,speed){
       const n=Math.hypot(x,y);if(n<.01)return;
       x/=Math.max(1,n);y/=Math.max(1,n);p.dir=Math.atan2(y,x);
-      const d=speed*dt;
+      const patch=World.surface(this.s,p),d=speed*dt*(patch?World.SURFACES[patch.type].speed:1)*(p.slow>0?.55:1);
       const clear=(x,y)=>!this.blocked(x,y,p.r)&&![...this.s.tanks,...this.s.towers].some(o=>{
         if(o===p||o.hp<=0||o.inv>0)return false;
         const radius=p.r+(o.r||16),before=dist(p,o),after=Math.hypot(x-o.x,y-o.y);
@@ -127,7 +132,8 @@
           y:clamp(p.y+Math.sin(p.dir)*(p.support==='repair'?0:120),40,H-40),ttl:1.1});
         return {ok:true};
       }
-      if(kind==='cycle'){p.buildType=(p.buildType+1)%3;p.actionCd=.16;return {ok:true};}
+      if(kind==='tower'&&Number.isInteger(value)&&value>=0&&value<TOWERS.length){p.buildType=value;return {ok:true};}
+      if(kind==='cycle'){p.buildType=(p.buildType+1)%TOWERS.length;p.actionCd=.16;return {ok:true};}
       if(kind==='dash'&&p.dashCd<=0){p.dashCd=5*Math.pow(.7,this.mod(p,'dash'));p.dashTime=.22;p.actionCd=.12;return {ok:true};}
       if(kind==='build'){
         const pad=this.nearest(p,this.s.pads.filter(a=>a.team===p.team),77);
@@ -157,7 +163,7 @@
         vx:Math.cos(angle)*(tower&&p.type===1?240:430),vy:Math.sin(angle)*(tower&&p.type===1?240:430),
         team:p.team,owner:tower?-1:p.id,damage,ttl:tower?def.range/(p.type===1?240:430):1.65,
         blast:tower&&p.type===1?55:!tower?28*this.mod(p,'blast'):0,mortar:tower&&p.type===1,
-        tx:target?.x,ty:target?.y});
+        status:tower?def.id:null,tx:target?.x,ty:target?.y});
     }
     autoAttack(p,manual){
       p.autoTarget=null;p.aimDir=p.dir;
@@ -195,8 +201,28 @@
     explode(b,hit){
       this.effect(b.x,b.y,b.blast?'boom':'hit',b.team);
       if(hit)this.hurt(hit,b.damage,b.team,b.owner);
+      if(hit&&hit.hp>0){
+        if(b.status==='cryo')hit.slow=2;
+        if(b.status==='flame'){hit.burn=2;hit.burnTeam=b.team;}
+        if(b.status==='tesla'){
+          const chained=this.nearest(hit,this.targets(b.team).filter(t=>t!==hit&&this.line(hit,t)),90);
+          if(chained){this.hurt(chained,b.damage*.65,b.team,b.owner);this.s.effects.push({id:this.nextId++,x:hit.x,y:hit.y,tx:chained.x,ty:chained.y,type:'arc',ttl:.2});}
+        }
+      }
       if(b.blast)for(const t of this.targets(b.team))if(t!==hit&&dist(b,t)<b.blast+(t.r||14))this.hurt(t,b.damage*.55,b.team,b.owner);
+      if(b.blast)for(const cover of this.s.covers)if(cover.hp>0&&Math.hypot(cover.x+cover.w/2-b.x,cover.y+cover.h/2-b.y)<b.blast+cover.w/2)this.damageCover(cover,b.damage,b.team,b.owner);
       b.ttl=0;
+    }
+    damageCover(b,damage,team,owner=-1){
+      if(b.hp<=0)return;b.hp=Math.max(0,b.hp-damage);
+      if(b.hp>0)return;
+      this.s.terrainRevision++;this.effect(b.x+b.w/2,b.y+b.h/2,'boom',team);
+      for(const p of this.s.tanks){p.path=null;p.navCd=0;}
+      if(b.material==='barrel'){
+        const point={x:b.x+b.w/2,y:b.y+b.h/2};
+        for(const p of [...this.s.tanks,...this.s.towers,...this.s.raiders])if(dist(point,p)<82)this.hurt(p,48,-1);
+        for(const other of this.s.covers)if(other!==b&&other.hp>0&&Math.hypot(other.x+other.w/2-point.x,other.y+other.h/2-point.y)<85)this.damageCover(other,70,team,owner);
+      }
     }
     navigate(p,dest,dt,speed){
       // Deterministic 24px grid routing handles both raised cover and constructed towers.
@@ -225,7 +251,7 @@
         const pads=this.s.pads.filter(a=>a.team===p.team);
         const pair=Math.floor(p.id/2),pad=pads[(this.s.round+pair*2)%pads.length];
         if(dist(p,pad)>52)this.navigate(p,pad,dt,CHASSIS[p.chassis].speed*.85);
-        else if(p.botBuildCd<=0){p.buildType=(this.s.round+pair)%3;this.action(p.id,'build');p.botBuildCd=COMBAT.botBuildDelay;}
+        else if(p.botBuildCd<=0){p.buildType=(this.s.round+pair)%TOWERS.length;this.action(p.id,'build');p.botBuildCd=COMBAT.botBuildDelay;}
         return;
       }
       const s=this.s,target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&this.line(p,t)),COMBAT.botRange);
@@ -253,10 +279,10 @@
       }else if(s.round>=6){
         this.finish();
       }else{
-        s.round++;s.phase='build';s.remaining=15;s.bullets=[];s.raiders=[];s.orders=[];s.ball={x:480,y:288,vx:0,vy:0,r:12,lock:0};
+        s.round++;s.phase='build';s.remaining=5;s.bullets=[];s.raiders=[];s.orders=[];s.ball={x:480,y:288,vx:0,vy:0,r:12,lock:0};
         for(let team=0;team<2;team++)s.parts[team]+=100;
         for(const p of s.tanks){
-          p.hp=p.maxHp;p.dead=0;this.spawn(p);p.inv=1;p.stun=0;
+          p.hp=p.maxHp;p.dead=0;this.spawn(p);p.inv=1;p.stun=0;p.slow=0;p.burn=0;
           const rngState=this.rng;this.rng=(this.seed^(s.round*2654435761)^(p.id*2246822519))>>>0||1;
           const pool=CARDS.map(c=>c[0]);p.choices=[];
           for(let j=0;j<3;j++)p.choices.push(pool.splice(Math.floor(this.random()*pool.length),1)[0]);
@@ -276,6 +302,7 @@
           for(const p of [...s.tanks,...s.towers,...s.cores])if(p.team===o.team&&p.hp>0&&dist(p,o)<100)p.hp=Math.min(p.maxHp,p.hp+80);
           this.effect(o.x,o.y,'repair',o.team);
         }else{
+          if(o.type==='strike')for(const b of s.covers)if(Math.hypot(b.x+b.w/2-o.x,b.y+b.h/2-o.y)<100)this.damageCover(b,100,o.team,o.owner);
           for(const p of this.targets(o.team))if(dist(p,o)<90){
             this.hurt(p,o.type==='strike'?85:15,o.team,o.owner);
             if(o.type==='emp')p.stun=2.5;
@@ -305,6 +332,13 @@
       const s=this.s;if(s.phase==='over')return;dt=clamp(dt,0,.05);s.tick++;s.time+=dt;s.remaining-=dt;
       for(const core of s.cores)core.flash=Math.max(0,(core.flash||0)-dt);
       for(const e of s.effects)e.ttl-=dt;s.effects=s.effects.filter(e=>e.ttl>0).slice(-80);
+      for(const p of [...s.tanks,...s.towers,...s.raiders]){
+        p.slow=Math.max(0,(p.slow||0)-dt);p.burn=Math.max(0,(p.burn||0)-dt);
+        if(s.phase==='battle'&&p.hp>0){
+          if(p.burn>0)this.hurt(p,6*dt,p.burnTeam??-1);
+          if(World.surface(s,p)?.type==='lava')this.hurt(p,9*dt,-1);
+        }
+      }
       for(const p of s.tanks){
         p.autoTarget=null;p.botBuildCd=Math.max(0,(p.botBuildCd||0)-dt);p.botSupportCd=Math.max(0,(p.botSupportCd||0)-dt);
         p.cd=Math.max(0,p.cd-dt);p.dashCd=Math.max(0,p.dashCd-dt);p.dashTime=Math.max(0,p.dashTime-dt);
@@ -356,7 +390,11 @@
             s.ball.vx+=b.vx*.5;s.ball.vy+=b.vy*.5;b.ttl=0;this.effect(b.x,b.y);continue;
           }
           if(b.mortar){if(b.ttl<=0||Math.hypot(b.x-b.tx,b.y-b.ty)<8)this.explode(b,null);continue;}
-          if(this.blocked(b.x,b.y,2)){b.ttl=0;this.effect(b.x,b.y);continue;}
+          if(this.blocked(b.x,b.y,2)){
+            const cover=s.covers.find(c=>c.hp>0&&b.x+2>c.x&&b.x-2<c.x+c.w&&b.y+2>c.y&&b.y-2<c.y+c.h);
+            if(cover)this.damageCover(cover,b.damage,b.team,b.owner);
+            this.explode(b,null);continue;
+          }
           const targets=b.team<0?[...s.tanks,...s.towers,...(s.rule==='siege'?s.cores:[])].filter(p=>p.team===b.targetTeam&&p.hp>0):this.targets(b.team);
           const hit=targets.find(p=>dist(b,p)<(p.r||14)+3);
           if(hit)this.explode(b,hit);

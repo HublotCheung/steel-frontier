@@ -1,7 +1,7 @@
 // © 2026 Hublot Cheung · Host-authoritative WebRTC room transport.
 (function(){
   'use strict';
-  const PROTOCOL=6; // v5.1 combat / independent auto-attack preferences.
+  const PROTOCOL=7; // v6 seeded terrain, destruction and six tower types.
   class SiegeNet{
     constructor(onEvent){this.onEvent=onEvent;this.peer=null;this.peers=new Map();this.slot=0;this.host=false;this.closed=false;this.started=false;this.seq=0;this.lastState=-1;}
     emit(type,data={}){if(!this.closed)this.onEvent(type,data);}
@@ -59,7 +59,7 @@
         }else if(data.type==='input'&&Number.isInteger(data.seq)&&data.seq>lastInputSeq){
           lastInputSeq=data.seq;const p=this.peers.get(c.peer);if(p)p.last=now;
           this.emit('input',{slot,input:data.input});
-        }else if(data.type==='action'&&['build','cycle','dash','choose','support','autofire'].includes(data.kind)){
+        }else if(data.type==='action'&&['build','cycle','tower','dash','choose','support','autofire'].includes(data.kind)){
           this.emit('action',{slot,kind:data.kind,value:data.value});
         }
       });
