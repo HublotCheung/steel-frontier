@@ -1,0 +1,62 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "version": "7.0.0",
+  "files": [
+    {
+      "file": "index.html",
+      "sha256": "da094a6d54eb5ebccce2d45b729df3b4a42699ed9ed41c547286ef35c5dff5ce"
+    },
+    {
+      "file": "styles/ironclash.css",
+      "sha256": "c670d6ea037ef2c80c54986450f8e4b7ff102ce2fde108bd4c1f1b78b7905043"
+    },
+    {
+      "file": "vendor/peerjs.min.js",
+      "sha256": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+    },
+    {
+      "file": "src/utils.js",
+      "sha256": "59aeb930e590b47cfb7ee7f2b0a1ee2df477ce4dee6f759a39bf68b1dc3505ac"
+    },
+    {
+      "file": "src/engine.js",
+      "sha256": "b2aff61cdabd78ba195effc6cb300b44d401755df92df6fda9ccf88a27bc4624"
+    },
+    {
+      "file": "src/siege-profile.js",
+      "sha256": "bc5d1147423a4a5a217c05bae07d79e172e3ba44acbc5dbb096576409223f039"
+    },
+    {
+      "file": "src/audio.js",
+      "sha256": "25441bf3d5f4ce7cb2703eb9ffe837ffd80e6adb2ff2816edfe9209b526b4977"
+    },
+    {
+      "file": "src/siege-world.js",
+      "sha256": "d290cc9f84c9a29b225a84246c2d00ad2e6a3c626cb4b96d8c5a361c6e03f8d1"
+    },
+    {
+      "file": "src/siege-sim.js",
+      "sha256": "a530be41f60a5f910e83a0351595bf4070b4767988a560844489062434192087"
+    },
+    {
+      "file": "src/siege-render.js",
+      "sha256": "59597bd77bf75a3e8fcc987b640121ab94b3046f05679d0f18bd2edc6efa4116"
+    },
+    {
+      "file": "src/siege-net.js",
+      "sha256": "7ec6893eaf05500bc38933dee12f5c5a16d679bed71df9f3cb0010926da23674"
+    },
+    {
+      "file": "src/siege-controls.js",
+      "sha256": "f7f859bab2ac974b70486aaf2957379a7e6e002e7553512dce819a5376b62132"
+    },
+    {
+      "file": "src/siege-app.js",
+      "sha256": "28147c62a942e4f2cf1136ebd7f604e146a270b0dcd4e4965faffc4d669c655a"
+    },
+    {
+      "file": "src/boot.js",
+      "sha256": "a301ab54a45921a87e522024c42af00cd3a4689a096835dba3e4a637b0ef04e7"
+    }
+  ]
+}

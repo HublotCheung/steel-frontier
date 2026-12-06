@@ -1,0 +1,11 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "gamepads": "simulated standard API devices; physical hardware not tested",
+  "biomes": 7,
+  "keyboardSaveMech": "passed",
+  "lowFps": 30,
+  "highFps": 61,
+  "mobile": "portrait / landscape + analog touch movement passed",
+  "errors": [],
+  "externalRequests": 0
+}
