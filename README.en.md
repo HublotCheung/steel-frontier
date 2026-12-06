@@ -2,62 +2,254 @@
 
 [简体中文](README.md) · **English**
 
-# Steel Frontier
+# Steel Frontier · 钢铁前线
 
-**v8.0.0 · Field Atlas**
+**Command your war machine. Defend your core.**
 
-Pick an objective, equip your crew and take your mech into the field.
+Three chassis · Humanoid mecha · 33 items up to LV5 · Five objectives · **Seven biomes** · **Six tower types** · Local versus · 2–4 player rooms · **Ten languages** · **QR codes and scorecards**
 
-[Play online](https://hublotcheung.github.io/steel-frontier/) · [Windows portable](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.0.0) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues)
+**v8.1.0** · **Field Atlas: expedition landmarks and bilingual gallery** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-![Field Atlas deployment and ranked insignia](docs/media/v8/menu.png)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v8.1.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.1.0) · [Gameplay guide](#how-a-battle-unfolds) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+
+![Local deployment console and Primeval Wilds preview](docs/media/v8.1/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
 </div>
 
-## Deploy
+Steel Frontier is a noncommercial tank combat game. Deploy solo, share a keyboard or join an online room, then choose a core assault, elimination, football or relay objective. Every rule uses the same three chassis, six towers and between-round upgrades.
 
-Choose solo, local versus or an online room. In local versus, click either tank in the chassis bay to edit that player's chassis and support. Select the map and mission, then deploy. Browser play requires no build. On Windows, extract the entire ZIP before running `SteelFrontier.exe`.
+This art update brings back the v2.14 valve manifold, oil derrick, polar relay, theropod fossil, mushroom garden and circuit board. The Dwarven Forge gains a riveted stamping hammer. Low-resolution sprites and restrained highlights distinguish these landmarks from tanks; tread marks, ripples and glowing fissures follow existing terrain. Scenery has no collision, targeting or scoring role.
 
-| Mission | Win condition |
-|---|---|
-| Core siege | Break either enemy shield generator, then destroy the 5,000 HP core. |
-| Ranked siege | Same objective; local rating +22 / −14. The ranked card shows your insignia. |
-| Team elimination | Destroy 20 enemy main tanks. Convoys and buildings do not count. |
-| Armored football | Push or shoot the ball into the opposing goal twice. |
-| Relay control | Accumulate 45 seconds of uncontested control. |
+Canvas renders the artwork locally. The two galleries were captured after switching the game language, using matching seeds. See the [Chinese edition](README.md), [release notes](release/NOTES_v8.1.0.md) and [license](LICENSE.txt).
 
-## Read the terrain
+## Start playing
 
-Seven seeded biomes use local terrain patches. Wetlands have brush and shallow pools, tundra has ice and deep water, and forges have isolated lava pools. No starting bridge is required. Brush conceals tanks from distant enemies and restricts the occupant's detection radius to 112 world units. Nearby enemies and stray shells still matter. In local versus, entering brush switches the shared screen to two separate views.
+### Windows portable build
 
-| Chassis | Traversal | Charged mech ultimate |
-|---|---|---|
-| Breaker | Demolish ordinary rock | Shatter nearby reinforced cover; gain heavy firepower and armor |
-| Architect | Lay a crossing | Phase through solid cover, repair and arc |
-| Peregrine | Leap to safe ground | Vault obstacles; gain speed and rapid fire |
+1. Download the Windows x64 portable ZIP from the [release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.1.0).
+2. Extract the entire folder to a writable location.
+3. Run `SteelFrontier.exe`. No Node.js installation is needed. Keep the adjacent `SteelFrontierData` folder when updating or moving saves.
 
-There are 33 items across firepower, survival and engineering, all capped at LV5. Each match draws from common and biome items. Bosses always drop three epic items or two epics and one legendary.
+### Browser version
 
-![Local brush sight and the opposing view](docs/media/v8/brush.png)
+[Play on GitHub Pages](https://hublotcheung.github.io/steel-frontier/) or run this command at the repository root:
 
-## Controls and sharing
+```bash
+python3 -m http.server 8000
+```
 
-P1 defaults: WASD move, Space fire, Q traverse, X transform, E build, R cycle tower, C support, V auto-fire. P2 can use arrows or a second gamepad. Keyboard bindings, gamepad buttons, axes, deadzones and touch-control positions and sizes are configurable.
+http://localhost:8000/
 
-Ten offline languages: Simplified Chinese, Traditional Chinese, Cantonese, English, Japanese, Korean, French, Russian, Spanish and Arabic. Share the game, source or match report using a QR code, PNG card, copied text or system sharing where supported.
+### Optional leaderboard server
 
-Local and solo play work offline. Online rooms support 2–4 players with a v8 host and clients over PeerJS / WebRTC; there is no mid-match joining or host migration. V7 match data can be imported without overwriting the original save. Rank remains local.
+The [optional v2 backend](server/README.md) remains in the repository. Current ranked results are local; running that service does not upload v8 ratings. Rooms use PeerJS / WebRTC.
 
-<details><summary>View a football match report</summary>
+## How a battle unfolds
 
-![Football result and QR sharing](docs/media/v8/report.png)
+**Select deployment → objective → biome and chassis → support → deploy.** Prepare for 10 seconds, fight for 75 seconds and refit for 5 seconds between rounds. Build near allied pads, collect equipment from reinforcements and advance when it serves your objective.
+
+![Iron foundry: valve manifold and core siege](docs/media/v8.1/en/foundry.png)
+
+![Primeval wilds: local siege, theropod excavation and mech](docs/media/v8.1/en/jurassic.png)
+
+<details>
+<summary><strong>View the other biomes, objectives and scorecard</strong></summary>
+
+![Two seconds of mech combat at the fossil excavation](docs/media/v8.1/en/gameplay.gif)
+
+![Dune outpost: pumpjack ruins and team elimination](docs/media/v8.1/en/desert.png)
+
+![Polar rift: frozen relay station in ranked siege](docs/media/v8.1/en/frost.png)
+
+![Dwarven forge: stamping hammer and lava pools](docs/media/v8.1/en/dwarf.png)
+
+![Mushroom works: cap garden and armored football](docs/media/v8.1/en/arcade.png)
+
+![Neon rain: circuit board and relay control](docs/media/v8.1/en/cyber.png)
+
+![Mobile landscape: neon relay](docs/media/v8.1/en/mobile.png)
+
+![Room lobby: create or join a session](docs/media/v8.1/en/room.png)
+
+![Football result and QR scorecard](docs/media/v8.1/en/report.png)
 
 </details>
 
-## Development and license
+## Interface and visual design
 
-Run `python3 -m http.server 8000` in the repository and open `http://localhost:8000`. Run `node desktop/scripts/test-mech.cjs` for the simulation contracts. Build the desktop app with `npm ci --prefix desktop` and `npm run build:win --prefix desktop`.
+Preview the map and vehicles in the hangar. During play, scores and time appear above the field; the side panel holds the minimap, armor and tower blueprints. Units and objective markings are drawn above the scenery. Brush still limits vision.
 
-[Release notes](release/NOTES_v8.0.0.md) · [Development](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE.txt) · [EULA](EULA.md). Noncommercial use only. PeerJS and the QR library retain their own licenses.
+## Languages and sharing · v2.5.0
+
+### Ten languages
+
+Select a language on the deployment screen. The selection persists across sessions.
+
+| Language | Code |
+|---|---|
+| 简体中文 | `zh-CN` |
+| 繁體中文 | `zh-TW` |
+| 粵語 | `yue` |
+| English | `en` |
+| 日本語 | `ja` |
+| 한국어 | `ko` |
+| Français | `fr` |
+| Русский | `ru` |
+| Español | `es` |
+| العربية | `ar` |
+
+### Share the game or your result
+
+Share the game or source from the menu, or share a match report in battle and after the result. Copy a link, save the QR or PNG card, or use system sharing where supported.
+
+## Core systems
+
+### Save and resume
+
+Resume solo or local matches from the menu. V8 can import a v7 match and leave its original intact. Online rooms do not support resume or host migration.
+
+### Local versus · up to two players
+
+The current local mode is **versus**. Click P1 or P2 in the hangar to set each chassis and support. Entering brush switches to two views.
+
+### Opposing tactical squads
+
+The current match has four main-tank slots, two per team. AI fills empty slots. Reinforcement convoys do not use them.
+
+### Controls and display settings
+
+Rebind keys, controller buttons and axes, adjust deadzones, and reposition or resize touch controls. High and Eco settings target 60 and 30 FPS.
+
+### Core rebuild charges
+
+Each siege core has 5,000 HP. Destruction ends the match; there are no v2 core rebuild charges.
+
+### Opposing cores and mode boundaries
+
+Break either enemy shield generator to expose the core in ordinary or ranked siege. Friendly fire cannot damage your core. Football, elimination and relay each have independent scoring.
+
+### Defensive towers
+
+Spend parts at allied pads on gun, mortar, repair, cryo, Tesla or flame towers. Approach an existing tower to repair or upgrade it.
+
+### Faction outlines and armor
+
+Teal deploys south, amber north. Armor stripes and shell colors identify teams. Opposing shells cancel; allied shells pass one another.
+
+### Five game modes
+
+| Rule | Win condition |
+|---|---|
+| Core siege | Break a generator, then the core |
+| Ranked siege | Same; local rating +22 / −14 |
+| Team elimination | Destroy 20 enemy main tanks |
+| Armored football | Score two goals |
+| Relay control | Hold the relay uncontested for 45 seconds total |
+
+### Vehicle classes, mecha and tactical abilities
+
+The Breaker breaches ordinary cover and shatters nearby reinforced cover on transformation. The Architect lays crossings and phases through cover in mech form. The Peregrine vaults to safety and gains speed and rapid fire. Any chassis can equip strike, repair or EMP support.
+
+### Core assault and enemy AI
+
+AI advances, plays the ball or holds the relay according to the objective. Auto-fire acquires detectable targets; players can also shoot manually.
+
+### Revive Protocol
+
+Main tanks respawn after five seconds. This does not reset the match score.
+
+### Upgrades and synergies
+
+The 33 items cap at LV5 across firepower, survival and engineering. Each match draws from 12 common items and three biome items. Branch totals of 6 and 12 levels unlock passives.
+
+### Difficulty and training
+
+The current deployment console has no v2 four-level difficulty selector. Solo training enables auto-fire by default; it can be disabled.
+
+### Enemies, pickups and themes
+
+Ordinary tanks have a 12% rare drop chance. Elites have a 65% chance to drop one or two epic or legendary items. Bosses drop three epics or two epics and one legendary. Drive near team loot to collect it. Seven seeded biomes retain their shallow pools, ice, brush or lava.
+
+### Online leaderboards
+
+The ranked card shows this device’s rank and rating, not a global leaderboard.
+
+## Controls
+
+| Action | Default P1 binding |
+|---|---|
+| Move / fire | WASD / Space |
+| Traverse / transform | Q / X |
+| Build / cycle tower / support | E / R / C |
+| Auto-fire / pause | V / P or Esc |
+
+P2 uses arrows and Enter by default, or a second gamepad.
+
+## Local data
+
+`sf.siege.save.v8` stores matches, `sf.rank.v1` stores rating and `sf.input.v7` stores bindings. Clearing site data affects browser saves.
+
+## Build from source
+
+From the repository root, check the simulation and build the offline entry and Windows directory:
+
+```bash
+node desktop/scripts/test-mech.cjs
+npm ci --prefix desktop
+npm run build:app --prefix desktop
+npm run build:win --prefix desktop
+```
+
+`desktop/dist/win-unpacked/SteelFrontier.exe` · [Developer guide](docs/DEVELOPMENT.md)
+
+## Repository structure
+
+```text
+steel-frontier/
+├── index.html
+├── src/
+│   ├── siege-world.js       # seed / geometry
+│   ├── siege-sim.js         # match rules
+│   ├── siege-landmarks.js   # v2 expedition drawings
+│   ├── siege-scenery.js     # biome plates / material textures
+│   └── siege-render.js      # battlefield renderer
+├── styles/
+├── vendor/
+├── desktop/
+├── server/
+├── docs/media/v8.1/{zh-CN,en}/
+├── release/
+├── README.md / README.en.md
+└── LICENSE.txt / EULA.md
+```
+
+## Roadmap
+
+Feedback on landmark readability, contrast and frame rate is welcome. Include a theme, seed and screenshot so others can reproduce the scene. Follow issues and releases for future changes.
+
+## Contributing and feedback
+
+Bug reports, gameplay suggestions, balance feedback, translations and code improvements are welcome. Read the [contribution guide (中文)](CONTRIBUTING.md) and [development guide (中文)](docs/DEVELOPMENT.md), then use the repository's Issue or PR templates.
+
+Include the game version, operating system/browser, mode, difficulty, wave and reproduction steps. Screenshots help; do not include tokens or personal data. You can also contact **[hublot_zhang@163.com](mailto:hublot_zhang@163.com)**.
+
+Game visuals are drawn with Canvas; music and effects are synthesized with Web Audio. Sharing uses **qrcode-generator 1.4.4**, MIT, Copyright © 2009 Kazuhiko Arase; its notice is retained in `vendor/qrcode.js`. Any additional third-party assets must have their source and license documented in the PR.
+
+## License · noncommercial use
+
+The project uses **[PolyForm Noncommercial License 1.0.0](LICENSE.txt)** with project-specific notices and [EULA.md](EULA.md).
+
+- **Copyright:** the project's code, visuals, UI, documentation, name and attribution marks belong to **Hublot Cheung**. Copyright © 2026 Hublot Cheung. All rights reserved.
+- **Permitted uses:** personal learning, research, experimentation, testing, private entertainment, hobby projects and noncommercial community activities, subject to the license terms.
+- **Prohibited commercial uses:** sales, paid downloads, subscriptions, advertising monetization, in-app purchases, commercial distribution or hosting, paid training, cryptocurrency/NFT uses, or incorporating the project or substantial parts into commercial products or services.
+- **Attribution:** do not remove, hide or alter author signatures and copyright notices in the interface, battlefield, HUD, results, covers, documentation, source headers, executable metadata or packages.
+- **Contributions:** the contribution guide states that submitting a PR assigns contribution copyright to Hublot Cheung for this project's noncommercial use. See [CONTRIBUTING.md](CONTRIBUTING.md); formal CLA arrangements should be reviewed with legal counsel.
+- **Third-party components:** Electron, Chromium and their dependencies retain their own licenses, distributed with the Windows build.
+
+For commercial licensing, copyright collaboration or formal CLA arrangements, contact **hublot_zhang@163.com**. The linked license and EULA contain the governing terms.
+
+---
+
+© 2026 **Hublot Cheung** · Steel Frontier / 钢铁前线 · Noncommercial use only.

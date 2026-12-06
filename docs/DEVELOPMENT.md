@@ -1,6 +1,8 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.1.0**
+
+v8.1 地图绘制：`siege-landmarks.js` 提供原项目地标画法，`siege-scenery.js` 编排主题、车辙附近地表和液体材质；不写入模拟。使用本地服务器和 `desktop/scripts/capture-field-atlas.cjs` 重采双语画廊；可选 `SF_FRAME_DIR` 输出动图帧。
 
 ## v8 当前验证入口
 

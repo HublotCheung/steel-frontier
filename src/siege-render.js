@@ -13,17 +13,23 @@
       let rnd=s.seed;const random=()=>{rnd=(rnd*1664525+1013904223)>>>0;return rnd/4294967296;};
       for(let i=0;i<(Controls.data.quality==='low'?600:2600);i++)this.rect(i%3?p.grain:p.road,random()*960,random()*576,2+Math.floor(random()*3),2);
       const c=this.ctx;c.lineJoin='round';c.lineCap='round';
+      FieldScenery.ground(c,s,p,random);
       for(const route of s.routes||[]){
         for(const [color,width] of [[p.grain,68],[p.road,53]]){
           c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(...route[0]);
           for(let i=1;i<route.length-1;i++){const a=route[i],b=route[i+1];c.quadraticCurveTo(...a,(a[0]+b[0])/2,(a[1]+b[1])/2);}
           c.lineTo(...route.at(-1));c.stroke();
         }
+        c.save();c.setLineDash([3,8]);c.strokeStyle=p.edge+'44';c.lineWidth=3;
+        for(const dx of [-9,9]){c.save();c.translate(dx,0);c.beginPath();c.moveTo(...route[0]);
+          for(let i=1;i<route.length-1;i++){const a=route[i],b=route[i+1];c.quadraticCurveTo(...a,(a[0]+b[0])/2,(a[1]+b[1])/2);}c.lineTo(...route.at(-1));c.stroke();c.restore();}
+        c.restore();
       }
       for(const b of s.patches||[]){
         const col=SiegeWorld.SURFACES[b.type].color;
         this.polygon(col,b.points);c.strokeStyle=p.edge;c.lineWidth=b.river?5:1;c.stroke();
         c.save();this.path(b.points);c.clip();
+        FieldScenery.skin(c,b,random);
         if(b.type==='brush'){
           const xs=b.points.map(a=>a[0]),ys=b.points.map(a=>a[1]);
           for(let i=0;i<180;i++){
@@ -51,7 +57,7 @@
         this.rect(p.edge,24,y,912,10);this.rect(p.side,24,y,912,5);
         for(let x=40;x<930;x+=32)this.rect(p.light,x,y,4,3);
       }
-      for(const prop of s.props||[])this.prop(prop,s.theme,p);
+      FieldScenery.plate(c,s,random);
       this.ctx=old;this.cache=cache;this.cacheKey=s.theme+':'+s.seed+':'+Controls.data.quality+':'+s.terrainRevision;
     }
     path(points){const c=this.ctx;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();}

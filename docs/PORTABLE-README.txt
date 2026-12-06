@@ -1,5 +1,5 @@
 钢铁前线 · STEEL FRONTIER
-v8.0.0 — 战地地图集 / Field Atlas · Windows x64 便携版
+v8.1.0 — 战地地图集 / Field Atlas · Windows x64 便携版
 
 完整解压 ZIP，保留整个 SteelFrontier 文件夹，运行 SteelFrontier.exe。
 Windows 10 / 11 x64，无需安装 Node.js。单人/同屏无需外网。
@@ -33,7 +33,7 @@ Xbox/PlayStation/Nintendo 按浏览器标准物理位置映射，非标准设备
 
 Windows 包为 macOS 交叉构建，未执行 Windows 真机测试，未签名。
 浏览器模拟 Gamepad 测试不代表实体手柄/驱动验证。
-完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.0.0.md
+完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.1.0.md
 在线游玩：https://hublotcheung.github.io/steel-frontier/
 
 Designed & developed by Hublot Cheung
