@@ -1,0 +1,13 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "automaticDamage": 24,
+  "manualOverride": true,
+  "localControlsPersistencePause": "passed",
+  "mobileIndependentToggles": true,
+  "oldProtocolRejected": true,
+  "networkDamage": 24,
+  "autoSlotSpoofIgnored": true,
+  "network": "public PeerJS + real WebRTC; independent loadouts, remote auto damage and toggle",
+  "errors": [],
+  "externalRequests": 0
+}
