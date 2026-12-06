@@ -32,6 +32,7 @@ npm run build:app --prefix desktop
 SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-frontiers.cjs
 npm run build:win --prefix desktop
 node desktop/scripts/package-portable.cjs
+node desktop/scripts/verify-deployment.cjs
 ```
 
 `SF_TEST_OUT` 指定截图/JSON 目录，默认在系统临时目录。`SF_SKIP_NET=1` 只跳过联机测试。file:// 检查拦截所有 HTTP(S) 并要求零外部请求。

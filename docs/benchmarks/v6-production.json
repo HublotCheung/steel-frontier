@@ -1,0 +1,21 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "combinations": 35,
+  "uniqueSeeds": 35,
+  "saveDraftTowerSupport": "passed",
+  "lowFps": 30,
+  "highFps": 60,
+  "sharing": "source fallback verified",
+  "mobile": "portrait / landscape, touch movement, P2 auto toggle",
+  "network": {
+    "players": 4,
+    "terrain": "identical random world",
+    "destruction": "replicated to all guests",
+    "towerSelection": "remote and slot spoof guarded",
+    "oldProtocol": "rejected",
+    "fifthPlayer": "rejected",
+    "disconnect": "AI takeover / host notification"
+  },
+  "errors": [],
+  "externalRequests": 0
+}

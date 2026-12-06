@@ -42,3 +42,7 @@ Windows x64 ZIP **146,389,999 字节**；ZIP 完整性、七项 ASAR 运行文�
 SHA-256：`dfa235a438ad8d3c3cd494045b6fc006b60bfd7beff9a65d56233cc71d7aed0d`
 
 Windows 为 macOS 交叉构建且未签名；**未执行 Windows 真机、实体手机、异地 NAT/TURN** 验证。四端测试位于同一机器，不能推断任意网络都可连接。公共信令依赖外部服务。
+
+## 发布后复验
+
+GitHub Release v6.0.0 与在线 Pages 已发布；13 个正式运行文件哈希匹配，下载附件服务端摘要匹配。正式网址再次通过 35 组合、实测 30/60 FPS、存档/触屏及四端随机地图、破坏、选塔同步测试，浏览器错误为零。见 [发布记录](../release/PUBLISH_v6.0.0.md) 和 [原始结果](benchmarks/v6-production.json)。
