@@ -79,6 +79,7 @@
       this.rect(pal.dark,12,-9,5,3);this.rect(pal.dark,12,5,5,3);
       for(const x of [-8,-3,2]){this.rect(pal.light,x,7,2,2);this.rect('#2e3b30',x,-7,2,1);}
       for(const y of [-6,3]){this.rect('#25322e',-17,y,5,3);this.rect('#c5c5a4',6,y,2,2);}
+      c.rotate((p.aimDir??p.dir)-p.dir);
       this.rect('#25312d',-10,-9,23,18);this.rect(pal.dark,-9,-8,21,16);
       this.rect(p.flash>0?'#ded5aa':pal.body,-9,-9,19,14);this.rect(pal.light,-8,-9,17,3);
       this.rect(pal.dark,-5,-6,8,7);this.rect(pal.light,-4,-6,6,2);
@@ -163,6 +164,14 @@
         ...s.towers.filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+16,kind:'tower'})),
         ...[...s.tanks,...s.raiders].filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+15,kind:'tank'}))].sort((a,b)=>a.ySort-b.ySort);
       for(const o of objects){if(o.kind==='cover')this.cover(o,p);else if(o.kind==='core')this.core(o,s.time);else if(o.kind==='tower')this.tower(o);else this.tank(o,o.raider?.68:1);}
+      const player=s.tanks[focus],locked=player?.autoFire&&player.hp>0&&s.phase==='battle'&&Number.isInteger(player.autoTarget)?s.tanks[player.autoTarget]:null;
+      if(locked?.hp>0){
+        c.strokeStyle=TEAM[player.team].stripe;c.lineWidth=1.5;
+        for(const dx of [-1,1])for(const dy of [-1,1]){
+          c.beginPath();c.moveTo(locked.x+dx*25,locked.y+dy*17);c.lineTo(locked.x+dx*25,locked.y+dy*25);
+          c.lineTo(locked.x+dx*17,locked.y+dy*25);c.stroke();
+        }
+      }
       if(s.rule==='football'){
         const b=s.ball;this.rect('#15282088',b.x-10,b.y+6,28,13);
         c.fillStyle='#283732';c.beginPath();c.arc(b.x,b.y,14,0,Math.PI*2);c.fill();

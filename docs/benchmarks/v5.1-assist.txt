@@ -1,0 +1,10 @@
+PASS Auto-attack defaults on for every human side and all five rules
+PASS Turret aims independently while hull keeps driving direction
+PASS Manual fire overrides aim; off mode still permits manual fire
+PASS Auto aim respects range, cover, spawn protection, death and stun
+PASS Automatic targeting excludes allies, cores, towers, raiders and football
+PASS Bot reaction delay, lower damage/reload and seeded angular error
+PASS AI teammates reserve parts and never spend human support energy
+PASS Slower neutral wave cadence and both AI teams use the same settings
+PASS Old v5 saves default to auto on; current preferences and RNG survive restore
+9 assist suites passed

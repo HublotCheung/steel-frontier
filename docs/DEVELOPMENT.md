@@ -1,23 +1,29 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v5.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v5.1.0**
 
-## v5.0 当前构建与验证
+## v5.1 当前构建与验证
 
 `index.html` 仅加载 utils、engine（固定步长）、siege-profile、audio、siege-sim/render/net/app、boot 与本地 PeerJS。旧 Game/Input/UI/地图与翻译文件留作历史源码，不进入新版运行时。
 
 - `siege-sim.js`：五规则、上下阵地、24px 网格寻路、座驾、塔、改装、中继支援、球、计分；DOM-free CommonJS 测试接口。
 - `siege-profile.js`：画质、新版离线存档、旧积分沿用及结算幂等。保存状态、RNG 和 nextId；不存输入按键和网络连接。
-- `siege-net.js`：协议 5，房主规则/主题，连接白名单座驾/支援，60Hz 模拟与 15Hz 快照。
+- `siege-net.js`：协议 6，房主规则/主题，连接白名单座驾/支援/自动攻击开关，60Hz 模拟与 15Hz 快照。
 - `siege-render.js`：三主题静态材质、纵向道路、按 y 遮挡、各规则目标；不会修改模拟或消耗随机流。
 - `test-united.cjs`：13 组纯模拟契约，包括 12 改装、三塔、五模式 AI、完整恢复与本地积分。
 - `playtest-united.cjs`：15 组合真实同屏输入、五模式开火/改装、建造支援/读档、低画质、两语言、手机触控、四端联机/版本拒绝/槽位和状态伪造。
+- `test-assist.cjs`：9 组自动攻击、手动优先、AI 反应/经济、存档迁移回归。
+- `playtest-assist.cjs`：真实键鼠/触控开关、自动造成伤害、手动优先、暂停/偏好/存档、双端真实 WebRTC；受控场景通过浏览器注入。
+- `benchmark-assist.cjs`：20 种子与 v5.0.0 标签对比，隔离 AI 射击压力；不是真人胜率测试。
 
 ```sh
 python3 -m http.server 8000
 node desktop/scripts/test-united.cjs
+node desktop/scripts/test-assist.cjs
+node desktop/scripts/benchmark-assist.cjs
 # 在另一个终端运行；PLAYWRIGHT_MODULE / CHROME_PATH 可指定本机安装。
 SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-united.cjs
+SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-assist.cjs
 npm ci --prefix desktop
 npm run build:app --prefix desktop
 SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-united.cjs

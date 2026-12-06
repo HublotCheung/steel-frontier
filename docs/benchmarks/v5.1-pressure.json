@@ -1,0 +1,462 @@
+{
+  "scenario": "20 seconds; empty arena; one stationary bot vs high-HP human, support and raids disabled; auto-attack off to isolate AI pressure",
+  "seeds": 20,
+  "results": [
+    {
+      "moving": false,
+      "beforeMeanDamage": 984,
+      "afterMeanDamage": 289.8,
+      "reduction": 0.7054878048780489,
+      "samples": [
+        {
+          "seed": 1,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 234,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 2,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 234,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 3,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 288,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 4,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 5,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 6,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 7,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 270,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 8,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 234,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 9,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 10,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 252,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 11,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 288,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 12,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 252,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 13,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 14,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 270,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 15,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 16,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 270,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 17,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 18,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 19,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 20,
+          "before": {
+            "damage": 984,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        }
+      ]
+    },
+    {
+      "moving": true,
+      "beforeMeanDamage": 936,
+      "afterMeanDamage": 319.5,
+      "reduction": 0.6586538461538461,
+      "samples": [
+        {
+          "seed": 1,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 2,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 3,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 4,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 5,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 6,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 360,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 7,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 288,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 8,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 9,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 288,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 10,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 11,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 12,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 13,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 14,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 15,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 16,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 17,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 342,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 18,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 360,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 19,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 306,
+            "shots": 22
+          }
+        },
+        {
+          "seed": 20,
+          "before": {
+            "damage": 936,
+            "shots": 42
+          },
+          "after": {
+            "damage": 324,
+            "shots": 22
+          }
+        }
+      ]
+    }
+  ]
+}

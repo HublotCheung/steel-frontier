@@ -1,6 +1,7 @@
 // © 2026 Hublot Cheung · Host-authoritative WebRTC room transport.
 (function(){
   'use strict';
+  const PROTOCOL=6; // v5.1 combat / independent auto-attack preferences.
   class SiegeNet{
     constructor(onEvent){this.onEvent=onEvent;this.peer=null;this.peers=new Map();this.slot=0;this.host=false;this.closed=false;this.started=false;this.seq=0;this.lastState=-1;}
     emit(type,data={}){if(!this.closed)this.onEvent(type,data);}
@@ -25,7 +26,7 @@
       const c=this.peer.connect(code,{reliable:true,serialization:'json'});
       this.upstream=c;
       this.joinTimer=setTimeout(()=>{this.emit('error',{message:'Room timeout'});this.close();},15000);
-      c.on('open',()=>c.send({type:'hello',version:5,loadout:this.loadout}));
+      c.on('open',()=>c.send({type:'hello',version:PROTOCOL,loadout:this.loadout}));
       c.on('data',data=>{
         if(!this.valid(data,180000))return;
         if(data.type==='welcome'){clearTimeout(this.joinTimer);this.slot=data.slot;this.config=data.config;this.emit('room',{code,slots:data.slots,config:data.config});}
@@ -48,17 +49,17 @@
         const now=performance.now();if(now-windowStart>1000){windowStart=now;count=0;}if(++count>100)return;
         if(!ready){
           if(data.type!=='hello')return;
-          const reason=data.version!==5?'Version mismatch':this.started?'Match already started':this.peers.has(c.peer)?'Already connected':this.peers.size>=3?'Room full':null;
+          const reason=data.version!==PROTOCOL?'Version mismatch':this.started?'Match already started':this.peers.has(c.peer)?'Already connected':this.peers.size>=3?'Room full':null;
           if(reason){c.send({type:'reject',reason});setTimeout(()=>c.close(),300);return;}
           slot=[1,2,3].find(i=>![...this.peers.values()].some(p=>p.slot===i));
           if(slot===undefined)return;
-          const loadout={chassis:['assault','engineer','scout'].includes(data.loadout?.chassis)?data.loadout.chassis:'assault',support:['strike','repair','emp'].includes(data.loadout?.support)?data.loadout.support:'strike'};
+          const loadout={chassis:['assault','engineer','scout'].includes(data.loadout?.chassis)?data.loadout.chassis:'assault',support:['strike','repair','emp'].includes(data.loadout?.support)?data.loadout.support:'strike',autoFire:data.loadout?.autoFire!==false};
           ready=true;clearTimeout(timer);this.peers.set(c.peer,{conn:c,slot,last:now,loadout});
           c.send({type:'welcome',slot,slots:this.slots(),config:this.config});this.lobby();
         }else if(data.type==='input'&&Number.isInteger(data.seq)&&data.seq>lastInputSeq){
           lastInputSeq=data.seq;const p=this.peers.get(c.peer);if(p)p.last=now;
           this.emit('input',{slot,input:data.input});
-        }else if(data.type==='action'&&['build','cycle','dash','choose','support'].includes(data.kind)){
+        }else if(data.type==='action'&&['build','cycle','dash','choose','support','autofire'].includes(data.kind)){
           this.emit('action',{slot,kind:data.kind,value:data.value});
         }
       });

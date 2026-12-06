@@ -1,8 +1,10 @@
-# Steel Frontier v5.0 · United Front
+# Steel Frontier v5.1 · United Front
 
 **Five rules. One front.** Human tank combat, tower defense and roguelite upgrades now share one battlefield and mechanical pixel art style.
 
-[Play online](https://hublotcheung.github.io/steel-frontier/) · [Download v5.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v5.0.0) · [简体中文](README.md)
+[Play online](https://hublotcheung.github.io/steel-frontier/) · [Download v5.1.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v5.1.0) · [简体中文](README.md)
+
+**v5.1: gentler bots and human auto attack enabled by default.** Bots react after 0.65 seconds, deal 18 instead of 24 base damage, reload in 0.9 instead of 0.48 seconds and have aim spread. Movement, building and neutral raids are slower. Allied bots reserve 90 parts and leave support energy to humans. Your turret automatically attacks visible enemy tanks within 280 units without changing your driving direction. Manual fire overrides it; V / local P2 backslash or footer buttons toggle it independently. v5 saves remain compatible; every online player must update to v5.1. [Validation and measurements](docs/VERIFICATION_v5.1.md)
 
 ![United Front deployment](docs/media/v5/menu-en.png)
 

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const {SiegeSim,RULES,CHASSIS,CARDS,TOWERS}=require('../../src/siege-sim');
 let passed=0;
 function test(name,fn){fn();passed++;console.log('PASS '+name);}
-const sim=rule=>new SiegeSim({seed:101,rule,humans:[0,1,2,3]});
+const sim=rule=>new SiegeSim({seed:101,rule,humans:[0,1,2,3],autoFire:false});
 test('All fifteen rule / theme combinations share symmetric north/south geometry',()=>{
   for(const rule of Object.keys(RULES))for(const theme of ['foundry','desert','frost']){
     const s=new SiegeSim({rule,theme});
@@ -59,7 +59,7 @@ test('Relay accumulation freezes on contest and all modes gain shared support en
 });
 test('Command support costs, warning delay, repair and EMP',()=>{
   for(const support of ['strike','repair','emp']){
-    const s=new SiegeSim({support,humans:[0,1,2,3]});s.s.phase='battle';s.s.waveClock=100;s.s.energy[0]=60;
+    const s=new SiegeSim({support,humans:[0,1,2,3],autoFire:false});s.s.phase='battle';s.s.waveClock=100;s.s.energy[0]=60;
     const p=s.s.tanks[0],enemy=s.s.tanks[1];p.hp=50;Object.assign(enemy,{x:480,y:320,inv:0});
     assert.ok(s.action(0,'support').ok);assert.equal(s.s.energy[0],0);
     const hp=enemy.hp;for(let i=0;i<60;i++)s.tick();assert.equal(enemy.hp,hp);

@@ -32,8 +32,10 @@
     zone:{zh:'占点突围',en:'Relay control',target:45,unit:'SEC',hint:'独占中央中继累计 45 秒获胜；双方在圈内时停止计时。',hintEn:'Hold the central relay for 45 seconds total. Contested control freezes.'}
   };
   const CHASSIS={assault:{zh:'突击型',en:'Assault',hp:170,speed:122,cost:1},engineer:{zh:'工程型',en:'Engineer',hp:140,speed:128,cost:.8},scout:{zh:'侦察型',en:'Scout',hp:115,speed:155,cost:1}};
+  const COMBAT={autoRange:280,botRange:240,botReaction:.65,botSpread:.14,botDamage:18,botReload:.9,
+    botMove:.72,botBuildDelay:6,humanPartsReserve:90,botSupportDelay:18,raidInterval:12};
   class SiegeSim{
-    constructor({seed=1,theme='foundry',humans=[0],rule='siege',chassis='assault',support='strike',loadouts={}}={}){
+    constructor({seed=1,theme='foundry',humans=[0],rule='siege',chassis='assault',support='strike',autoFire=true,loadouts={}}={}){
       this.seed=seed>>>0||1;this.rng=this.seed;this.nextId=10;this.inputs={};
       rule=RULES[rule]?rule:'siege';theme=['foundry','desert','frost'].includes(theme)?theme:'foundry';
       this.s={version:5,seed:this.seed,theme,rule,tick:0,time:0,round:1,phase:'build',remaining:18,winner:null,
@@ -46,18 +48,26 @@
       for(const x of [304,592])for(const y of [192,352])this.s.covers.push({x,y,w:64,h:32});
       for(const x of [64,832])for(const y of [192,352])this.s.covers.push({x,y,w:64,h:32});
       for(let i=0;i<4;i++){
-        const selected=loadouts[i]||{chassis,support},c=CHASSIS[selected.chassis]?selected.chassis:'assault',def=CHASSIS[c];
+        const selected=loadouts[i]||{chassis,support,autoFire},c=CHASSIS[selected.chassis]?selected.chassis:'assault',def=CHASSIS[c];
         const p={id:i,team:i%2,human:humans.includes(i),chassis:c,support:['strike','repair','emp'].includes(selected.support)?selected.support:'strike',
           r:14,hp:def.hp,maxHp:def.hp,dead:0,cd:0,dashCd:0,dashTime:0,inv:1,stun:0,
+          autoFire:selected.autoFire!==false,botBuildCd:0,botSupportCd:12,
           mods:{},choices:[],chosen:true,buildType:0,actionCd:0,flash:0,kills:0};
         this.spawn(p);this.s.tanks.push(p);
       }
     }
-    spawn(p){p.x=p.id<2?480:p.team?768:192;p.y=p.team?136:440;p.dir=p.team?Math.PI/2:-Math.PI/2;p.path=null;p.navCd=0;}
+    spawn(p){p.x=p.id<2?480:p.team?768:192;p.y=p.team?136:440;p.dir=p.team?Math.PI/2:-Math.PI/2;p.aimDir=p.dir;
+      p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;}
     save(){return JSON.parse(JSON.stringify({version:5,s:this.s,rng:this.rng,nextId:this.nextId}));}
     static restore(data){
       if(data?.version!==5||data.s?.version!==5||!RULES[data.s.rule]||data.s.tanks?.length!==4||!Number.isInteger(data.rng)||!Number.isInteger(data.nextId))throw Error('Invalid v5 save');
-      const sim=new SiegeSim({seed:data.s.seed});sim.s=JSON.parse(JSON.stringify(data.s));sim.rng=data.rng;sim.nextId=data.nextId;return sim;
+      const sim=new SiegeSim({seed:data.s.seed});sim.s=JSON.parse(JSON.stringify(data.s));sim.rng=data.rng;sim.nextId=data.nextId;
+      // v5.0 saves retain their match and upgrades; new fields get explicit defaults.
+      for(const p of sim.s.tanks){
+        p.autoFire=p.autoFire!==false;p.aimDir=Number.isFinite(p.aimDir)?p.aimDir:p.dir;p.autoTarget??=null;
+        p.botTarget??=null;p.botReaction??=COMBAT.botReaction;p.botBuildCd??=0;p.botSupportCd??=12;
+      }
+      return sim;
     }
     scores(){return this.s.rule==='siege'?this.s.cores.map(c=>c.hp):['ranked','deathmatch'].includes(this.s.rule)?this.s.kills:this.s.score;}
     random(){let x=this.rng;x^=x<<13;x^=x>>>17;x^=x<<5;this.rng=x>>>0;return this.rng/4294967296;}
@@ -96,6 +106,10 @@
     nearest(p,arr,range=Infinity){let best=null,d=range;for(const o of arr){const v=dist(p,o);if(v<d){best=o;d=v;}}return best;}
     action(id,kind,value){
       const p=this.s.tanks[id];if(!p||this.s.phase==='over')return {ok:false,reason:'phase'};
+      if(kind==='autofire'){
+        if(!p.human)return {ok:false,reason:'player'};
+        p.autoFire=!p.autoFire;p.autoTarget=null;return {ok:true,autoFire:p.autoFire};
+      }
       if(kind==='choose'){
         if(this.s.phase!=='build'||p.chosen||!Number.isInteger(value)||value<0||value>=p.choices.length)return {ok:false,reason:'choice'};
         const key=p.choices[value];p.mods[key]=(p.mods[key]||0)+1;p.chosen=true;
@@ -123,6 +137,7 @@
         const mode=tower?(tower.hp<tower.maxHp*.85?'repair':tower.level<3?'upgrade':'max'):'build';
         if(mode==='max')return {ok:false,reason:'max'};
         const cost=Math.ceil((mode==='repair'?30:mode==='upgrade'?def.cost*.8:def.cost)*Math.pow(.8,this.mod(p,'discount'))*CHASSIS[p.chassis].cost);
+        if(!p.human&&this.s.tanks.some(t=>t.human&&t.team===p.team)&&this.s.parts[p.team]-cost<COMBAT.humanPartsReserve)return {ok:false,reason:'reserved'};
         if(this.s.parts[p.team]<cost)return {ok:false,reason:'parts'};
         this.s.parts[p.team]-=cost;p.actionCd=.4;
         if(tower){if(mode==='upgrade'){tower.level++;tower.maxHp+=65;}tower.hp=tower.maxHp;}
@@ -132,16 +147,35 @@
       }
       return {ok:false,reason:'cooldown'};
     }
-    shoot(p,target=null,tower=false){
-      const def=tower?TOWERS[p.type]:null,angle=target?Math.atan2(target.y-p.y,target.x-p.x):p.dir;
-      p.dir=angle;p.flash=.12;
-      const damage=tower?def.damage*(1+(p.level-1)*.4)*(1+this.teamMod(p.team,'turret')*.2):24*Math.pow(1.25,this.mod(p,'bore'));
-      p.cd=tower?def.cd:Math.max(.12,.48*Math.pow(.82,this.mod(p,'loader')));
+    shoot(p,target=null,tower=false,offset=0){
+      const def=tower?TOWERS[p.type]:null,angle=(target?Math.atan2(target.y-p.y,target.x-p.x):p.dir)+offset;
+      if(tower)p.dir=angle;else p.aimDir=angle;p.flash=.12;
+      const bot=!tower&&!p.human;
+      const damage=tower?def.damage*(1+(p.level-1)*.4)*(1+this.teamMod(p.team,'turret')*.2):(bot?COMBAT.botDamage:24)*Math.pow(1.25,this.mod(p,'bore'));
+      p.cd=tower?def.cd:Math.max(bot?.3:.12,(bot?COMBAT.botReload:.48)*Math.pow(.82,this.mod(p,'loader')));
       this.s.bullets.push({id:this.nextId++,x:p.x+Math.cos(angle)*23,y:p.y+Math.sin(angle)*23,
         vx:Math.cos(angle)*(tower&&p.type===1?240:430),vy:Math.sin(angle)*(tower&&p.type===1?240:430),
         team:p.team,owner:tower?-1:p.id,damage,ttl:tower?def.range/(p.type===1?240:430):1.65,
         blast:tower&&p.type===1?55:!tower?28*this.mod(p,'blast'):0,mortar:tower&&p.type===1,
         tx:target?.x,ty:target?.y});
+    }
+    autoAttack(p,manual){
+      p.autoTarget=null;p.aimDir=p.dir;
+      if(this.s.phase!=='battle'||p.hp<=0||p.stun>0)return;
+      // Manual shots keep the movement-facing direction, including passes and core attacks.
+      if(manual){if(p.cd<=0)this.shoot(p);return;}
+      if(!p.autoFire)return;
+      const target=this.nearest(p,this.s.tanks.filter(t=>t.team!==p.team&&t.hp>0&&t.inv<=0&&this.line(p,t)),COMBAT.autoRange);
+      if(!target)return;
+      p.autoTarget=target.id;p.aimDir=Math.atan2(target.y-p.y,target.x-p.x);
+      if(p.cd<=0)this.shoot(p,target);
+    }
+    botFire(p,target,dt,accurate=false){
+      if(!target){p.botTarget=null;p.botReaction=COMBAT.botReaction;return;}
+      const key=target.id??'ball';
+      if(p.botTarget!==key){p.botTarget=key;p.botReaction=COMBAT.botReaction;}
+      p.botReaction=Math.max(0,p.botReaction-dt);p.aimDir=Math.atan2(target.y-p.y,target.x-p.x);
+      if(p.botReaction<=0&&p.cd<=0)this.shoot(p,target,false,accurate?0:(this.random()*2-1)*COMBAT.botSpread);
     }
     hurt(target,damage,team,owner=-1){
       if(target.hp<=0||target.inv>0||target.team===team||(typeof target.id==='string'&&this.s.rule!=='siege'))return;
@@ -190,29 +224,32 @@
         if(!p.chosen)this.action(p.id,'choose',Math.floor(this.random()*p.choices.length));
         const pads=this.s.pads.filter(a=>a.team===p.team);
         const pair=Math.floor(p.id/2),pad=pads[(this.s.round+pair*2)%pads.length];
-        if(dist(p,pad)>52)this.navigate(p,pad,dt,CHASSIS[p.chassis].speed);
-        else {p.buildType=(this.s.round+pair)%3;this.action(p.id,'build');}
+        if(dist(p,pad)>52)this.navigate(p,pad,dt,CHASSIS[p.chassis].speed*.85);
+        else if(p.botBuildCd<=0){p.buildType=(this.s.round+pair)%3;this.action(p.id,'build');p.botBuildCd=COMBAT.botBuildDelay;}
         return;
       }
-      const s=this.s,target=this.nearest(p,this.targets(p.team).filter(t=>this.line(p,t)),300);
-      let dest;
+      const s=this.s,target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&this.line(p,t)),COMBAT.botRange);
+      let dest,ballShot=null;
       if(s.rule==='football'){
         const ball=s.ball,goal=s.cores[1-p.team],dx=ball.x-goal.x,dy=ball.y-goal.y,n=Math.hypot(dx,dy)||1;
         dest={x:clamp(ball.x+dx/n*38,32,928),y:clamp(ball.y+dy/n*38,32,544)};
-        if(dist(p,dest)<22){dest=ball;if(p.cd<=0)this.shoot(p,ball);}
+        if(dist(p,dest)<22){dest=ball;ballShot=ball;}
       }else if(s.rule==='zone'){dest={x:480+(p.id<2?-22:22)*(p.team?-1:1),y:288+(p.team?-18:18)};}
       else if(['deathmatch','ranked'].includes(s.rule)){dest=this.nearest(p,s.tanks.filter(t=>t.team!==p.team&&t.hp>0))||{x:480,y:288};}
       else dest=s.cores[1-p.team];
       const stop=s.rule==='zone'?12:s.rule==='football'?8:target&&dist(p,target)<170?Infinity:65;
-      if(dist(p,dest)>stop)this.navigate(p,dest,dt,CHASSIS[p.chassis].speed*.9*Math.pow(1.18,this.mod(p,'engine')));
-      if(target&&s.rule!=='football'){p.dir=Math.atan2(target.y-p.y,target.x-p.x);if(p.cd<=0)this.shoot(p,target);}
-      if(target&&this.s.energy[p.team]>=60&&this.random()<dt*.2)this.action(p.id,'support');
+      if(dist(p,dest)>stop)this.navigate(p,dest,dt,CHASSIS[p.chassis].speed*COMBAT.botMove*Math.pow(1.18,this.mod(p,'engine')));
+      this.botFire(p,s.rule==='football'?ballShot:target,dt,s.rule==='football');
+      // Human teammates own the support budget. All-bot teams call support less frequently.
+      if(target&&p.botSupportCd<=0&&s.energy[p.team]>=90&&!s.tanks.some(t=>t.human&&t.team===p.team)&&this.random()<dt*.08){
+        if(this.action(p.id,'support').ok)p.botSupportCd=COMBAT.botSupportDelay;
+      }
     }
     nextPhase(){
       const s=this.s;
       if(s.phase==='build'){
         for(const p of s.tanks)if(!p.chosen)this.action(p.id,'choose',0);
-        s.phase='battle';s.remaining=45;s.waveClock=2;
+        s.phase='battle';s.remaining=45;s.waveClock=6;
       }else if(s.round>=6){
         this.finish();
       }else{
@@ -269,6 +306,7 @@
       for(const core of s.cores)core.flash=Math.max(0,(core.flash||0)-dt);
       for(const e of s.effects)e.ttl-=dt;s.effects=s.effects.filter(e=>e.ttl>0).slice(-80);
       for(const p of s.tanks){
+        p.autoTarget=null;p.botBuildCd=Math.max(0,(p.botBuildCd||0)-dt);p.botSupportCd=Math.max(0,(p.botSupportCd||0)-dt);
         p.cd=Math.max(0,p.cd-dt);p.dashCd=Math.max(0,p.dashCd-dt);p.dashTime=Math.max(0,p.dashTime-dt);
         p.actionCd=Math.max(0,p.actionCd-dt);p.inv=Math.max(0,p.inv-dt);p.flash=Math.max(0,p.flash-dt);p.stun=Math.max(0,p.stun-dt);
         if(p.hp<=0){p.dead-=dt;if(p.dead<=0){p.hp=p.maxHp;this.spawn(p);p.inv=1.5;}continue;}
@@ -278,13 +316,13 @@
         else{
           const i=this.inputs[p.id]||{x:0,y:0,fire:false};
           this.move(p,i.x,i.y,dt,CHASSIS[p.chassis].speed*Math.pow(1.18,this.mod(p,'engine'))*(p.dashTime>0?2.7:1));
-          if(i.fire&&p.cd<=0&&s.phase==='battle')this.shoot(p);
+          this.autoAttack(p,i.fire);
         }
       }
       if(s.phase==='battle'){
         s.waveClock-=dt;
         if(s.waveClock<=0){
-          s.waveClock=8;
+          s.waveClock=COMBAT.raidInterval;
           for(let team=0;team<2;team++)for(const x of [40,W-40])s.raiders.push({id:this.nextId++,team:-1,targetTeam:team,
             raider:true,x,y:team?256:320,r:11,hp:45+s.round*8,maxHp:45+s.round*8,dir:0,cd:1,flash:0,stun:0});
         }
@@ -306,10 +344,10 @@
           const candidates=[...s.tanks,...s.towers,...(s.rule==='siege'?[core]:[])].filter(p=>p.team===r.targetTeam&&p.hp>0);
           const target=this.nearest(r,candidates.filter(p=>this.line(r,p)),155);
           if(target){r.dir=Math.atan2(target.y-r.y,target.x-r.x);if(r.cd<=0){
-            r.cd=1.3;s.bullets.push({id:this.nextId++,x:r.x,y:r.y,vx:Math.cos(r.dir)*240,vy:Math.sin(r.dir)*240,team:-1,
-              targetTeam:r.targetTeam,owner:-1,damage:10+s.round,ttl:.8,blast:0});}}
+            r.cd=1.8;s.bullets.push({id:this.nextId++,x:r.x,y:r.y,vx:Math.cos(r.dir)*240,vy:Math.sin(r.dir)*240,team:-1,
+              targetTeam:r.targetTeam,owner:-1,damage:7+s.round,ttl:.8,blast:0});}}
           else{
-            this.navigate(r,this.nearest(r,candidates)||core,dt,48+s.round*3);
+            this.navigate(r,this.nearest(r,candidates)||core,dt,40+s.round*2);
           }
         }
         for(const b of s.bullets){
@@ -330,7 +368,7 @@
       if(s.rule==='siege'?s.cores.some(c=>c.hp<=0):this.scores().some(v=>v>=RULES[s.rule].target))this.finish();else if(s.remaining<=0)this.nextPhase();
     }
   }
-  const api={SiegeSim,CARDS,TOWERS,RULES,CHASSIS,W,H,STEP,dist};
+  const api={SiegeSim,CARDS,TOWERS,RULES,CHASSIS,COMBAT,W,H,STEP,dist};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.Ironclash=api;
 })(typeof window==='undefined'?globalThis:window);

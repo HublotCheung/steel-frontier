@@ -1,0 +1,19 @@
+PASS All fifteen rule / theme combinations share symmetric north/south geometry
+PASS All tower slots can be built without blocking the three vertical lanes
+PASS Chassis health, speed and engineering discount differ
+PASS Only enemy tanks count toward elimination and ranked objectives
+PASS Protected bases cannot take damage; core siege still ends on core destruction
+PASS Football shell and hull impulses, both goals, two goal victory
+PASS Relay accumulation freezes on contest and all modes gain shared support energy
+PASS Command support costs, warning delay, repair and EMP
+PASS Offline restore preserves simulation, next IDs and random choices exactly
+PASS All twelve upgrades affect real combat, construction and recovery
+PASS Tower upgrades, repair, caps, friendly fire, shells and respawn
+PASS Local rating settlement is atomic and idempotent while retaining old rank/save
+{"rule":"siege","round":6,"score":[1276.5,1915],"winner":1}
+{"rule":"deathmatch","round":6,"score":[20,11],"winner":0}
+{"rule":"ranked","round":6,"score":[20,11],"winner":0}
+{"rule":"football","round":6,"score":[0,0],"winner":-1}
+{"rule":"zone","round":4,"score":[45.016666666665394,9.566666666666721],"winner":0}
+PASS Mode-specific bots route into objectives and finish six-round simulations
+13 suites passed

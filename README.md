@@ -1,10 +1,12 @@
-# 钢铁前线 v5.0 · 统一战线
+# 钢铁前线 v5.1 · 统一战线
 
 **五种交锋，一条战线。** 多人坦克对抗、塔防与 Roguelite 共用同一个战场、成长系统和机械像素画风。
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v5.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v5.0.0) · [完整玩法](docs/UNITED_FRONT.md) · [English](README.en.md)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v5.1.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v5.1.0) · [完整玩法](docs/UNITED_FRONT.md) · [English](README.en.md)
 
-![统一战线首页](docs/media/v5/menu.png)
+**v5.1：AI 难度下调，真人默认自动攻击。** AI 反应延迟 0.65 秒、基础伤害 24 → 18、射击间隔 0.48 → 0.9 秒，并加入瞄准误差；推进、建造与中立袭击也放缓。AI 队友保留 90 零件、不消耗真人队伍支援。真人炮塔自动锁定 280 范围内无遮挡敌方坦克，不改变驾驶方向；手动开火优先。`V` / P2 `\` 或底栏按钮独立切换，设置与 v5 离线存档保留。联机所有人需使用 v5.1。[本版验证与测量](docs/VERIFICATION_v5.1.md)
+
+![统一战线首页](docs/media/v5.1/menu.png)
 
 金队在上、青队在下；三条纵向通路连接双方阵地。工业铸造厂、荒漠前哨、寒区基地沿用 v4 的低对比地面、抬高掩体、履带装甲、接触阴影与阵营标识。原创 Canvas 像素图形，不使用《合金弹头》的素材。
 

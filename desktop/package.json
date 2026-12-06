@@ -1,7 +1,7 @@
 {
   "name": "steel-frontier-desktop",
   "productName": "Steel Frontier",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "description": "钢铁前线：统一战线，五种规则、多人对抗、塔防与随机改装。| Steel Frontier: United Front. Five rules, multiplayer, tower defense and roguelite upgrades. © 2026 Hublot Cheung.",
   "author": {
@@ -13,6 +13,7 @@
   "main": "app/main.js",
   "scripts": {
     "test:united": "node scripts/test-united.cjs",
+    "test:assist": "node scripts/test-assist.cjs",
     "build:app": "node scripts/build-app.js",
     "build:win": "npm run build:app && electron-builder --win --x64 --dir",
     "build:linux": "npm run build:app && electron-builder --linux --x64 --dir"
