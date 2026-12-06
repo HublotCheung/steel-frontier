@@ -44,6 +44,9 @@ const { minify } = require('html-minifier-terser');
     fs.mkdirSync(path.join(outDir, 'vendor'), { recursive: true });
     fs.copyFileSync(qrSrc, path.join(outDir, 'vendor', 'qrcode.js'));
   }
+  for(const name of ['peerjs.min.js','peerjs.LICENSE']){
+    fs.copyFileSync(path.join(project,'vendor',name),path.join(outDir,'vendor',name));
+  }
   console.log('Built ' + outPath + ' (' + Buffer.byteLength(output) + ' bytes)');
 })().catch(err => {
   console.error(err);

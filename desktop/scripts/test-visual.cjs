@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
     p.on('pageerror',e=>errors.push(e.message));
     await p.goto(process.env.SF_TEST_URL||'http://localhost:8123/');
     await p.locator('#bootScreen').waitFor({state:'hidden'});
+    await p.locator('#ic-classic').click();
     for(const selector of ['#diffRow','#classRow1','#modeRow','#themeSelect','#gameModeRow'])assert(await p.locator(selector).isVisible(),selector);
     assert.equal(await p.locator('details.loadout-settings').count(),0);
     assert((await p.locator('#themeNote').textContent()).includes('45'));

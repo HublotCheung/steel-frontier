@@ -1,0 +1,13 @@
+{
+  "lowDetail": "renders without changing simulation",
+  "themes": 3,
+  "menuLanguages": 10,
+  "classicEntry": "passed",
+  "mobileTouch": "passed",
+  "fourPlayers": "real WebRTC",
+  "fifthPlayer": "rejected",
+  "slotSpoof": "bound to real slot",
+  "invalidInput": "sanitized",
+  "hostLeave": "all guests notified",
+  "errors": []
+}

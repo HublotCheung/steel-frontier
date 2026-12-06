@@ -9,6 +9,7 @@ const assert=require('node:assert/strict');
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(process.env.SF_TEST_URL||'http://127.0.0.1:8130/');
     await page.locator('#bootScreen').waitFor({state:'hidden'});
+    await page.locator('#ic-classic').click();
     await page.locator('#startBtn').click();
     const results=await page.evaluate(()=>{
       const g=__STEEL,d=__SF_DATA,checks=[];

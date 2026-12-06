@@ -1,3 +1,37 @@
+# 钢铁前线 v4.0 · 装甲攻城
+
+**真人坦克对抗 + 塔防 + Roguelite 局内改装。** 筑起防线，改装座驾，击穿对手。
+
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v4.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v4.0.0) · [新版玩法与联机指南](docs/IRONCLASH.md) · [English](README.en.md)
+
+![v4.0 原创机械像素战场](docs/media/v4/foundry.png)
+
+| 部署方式 | 真人与 AI |
+|---|---|
+| 单人训练 | 1 真人 + 3 AI |
+| 同屏对战 | 2 真人敌对 + 2 AI，共用键盘 |
+| 联机房间 | 2–4 真人，空位 AI；真实 WebRTC 数据连接 |
+
+双方各 2 辆坦克、各 6 个建造位。准备建造 → 45 秒交锋 → 随机三选一改装，最多 6 轮。摧毁对方核心获胜；时间到比较核心耐久。三类可升级防御塔、共享队伍零件、对称中立机械袭击和 12 项改装都参与实际战斗。新局清空改装，不附加永久数值优势。
+
+工业、荒漠、寒区三种主题采用固定路网和独立材质，强化坦克轮廓、装甲、履带、掩体立面、接触阴影与炮火。原创俯视像素绘制参考《合金弹头》的机械工艺，不使用其素材。旧五模式与存档保留在“经典模式”入口。
+
+**立即游玩**：访问上方 Pages 链接，或完整解压 Release 内的 Windows x64 ZIP 后运行 `SteelFrontier.exe`。网页源码无需 npm 构建，可用 `python3 -m http.server 8000` 启动。单人/同屏无需外网，联机需要信令连接；受限网络可能需自建 TURN，配置见指南。
+
+P1 / 每位联机玩家：`WASD` 移动、`Space` 开火、`Q` 冲刺、`E` 建造/升级/维修、`R` 切塔、`1–3` 改装。P2：方向键、`Enter`、`/`、`.`、`,`、`7–9`。离线 `P / Esc` 暂停；手机推荐横屏。
+
+**验证边界**：已验证同机四浏览器真实联机、真人输入、状态同步、断线、房满与槽位校验；不代表异地 NAT 全网可达。Windows 包为跨平台构建，未声称 Windows 真机实测。新增详细文案以中英文为主，其他语言入口已翻译；经典内容继续保留十语。
+
+[方向修正与参考](docs/REWORK_v4.0.md) · [验收记录](docs/VERIFICATION_v4.0.md) · [开发文档](docs/DEVELOPMENT.md) · [许可](LICENSE.txt)
+
+Designed & developed by **Hublot Cheung** · PolyForm Noncommercial 1.0.0。PeerJS 使用其独立 MIT 许可，见 `vendor/peerjs.LICENSE`。
+
+---
+
+## 经典模式参考（以下为 v3.0 规则）
+
+以下内容只描述“经典模式”入口内保留的玩法，不能与新版的真人对抗规则混用。
+
 <div align="center">
 
 **简体中文** · [English](README.en.md)

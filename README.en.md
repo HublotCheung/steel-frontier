@@ -1,3 +1,37 @@
+# Steel Frontier v4.0 · Ironclash
+
+**Human tank PvP + tower defense + roguelite upgrades.** Build your line. Forge your tank. Break their core.
+
+[Play online](https://hublotcheung.github.io/steel-frontier/) · [Download v4.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v4.0.0) · [Rules & networking](docs/IRONCLASH.md) · [简体中文](README.md)
+
+![Ironclash original mechanical pixel battlefield](docs/media/v4/foundry.png)
+
+| Deployment | Players |
+|---|---|
+| Solo training | 1 human + 3 AI |
+| Local versus | 2 rival humans + 2 AI on a shared keyboard |
+| Online room | 2–4 humans over real WebRTC; AI fills empty slots |
+
+Two tanks per team, six building pads each. Prepare defenses, fight for 45 seconds, then draft one of three upgrades. Destroy the enemy core or finish six rounds with more core HP. Three tower types, shared parts, symmetrical neutral raids and twelve upgrades affect actual combat. Upgrades reset each match.
+
+Foundry, desert and frost themes use quiet ground textures, raised cover, contact shadows, readable armor and tracks, team stripes and bright shells. Original top-down pixel artwork takes cues from the mechanical craftsmanship of *Metal Slug* without copying SNK assets. The five old modes and existing saves remain under **Classic modes**.
+
+Use the Pages link, or extract the complete Windows x64 Release ZIP and run `SteelFrontier.exe`. Browser sources need no npm build; `python3 -m http.server 8000` serves them locally. Solo and local versus work offline. Online rooms use public PeerJS signaling; restricted networks may require your own TURN configuration.
+
+P1 / each online player: WASD, Space, Q dash, E build/upgrade/repair, R tower type, 1–3 draft. Local P2: arrows, Enter, `/`, `.`, `,`, and 7–9. P / Esc pauses offline games. Landscape is recommended on touch devices.
+
+**Validation scope:** same-machine four-browser real WebRTC, remote input, synchronization, disconnects, full rooms and slot validation tested. This does not prove cross-network NAT connectivity. Windows is a cross-built package, not a claimed Windows device test. New detailed copy is Chinese/English; ten menu languages are available, with English fallback for other detailed text. Classic localization remains intact.
+
+[Design & sources](docs/REWORK_v4.0.md) · [Verification](docs/VERIFICATION_v4.0.md) · [Development](docs/DEVELOPMENT.md) · [License](LICENSE.txt)
+
+Designed & developed by **Hublot Cheung** · PolyForm Noncommercial 1.0.0. PeerJS is separately MIT-licensed; see `vendor/peerjs.LICENSE`.
+
+---
+
+## Classic mode reference (v3.0 rules below)
+
+The following describes the retained **Classic modes**, not Ironclash's human PvP rules.
+
 <div align="center">
 
 [简体中文](README.md) · **English**

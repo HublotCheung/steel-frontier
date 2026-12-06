@@ -9,6 +9,7 @@ const assert=require('node:assert/strict');
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(process.env.SF_TEST_URL||'http://127.0.0.1:8130/');
     await page.locator('#bootScreen').waitFor({state:'hidden'});
+    await page.locator('#ic-classic').click();
     const langs=await page.locator('#langSelect option').evaluateAll(es=>es.map(e=>e.value));
     for(const lang of langs){
       await page.locator('#langSelect').selectOption(lang);
@@ -27,6 +28,7 @@ const assert=require('node:assert/strict');
     }
     checks.push('10 languages × desktop/mobile: translated support controls fit and select');
     await page.reload();await page.locator('#bootScreen').waitFor({state:'hidden'});
+    await page.locator('#ic-classic').click();
     assert.equal(await page.locator('#commandRow [data-command=emp]').getAttribute('aria-pressed'),'true');
     checks.push('support choice persists after reload');
     await page.locator('#langSelect').selectOption('en');

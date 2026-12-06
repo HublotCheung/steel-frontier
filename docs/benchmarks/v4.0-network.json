@@ -1,0 +1,19 @@
+{
+  "localInput": "passed",
+  "localFiring": "passed",
+  "dualDraft": "passed",
+  "publicPeerSignaling": "passed",
+  "realDataChannel": {
+    "open": true,
+    "type": "connected",
+    "slot": 1
+  },
+  "remoteMovement": {
+    "before": 816,
+    "host": 723.5999999999981,
+    "guest": 723.5999999999981
+  },
+  "forgedState": "ignored",
+  "disconnect": "AI takeover",
+  "errors": []
+}

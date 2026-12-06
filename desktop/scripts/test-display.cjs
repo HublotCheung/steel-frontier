@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(process.env.SF_TEST_URL||'http://127.0.0.1:8124/');
     await page.locator('#bootScreen').waitFor({state:'hidden'});
+    await page.locator('#ic-classic').click();
     for(const [width,height] of [[390,844],[844,390],[768,1024],[1024,768],[1280,720],[1440,1120],[1920,1080]]){
       await page.setViewportSize({width,height});
       await page.evaluate(()=>{__STEEL.toMenu();});

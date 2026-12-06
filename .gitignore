@@ -5,6 +5,7 @@ desktop/app/index.html
 desktop/app/i18n-data.js
 desktop/app/vendor/
 release/*.zip
+release/v4-playtest/
 release/*-preview.wav
 *.log
 .DS_Store

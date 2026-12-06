@@ -39,6 +39,7 @@ const canvas = document.getElementById('game');
   UI.init(game);
   UI.showMenu();
   Input.init(canvas, game);
+  const siege = new SiegeApp(game);
   const bootEl = document.getElementById('bootScreen');
   if(bootEl) setTimeout(() => bootEl.classList.add('is-done'), 520);
 
@@ -68,7 +69,7 @@ const canvas = document.getElementById('game');
     let dt = (now - last) / 1000;
     last = now;
     if(!isFinite(dt) || dt < 0) dt = 0;
-    simulationClock.advance(dt,step=>game.frame(step));
-    game.render();
+    simulationClock.advance(dt,step=>siege.active?siege.frame(step):game.frame(step));
+    if(siege.active) siege.render(); else game.render();
   }
   requestAnimationFrame(loop);

@@ -1,9 +1,9 @@
 {
   "name": "steel-frontier-desktop",
   "productName": "Steel Frontier",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "钢铁前线：坦克与机甲攻防，五种模式、十种语言、本地双人及存档。| Steel Frontier: tank & mecha combat, 5 modes, 10 languages, local co-op and saves. © 2026 Hublot Cheung. 仅限非商业用途 / Noncommercial use only.",
+  "description": "钢铁前线：装甲攻城，真人对抗、塔防与局内随机改装。| Steel Frontier: Ironclash, human PvP, tower defense and roguelite upgrades. © 2026 Hublot Cheung. Noncommercial use only.",
   "author": {
     "name": "Hublot Cheung",
     "email": "hublot_zhang@163.com"

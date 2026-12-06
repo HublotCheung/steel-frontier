@@ -8,17 +8,18 @@
 <meta name="author" content="Hublot Cheung">
 <meta name="copyright" content="Copyright © 2026 Hublot Cheung. All rights reserved. Noncommercial use only.">
 <meta name="license" content="PolyForm Noncommercial 1.0.0">
-<meta name="description" content="钢铁前线 · Steel Frontier — 非商业专有的未来战争坦克防守游戏，支持十种语言、机甲变形、五种模式与分享战绩。Designed & developed by Hublot Cheung.">
+<meta name="description" content="钢铁前线 v4.0 装甲攻城：同屏与线上真人对抗、三类防御塔、局内随机改装，原创机械像素战场。Designed & developed by Hublot Cheung.">
 <meta property="og:title" content="钢铁前线 · Steel Frontier">
-<meta property="og:description" content="十种语言的未来战争坦克防守游戏：机甲变形、核心攻防、五种模式、本地双人。打开链接即可游玩。">
+<meta property="og:description" content="装甲攻城：2–4 人联机、同屏对抗、塔防与 Roguelite 融合玩法。打开链接即可游玩。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hublotcheung.github.io/steel-frontier/">
-<meta property="og:image" content="https://raw.githubusercontent.com/HublotCheung/steel-frontier/main/docs/media/zh-CN/menu.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/HublotCheung/steel-frontier/main/docs/media/v4/menu.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>钢铁前线 · 坦克大战</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305090f'/%3E%3Crect x='12' y='21' width='40' height='22' rx='3' fill='none' stroke='%2345e6d0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2345e6d0'/%3E%3Cpath d='M26 21v-6h12v6' fill='none' stroke='%2345e6d0' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles/game.css">
 <link rel="stylesheet" href="styles/faultline.css">
+<link rel="stylesheet" href="styles/ironclash.css">
 </head>
 <body>
 <div id="stage">
@@ -391,6 +392,7 @@
 </div>
 
 <script src="vendor/qrcode.js"></script>
+<script src="vendor/peerjs.min.js"></script>
 <script src="i18n-data.js"></script>
 <script src="src/faultline-i18n.js"></script>
 <script src="src/utils.js"></script>
@@ -413,6 +415,10 @@
 <script src="src/faultline-visual.js"></script>
 <script src="src/leaderboard.js"></script>
 <script src="src/ui.js"></script>
+<script src="src/siege-sim.js"></script>
+<script src="src/siege-render.js"></script>
+<script src="src/siege-net.js"></script>
+<script src="src/siege-app.js"></script>
 <script src="src/boot.js"></script>
 
 </body>

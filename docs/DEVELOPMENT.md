@@ -1,6 +1,20 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v3.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 对应版本 **v4.0.0**
+
+## v4.0 装甲攻城模块
+
+- `src/siege-sim.js`：无 DOM 的确定性模拟，可直接 Node require；输入、碰撞、伤害、三塔、经济、改装、回合与 AI。
+- `src/siege-render.js`：原创 Canvas 像素渲染、三主题缓存、按纵坐标遮挡、短时效果。画质不写模拟。
+- `src/siege-net.js`：PeerJS 房间与版本协议、连接绑定槽位、消息限额、快照序号、断线清理；供应商库与许可位于 `vendor/`。
+- `src/siege-app.js` / `styles/ironclash.css`：独立默认入口、键盘/触控、HUD、双人改装、大厅与经典入口。`boot.js` 同一时刻只推进所选游戏。
+- 60Hz 权威模拟，15Hz 快照；客端渲染插值。房主不是可信反作弊服务器，房间不提供竞技排位。
+- `test-ironclash.cjs`：纯模拟九组契约、全部改装效果与完整对局确定性。
+- `playtest-ironclash.cjs`：双人键盘、双人选卡、真实公共信令与双端状态一致。
+- `qa-ironclash.cjs`：四人真实连接、满员/槽位/房主退出、三主题、低画质、十语入口、手机触控、经典入口。
+- 测试使用 `PLAYWRIGHT_MODULE` 指向安装好的 Playwright，`SF_TEST_URL` 指向源码或正式合并包，可用 `CHROME_PATH` 指定浏览器。
+- `npm ci --prefix desktop` 后运行 `npm run build:app --prefix desktop`，构建会内联全部 `src/` 脚本与样式，并复制 PeerJS 及许可。离线测试通过 `node desktop/scripts/test-offline.cjs` 执行。
+- 自建网络配置和能力边界见 [IRONCLASH.md](IRONCLASH.md)。新增模式不复用经典存档格式。
 
 ## v3.0 断层行动模块
 
