@@ -154,6 +154,21 @@ body.iron-active{display:block;background:#131d1b;overflow:hidden;padding:0}
 @keyframes rank-platinum{50%{transform:scale(1.12);filter:drop-shadow(0 0 9px #8edcc2)}}
 @keyframes rank-legend{50%{transform:rotate(-8deg) scale(1.16);filter:hue-rotate(35deg) brightness(1.6)}}
 .ic-rule.ic-picks{grid-template-columns:repeat(2,1fr)}
+.ic-crew-stage{position:relative;width:min(100%,360px);height:112px;margin:auto;direction:ltr}
+.ic-crew-targets{position:absolute;inset:0;display:flex;gap:4px}
+#ironclash .ic-crew-targets button{flex:1;display:flex;align-items:flex-end;justify-content:flex-start;padding:6px 10px;border:1px solid transparent;background:transparent;color:#bdcbb9}
+#ironclash .ic-crew-targets button[aria-pressed=true]{border-color:#bca76d;background:linear-gradient(0deg,#dcca8515,transparent 40%)}
+#ironclash .ic-crew-targets button:hover{border-color:#f4dca4}
+#ironclash .ic-rule [data-value=ranked]{order:-1;grid-column:span 2;display:grid;grid-template-columns:1fr 1.5fr;align-items:center;text-align:start;padding:8px 16px}
+#ironclash [data-value=ranked]>i,#ironclash [data-value=ranked]>small{display:none}
+#ironclash [data-value=ranked] .ic-rank{padding:0;justify-content:flex-end}
+#ironclash [data-value=ranked] .ic-rank i{margin:0;color:var(--rank);font-size:32px}
+#ironclash [data-value=ranked][aria-pressed=true] .ic-rank span,#ironclash [data-value=ranked][aria-pressed=true] .ic-rank b{color:#263529}
+.ic-share-dialog canvas{display:block;width:100%;height:auto}.ic-share-dialog textarea{box-sizing:border-box;width:100%;margin:12px 0}
+.ic-share-actions{display:flex;gap:8px;flex-wrap:wrap}.ic-share-dialog output{display:block;margin-top:6px}
+[dir=rtl] .ic-field-wrap,[dir=rtl] .ic-hangar,[dir=rtl] #ic-layout-preview{direction:ltr}
+.ic-menu>*{min-width:0}.ic-field select{max-width:100%;min-width:0}.ic-menu{overflow-wrap:anywhere}
+@media(max-width:800px){#ironclash .ic-menu{grid-template-columns:minmax(0,1fr)}.ic-field{flex-wrap:wrap}.ic-field select{white-space:normal}.ic-utility{flex-wrap:wrap}}
 .ic-hangar{background:radial-gradient(ellipse at center,#4c615044,transparent 65%),#15261f;height:130px}
 .ic-hangar canvas{width:100%;height:112px}.ic-hangar span{bottom:4px;right:8px;font-size:9px}
 #ic-p2-loadout{padding:10px;border:1px solid #b19b6e;margin-bottom:14px}

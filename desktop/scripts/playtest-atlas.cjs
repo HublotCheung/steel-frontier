@@ -1,0 +1,24 @@
+'use strict';
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const out=process.env.SF_TEST_OUT||'/private/tmp/sf8-atlas',url=process.env.SF_TEST_URL||'http://127.0.0.1:8168/';
+(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+try{const p=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(url);
+const lang=p.locator('#ic-lang'),pick=(group,value)=>p.locator(`[data-pick="${group}"][data-value="${value}"]`).click();
+const languages=await lang.locator('option').evaluateAll(opts=>opts.map(o=>o.value));assert.equal(languages.length,10);
+for(const l of languages){await lang.selectOption(l);assert.equal(await p.locator('html').getAttribute('lang'),l);
+  const title=await p.locator('[data-value="football"] b').textContent();assert(title.length>1);if(!['zh-CN','zh-TW','yue','en'].includes(l))assert.notEqual(title,'Armored football');
+  assert.equal(await p.locator('html').getAttribute('dir'),l==='ar'?'rtl':'ltr');}
+await p.reload();assert.equal(await lang.inputValue(),'ar');await lang.selectOption('zh-CN');
+await p.locator('#ic-local').click();await p.locator('[data-crew="1"]').click();await pick('chassis2','engineer');await pick('support2','emp');await p.locator('[data-crew="0"]').click();await pick('chassis','scout');
+await pick('theme','jurassic');await pick('rule','ranked');assert(await p.locator('[data-value="ranked"] .ic-rank').isVisible());await p.evaluate(()=>__IRON.root.scrollTop=0);await p.screenshot({path:path.join(out,'menu.png')});
+await p.locator('[data-share="game"]').click();const d=p.locator('.ic-share-dialog');assert(await d.locator('canvas').isVisible());
+for(const name of ['保存二维码','保存卡片']){const download=p.waitForEvent('download');await d.getByText(name,{exact:true}).click();const data=fs.readFileSync(await (await download).path());assert.equal(data.toString('ascii',1,4),'PNG');}
+await d.getByText('关闭',{exact:true}).click();
+for(const rule of ['siege','ranked','deathmatch','football','zone']){await pick('rule',rule);await p.locator('#ic-launch-config').click();assert.deepEqual(await p.evaluate(()=>[__IRON.state.rule,...__IRON.state.tanks.slice(0,2).map(t=>t.chassis)]),[rule,'scout','engineer']);
+  if(rule==='zone'){await p.evaluate(()=>{const a=__IRON,s=a.state,b=s.patches.find(p=>p.type==='brush');s.tanks[0].x=b.points.reduce((n,v)=>n+v[0],0)/12;s.tanks[0].y=b.points.reduce((n,v)=>n+v[1],0)/12;a.paused=true;a.render();});await p.waitForTimeout(160);await p.screenshot({path:path.join(out,'brush.png')});}
+  if(rule==='football'){await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.score[0]=1;Object.assign(__IRON.state.ball,{x:480,y:60});});await p.locator('#ic-again').waitFor();
+    await p.locator('#ic-over [data-share="result"]').click();assert((await d.locator('textarea').inputValue()).includes('2 : 0'));await p.screenshot({path:path.join(out,'report.png')});await d.getByText('关闭',{exact:true}).click();await p.locator('#ic-again').click();}
+  else await p.locator('#ic-exit').click();}
+await p.setViewportSize({width:390,height:844});await lang.selectOption('ar');assert(await p.evaluate(()=>__IRON.root.scrollWidth<=innerWidth));
+assert.deepEqual(errors,[]);console.log(JSON.stringify({url,languages,objectives:5,qrAndCard:'PNG',crew:'P1 scout / P2 engineer',errors}));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:8168/",
+  "gamepads": "simulated standard API devices; physical hardware not tested",
+  "biomes": 7,
+  "keyboardSaveMech": "passed",
+  "lowFps": 31,
+  "highFps": 60,
+  "mobile": "portrait / landscape + analog touch movement passed",
+  "webrtc": "4 real peers: binary terrain snapshots, movement, ultimate, destruction, disconnect takeover",
+  "errors": [],
+  "externalRequests": 0
+}

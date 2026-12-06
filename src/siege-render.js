@@ -24,6 +24,13 @@
         const col=SiegeWorld.SURFACES[b.type].color;
         this.polygon(col,b.points);c.strokeStyle=p.edge;c.lineWidth=b.river?5:1;c.stroke();
         c.save();this.path(b.points);c.clip();
+        if(b.type==='brush'){
+          const xs=b.points.map(a=>a[0]),ys=b.points.map(a=>a[1]);
+          for(let i=0;i<180;i++){
+            const x=Math.min(...xs)+random()*(Math.max(...xs)-Math.min(...xs)),y=Math.min(...ys)+random()*(Math.max(...ys)-Math.min(...ys));
+            this.polygon(i%3?'#779452':'#304b38',[[x-3,y],[x-5,y-9],[x,y-3],[x+3,y-12],[x+3,y]]);
+          }
+        }
         if(Controls.data.quality!=='low')for(let i=0;i<240;i++){
           const x=random()*960,y=random()*576;
           c.strokeStyle=b.type==='lava'?'#efb36266':b.type==='water'?'#b1e1d955':p.light+'44';
@@ -101,6 +108,7 @@
           this.polygon(b.crossing?'#b99c6f':p.top,b.points.map(([x,y])=>[x,y-7]));
           c.strokeStyle=p.light;c.lineWidth=2;c.beginPath();c.moveTo(...b.points[6]);c.lineTo(...b.points[7]);c.lineTo(...b.points[8]);c.stroke();
           this.polygon(p.edge,[[x+w*.5,y],[x+w*.35,y+h*.35],[x+w*.6,y+h*.6],[x+w*.42,y+h]]);
+          if(b.armored){this.polygon('#555b5c',[[x+w*.18,y+h*.35],[x+w*.33,y-5],[x+w*.69,y-7],[x+w*.8,y+h*.27]]);for(const k of [.32,.63])this.rect('#dde1c4',x+w*k,y,3,3);}
           if(b.crossing){c.fillStyle='#ffe1a4';c.font='9px monospace';c.textAlign='center';c.fillText('BREACH',x+w/2,y-16);}
           if(b.hp<b.maxHp)this.bar(x,y-13,w,2,b.hp/b.maxHp,p.accent);
         }return;
@@ -174,9 +182,27 @@
         this.rect(accent,-25,-5,7,10);
       }
       if(!(p.mech>0)){
+        // Different machines, with team colour retained on the identification panels.
+        if(style==='assault'){
+          for(const y of [-15,9])for(let i=0;i<3;i++){const x=-19+i*13;this.polygon(col.dark,[[x,y],[x+11,y-1],[x+9,y+7],[x,y+7]]);this.rect(col.light,x+1,y,8,1);this.rect('#d1c8a8',x+2,y+2,2,2);}
+          for(let y=-6;y<=6;y+=3)this.rect('#26332c',-20,y,9,1.5);
+        }else if(style==='engineer'){
+          for(const y of [-17,11]){this.rect('#4f5350',-19,y,33,6);for(let x=-17;x<12;x+=8)this.polygon('#e6bc63',[[x,y],[x+4,y],[x+1,y+6],[x-3,y+6]]);}
+          this.rect('#495858',-19,-9,9,18);for(let y=-7;y<8;y+=4)this.rect('#b2bbb0',-19,y,9,2);
+          for(let y of [-10,7]){this.rect('#414e49',13,y,13,4);this.rect('#e5d9a0',20,y,8,2);}
+        }else{
+          for(const a of [-1,1]){
+            this.polygon('#5d909e',[[-22,a*10],[-30,a*22],[3,a*12],[13,a*8]]);
+            this.polygon('#cbf0e4',[[-24,a*17],[-14,a*12],[-5,a*11]]);
+            this.rect('#7be0f4',-26,a*10-2,4,5);
+          }
+        }
         c.rotate((p.aimDir??p.dir)-p.dir);
         this.rect(col.dark,-9,-8,20,16);this.rect(style==='engineer'?'#d7b774':col.light,-7,-7,15,12);
         for(const y of style==='scout'?[-5,3]:[-3]){this.rect('#23332c',5,y,30,5);this.rect('#bfc4ae',9,y,22,2);}
+        if(style==='assault'){this.rect('#47564f',26,-5,12,9);this.rect('#13201f',35,-3,3,5);this.rect('#576b60',-7,-5,9,9);this.rect('#b0eadb',-3,-5,6,2);}
+        else if(style==='engineer'){this.rect('#654d35',19,-6,6,11);this.rect('#bed5c9',24,-6,10,3);this.rect('#bed5c9',24,2,10,3);this.rect('#84e7b8',-4,-4,5,6);}
+        else{this.polygon('#314f64',[[-10,0],[-3,-7],[9,-3],[12,0],[4,5]]);this.rect('#94e9ef',0,-4,7,2);}
       }
       if(p.flash>0)this.polygon('#fff0b1',[[33,-5],[49,0],[33,5]]);
       c.restore();
@@ -305,9 +331,9 @@
         for(const dx of [-17,12])for(const dy of [-16,11])this.rect(TEAM[pad.team].stripe,pad.x+dx,pad.y+dy,5,5);
       }
       const objects=[...s.covers.map(b=>({...b,ySort:b.y+32,kind:'cover'})),
-        ...(s.rule==='football'?[]:s.cores).map(b=>({...b,ySort:b.y+22,kind:'core'})),
+        ...(Ironclash.coreRule(s.rule)?s.cores:[]).map(b=>({...b,ySort:b.y+22,kind:'core'})),
         ...s.towers.filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+16,kind:'tower'})),
-        ...[...s.tanks,...s.raiders].filter(t=>t.hp>0).map(b=>({...b,ySort:b.y+15,kind:'tank'}))].sort((a,b)=>a.ySort-b.ySort);
+        ...[...s.tanks,...s.raiders].filter(t=>t.hp>0&&(menu||SiegeWorld.visible(s,s.tanks[focus],t))).map(b=>({...b,ySort:b.y+15,kind:'tank'}))].sort((a,b)=>a.ySort-b.ySort);
       for(const o of objects){if(o.kind==='cover')this.cover(o,p);else if(o.kind==='core'){
         this.core(o,s.time);
         if(s.towers.filter(t=>t.generator&&t.team===o.team&&t.hp>0).length===2){c.strokeStyle=TEAM[o.team].stripe;c.lineWidth=2;c.beginPath();c.ellipse(o.x,o.y,42,46,0,0,Math.PI*2);c.stroke();}
@@ -319,7 +345,7 @@
         this.polygon(color,[[loot.x,loot.y-10+bob],[loot.x+8,loot.y+bob],[loot.x,loot.y+10+bob],[loot.x-8,loot.y+bob]]);
       }
       const player=s.tanks[focus],locked=player?.autoFire&&player.hp>0&&s.phase==='battle'&&Number.isInteger(player.autoTarget)?s.tanks[player.autoTarget]:null;
-      if(locked?.hp>0){
+      if(locked?.hp>0&&SiegeWorld.visible(s,player,locked)){
         c.strokeStyle=TEAM[player.team].stripe;c.lineWidth=1.5;
         for(const dx of [-1,1])for(const dy of [-1,1]){
           c.beginPath();c.moveTo(locked.x+dx*25,locked.y+dy*17);c.lineTo(locked.x+dx*25,locked.y+dy*25);
@@ -365,6 +391,10 @@
           const x=(i*137+s.time*(s.theme==='cyber'?-30:9)+9600)%960,y=(i*71+s.time*24)%576;
           this.rect(s.theme==='dwarf'?'#ffca7c':s.theme==='jurassic'?'#d2e694':p.light,x,y,s.theme==='cyber'?1:2,s.theme==='cyber'?9:2);
         }c.globalAlpha=1;
+      }
+      if(!menu&&player?.hp>0&&SiegeWorld.inBrush(s,player)){
+        const g=c.createRadialGradient(player.x,player.y,SiegeWorld.sight*.75,player.x,player.y,SiegeWorld.sight);
+        g.addColorStop(0,'#10201900');g.addColorStop(1,'#102019db');c.fillStyle=g;c.fillRect(0,0,960,576);
       }
       if(menu){c.fillStyle='#0c181829';c.fillRect(0,0,960,576);}
     }

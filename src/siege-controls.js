@@ -81,7 +81,7 @@
       this.dialog?.remove();this.app.keys.clear();this.app.touch={x:0,y:0,fire:false};
       const d=document.createElement('dialog');d.className='ic-settings';this.dialog=d;
       d.innerHTML=`<header><h2>操作与布局 / Controls</h2><button id="ic-settings-close">完成 / Done</button></header>
-        <p>Xbox / PlayStation / Nintendo：采用浏览器标准物理位置；按键名称可能不同。非标准手柄请重映射。P1 使用首个手柄，P2 使用第二个。控制器草案选择：底部三个面键。</p>
+        <p>${this.app.t('手柄使用标准物理位置。P1 使用首个手柄，P2 使用第二个。','Standard controller layout. P1 uses the first pad, P2 the second.')}</p>
         <p id="ic-pad-status" role="status"></p><p class="ic-rule">键盘点选后按新键，Esc 取消；重复键自动交换。P/M/F 与改装数字键保留。手柄点选后按目标按钮。</p>
         <div class="ic-binding-grid">${[0,1].map(player=>`<section><h3>P${player+1} KEYBOARD</h3>${Object.keys(DEFAULT_KEYS[player]).map(action=>`<label>${LABELS[action]}<button data-key="${action}" data-player="${player}">${this.capture?.type==='key'&&this.capture.player===player&&this.capture.action===action?'按新键…':this.data.keys[player][action]}</button></label>`).join('')}</section>`).join('')}
         <section><h3>CONTROLLER</h3>${Object.keys(DEFAULT_PAD).map(action=>`<label>${LABELS[action]}<button data-pad="${action}">${this.capture?.type==='pad'&&this.capture.action===action?'按手柄键…':'Button '+this.data.pad[action]}</button></label>`).join('')}
@@ -92,6 +92,11 @@
         <label>尺寸 / Size <input id="ic-layout-size" type="range" min="36" max="150" value="${this.data.layout[this.selectedLayout||'stick'].size}"><span id="ic-layout-name">${this.selectedLayout||'stick'}</span></label>
         <label>音乐音量 / Music <input id="ic-settings-volume" type="range" min="0" max="100" value="${Sound.musicVolume*100}"></label>
         <button id="ic-input-reset">恢复默认 / Reset controls</button>`;
+      const localize=node=>{for(const n of node.childNodes){if(n.nodeType===3){
+        const raw=n.textContent.trim();if(!raw||!/[\u3400-\u9fff]/.test(raw))continue;
+        const [zh,en]=raw.split(' / ');const hints={'键盘点选后按新键，Esc 取消；重复键自动交换。P/M/F 与改装数字键保留。手柄点选后按目标按钮。':'Select an action and press a key or gamepad button. Esc cancels. Duplicate bindings swap. P/M/F and draft digits are reserved.','拖动预览中的摇杆和技能按钮；选择按钮后调整尺寸。布局按战场区域比例保存。':'Drag controls to move them; select a control to resize it.','按新键…':'Press a key…','按手柄键…':'Press a button…'};
+        const replacement=this.app.t(zh,en||hints[zh]||LABELS[Object.keys(LABELS).find(k=>LABELS[k].startsWith(zh+' / '))]?.split(' / ')[1]||zh);n.textContent=n.textContent.replace(raw,replacement);
+      }else localize(n);}};localize(d);
       this.app.root.append(d);d.showModal();d.querySelector('#ic-settings-close').onclick=()=>d.close();
       d.onclose=()=>{this.capture=null;this.save();this.mountTouch();d.remove();};
       d.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{this.capture={type:'key',player:Number(b.dataset.player),action:b.dataset.key};this.settings();});

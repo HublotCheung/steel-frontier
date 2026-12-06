@@ -50,12 +50,15 @@
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const RULES={
     siege:{zh:'核心攻城',en:'Core siege',target:5000,unit:'HP',hint:'击破任一护盾塔，摧毁敌方核心才获胜。击杀、Boss 与占点提供升级和支援。',hintEn:'Break a shield generator, then destroy the enemy core. Kills, bosses and relay control provide upgrades and support.'},
-    ranked:{zh:'攻城排位',en:'Ranked siege',target:5000,unit:'HP',hint:'同样以摧毁核心获胜；本机积分胜 +22 / 负 −14，非服务器认证排位。',hintEn:'Core destruction wins. Local rating +22 / −14; not server-certified.'}
+    ranked:{zh:'攻城排位',en:'Ranked siege',target:5000,unit:'HP',hint:'同样以摧毁核心获胜；本机积分胜 +22 / 负 −14，非服务器认证排位。',hintEn:'Core destruction wins. Local rating +22 / −14; not server-certified.'},
+    deathmatch:{zh:'团队歼灭',en:'Team elimination',target:20,unit:'KO',hint:'先击毁 20 辆敌方玩家或 AI 主战车。',hintEn:'First team to eliminate 20 enemy player or AI main tanks wins.'},
+    football:{zh:'装甲足球',en:'Armored football',target:2,unit:'GOAL',hint:'用车体或炮弹推球，先攻入对方球门两次。',hintEn:'Push or shoot the ball into the enemy goal twice to win.'},
+    zone:{zh:'占点突围',en:'Relay control',target:45,unit:'SEC',hint:'独占中继累计 45 秒；双方争夺时停止计分。',hintEn:'Hold the relay for 45 seconds. Contested time does not count.'}
   };
   const CHASSIS={
-    assault:{zh:'破城者',en:'Breaker',hp:190,speed:122,cost:1,skill:'爆破冲锋：摧毁前方岩障并铺设熔渣通道',skillEn:'Breach obstacles and create a slag crossing',ult:'泰坦机甲 · 重炮 / 减伤 / 涉水',ultEn:'Titan · heavy cannon / armor / traversal'},
-    engineer:{zh:'筑垒师',en:'Architect',hp:150,speed:128,cost:.8,skill:'架桥阵列：跨河与熔岩建造永久桥梁',skillEn:'Deploy a permanent river or lava bridge',ult:'工匠机甲 · 电弧 / 修复 / 涉水',ultEn:'Artificer · arc / repair / traversal'},
-    scout:{zh:'游隼',en:'Peregrine',hp:125,speed:155,cost:1,skill:'矢量飞跃：越过地形，自动寻找安全落点',skillEn:'Leap over terrain to a safe landing',ult:'天隼机甲 · 双射 / 高速 / 飞行',ultEn:'Falcon · twin shots / speed / flight'}
+    assault:{zh:'破城者',en:'Breaker',hp:190,speed:122,cost:1,skill:'爆破冲锋：摧毁前方岩障并铺设熔渣通道',skillEn:'Breach obstacles and create a slag crossing',ult:'泰坦机甲 · 破碎强化掩体 / 重炮 / 减伤',ultEn:'Titan · shatter reinforced cover / heavy cannon / armor'},
+    engineer:{zh:'筑垒师',en:'Architect',hp:150,speed:128,cost:.8,skill:'架桥阵列：跨河与熔岩建造永久桥梁',skillEn:'Deploy a permanent river or lava bridge',ult:'工匠机甲 · 穿越强化掩体 / 电弧 / 修复',ultEn:'Artificer · phase through reinforced cover / arc / repair'},
+    scout:{zh:'游隼',en:'Peregrine',hp:125,speed:155,cost:1,skill:'矢量飞跃：越过地形，自动寻找安全落点',skillEn:'Leap over terrain to a safe landing',ult:'天隼机甲 · 起跳越障 / 双射 / 高速',ultEn:'Falcon · vault obstacles / twin shots / speed'}
   };
   const COMBAT={autoRange:280,botRange:240,botReaction:.65,botSpread:.14,botDamage:18,botReload:.9,
     botMove:.72,botBuildDelay:6,humanPartsReserve:90,botSupportDelay:18,raidInterval:12};
@@ -63,7 +66,7 @@
     constructor({seed=1,theme='foundry',humans=[0],rule='siege',chassis='assault',support='strike',autoFire=true,loadouts={}}={}){
       this.seed=seed>>>0||1;this.rng=this.seed;this.nextId=10;this.inputs={};
       rule=RULES[rule]?rule:'siege';const world=World.generate(this.seed,theme);theme=world.theme;
-      this.s={version:7,seed:this.seed,theme,rule,tick:0,time:0,round:1,phase:'build',remaining:10,winner:null,
+      this.s={version:8,seed:this.seed,theme,rule,tick:0,time:0,round:1,phase:'build',remaining:10,winner:null,
         cores:[{id:'c0',team:0,x:480,y:512,hp:5000,maxHp:5000,r:27},{id:'c1',team:1,x:480,y:64,hp:5000,maxHp:5000,r:27}],
         loot:[],wave:0,
         parts:[180,180],tanks:[],towers:[],bullets:[],raiders:[],effects:[],kills:[0,0],damage:[0,0],
@@ -72,7 +75,7 @@
       for(let t=0;t<2;t++)for(let col=0;col<2;col++)for(let lane=0;lane<3;lane++)
         this.s.pads.push({id:this.s.pads.length,team:t,x:t?720-lane*288:240+lane*288,y:t?112+col*64:464-col*64});
       Object.assign(this.s,world);
-      for(let team=0;team<2;team++)for(const x of [380,580])this.s.towers.push({id:this.nextId++,team,x,y:team?110:466,r:18,type:0,hp:300,maxHp:300,level:1,cd:2,dir:team?Math.PI/2:-Math.PI/2,flash:0,stun:0,generator:true});
+      if(coreRule(rule))for(let team=0;team<2;team++)for(const x of [380,580])this.s.towers.push({id:this.nextId++,team,x,y:team?110:466,r:18,type:0,hp:300,maxHp:300,level:1,cd:2,dir:team?Math.PI/2:-Math.PI/2,flash:0,stun:0,generator:true});
       for(let i=0;i<4;i++){
         const selected=loadouts[i]||{chassis,support,autoFire},c=CHASSIS[selected.chassis]?selected.chassis:'assault',def=CHASSIS[c];
         const p={id:i,team:i%2,human:humans.includes(i),chassis:c,support:['strike','repair','emp'].includes(selected.support)?selected.support:'strike',
@@ -84,11 +87,11 @@
     }
     spawn(p){p.x=p.id<2?480:p.team?768:192;p.y=p.team?136:440;p.dir=p.team?Math.PI/2:-Math.PI/2;p.aimDir=p.dir;
       p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;p.slow=0;p.burn=0;p.mech=0;p.leap=null;}
-    save(){return JSON.parse(JSON.stringify({version:7,s:this.s,rng:this.rng,nextId:this.nextId}));}
+    save(){return JSON.parse(JSON.stringify({version:8,s:this.s,rng:this.rng,nextId:this.nextId}));}
     static restore(data){
-      if(data?.version!==7||data.s?.version!==7||!RULES[data.s.rule]||data.s.tanks?.length!==4||!Number.isInteger(data.rng)||!Number.isInteger(data.nextId))throw Error('Invalid v7 save');
+      if(![7,8].includes(data?.version)||data.s?.version!==data.version||!RULES[data.s.rule]||data.s.tanks?.length!==4||!Number.isInteger(data.rng)||!Number.isInteger(data.nextId))throw Error('Invalid save');
       const sim=new SiegeSim({seed:data.s.seed});sim.s=JSON.parse(JSON.stringify(data.s));sim.rng=data.rng;sim.nextId=data.nextId;
-      sim.s.patches??=[];sim.s.props??=[];sim.s.terrainRevision??=0;
+      sim.s.version=8;sim.s.patches??=[];sim.s.props??=[];sim.s.terrainRevision??=0;
       sim.s.covers.forEach((b,i)=>{b.id??='cover'+i;b.hp??=120;b.maxHp??=120;b.material??='steel';});
       // v5.0 saves retain their match and upgrades; new fields get explicit defaults.
       for(const p of sim.s.tanks){
@@ -97,7 +100,7 @@
       }
       return sim;
     }
-    scores(){return this.s.cores.map(c=>c.hp);}
+    scores(){return scores(this.s);}
     random(){let x=this.rng;x^=x<<13;x^=x>>>17;x^=x<<5;this.rng=x>>>0;return this.rng/4294967296;}
     setInput(id,input){
       if(!Number.isInteger(id)||!this.s.tanks[id]||!input||typeof input!=='object')return false;
@@ -154,7 +157,7 @@
       return true;
     }
     targets(team){return [...this.s.tanks.filter(p=>p.hp>0&&p.team!==team),...this.s.towers.filter(p=>p.hp>0&&p.team!==team),
-      ...this.s.raiders.filter(p=>p.hp>0&&p.team!==team),...this.s.cores.filter(p=>p.team!==team&&p.hp>0&&!this.shielded(p))];}
+      ...this.s.raiders.filter(p=>p.hp>0&&p.team!==team),...this.s.cores.filter(p=>coreRule(this.s.rule)&&p.team!==team&&p.hp>0&&!this.shielded(p))];}
     nearest(p,arr,range=Infinity){let best=null,d=range;for(const o of arr){const v=dist(p,o);if(v<d){best=o;d=v;}}return best;}
     action(id,kind,value){
       const p=this.s.tanks[id];if(!p||this.s.phase==='over')return {ok:false,reason:'phase'};
@@ -181,7 +184,11 @@
       if(kind==='cycle'){p.buildType=(p.buildType+1)%TOWERS.length;p.actionCd=.16;return {ok:true};}
       if(kind==='ultimate'){
         if(this.s.phase!=='battle'||p.ult<100||p.mech>0)return {ok:false,reason:'energy'};
-        p.ult=0;p.mech=12;p.mechHome={x:p.x,y:p.y};p.inv=.8;p.actionCd=.3;this.effect(p.x,p.y,'transform',p.team);return {ok:true};
+        p.ult=0;p.mech=12;p.mechHome={x:p.x,y:p.y};p.inv=.8;p.actionCd=.3;
+        if(p.chassis==='assault')for(const b of this.s.covers)if(Math.hypot(b.x+b.w/2-p.x,b.y+b.h/2-p.y)<105)this.damageCover(b,999,p.team,p.id,true);
+        if(p.chassis==='scout')for(let d=190;d>=55;d-=10){const x=p.x+Math.cos(p.dir)*d,y=p.y+Math.sin(p.dir)*d;
+          if(!this.blocked(x,y,p.r)&&!this.s.towers.some(t=>t.hp>0&&Math.hypot(t.x-x,t.y-y)<32)){p.leap={sx:p.x,sy:p.y,x,y,t:0};break;}}
+        this.effect(p.x,p.y,'transform',p.team);return {ok:true};
       }
       if(kind==='dash'&&p.dashCd<=0&&!p.leap){
         const dx=Math.cos(p.dir),dy=Math.sin(p.dir);
@@ -235,7 +242,7 @@
       // Manual shots keep the movement-facing direction, including passes and core attacks.
       if(manual){if(p.cd<=0)this.shoot(p);return;}
       if(!p.autoFire)return;
-      const target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&this.line(p,t)),COMBAT.autoRange);
+      const target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&World.visible(this.s,p,t)&&this.line(p,t)),COMBAT.autoRange);
       if(!target)return;
       p.autoTarget=target.id;p.aimDir=Math.atan2(target.y-p.y,target.x-p.x);
       if(p.cd<=0)this.shoot(p,target);
@@ -248,7 +255,7 @@
       if(p.botReaction<=0&&p.cd<=0)this.shoot(p,target,false,accurate?0:(this.random()*2-1)*COMBAT.botSpread);
     }
     hurt(target,damage,team,owner=-1){
-      if(target.hp<=0||target.inv>0||target.team===team||(typeof target.id==='string'&&this.shielded(target)))return;
+      if(target.hp<=0||target.inv>0||target.team===team||(typeof target.id==='string'&&(!coreRule(this.s.rule)||this.shielded(target))))return;
       if(target.mech>0&&target.chassis==='assault')damage*=.6;
       const actual=Math.min(target.hp,damage);target.hp=Math.max(0,target.hp-damage);target.flash=.12;
       if(team>=0)this.s.damage[team]+=actual;
@@ -279,7 +286,8 @@
       if(b.blast)for(const cover of this.s.covers)if(cover.hp>0&&Math.hypot(cover.x+cover.w/2-b.x,cover.y+cover.h/2-b.y)<b.blast+cover.w/2)this.damageCover(cover,b.damage,b.team,b.owner);
       b.ttl=0;
     }
-    damageCover(b,damage,team,owner=-1){
+    damageCover(b,damage,team,owner=-1,breach=false){
+      if(b.armored&&!breach)return;
       if(b.hp<=0)return;b.hp=Math.max(0,b.hp-damage);
       if(b.hp>0)return;
       this.s.terrainRevision++;this.effect(b.x+b.w/2,b.y+b.h/2,'boom',team);
@@ -321,13 +329,14 @@
         else if(p.botBuildCd<=0){p.buildType=(this.s.round+pair)%TOWERS.length;this.action(p.id,'build');p.botBuildCd=COMBAT.botBuildDelay;}
         return;
       }
-      const s=this.s,target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&this.line(p,t)),COMBAT.botRange);
+      const s=this.s,target=this.nearest(p,this.targets(p.team).filter(t=>!(t.inv>0)&&World.visible(s,p,t)&&this.line(p,t)),COMBAT.botRange);
       let dest,ballShot=null;
       if(s.rule==='football'){
         const ball=s.ball,goal=s.cores[1-p.team],dx=ball.x-goal.x,dy=ball.y-goal.y,n=Math.hypot(dx,dy)||1;
         dest={x:clamp(ball.x+dx/n*38,32,928),y:clamp(ball.y+dy/n*38,32,544)};
         if(dist(p,dest)<22){dest=ball;ballShot=ball;}
       }else if(s.rule==='zone'){dest={x:480+(p.id<2?-22:22)*(p.team?-1:1),y:288+(p.team?-18:18)};}
+      else if(s.rule==='deathmatch')dest=this.nearest(p,s.tanks.filter(t=>t.team!==p.team&&t.hp>0&&World.visible(s,p,t)))||s.relay;
       else dest=this.shielded(s.cores[1-p.team])?this.nearest(p,s.towers.filter(t=>t.generator&&t.team!==p.team&&t.hp>0)):s.cores[1-p.team];
       const stop=s.rule==='zone'?12:s.rule==='football'?8:target&&dist(p,target)<170?Infinity:65;
       if(dist(p,dest)>stop)this.navigate(p,dest,dt,CHASSIS[p.chassis].speed*COMBAT.botMove*Math.pow(1.18,this.mod(p,'engine')));
@@ -354,7 +363,7 @@
         }
       }
     }
-    finish(){const s=this.s;if(s.cores.every(c=>c.hp>0))return;s.phase='over';s.winner=s.cores.every(c=>c.hp<=0)?-1:s.cores[0].hp<=0?1:0;s.bullets=[];s.orders=[];}
+    finish(){const s=this.s,score=this.scores();if(coreRule(s.rule)?s.cores.every(c=>c.hp>0):score.every(n=>n<RULES[s.rule].target))return;s.phase='over';s.winner=score[0]===score[1]?-1:score[0]>score[1]?0:1;s.bullets=[];s.orders=[];}
     objectives(dt){
       const s=this.s,r=s.relay,inside=[0,1].map(team=>s.tanks.some(p=>p.hp>0&&p.team===team&&dist(p,r)<r.r));
       r.contested=inside[0]&&inside[1];r.owner=r.contested||!inside.some(Boolean)?-1:inside[0]?0:1;
@@ -447,14 +456,14 @@
             for(const p of allies)p.hp=Math.min(p.maxHp,p.hp+9*t.level*(1+.35*this.teamMod(t.team,'medic')));
             if(allies.length)this.effect(t.x,t.y,'repair',t.team);t.cd=1;
           }else{
-            const target=this.nearest(t,this.targets(t.team).filter(p=>t.type===1||this.line(t,p)),def.range);
+            const target=this.nearest(t,this.targets(t.team).filter(p=>World.visible(s,t,p)&&(t.type===1||this.line(t,p))),def.range);
             if(target)this.shoot(t,target,true);
           }
         }
         for(const r of s.raiders){
           if(r.hp<=0)continue;r.cd-=dt;r.flash=Math.max(0,r.flash-dt);r.stun=Math.max(0,r.stun-dt);if(r.stun>0)continue;
           const core=s.cores[r.targetTeam];
-          const candidates=this.targets(r.team);
+          const candidates=this.targets(r.team).filter(t=>World.visible(s,r,t));
           const target=this.nearest(r,candidates.filter(p=>this.line(r,p)),155);
           if(target){r.dir=Math.atan2(target.y-r.y,target.x-r.x);if(r.cd<=0){
             r.cd=r.rank==='boss'?1.2:1.8;s.bullets.push({id:this.nextId++,x:r.x,y:r.y,vx:Math.cos(r.dir)*240,vy:Math.sin(r.dir)*240,team:r.team,
@@ -496,10 +505,12 @@
         }
         s.loot=s.loot.filter(l=>l.ttl>0);
       }
-      if(s.cores.some(c=>c.hp<=0))this.finish();else if(s.remaining<=0)this.nextPhase();
+      if(coreRule(s.rule)?s.cores.some(c=>c.hp<=0):this.scores().some(v=>v>=RULES[s.rule].target))this.finish();else if(s.remaining<=0)this.nextPhase();
     }
   }
-  const api={SiegeSim,CARDS,GEAR,TOWERS,RULES,CHASSIS,COMBAT,W,H,STEP,dist};
+  function coreRule(rule){return rule==='siege'||rule==='ranked';}
+  function scores(s){return coreRule(s.rule)?s.cores.map(c=>c.hp):s.rule==='deathmatch'?s.kills:s.score;}
+  const api={SiegeSim,CARDS,GEAR,TOWERS,RULES,CHASSIS,COMBAT,W,H,STEP,dist,coreRule,scores};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.Ironclash=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -11,6 +11,8 @@
     dwarf:{zh:'矮人熔炉',en:'Dwarven forge',ground:'#6e5c51',grain:'#7d6a5b',road:'#534f4a',edge:'#352f31',top:'#a59580',side:'#69574d',light:'#d8bd8a',accent:'#ffb56b',material:'rock',terrain:['lava','sand'],title:'DWARVEN FORGE'}
   };
   const SURFACES={sand:{zh:'沙地 · 减速 18%',en:'Sand · 18% slow',color:'#bc9d64',speed:.82},
+    brush:{zh:'草丛 · 隐蔽 / 近距视野',en:'Brush · concealed / short sight',color:'#3d6347',speed:.9},
+    puddle:{zh:'浅水洼 · 可涉水',en:'Puddle · fordable',color:'#729d99',speed:.75},
     swamp:{zh:'沼泽 · 减速 42%',en:'Swamp · 42% slow',color:'#3e6250',speed:.58},
     water:{zh:'深河 · 需要桥梁或穿越技能',en:'River · bridge or traversal required',color:'#527f8b',speed:1},
     ice:{zh:'冰面 · 加速 15%',en:'Ice · 15% faster',color:'#b3dad9',speed:1.15},
@@ -23,28 +25,21 @@
     const blob=(x,y,rx,ry)=>Array.from({length:12},(_,i)=>{
       const a=i*Math.PI/6,k=.78+random()*.22;return [x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k];
     });
-    // Continuous banks: no rendered tile coordinates or rectangular terrain patches.
-    const upper=[],lower=[],phase=random()*6.28;
-    for(let x=0;x<=960;x+=40){
-      const cy=288+Math.sin(x/155+phase)*23+Math.sin(x/73+phase)*7,width=23+random()*10;
-      upper.push([x,cy-width]);lower.push([x,cy+width]);
-    }
-    patches.push({type:def.terrain.includes('lava')?'lava':'water',points:[...upper,...lower.reverse()],river:true});
-    for(const x of [210+random()*100,640+random()*100]){
-      bridges.push({x,y:288,w:88,h:200,permanent:true});
-      routes.push([[480,510],[x+35,425],[x,288],[x-35,150],[480,64]]);
-    }
-    for(let i=0;i<16;i++){
-      const x=65+random()*830,y=i<8?185+random()*46:345+random()*46;
-      if(bridges.some(b=>Math.abs(b.x-x)<80)||Math.abs(x-480)<55)continue;
-      const w=30+random()*44,h=24+random()*28;
-      covers.push({x:x-w/2,y:y-h/2,w,h,points:blob(x,y,w/2,h/2),material:def.material,hp:120,maxHp:120});
-      const type=def.terrain.find(t=>!['water','lava'].includes(t))||'sand';
-      patches.push({type,points:blob(x+25,y+15,55+random()*35,28+random()*13)});
-    }
-    // Destroyable sluices leave a usable debris crossing, independent of chassis.
-    for(const x of [100,850]){
-      covers.push({x:x-19,y:258,w:38,h:60,points:blob(x,288,19,30),material:'dam',hp:180,maxHp:180,crossing:true});
+    const ecology={foundry:['lava','sand','sand'],desert:['sand','brush','puddle'],frost:['ice','water','ice'],
+      jurassic:['brush','swamp','puddle','brush'],arcade:['brush','puddle','sand'],cyber:['puddle','water','puddle'],dwarf:['lava','sand','lava']}[theme];
+    for(const side of [-1,1]){
+      const lane=480+side*(155+random()*130);
+      routes.push([[480,510],[lane,390],[lane+side*45,280],[lane,180],[480,64]]);
+      const count=4+Math.floor(random()*3);
+      for(let i=0;i<count;i++){
+        const x=480+side*(130+random()*252),y=207+(i+random()*.45)*162/count;
+        const type=ecology[i%ecology.length];
+        patches.push({type,points:blob(x,y,44+random()*50,24+random()*27)});
+        if(i%2===0){
+          const w=31+random()*22,h=22+random()*19;
+          covers.push({x:x-w/2,y:y-h/2,w,h,points:blob(x,y,w/2,h/2),material:def.material,armored:i===0,hp:120,maxHp:120});
+        }
+      }
     }
     covers.forEach((b,i)=>b.id='cover'+i);
     for(let i=0;i<28;i++)props.push({x:40+random()*875,y:i%2?30+random()*32:510+random()*30,variant:Math.floor(random()*3)});
@@ -69,7 +64,14 @@
   const onBridge=(s,p,r=0)=>(s.bridges||[]).some(b=>Math.abs(p.x-b.x)<=b.w/2-r&&Math.abs(p.y-b.y)<=b.h/2-r);
   const surface=(s,p)=>onBridge(s,p)?undefined:(s.patches||[]).find(b=>contains(b.points,p.x,p.y));
   const hazard=(s,x,y,r=0)=>!onBridge(s,{x,y},r)&&(s.patches||[]).some(b=>['water','lava'].includes(b.type)&&intersects(b.points,x,y,r));
-  const api={THEMES,SURFACES,generate,surface,contains,intersects,hazard,onBridge};
+  const inBrush=(s,p)=>(s.patches||[]).some(b=>b.type==='brush'&&contains(b.points,p.x,p.y));
+  const sight=112;
+  function visible(s,viewer,target){
+    if(!viewer||target.team===viewer.team)return true;
+    const near=Math.hypot(viewer.x-target.x,viewer.y-target.y)<=sight;
+    return near||(!inBrush(s,viewer)&&!inBrush(s,target));
+  }
+  const api={THEMES,SURFACES,generate,surface,contains,intersects,hazard,onBridge,inBrush,visible,sight};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.SiegeWorld=api;
 })(typeof window==='undefined'?globalThis:window);

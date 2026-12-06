@@ -11,7 +11,7 @@ const desktop=path.join(staged,'desktop');
 const asar=require(path.join(desktop,'node_modules/@electron/asar'));
 const unpacked=path.join(desktop,'dist/win-unpacked');
 const archive=path.join(unpacked,'resources/app.asar');
-const expected=['/package.json','/app/main.js','/app/preload.js','/app/index.html','/app/vendor/peerjs.min.js','/app/vendor/peerjs.LICENSE','/app/icon.png'];
+const expected=['/package.json','/app/main.js','/app/preload.js','/app/index.html','/app/vendor/peerjs.min.js','/app/vendor/peerjs.LICENSE','/app/vendor/qrcode.js','/app/icon.png'];
 const files=asar.listPackage(archive).filter(file=>!asar.statFile(archive,file.slice(1)).files);
 assert.deepEqual(files.sort(),expected.sort(),'ASAR contains only runtime files');
 const version=JSON.parse(fs.readFileSync(path.join(project,'desktop/package.json'),'utf8')).version;

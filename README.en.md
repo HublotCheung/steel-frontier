@@ -1,25 +1,63 @@
-# Steel Frontier v7.0 · Mech Frontier
+<div align="center">
 
-Cross the wilds. Unfold your mech. Break the core.
+[简体中文](README.md) · **English**
 
-[Play](https://hublotcheung.github.io/steel-frontier/) · [Download](https://github.com/HublotCheung/steel-frontier/releases/tag/v7.0.0) · [中文](README.md)
+# Steel Frontier
 
-Original Canvas tank combat, tower defense and roguelite progression. Choose solo, local versus or a 2–4 player WebRTC room, then configure independent chassis and support loadouts.
+**v8.0.0 · Field Atlas**
 
-Seven seeded biomes use organic riverbanks, irregular rocks and curved routes. Rivers and lava block ground vehicles. The Breaker breaches obstacles, the Architect builds permanent bridges and the Peregrine leaps to safe ground. Each transforms into a distinctive humanoid mech for 12 seconds.
+Pick an objective, equip your crew and take your mech into the field.
 
-Destroy the enemy 5000-HP core to win. Break either shield generator to expose it. Friendly fire never damages your own core. Opposing shells cancel on collision; allied shells do not. Kills and relay control provide progression rather than alternate victory conditions.
+[Play online](https://hublotcheung.github.io/steel-frontier/) · [Windows portable](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.0.0) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues)
 
-33 items: 12 common plus 3 per biome, every item capped at LV5. Fire, survival and engineering branches gain passive bonuses at 6/12 total levels. Bosses every third round guarantee exactly 3 epic items or 2 epic + 1 legendary. Elites have a 65% chance to drop 1–2 epic/legendary items; ordinary enemy tanks have a 12% rare-item chance.
+![Field Atlas deployment and ranked insignia](docs/media/v8/menu.png)
 
-Keyboard bindings, Gamepad buttons/axes/deadzone and touch button/joystick placement and size are configurable. Xbox, Nintendo and PlayStation controllers use browser-standard physical mappings; nonstandard mappings can be configured. Hardware-specific compatibility has not been physically tested.
+Designed & developed by **Hublot Cheung**
 
-P1 defaults: WASD move, Space fire, Q traversal, X mech, E build, R tower, C support, V auto attack. P2: arrows, Enter, slash, quote, period, comma, semicolon, backslash. P/Esc pauses offline play.
+</div>
 
-10-second opening, 75-second combat rounds, 5-second intermissions, continuing until core destruction. Save format v7 preserves the new terrain, loot and mech state; older match saves are retained but not loaded. Local rating survives upgrades.
+## Deploy
 
-Run `python3 -m http.server 8000` in the project root. Windows: extract the complete portable ZIP and launch `SteelFrontier.exe`. Solo/local play works offline. Windows packages are cross-built, not Windows-device tested.
+Choose solo, local versus or an online room. In local versus, click either tank in the chassis bay to edit that player's chassis and support. Select the map and mission, then deploy. Browser play requires no build. On Windows, extract the entire ZIP before running `SteelFrontier.exe`.
 
-Host-authoritative WebRTC; restricted networks may need TURN. No mid-match join, host migration or reconnect. See [verification](docs/VERIFICATION_v7.0.md) and [design references](docs/MECH_FRONTIER.md).
+| Mission | Win condition |
+|---|---|
+| Core siege | Break either enemy shield generator, then destroy the 5,000 HP core. |
+| Ranked siege | Same objective; local rating +22 / −14. The ranked card shows your insignia. |
+| Team elimination | Destroy 20 enemy main tanks. Convoys and buildings do not count. |
+| Armored football | Push or shoot the ball into the opposing goal twice. |
+| Relay control | Accumulate 45 seconds of uncontested control. |
 
-© 2026 Hublot Cheung · PolyForm Noncommercial 1.0.0 · Noncommercial use only.
+## Read the terrain
+
+Seven seeded biomes use local terrain patches. Wetlands have brush and shallow pools, tundra has ice and deep water, and forges have isolated lava pools. No starting bridge is required. Brush conceals tanks from distant enemies and restricts the occupant's detection radius to 112 world units. Nearby enemies and stray shells still matter. In local versus, entering brush switches the shared screen to two separate views.
+
+| Chassis | Traversal | Charged mech ultimate |
+|---|---|---|
+| Breaker | Demolish ordinary rock | Shatter nearby reinforced cover; gain heavy firepower and armor |
+| Architect | Lay a crossing | Phase through solid cover, repair and arc |
+| Peregrine | Leap to safe ground | Vault obstacles; gain speed and rapid fire |
+
+There are 33 items across firepower, survival and engineering, all capped at LV5. Each match draws from common and biome items. Bosses always drop three epic items or two epics and one legendary.
+
+![Local brush sight and the opposing view](docs/media/v8/brush.png)
+
+## Controls and sharing
+
+P1 defaults: WASD move, Space fire, Q traverse, X transform, E build, R cycle tower, C support, V auto-fire. P2 can use arrows or a second gamepad. Keyboard bindings, gamepad buttons, axes, deadzones and touch-control positions and sizes are configurable.
+
+Ten offline languages: Simplified Chinese, Traditional Chinese, Cantonese, English, Japanese, Korean, French, Russian, Spanish and Arabic. Share the game, source or match report using a QR code, PNG card, copied text or system sharing where supported.
+
+Local and solo play work offline. Online rooms support 2–4 players with a v8 host and clients over PeerJS / WebRTC; there is no mid-match joining or host migration. V7 match data can be imported without overwriting the original save. Rank remains local.
+
+<details><summary>View a football match report</summary>
+
+![Football result and QR sharing](docs/media/v8/report.png)
+
+</details>
+
+## Development and license
+
+Run `python3 -m http.server 8000` in the repository and open `http://localhost:8000`. Run `node desktop/scripts/test-mech.cjs` for the simulation contracts. Build the desktop app with `npm ci --prefix desktop` and `npm run build:win --prefix desktop`.
+
+[Release notes](release/NOTES_v8.0.0.md) · [Development](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE.txt) · [EULA](EULA.md). Noncommercial use only. PeerJS and the QR library retain their own licenses.

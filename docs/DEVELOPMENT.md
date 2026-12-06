@@ -1,8 +1,14 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v7.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.0.0**
 
-## v7 当前验证入口
+## v8 当前验证入口
+
+`src/siege-world.js` 定义主题地貌、视野和碰撞。`src/siege-sim.js` 提供统一计分接口；主战场、小地图和射击逻辑使用同一隐蔽判断。`src/siege-locales.js` 是离线语言表，`src/siege-share.js` 使用随包的 `vendor/qrcode.js` 绘制 PNG。桌面包使用与浏览器相同的入口顺序。存档版本 8，联机协议 9。
+
+在根目录运行 `node desktop/scripts/test-mech.cjs`。启动静态服务器后，设置 `SF_TEST_URL` 为服务器地址，运行 `node desktop/scripts/playtest-atlas.cjs` 和 `node desktop/scripts/playtest-mech.cjs`；浏览器自动化需要 Playwright 与 Chrome。`playtest-atlas.cjs` 支持通过 `CHROME_PATH` 指定 Chrome。旧版本测试记录与指令保留在下方，历史规则不适用于 v8。
+
+## v7 历史验证入口
 
 新增 `siege-controls.js` 管理键盘、Gamepad、触控布局与设置。模拟状态版本 7、联机协议 8。地图为连续多边形，AI 导航采样不可见；两种规则均以核心摧毁结算。装备、掉落、机甲与地形使用房主权威状态。
 

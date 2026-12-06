@@ -14,9 +14,10 @@
     ar:['الحصار المدرع','تدريب فردي','مواجهة محلية','غرفة عبر الإنترنت','الأوضاع الكلاسيكية','المسبك','حوض الغبار','الجبهة الجليدية']
   };
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const languages={'zh-CN':'简体中文','zh-TW':'繁體中文',yue:'粵語',en:'English',ja:'日本語',ko:'한국어',fr:'Français',ru:'Русский',es:'Español',ar:'العربية'};
   class SiegeApp{
     constructor(){
-      this.active=true;this.mode='menu';this.lang=Store.get('sf.united.lang','zh-CN');this.rule='siege';this.chassis='assault';this.support='strike';
+      this.active=true;this.mode='menu';this.lang=Store.get('sf.united.lang',Store.get('sf.lang.v1','zh-CN'));if(!languages[this.lang])this.lang='zh-CN';this.rule='siege';this.chassis='assault';this.support='strike';this.crew=0;
       this.autoFire=Store.get('sf.autoFire.v1','1')!=='0';
       this.deployMode='solo';this.chassis2='scout';this.support2='repair';
       this.theme='random';this.keys=new Set();this.touch={x:0,y:0,fire:false};this.slot=0;this.clock=0;this.netClock=0;this.uiClock=0;
@@ -24,12 +25,12 @@
       document.body.append(this.root);this.controls=new SiegeControls(this);this.bindInput();this.menu();
       window.__IRON=this;
     }
-    t(zh,en){return /^(zh|yue)/.test(this.lang)?zh:en;}
+    t(zh,en){return this.lang==='zh-CN'?zh:this.lang==='en'?en:window.SiegeLocales[this.lang]?.[zh]||en;}
     label(i){return i===0?this.t('统一战线','United Front'):(MAIN[this.lang]||MAIN.en)[i];}
     ruleName(rule=this.rule){const r=Ironclash.RULES[rule];return this.t(r.zh,r.en);}
     ruleHint(rule=this.rule){const r=Ironclash.RULES[rule];return this.t(r.hint,r.hintEn);}
-    scores(){return this.state.cores.map(c=>c.hp);}
-    themeTitle(theme=this.theme){return SiegeThemes[theme]?.title||this.t('随机战场','RANDOM EXPEDITION');}
+    scores(){return Ironclash.scores(this.state);}
+    themeTitle(theme=this.theme){const v=SiegeThemes[theme];return v?this.t(v.zh,v.en):this.t('随机战场','Random battlefield');}
     choices(group,items){
       return `<div class="ic-picks ic-${group}" role="group" aria-label="${group}">${items.map(([key,title,sub,icon])=>`<button data-pick="${group}" data-value="${key}" aria-pressed="${this[group]===key}"><i aria-hidden="true">${icon}</i><b>${title}</b><small>${sub}</small></button>`).join('')}</div>`;
     }
@@ -38,33 +39,35 @@
     }
     cleanup(){this.footerObserver?.disconnect();this.net?.close();this.net=null;this.sim=null;this.state=null;this.previousState=null;this.waitingForHost=false;this.renderer=null;this.finished=false;this.keys.clear();this.touch={x:0,y:0,fire:false};this.paused=false;this.clock=0;this.netClock=0;this.cardKey='';this.lastFx=0;}
     menu(){
-      SiegeProfile.save(this);this.cleanup();this.show();this.mode='menu';Sound.setMusicScene('menu');document.documentElement.lang=this.lang;
-      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 07 · MECH FRONTIER</span>
-        <select id="ic-lang" aria-label="Language">${['zh-CN','en'].map(code=>`<option value="${code}" ${code===this.lang?'selected':''}>${code==='en'?'English':'简体中文'}</option>`).join('')}</select></header>
+      SiegeProfile.save(this);this.cleanup();this.show();this.mode='menu';Sound.setMusicScene('menu');document.documentElement.lang=this.lang;document.documentElement.dir=this.lang==='ar'?'rtl':'ltr';
+      if(this.deployMode!=='local')this.crew=0;
+      const suffix=this.crew?'2':'';
+      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 08 · FIELD ATLAS</span>
+        <select id="ic-lang" aria-label="Language">${Object.entries(languages).map(([code,name])=>`<option value="${code}" ${code===this.lang?'selected':''}>${name}</option>`).join('')}</select></header>
         <main class="ic-menu"><section class="ic-hero"><div class="ic-kicker">TANK WARFARE / TOWER DEFENSE / ROGUELITE</div>
-          <h1>${this.t('机甲边境','Mech Frontier')}<span>TRAVERSE. TRANSFORM. CONQUER.</span></h1><p class="ic-lead">${this.t('跨越天险，展开机甲，攻破最后的核心。','Cross the wilds. Unfold your mech. Break the core.')}</p>
+          <h1>${this.t('战地地图集','Field Atlas')}<span>TRAVERSE. TRANSFORM. CONQUER.</span></h1><p class="ic-lead">${this.t('潜入林地，展开机甲，选择你的战场目标。','Slip into cover. Deploy your mech. Choose your objective.')}</p>
           <div class="ic-preview"><canvas id="ic-preview" aria-label="${this.t('原创像素战场预览','Original pixel battlefield preview')}"></canvas><span>FIELD STUDY / <b id="ic-theme-name">FOUNDRY</b></span></div>
           <div class="ic-loop"><span><b>01</b>${this.t('建造防线','BUILD')}</span><i>→</i><span><b>02</b>${this.t('双队交锋','CLASH')}</span><i>→</i><span><b>03</b>${this.t('随机改装','ADAPT')}</span></div>
           <h2 class="ic-section"><span>01</span>${this.t('选择远征目的地','PICK YOUR FRONTIER')}</h2>
           ${this.choices('theme',[['random',this.t('随机远征','Surprise me'),this.t('每局新地形','New terrain each match'),'⤨'],...Object.entries(SiegeThemes).map(([k,v],i)=>[k,this.t(v.zh,v.en),v.title,['▥','◭','❄','♣','▦','⌁','♜'][i]])])}
-          <p class="ic-rule">${this.t('连续随机河岸与岩障 · 金队在上 / 青队在下 · 河流与熔岩不可驶入：寻找桥梁、摧毁堤坝或使用底盘技能。','Organic seeded banks and rocks · Amber north / teal south · Rivers and lava block movement: use a bridge, breach a dam or activate your traversal skill.')}</p>
+          <p class="ic-rule">${this.t('水洼可涉水，深水与熔岩池需绕行。草丛隐蔽车身，进草后只能侦测近处敌人。','Ford shallow pools, skirt deep water and lava. Brush hides tanks and limits detection to nearby enemies.')}</p>
         </section><aside class="ic-brief"><div class="ic-kicker">ARMORY / READY YOUR CREW</div>
           <h2 class="ic-section"><span>02</span>${this.t('作战规则','MISSION RULE')}</h2>
           ${this.choices('rule',Object.entries(Ironclash.RULES).map(([k,r],i)=>[k,this.t(r.zh,r.en),r.unit,['⚑','✕','★','◉','◎'][i]]))}
           <p id="ic-rule-hint" class="ic-rule">${this.ruleHint()}</p>
           <h2 class="ic-section"><span>03</span>${this.t('座驾整备','CHASSIS BAY')}</h2>
-          <div class="ic-hangar"><canvas id="ic-tank-preview" width="320" height="104" aria-label="${this.t('座驾动态预览','Animated chassis preview')}"></canvas><span id="ic-chassis-stats"></span></div>
-          ${this.choices('chassis',Object.entries(Ironclash.CHASSIS).map(([k,c],i)=>[k,this.t(c.zh,c.en),c.hp+' HP · '+c.speed+' SPD',['▰','⚒','➤'][i]]))}
+          <div class="ic-hangar"><div class="ic-crew-stage"><canvas id="ic-tank-preview" width="320" height="104" aria-label="${this.t('座驾动态预览','Animated chassis preview')}"></canvas><div class="ic-crew-targets">${(this.deployMode==='local'?[0,1]:[0]).map(i=>`<button data-crew="${i}" aria-pressed="${this.crew===i}"><b>P${i+1}</b></button>`).join('')}</div></div><span id="ic-chassis-stats"></span></div>
+          ${this.choices('chassis'+suffix,Object.entries(Ironclash.CHASSIS).map(([k,c],i)=>[k,this.t(c.zh,c.en),c.hp+' HP · '+c.speed+' SPD',['▰','⚒','➤'][i]]))}<p id="ic-skill-info" class="ic-rule"></p>
           <h2 class="ic-section"><span>04</span>${this.t('指挥支援','COMMAND SUPPORT')}</h2>
-          ${this.choices('support',[['strike',this.t('轨道打击','Strike'),this.t('范围轰炸 / 破墙','Blast / demolish'),'⌖'],['repair',this.t('战地维护','Repair'),this.t('范围回复 80','Area heal 80'),'✚'],['emp',this.t('电磁压制','EMP'),this.t('瘫痪 2.5 秒','Disable 2.5s'),'ϟ']])}
+          ${this.choices('support'+suffix,[['strike',this.t('轨道打击','Strike'),this.t('范围轰炸 / 破墙','Blast / demolish'),'⌖'],['repair',this.t('战地维护','Repair'),this.t('范围回复 80','Area heal 80'),'✚'],['emp',this.t('电磁压制','EMP'),this.t('瘫痪 2.5 秒','Disable 2.5s'),'ϟ']])}<canvas id="ic-support-preview" width="320" height="70" aria-label="Support"></canvas>
           <label class="ic-field">${this.t('画面细节','DETAIL')}<select id="ic-quality"><option value="high" ${Controls.data.quality==='high'?'selected':''}>${this.t('精细 · 60 FPS · 动态地表 / 氛围粒子','High · 60 FPS · animated terrain / particles')}</option><option value="low" ${Controls.data.quality==='low'?'selected':''}>${this.t('省电 · 30 FPS · 简化纹理 / 静态地表','Eco · 30 FPS · simple textures / static terrain')}</option></select></label>
           <label class="ic-field">${this.t('自动攻击','AUTO ATTACK')}<select id="ic-auto-setting"><option value="on" ${this.autoFire?'selected':''}>${this.t('开启（推荐）','On (recommended)')}</option><option value="off" ${this.autoFire?'':'selected'}>${this.t('关闭 · 手动开火','Off · manual fire')}</option></select></label>
           <p class="ic-rule">${this.t('默认自动瞄准并攻击近处、无遮挡的敌方坦克。SPACE 手动开火优先；AI 反应和火力已调低。','Automatically aim and fire at nearby visible enemy tanks. SPACE overrides with manual fire. Bots now react and fire more slowly.')}</p>
-          <p class="ic-rule">${this.t('33 种装备，按主题进入掉落池，每件最高 LV5。每 3 轮 Boss 掉落 3 件史诗起装备。开局 10 秒、战斗 75 秒、轮间 5 秒，直至核心被摧毁。','33 items in biome-specific pools, all capped at LV5. Bosses every 3 rounds drop 3 epic-or-better items. 10s opening, 75s combat, 5s intermission, until core destruction.')}</p>
+          <p class="ic-rule">${this.t('33 种主题装备，每件最高 LV5。开局整备 10 秒，轮间整备 5 秒。','33 biome items, each capped at LV5. Prepare for 10 seconds at launch and 5 seconds between rounds.')}</p>
           <button class="ic-quiet" id="ic-continue" ${SiegeProfile.load()?'':'hidden'}>${this.t('继续离线对局','Continue offline match')} →</button>
           <button class="ic-quiet" id="ic-menu-sound">${this.t('声音开关','Toggle sound')} ♪</button>
           <details class="ic-help"><summary>${this.t('操作与规则','Controls & rules')}</summary>${this.help()}</details>
-          <small class="ic-legal">V7.0.0 · POLYFORM NONCOMMERCIAL<br>${this.t('旧版对局存档保留但不载入；积分继续保留。','Earlier match saves are retained but incompatible; rating is preserved.')}</small>
+          <small class="ic-legal">V8.0.0 · POLYFORM NONCOMMERCIAL</small>
         </aside>
         <div class="ic-community"><button data-share="game">${this.t('分享游戏','Share game')} ↗</button><button data-share="source">${this.t('分享源码 · 加入开发','Share source · Contribute')} ⌘</button><span>${this.t('非商业源码许可 · 欢迎贡献','Noncommercial source license · Contributions welcome')}</span></div>
         <section class="ic-deployment"><div class="ic-kicker">05 / ${this.t('配置完成，即刻出击','READY TO DEPLOY')}</div><div>
@@ -92,9 +95,8 @@
       this.root.querySelector('#ic-volume').oninput=e=>{Sound.init();Sound.musicVolume=Number(e.target.value)/100;Store.set('sf.music.volume',e.target.value);Sound.updateMusicGain();};
       this.root.querySelector('#ic-settings').onclick=()=>this.controls.settings();
       const rp=Number(SiegeProfile.read('sf.rank.v1',{}).rp)||0,tier=rp>=900?4:rp>=500?3:rp>=250?2:rp>=100?1:0;
-      this.root.querySelector('.ic-hero').insertAdjacentHTML('afterbegin',`<div class="ic-rank tier-${tier}"><i>${['⌾','◇','✦','♜','♛'][tier]}</i><span>${this.t(['青铜新兵','白银车长','黄金先锋','铂金统帅','传奇指挥官'][tier],['Bronze recruit','Silver captain','Gold vanguard','Platinum marshal','Legend commander'][tier])}<b>${rp} RP · ${this.t('本机排位','Local rating')}</b></span></div>`);
-      this.root.querySelector('.ic-chassis').insertAdjacentHTML('afterend',`<p id="ic-skill-info" class="ic-rule"></p><section id="ic-p2-loadout" ${this.deployMode==='local'?'':'hidden'}><h3>P2 · ${this.t('独立整备','LOADOUT')}</h3>${this.choices('chassis2',Object.entries(Ironclash.CHASSIS).map(([k,c])=>[k,this.t(c.zh,c.en),c.hp+' HP','▰']))}${this.choices('support2',[['strike',this.t('打击','Strike'),'','⌖'],['repair',this.t('维修','Repair'),'','✚'],['emp','EMP','','ϟ']])}<p id="ic-p2-skill" class="ic-rule"></p></section>`);
-      this.root.querySelector('.ic-support').insertAdjacentHTML('afterend','<canvas id="ic-support-preview" width="320" height="70" aria-label="Animated support preview"></canvas>');
+      this.root.querySelector('[data-value="ranked"]').insertAdjacentHTML('beforeend',`<span class="ic-rank tier-${tier}"><i>${['⌾','◇','✦','♜','♛'][tier]}</i><span>${this.t(['青铜新兵','白银车长','黄金先锋','铂金统帅','传奇指挥官'][tier],['Bronze recruit','Silver captain','Gold vanguard','Platinum marshal','Legend commander'][tier])}<b>${rp} RP</b></span></span>`);
+      this.root.querySelectorAll('[data-crew]').forEach(b=>b.onclick=()=>{const top=this.root.scrollTop;this.crew=Number(b.dataset.crew);this.menu();this.root.scrollTop=top;this.root.querySelector(`[data-crew="${this.crew}"]`).focus({preventScroll:true});});
       this.root.querySelector('.ic-brief').insertAdjacentHTML('beforeend',`<button id="ic-launch-config" class="ic-launch">${this.t('整备完成 · 部署出击','DEPLOY TO FRONTIER')} →</button>`);
       for(const mode of ['solo','local','online']){
         const b=this.root.querySelector('#ic-'+mode);b.setAttribute('aria-pressed',String(this.deployMode===mode));
@@ -112,8 +114,9 @@
       this.previewRenderer=new SiegeRenderer(this.root.querySelector('#ic-preview'));this.previewState=sim.s;
       this.previewRenderer.render(sim.s,{menu:true});
       this.root.querySelector('#ic-theme-name').textContent=this.themeTitle(sim.s.theme);
-      this.root.querySelector('#ic-chassis-stats').textContent=this.t(Ironclash.CHASSIS[this.chassis].zh,Ironclash.CHASSIS[this.chassis].en)+' / '+Ironclash.CHASSIS[this.chassis].hp+' HP';
-      for(const [id,key] of [['#ic-skill-info',this.chassis],['#ic-p2-skill',this.chassis2]]){
+      const selected=this.crew?this.chassis2:this.chassis;
+      this.root.querySelector('#ic-chassis-stats').textContent='P'+(this.crew+1)+' · '+this.t(Ironclash.CHASSIS[selected].zh,Ironclash.CHASSIS[selected].en)+' / '+Ironclash.CHASSIS[selected].hp+' HP';
+      for(const [id,key] of [['#ic-skill-info',selected]]){
         const def=Ironclash.CHASSIS[key],el=this.root.querySelector(id);if(el)el.textContent=this.t(def.skill,def.skillEn)+' · '+this.t(def.ult,def.ultEn);
       }
       this.hangarRenderer=new SiegeRenderer(this.root.querySelector('#ic-tank-preview'));
@@ -262,13 +265,7 @@
         const s=this.state,p=s.tanks[this.slot];
         text=`${this.ruleName(s.rule)} · ${this.themeTitle(s.theme)} · P${p.id+1} / ${p.team?'AMBER':'TEAL'} · ${s.phase==='over'?this.t('最终战绩','Final result'):this.t('实时战况','Live stats')} · ${this.scores().map(v=>Math.round(v*10)/10).join(' : ')} ${Ironclash.RULES[s.rule].unit} · ${p.kills} KO`;
       }
-      try{
-        if(navigator.share){await navigator.share({title:'Steel Frontier',text,url});return;}
-        if(navigator.clipboard){await navigator.clipboard.writeText(text+'\n'+url);this.toast(this.t('已复制分享内容','Share text copied'));return;}
-      }catch(e){if(e.name==='AbortError')return;}
-      const dialog=document.createElement('dialog');dialog.className='ic-share-dialog';
-      dialog.innerHTML=`<h2>${this.t('复制分享内容','Copy and share')}</h2><textarea readonly rows="6" aria-label="Share text">${escape(text+'\n'+url)}</textarea><button>${this.t('关闭','Close')}</button>`;
-      this.root.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();dialog.showModal();dialog.querySelector('textarea').select();
+      SiegeShare(this,kind,url,text);
     }
     fullscreen(){const promise=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();promise?.catch(()=>this.toast(this.t('此浏览器不支持全屏，请横屏游玩','Fullscreen unavailable; rotate your device')));}
     toast(text,sticky=false){
@@ -281,7 +278,7 @@
     }
     autoPreference(value){this.autoFire=value!==false;Store.set('sf.autoFire.v1',this.autoFire?'1':'0');}
     doAction(slot,kind,value){
-      if(this.paused||!this.state||this.state.phase==='over')return;
+      if(this.sharing||this.paused||!this.state||this.state.phase==='over')return;
       Sound.init();
       if(this.mode==='online'&&!this.net.host)this.net.action(kind,value);
       else{const result=this.sim.action(slot,kind,value);if(!result.ok)this.actionMessage(result);
@@ -289,7 +286,7 @@
     }
     bindInput(){
       window.addEventListener('keydown',e=>{
-        if(!this.active)return;
+        if(!this.active||this.sharing)return;
         e.stopImmediatePropagation();
         if(this.controls.key(e))return;
         if(['INPUT','TEXTAREA','SELECT','SUMMARY'].includes(e.target.tagName))return;
@@ -308,7 +305,7 @@
       window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
     }
     input(p2=false){
-      return this.controls.input(p2?1:0);
+      return this.sharing?{x:0,y:0,fire:false}:this.controls.input(p2?1:0);
     }
     frame(dt){
       Sound.musicTick();
@@ -316,7 +313,7 @@
       if(['menu','lobby'].includes(this.mode))return;
       this.netClock+=dt;this.uiClock+=dt;
       this.saveClock=(this.saveClock||0)+dt;if(this.saveClock>=10){SiegeProfile.save(this);this.saveClock=0;}
-      if(!this.paused){
+      if(!this.paused&&(!this.sharing||this.mode==='online')){
         if(this.mode==='online'&&!this.net.host){
           if(this.netClock>=.04){this.net.input(this.input());this.netClock=0;}
           if(performance.now()-this.lastPacket>10000){this.paused=true;this.waitingForHost=true;this.toast(this.t('房主超过 10 秒未响应，等待恢复或离开重连','Host unresponsive for 10 seconds. Waiting for recovery; you can leave and reconnect.'),true);}
@@ -391,8 +388,8 @@
       for(const b of s.patches||[]){c.fillStyle=SiegeWorld.SURFACES[b.type].color;c.beginPath();b.points.forEach(([x,y],i)=>i?c.lineTo(x/4,y/4):c.moveTo(x/4,y/4));c.closePath();c.fill();}
       for(const b of s.bridges||[]){c.fillStyle='#9a957d';c.fillRect((b.x-b.w/2)/4,(b.y-b.h/2)/4,b.w/4,b.h/4);}
       c.fillStyle='#829182';for(const b of s.covers)if(b.hp>0)c.fillRect(b.x/4,b.y/4,b.w/4,b.h/4);
-      for(const p of [...s.cores,...s.towers,...s.tanks])if(p.hp>0){c.fillStyle=p.team?'#ffc176':'#8fe3d0';const size=typeof p.id==='string'?5:3;c.fillRect(p.x/4-size/2,p.y/4-size/2,size,size);}
-      const p=s.tanks[this.slot];c.strokeStyle='#fff5ca';c.strokeRect(p.x/4-4,p.y/4-4,8,8);
+      for(const p of [...(Ironclash.coreRule(s.rule)?s.cores:[]),...s.towers,...s.tanks])if(p.hp>0&&SiegeWorld.visible(s,s.tanks[this.slot],p)&&(this.mode!=='local'||SiegeWorld.visible(s,s.tanks[1],p))){c.fillStyle=p.team?'#ffc176':'#8fe3d0';const size=typeof p.id==='string'?5:3;c.fillRect(p.x/4-size/2,p.y/4-size/2,size,size);}
+      const p=s.tanks[this.slot];if(this.mode==='local'&&SiegeWorld.inBrush(s,p))return;c.strokeStyle='#fff5ca';c.strokeRect(p.x/4-4,p.y/4-4,8,8);
     }
     render(){
       const now=performance.now(),interval=1000/(Controls.data.quality==='low'?30:60);
@@ -427,7 +424,15 @@
           view[list]=view[list].map(o=>{const p=previous.get(o.id);return p&&Math.hypot(o.x-p.x,o.y-p.y)<100?{...o,x:p.x+(o.x-p.x)*alpha,y:p.y+(o.y-p.y)*alpha}:o;});
         }
       }
-      this.renderer.render(view,{focus:this.slot});
+      if(this.mode==='local'&&view.tanks.slice(0,2).some(p=>SiegeWorld.inBrush(view,p))){
+        // Separate close-up sights on the shared canvas while either player is concealed.
+        const ctx=this.renderer.ctx;
+        this.sightRenderer??=new SiegeRenderer(document.createElement('canvas'));
+        for(let id=0;id<2;id++){const r=this.sightRenderer,p=view.tanks[id];r.render(view,{focus:id});
+          const x=Math.max(0,Math.min(480,p.x-240));ctx.drawImage(r.canvas,x,0,480,576,id*480,0,480,576);
+          ctx.fillStyle='#14241e';ctx.fillRect(id*480,0,54,24);ctx.fillStyle='#f7dea3';ctx.font='bold 15px monospace';ctx.textAlign='left';ctx.fillText('P'+(id+1),id*480+12,17);}
+        ctx.fillStyle='#d8c68c';ctx.fillRect(478,0,4,576);
+      }else this.renderer.render(view,{focus:this.slot});
     }
   }
   window.SiegeApp=SiegeApp;

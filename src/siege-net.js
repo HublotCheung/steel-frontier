@@ -1,7 +1,7 @@
 // © 2026 Hublot Cheung · Host-authoritative WebRTC room transport.
 (function(){
   'use strict';
-  const PROTOCOL=8; // Organic terrain, equipment loot and chassis transformation.
+  const PROTOCOL=9; // New biome surfaces and objective rules need a matching client.
   class SiegeNet{
     constructor(onEvent){this.onEvent=onEvent;this.peer=null;this.peers=new Map();this.slot=0;this.host=false;this.closed=false;this.started=false;this.seq=0;this.lastState=-1;}
     emit(type,data={}){if(!this.closed)this.onEvent(type,data);}
@@ -33,7 +33,7 @@
         if(!this.valid(data,180000))return;
         if(data.type==='welcome'){clearTimeout(this.joinTimer);this.slot=data.slot;this.config=data.config;this.emit('room',{code,slots:data.slots,config:data.config});}
         else if(data.type==='lobby')this.emit('room',{code,slots:data.slots,config:data.config});
-        else if(data.type==='state'&&Number.isInteger(data.seq)&&data.seq>this.lastState&&data.state?.version===7){
+        else if(data.type==='state'&&Number.isInteger(data.seq)&&data.seq>this.lastState&&data.state?.version===8){
           this.lastState=data.seq;this.started=true;this.emit('state',{state:data.state,slot:this.slot});
         }else if(data.type==='reject'){clearTimeout(this.joinTimer);this.emit('error',{message:data.reason});this.close();}
         else if(data.type==='result')this.emit('result',data);

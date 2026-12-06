@@ -9,13 +9,13 @@ const arena=(chassis='assault')=>{
   const sim=new SiegeSim({seed:72,chassis,humans:[0,1,2,3]});sim.s.phase='battle';sim.s.waveClock=100;
   sim.s.tanks.forEach(p=>{p.inv=0;p.autoFire=false;});return sim;
 };
-test('seven biomes: reproducible organic polygons, random seeds and connected safe bridges',()=>{
+test('seven biomes: reproducible organic polygons, random seeds and connected objective routes',()=>{
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
     const a=World.generate(seed,theme),b=World.generate(seed,theme);
     assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
     assert(a.patches.every(p=>p.points.length>=12&&!('w' in p)));
     assert(a.covers.every(c=>c.points?.length>=12));
-    for(const bridge of a.bridges)for(let y=210;y<=366;y+=4)assert(!World.hazard(a,bridge.x,y,14));
+    assert.equal(a.bridges.length,0);assert(!a.patches.some(p=>p.river));
     const sim=new SiegeSim({seed,theme});
     for(const p of sim.s.tanks)assert(!sim.blocked(p.x,p.y,p.r),'spawn must be usable');
     // A complete 24px navigation path must exist through a bridge in every generated map.
@@ -24,21 +24,20 @@ test('seven biomes: reproducible organic polygons, random seeds and connected sa
   }
 });
 test('water and lava block ground movement while projectiles cross',()=>{
-  for(const theme of ['jurassic','dwarf']){
+  for(const theme of ['frost','dwarf']){
     const sim=arena();Object.assign(sim.s,World.generate(99,theme));sim.s.covers=[];
-    const b=sim.s.patches[0],x=b.points[5][0],y=(b.points[5][1]+b.points.at(-6)[1])/2;
+    const b=sim.s.patches.find(b=>['water','lava'].includes(b.type)),x=b.points.reduce((n,a)=>n+a[0],0)/12,y=b.points.reduce((n,a)=>n+a[1],0)/12;
     assert(World.hazard(sim.s,x,y,14));assert(sim.blocked(x,y,14));assert(!sim.blocked(x,y,2,false,true));
   }
 });
-test('each chassis traverses terrain; scout lands safely; destroyed dam creates bridge',()=>{
+test('each chassis traverses terrain; scout lands safely; reinforced rock resists fire but breaks under Titan ultimate',()=>{
   for(const chassis of ['assault','engineer','scout']){
     const sim=arena(chassis),p=sim.s.tanks[0];p.x=480;p.y=370;p.dir=-Math.PI/2;
     assert(sim.action(0,'dash').ok);
     if(chassis==='scout'){assert(p.leap);for(let i=0;i<40;i++)sim.tick();assert(!p.leap);assert(p.y<240);assert(!sim.blocked(p.x,p.y,p.r));}
     else assert(sim.s.bridges.some(b=>b.team===0));
   }
-  const sim=arena(),dam=sim.s.covers.find(c=>c.crossing),n=sim.s.bridges.length;sim.damageCover(dam,999,0);
-  assert.equal(sim.s.bridges.length,n+1);assert(!World.hazard(sim.s,dam.x+dam.w/2,288,14));
+  const sim=arena(),rock=sim.s.covers.find(c=>c.armored),p=sim.s.tanks[0];sim.damageCover(rock,999,0);assert(rock.hp>0);Object.assign(p,{x:rock.x-22,y:rock.y,ult:100});sim.action(0,'ultimate');assert.equal(rock.hp,0);
 });
 test('mech cost, duration, class combat bonus and safe expiry',()=>{
   for(const chassis of ['assault','engineer','scout']){
@@ -100,4 +99,21 @@ test('save/restore preserves deterministic simulation and rejects incompatible s
   for(let i=0;i<800;i++){a.tick();b.tick();}assert.deepEqual(a.save(),b.save());
   assert.throws(()=>SiegeSim.restore({version:5,s:{version:5}}));
 });
-console.log(`${checks} Mech Frontier contract suites passed`);
+test('three restored rules score independently of core HP',()=>{
+  for(const rule of ['football','zone','deathmatch']){
+    const sim=new SiegeSim({rule,humans:[0,1,2,3]}),s=sim.s;s.phase='battle';s.waveClock=99;
+    sim.hurt(s.cores[1],1e5,0);assert.equal(s.cores[1].hp,5000);
+    if(rule==='football'){s.score[0]=1;Object.assign(s.ball,{x:480,y:60});}
+    if(rule==='zone'){s.score[0]=44.99;Object.assign(s.tanks[0],s.relay);s.tanks[0].id=0;}
+    if(rule==='deathmatch'){s.kills[0]=19;s.tanks[1].inv=0;sim.hurt(s.tanks[1],1e5,0,0);}
+    sim.tick();assert.equal(s.phase,'over',rule);assert.equal(s.winner,0);
+  }
+});
+test('brush prevents long-range locks, point-blank detection remains possible',()=>{
+  const sim=arena(),s=sim.s,[a,b]=s.tanks;s.towers=[];s.covers=[];s.tanks.slice(2).forEach(p=>p.hp=0);
+  s.patches=[{type:'brush',points:[[295,210],[330,210],[330,270],[295,270]]}];
+  Object.assign(a,{x:140,y:240,autoFire:true});Object.assign(b,{x:310,y:240});
+  assert(!World.visible(s,a,b));assert(!World.visible(s,b,a));sim.autoAttack(a,false);assert.equal(a.autoTarget,null);
+  a.x=220;assert(World.visible(s,a,b));sim.autoAttack(a,false);assert.equal(a.autoTarget,b.id);
+});
+console.log(`${checks} Field Atlas contract suites passed`);

@@ -1,9 +1,9 @@
 {
   "name": "steel-frontier-desktop",
   "productName": "Steel Frontier",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "private": true,
-  "description": "钢铁前线：机甲边境，自然随机战场、机甲变身与核心攻城。| Steel Frontier: Mech Frontier. Organic terrain, transforming mechs and core siege. © 2026 Hublot Cheung.",
+  "description": "钢铁前线：战地地图集，五种规则、主题地貌与十种语言。| Steel Frontier: Field Atlas. Five objectives, biome terrain and ten languages. © 2026 Hublot Cheung.",
   "author": {
     "name": "Hublot Cheung",
     "email": "hublot_zhang@163.com"

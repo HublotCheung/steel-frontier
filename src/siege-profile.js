@@ -2,12 +2,12 @@
 'use strict';
 const SiegeProfile={
   read(key,fallback){try{return JSON.parse(Store.get(key,'null'))??fallback;}catch{return fallback;}},
-  saveKey:'sf.siege.save.v7',
+  saveKey:'sf.siege.save.v8',
   save(app){
     if(!app.sim||!['solo','local'].includes(app.mode)||app.state.phase==='over')return;
-    Store.set(this.saveKey,JSON.stringify({mode:app.mode,matchId:app.matchId,sim:app.sim.save()}));
+    Store.set('sf.v7.imported','1');Store.set(this.saveKey,JSON.stringify({mode:app.mode,matchId:app.matchId,sim:app.sim.save()}));
   },
-  load(){const data=this.read(this.saveKey,null);if(!data||!['solo','local'].includes(data.mode))return null;try{Ironclash.SiegeSim.restore(data.sim);return data;}catch{return null;}},
+  load(){const data=this.read(this.saveKey,null)??(Store.get('sf.v7.imported','')?null:this.read('sf.siege.save.v7',null));if(!data||!['solo','local'].includes(data.mode))return null;try{Ironclash.SiegeSim.restore(data.sim);return data;}catch{return null;}},
   settle(id,winner,team){
     const rank=this.read('sf.rank.v1',{rp:0,wins:0,losses:0,bestRp:0,season:1});
     const settled=Array.isArray(rank.settledV5)?rank.settledV5:[];

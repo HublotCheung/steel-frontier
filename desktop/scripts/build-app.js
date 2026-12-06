@@ -38,9 +38,9 @@ const { minify } = require('html-minifier-terser');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(outPath, output);
   // Remove only obsolete generated artifacts; the v5 entry has no legacy runtime.
-  for(const file of ['i18n-data.js','vendor/qrcode.js'])fs.rmSync(path.join(outDir,file),{force:true});
+  fs.rmSync(path.join(outDir,'i18n-data.js'),{force:true});
   fs.mkdirSync(path.join(outDir, 'vendor'), { recursive: true });
-  for(const name of ['peerjs.min.js','peerjs.LICENSE']){
+  for(const name of ['peerjs.min.js','peerjs.LICENSE','qrcode.js']){
     fs.copyFileSync(path.join(project,'vendor',name),path.join(outDir,'vendor',name));
   }
   console.log('Built ' + outPath + ' (' + Buffer.byteLength(output) + ' bytes)');
