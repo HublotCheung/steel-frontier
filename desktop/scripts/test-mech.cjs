@@ -9,18 +9,26 @@ const arena=(chassis='assault')=>{
   const sim=new SiegeSim({seed:72,chassis,humans:[0,1,2,3]});sim.s.phase='battle';sim.s.waveClock=100;
   sim.s.tanks.forEach(p=>{p.inv=0;p.autoFire=false;});return sim;
 };
-test('seven biomes: reproducible organic polygons, random seeds and connected objective routes',()=>{
+test('seven biomes: dense paired formations preserve build pads and ground routes',()=>{
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
     const a=World.generate(seed,theme),b=World.generate(seed,theme);
     assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
     assert(a.patches.every(p=>p.points.length===4&&p.unit===24&&!('w' in p)));
     assert(a.covers.every(c=>c.points?.length===4&&c.unit===24));
+    assert(a.covers.length>=30&&a.patches.length>=65&&a.covers.some(b=>b.permanent)&&a.covers.some(b=>b.armored));
+    const cells=[...a.patches,...a.covers].map(b=>b.points[0].join(','));
+    assert.equal(new Set(cells).size,cells.length);
     assert.equal(a.bridges.length,0);assert(!a.patches.some(p=>p.river));
     const sim=new SiegeSim({seed,theme});
     for(const p of sim.s.tanks)assert(!sim.blocked(p.x,p.y,p.r),'spawn must be usable');
-    // A complete 24px navigation path must exist through a bridge in every generated map.
+    for(const p of sim.s.pads)assert(!sim.blocked(p.x,p.y,18),`${theme}/${seed} usable pad`);
+    // Both starting flanks must be able to reach the objective without traversal.
     const p=sim.s.tanks[0];sim.navigate(p,{x:480,y:136},0,0);
     assert(p.path.length&&Math.hypot(p.path.at(-1).x-480,p.path.at(-1).y-136)<35,`${theme}/${seed} route`);
+    for(const q of sim.s.tanks.slice(2)){
+      sim.navigate(q,sim.s.relay,0,0);
+      assert(q.path.length&&Math.hypot(q.path.at(-1).x-480,q.path.at(-1).y-288)<30,`${theme}/${seed} flank`);
+    }
   }
 });
 test('water and lava block ground movement while projectiles cross',()=>{
@@ -46,6 +54,26 @@ test('mech cost, duration, class combat bonus and safe expiry',()=>{
     sim.s.covers=[];p.x=100;p.y=288;p.mech=.001;sim.tick();
     assert.equal(p.mech,0);assert(!sim.blocked(p.x,p.y,p.r));
     p.mech=10;sim.shoot(p);assert(sim.s.bullets.at(-1).damage>24);
+  }
+});
+test('mech cues are driven by actual movement, firing, damage and landing',()=>{
+  for(const chassis of ['assault','engineer','scout']){
+    const sim=arena(chassis),s=sim.s,p=s.tanks[0];s.covers=[];s.patches=[];s.towers=[];
+    Object.assign(p,{x:480,y:380,dir:-Math.PI/2,ult:100});
+    assert(sim.action(0,'ultimate').ok);
+    if(chassis==='scout'){
+      assert(p.leap);for(let i=0;i<40;i++)sim.tick();
+      assert(!p.leap&&p.landedAt>0);
+    }
+    sim.setInput(0,{x:1,fire:true});
+    for(let i=0;i<12;i++)sim.tick();
+    assert(p.stride>0&&p.motion>0&&p.shotAt>0);
+    assert.equal(p.shotDir,0);
+    p.inv=0;sim.hurt(p,20,1);assert.equal(p.hitAt,s.time);
+    const stride=p.stride;sim.setInput(0,{});
+    for(let i=0;i<15;i++)sim.tick();
+    assert.equal(p.stride,stride);assert.equal(p.motion,0);
+    assert.deepEqual(SiegeSim.restore(sim.save()).s.tanks[0],p);
   }
 });
 test('friendly cores immune, shield gate enforced, only core destruction wins after round six',()=>{
@@ -109,21 +137,26 @@ test('three restored rules score independently of core HP',()=>{
     sim.tick();assert.equal(s.phase,'over',rule);assert.equal(s.winner,0);
   }
 });
-test('brush prevents long-range locks, close enemy still concealed until leaving foliage',()=>{
+test('foliage conceals distant tanks while exposing nearby and open targets',()=>{
   const sim=arena(),s=sim.s,[a,b]=s.tanks;s.towers=[];s.covers=[];s.tanks.slice(2).forEach(p=>p.hp=0);
   s.patches=[{type:'brush',points:[[295,210],[330,210],[330,270],[295,270]]}];
   Object.assign(a,{x:140,y:240,autoFire:true});Object.assign(b,{x:310,y:240});
-  assert(!World.visible(s,a,b));assert(!World.visible(s,b,a));sim.autoAttack(a,false);assert.equal(a.autoTarget,null);
-  a.x=220;assert(!World.visible(s,a,b));b.x=337;assert(World.visible(s,a,b));sim.autoAttack(a,false);assert.equal(a.autoTarget,b.id);
+  assert(!World.visible(s,a,b));assert(World.visible(s,b,a));sim.autoAttack(a,false);assert.equal(a.autoTarget,null);
+  a.x=b.x-World.sight-1;assert(!World.visible(s,a,b));
+  a.x++;assert(World.visible(s,a,b));sim.autoAttack(a,false);assert.equal(a.autoTarget,b.id);
+  a.x=300;b.x=327;assert(World.inBrush(s,a)&&World.inBrush(s,b)&&World.visible(s,a,b));
+  assert(World.visible(s,{x:130,y:240,team:0},{x:310,y:240,team:1,type:0}));
 });
-test('shells break brick units, bunker survives mech breach; forests and caps hide point blank',()=>{
+test('shells break brick units, bunker survives mech breach; forest and mushroom concealment has the same range',()=>{
   const sim=arena(),s=sim.s,brick=s.covers.find(b=>b.material==='brick'),wall=s.covers.find(b=>b.permanent);
   const b={x:brick.x+12,y:brick.y+12,vx:0,vy:0,ttl:1,damage:100,team:0,owner:0,id:155};
   s.bullets=[b];sim.tick();assert.equal(brick.hp,0);assert(!sim.blocked(b.x,b.y,1,false,true));
   sim.damageCover(wall,9999,0,0,true);assert(wall.hp>0);assert(sim.blocked(wall.x+12,wall.y+12,1));
   for(const [theme,type] of [['jurassic','forest'],['arcade','mushroom']]){
     const w=World.generate(17,theme),patch=w.patches.find(p=>p.type===type),[x,y]=patch.points[0];
-    assert(!World.visible(w,{x:x-1,y:y+12,team:1},{x:x+12,y:y+12,team:0}));
+    const target={x:x+12,y:y+12,team:0,chassis:'assault'};
+    assert(World.visible(w,{x:x-1,y:y+12,team:1},target));
+    assert(!World.visible(w,{x:x+125,y:y+12,team:1},target));
     assert.equal(w.routes.length,0);
   }
 });

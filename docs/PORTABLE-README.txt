@@ -1,12 +1,13 @@
 钢铁前线 · STEEL FRONTIER
-v8.2.0 — 战地地图集 / Field Atlas · Windows x64 便携版
+v8.3.0 — 战地地图集 / Field Atlas · Windows x64 便携版
 
 完整解压 ZIP，保留整个 SteelFrontier 文件夹，运行 SteelFrontier.exe。
 Windows 10 / 11 x64，无需安装 Node.js。单人/同屏无需外网。
 设置、积分、存档位于程序旁 SteelFrontierData；不要只复制 EXE。
 
 先选单人/同屏/联机，再配置地图、座驾和支援，最后部署出击。
-七主题局部地形：水洼可涉水，草丛可藏身，深水和熔岩需绕行或用技能。
+七主题局部地形：成簇砖墙和植被；深水和熔岩需绕行或用技能。
+靠近到 112 战场单位内可看到藏在植被里的敌车；空地始终可见。
 破城者爆破开路，筑垒师永久架桥，游隼飞跃；X 激活专属人形机甲。
 攻城或排位：击破任一敌方护盾塔后摧毁敌方核心才获胜。己方核心免疫己方炮火。
 敌对炮弹对撞相消，同队炮弹不抵消。
@@ -27,13 +28,13 @@ Xbox/PlayStation/Nintendo 按浏览器标准物理位置映射，非标准设备
 保留较温和 AI，真人队伍的支援和零件预算受到保护。
 离线自动存档 sf.siege.save.v8；可继续 v7 对局，旧存档原件保留。
 本机排位积分 sf.rank.v1 保留；胜 +22 / 负 −14，非服务器认证排名。
-联机协议 10，所有玩家需更新到 v8。
+联机协议 11，所有玩家需更新到 v8.3.0。
 公共 PeerJS 信令与 WebRTC；受限网络可能需自建 TURN。
 房主离开终止对局，客端离开由 AI 接管；不支持中途加入或主机迁移。
 
 Windows 包为 macOS 交叉构建，未执行 Windows 真机测试，未签名。
 浏览器模拟 Gamepad 测试不代表实体手柄/驱动验证。
-完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.2.0.md
+完整测试范围：https://github.com/HublotCheung/steel-frontier/blob/main/release/NOTES_v8.3.0.md
 在线游玩：https://hublotcheung.github.io/steel-frontier/
 
 Designed & developed by Hublot Cheung

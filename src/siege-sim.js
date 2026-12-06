@@ -86,7 +86,8 @@
       }
     }
     spawn(p){p.x=p.id<2?480:p.team?768:192;p.y=p.team?136:440;p.dir=p.team?Math.PI/2:-Math.PI/2;p.aimDir=p.dir;
-      p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;p.slow=0;p.burn=0;p.mech=0;p.leap=null;}
+      p.autoTarget=null;p.botTarget=null;p.botReaction=COMBAT.botReaction;p.path=null;p.navCd=0;p.slow=0;p.burn=0;p.mech=0;p.leap=null;
+      p.stride=0;p.motion=0;p.shotAt=null;p.hitAt=null;p.landedAt=null;}
     save(){return JSON.parse(JSON.stringify({version:8,s:this.s,rng:this.rng,nextId:this.nextId}));}
     static restore(data){
       if(![7,8].includes(data?.version)||data.s?.version!==data.version||!RULES[data.s.rule]||data.s.tanks?.length!==4||!Number.isInteger(data.rng)||!Number.isInteger(data.nextId))throw Error('Invalid save');
@@ -133,10 +134,10 @@
       }
     }
     teamMod(team,k){return this.s.tanks.filter(p=>p.team===team).reduce((n,p)=>n+this.mod(p,k),0);}
-    effect(x,y,type='hit',team=-1){this.s.effects.push({id:this.nextId++,x,y,type,team,ttl:type.startsWith('order-')?.65:type==='boom'?.55:.2});}
+    effect(x,y,type='hit',team=-1){const e={id:this.nextId++,x,y,type,team,ttl:type.startsWith('order-')?.65:type==='boom'?.55:.2};this.s.effects.push(e);return e;}
     blocked(x,y,r=14,flight=false,projectile=false){
       if(x<r+16||x>W-r-16||y<r+16||y>H-r-16)return true;
-      return (!flight&&this.s.covers.some(b=>b.hp>0&&World.intersects(b.points,x,y,r)))||(!flight&&!projectile&&World.hazard(this.s,x,y,r));
+      return (!flight&&World.solid(this.s,x,y,r))||(!flight&&!projectile&&World.hazard(this.s,x,y,r));
     }
     move(p,x,y,dt,speed){
       const n=Math.hypot(x,y);if(n<.01)return;
@@ -185,10 +186,11 @@
       if(kind==='ultimate'){
         if(this.s.phase!=='battle'||p.ult<100||p.mech>0)return {ok:false,reason:'energy'};
         p.ult=0;p.mech=12;p.mechHome={x:p.x,y:p.y};p.inv=.8;p.actionCd=.3;
+        p.stride=0;p.motion=0;p.shotAt=null;p.hitAt=null;p.landedAt=null;
         if(p.chassis==='assault')for(const b of this.s.covers)if(Math.hypot(b.x+b.w/2-p.x,b.y+b.h/2-p.y)<105)this.damageCover(b,999,p.team,p.id,true);
         if(p.chassis==='scout')for(let d=190;d>=55;d-=10){const x=p.x+Math.cos(p.dir)*d,y=p.y+Math.sin(p.dir)*d;
           if(!this.blocked(x,y,p.r)&&!this.s.towers.some(t=>t.hp>0&&Math.hypot(t.x-x,t.y-y)<32)){p.leap={sx:p.x,sy:p.y,x,y,t:0};break;}}
-        this.effect(p.x,p.y,'transform',p.team);return {ok:true};
+        this.effect(p.x,p.y,'transform',p.team).owner=id;return {ok:true};
       }
       if(kind==='dash'&&p.dashCd<=0&&!p.leap){
         const dx=Math.cos(p.dir),dy=Math.sin(p.dir);
@@ -226,6 +228,7 @@
     shoot(p,target=null,tower=false,offset=0){
       const def=tower?TOWERS[p.type]:null,angle=(target?Math.atan2(target.y-p.y,target.x-p.x):p.dir)+offset;
       if(tower)p.dir=angle;else p.aimDir=angle;p.flash=.12;
+      if(p.mech>0){p.shotAt=this.s.time;p.shotDir=angle;}
       const bot=!tower&&!p.human;
       const damage=tower?def.damage*(1+(p.level-1)*.4)*(1+this.teamMod(p.team,'turret')*.2):(bot?COMBAT.botDamage:24)*(1+.25*this.mod(p,'bore'))*(p.mech>0?(p.chassis==='assault'?2.1:1.5):1);
       p.cd=tower?def.cd:Math.max(bot?.3:.12,(bot?COMBAT.botReload:.48)*Math.pow(.88,this.mod(p,'loader'))*(p.mech>0&&p.chassis==='scout'?.5:1));
@@ -258,6 +261,7 @@
       if(target.hp<=0||target.inv>0||target.team===team||(typeof target.id==='string'&&(!coreRule(this.s.rule)||this.shielded(target))))return;
       if(target.mech>0&&target.chassis==='assault')damage*=.6;
       const actual=Math.min(target.hp,damage);target.hp=Math.max(0,target.hp-damage);target.flash=.12;
+      if(target.mech>0&&actual>=1)target.hitAt=this.s.time;
       if(team>=0)this.s.damage[team]+=actual;
       const p=this.s.tanks[owner];
       if(p&&p.hp>0){p.hp=Math.min(p.maxHp,p.hp+actual*Math.min(.5,.12*this.mod(p,'leech')));p.ult=Math.min(100,p.ult+actual*.035);}
@@ -420,20 +424,27 @@
         if(p.leap){
           p.leap.t+=dt;const f=Math.min(1,p.leap.t/.6);
           p.x=p.leap.sx+(p.leap.x-p.leap.sx)*f;p.y=p.leap.sy+(p.leap.y-p.leap.sy)*f;
-          if(f>=1)p.leap=null;
+          if(f>=1){p.leap=null;if(p.mech>0)p.landedAt=s.time;}
         }
         p.autoTarget=null;p.botBuildCd=Math.max(0,(p.botBuildCd||0)-dt);p.botSupportCd=Math.max(0,(p.botSupportCd||0)-dt);
         p.cd=Math.max(0,p.cd-dt);p.dashCd=Math.max(0,p.dashCd-dt);p.dashTime=Math.max(0,p.dashTime-dt);
         p.actionCd=Math.max(0,p.actionCd-dt);p.inv=Math.max(0,p.inv-dt);p.flash=Math.max(0,p.flash-dt);p.stun=Math.max(0,p.stun-dt);
+        if(p.mech>0)p.motion=Math.max(0,(p.motion||0)-dt*7);
         if(p.hp<=0){p.dead-=dt;if(p.dead<=0){p.hp=p.maxHp;this.spawn(p);p.inv=1.5;}continue;}
         if(p.stun>0)continue;
         p.hp=Math.min(p.maxHp,p.hp+(this.mod(p,'regen')*2+(p.mech>0&&p.chassis==='engineer'?7:0))*dt);
         if(p.leap)continue;
+        const fromX=p.x,fromY=p.y;
         if(!p.human)this.ai(p,dt);
         else{
           const i=this.inputs[p.id]||{x:0,y:0,fire:false};
           this.move(p,i.x,i.y,dt,CHASSIS[p.chassis].speed*(1+.12*this.mod(p,'engine'))*(p.dashTime>0?2:1)*(p.mech>0?(p.chassis==='scout'?1.7:1.3):1));
           this.autoAttack(p,i.fire);
+        }
+        if(p.mech>0&&dt>0){
+          const d=Math.hypot(p.x-fromX,p.y-fromY);
+          p.stride=((p.stride||0)+d)%720;
+          p.motion=Math.max(p.motion,Math.min(1,d/(dt*95)));
         }
       }
       if(s.phase==='battle'){

@@ -50,7 +50,7 @@
           <div class="ic-loop"><span><b>01</b>${this.t('建造防线','BUILD')}</span><i>→</i><span><b>02</b>${this.t('双队交锋','CLASH')}</span><i>→</i><span><b>03</b>${this.t('随机改装','ADAPT')}</span></div>
           <h2 class="ic-section"><span>01</span>${this.t('选择远征目的地','PICK YOUR FRONTIER')}</h2>
           ${this.choices('theme',[['random',this.t('随机远征','Surprise me'),this.t('每局新地形','New terrain each match'),'⤨'],...Object.entries(SiegeThemes).map(([k,v],i)=>[k,this.t(v.zh,v.en),v.title,['▥','◭','❄','♣','▦','⌁','♜'][i]])])}
-          <p class="ic-rule">${this.t('水洼可涉水，深水与熔岩池需绕行。草丛隐蔽车身，进草后只能侦测近处敌人。','Ford shallow pools, skirt deep water and lava. Brush hides tanks and limits detection to nearby enemies.')}</p>
+          <p class="ic-rule">${this.t('水洼可涉水，深水与熔岩池需绕行。植被中的坦克靠近后可侦测，空地始终可见。','Ford shallow pools, skirt deep water and lava. Spot tanks in foliage at close range. Open terrain stays visible.')}</p>
         </section><aside class="ic-brief"><div class="ic-kicker">ARMORY / READY YOUR CREW</div>
           <h2 class="ic-section"><span>02</span>${this.t('作战规则','MISSION RULE')}</h2>
           ${this.choices('rule',Object.entries(Ironclash.RULES).map(([k,r],i)=>[k,this.t(r.zh,r.en),r.unit,['⚑','✕','★','◉','◎'][i]]))}
@@ -67,7 +67,7 @@
           <button class="ic-quiet" id="ic-continue" ${SiegeProfile.load()?'':'hidden'}>${this.t('继续离线对局','Continue offline match')} →</button>
           <button class="ic-quiet" id="ic-menu-sound">${this.t('声音开关','Toggle sound')} ♪</button>
           <details class="ic-help"><summary>${this.t('操作与规则','Controls & rules')}</summary>${this.help()}</details>
-          <small class="ic-legal">V8.2.0 · POLYFORM NONCOMMERCIAL</small>
+          <small class="ic-legal">V8.3.0 · POLYFORM NONCOMMERCIAL</small>
         </aside>
         <div class="ic-community"><button data-share="game">${this.t('分享游戏','Share game')} ↗</button><button data-share="source">${this.t('分享源码 · 加入开发','Share source · Contribute')} ⌘</button><span>${this.t('非商业源码许可 · 欢迎贡献','Noncommercial source license · Contributions welcome')}</span></div>
         <section class="ic-deployment"><div class="ic-kicker">05 / ${this.t('配置完成，即刻出击','READY TO DEPLOY')}</div><div>
@@ -397,7 +397,7 @@
       for(const b of s.bridges||[]){c.fillStyle='#9a957d';c.fillRect((b.x-b.w/2)/4,(b.y-b.h/2)/4,b.w/4,b.h/4);}
       c.fillStyle='#829182';for(const b of s.covers)if(b.hp>0)c.fillRect(b.x/4,b.y/4,b.w/4,b.h/4);
       for(const p of [...(Ironclash.coreRule(s.rule)?s.cores:[]),...s.towers,...s.tanks])if(p.hp>0&&SiegeWorld.visible(s,s.tanks[this.slot],p)&&(this.mode!=='local'||SiegeWorld.visible(s,s.tanks[1],p))){c.fillStyle=p.team?'#ffc176':'#8fe3d0';const size=typeof p.id==='string'?5:3;c.fillRect(p.x/4-size/2,p.y/4-size/2,size,size);}
-      const p=s.tanks[this.slot];if(this.mode==='local'&&SiegeWorld.inBrush(s,p))return;c.strokeStyle='#fff5ca';c.strokeRect(p.x/4-4,p.y/4-4,8,8);
+      const p=s.tanks[this.slot];if(this.mode==='local'&&!SiegeWorld.visible(s,s.tanks[1],p))return;c.strokeStyle='#fff5ca';c.strokeRect(p.x/4-4,p.y/4-4,8,8);
     }
     render(){
       const now=performance.now(),interval=1000/(Controls.data.quality==='low'?30:60);
@@ -427,13 +427,14 @@
           view[list]=view[list].map(o=>{const p=previous.get(o.id);return p&&Math.hypot(o.x-p.x,o.y-p.y)<100?{...o,x:p.x+(o.x-p.x)*alpha,y:p.y+(o.y-p.y)*alpha}:o;});
         }
       }
-      if(this.mode==='local'&&view.tanks.slice(0,2).some(p=>SiegeWorld.inBrush(view,p))){
-        // Separate close-up sights on the shared canvas while either player is concealed.
+      if(this.mode==='local'&&view.tanks.slice(0,2).some((p,i)=>p.hp>0&&!SiegeWorld.visible(view,view.tanks[1-i],p))){
+        // Each perspective retains the entire battlefield while concealment is active.
         const ctx=this.renderer.ctx;
         this.sightRenderer??=new SiegeRenderer(document.createElement('canvas'));
-        for(let id=0;id<2;id++){const r=this.sightRenderer,p=view.tanks[id];r.render(view,{focus:id});
-          const x=Math.max(0,Math.min(480,p.x-240));ctx.drawImage(r.canvas,x,0,480,576,id*480,0,480,576);
-          ctx.fillStyle='#14241e';ctx.fillRect(id*480,0,54,24);ctx.fillStyle='#f7dea3';ctx.font='bold 15px monospace';ctx.textAlign='left';ctx.fillText('P'+(id+1),id*480+12,17);}
+        ctx.fillStyle='#14241e';ctx.fillRect(0,0,960,576);
+        for(let id=0;id<2;id++){const r=this.sightRenderer;r.render(view,{focus:id});
+          ctx.drawImage(r.canvas,id*480,144,480,288);
+          ctx.fillStyle='#f7dea3';ctx.font='bold 15px monospace';ctx.textAlign='left';ctx.fillText('P'+(id+1),id*480+12,134);}
         ctx.fillStyle='#d8c68c';ctx.fillRect(478,0,4,576);
       }else this.renderer.render(view,{focus:this.slot});
     }

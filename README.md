@@ -8,11 +8,11 @@
 
 三种座驾 · 人形机甲 · 33 件 LV5 装备 · 五种作战规则 · **七种主题地貌** · **六种防御塔** · 同屏对战 · 2–4 人联机 · **十种语言** · **二维码与战绩卡**
 
-**v8.2.0** · **三种人形机甲 · 单元地形与隐蔽 · 指挥支援演出** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
+**v8.3.0** · **三款机甲战斗动作 · 加密单元地形 · 植被近距侦测** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v8.2.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v8.3.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![双人战备台与远古雨林预览](docs/media/v8.2/zh-CN/menu.png)
+![双人战备台与远古雨林预览](docs/media/v8.3/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -20,15 +20,15 @@ Designed & developed by **Hublot Cheung**
 
 《钢铁前线》是一款非商业坦克对抗游戏。选择单人、同屏或联机，再决定本局是拆核心、打歼灭、推球还是守点。三种底盘、六种防御塔和轮间改装共用同一套战斗系统。
 
-新战场不再铺两条弯道。水池、熔岩、草丛、树林、蘑菇与墙体按局部单元组合。砖墙可逐块击碎，强化合金可被泰坦大招震碎，钢制堡垒不可摧毁。进入草丛、树林或蘑菇丛，敌车与防御塔会失去锁定；近身也不能识破，盲射仍可命中。旧存档续玩保留原有地形，新局使用新版单元。
+七张地图参考 v2.11.0 的单元阵列，加入成簇砖墙与主题地貌。砖墙可逐块击碎，泰坦能震碎强化合金，钢制堡垒不可摧毁。草丛、树林与蘑菇丛能藏身，靠近至 112 战场单位内即可发现其中的敌车。地图和空地上的敌车始终可见，盲射仍可命中。旧存档保留原有地形。
 
-游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v8.2.0.md)与[许可](LICENSE.txt)。
+游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v8.3.0.md)与[许可](LICENSE.txt)。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0) 下载 Windows x64 便携 ZIP。
+1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0) 下载 Windows x64 便携 ZIP。
 2. 完整解压到可写目录，保留整个文件夹。
 3. 运行 `SteelFrontier.exe`。无需安装 Node.js；更新或迁移前保留旁边的 `SteelFrontierData`。
 
@@ -50,42 +50,42 @@ http://localhost:8000/
 
 **选择部署方式 → 作战规则 → 地图与座驾 → 指挥支援 → 出击。** 首轮准备 10 秒，交战 75 秒，轮间整备 5 秒。靠近己方建造位发展防线；击破增援取得装备，按本局目标决定何时推进。
 
-![钢铁铸造厂：阀门井与装甲攻城](docs/media/v8.2/zh-CN/foundry.png)
+![钢铁铸造厂：阀门井与装甲攻城](docs/media/v8.3/zh-CN/foundry.png)
 
-![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v8.2/zh-CN/jurassic.png)
+![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v8.3/zh-CN/jurassic.png)
 
 <details>
 <summary><strong>查看其他主题、模式与战绩卡</strong></summary>
 
 | 座驾大招 | 机甲预览 | 指挥支援示例（可独立选择） |
 |---|---|---|
-| 泰坦 · 盾与重炮 | ![泰坦](docs/media/v8.2/zh-CN/rig-assault.png) | ![轨道打击](docs/media/v8.2/zh-CN/order-strike.png) |
-| 工匠 · 吊臂与机械钳 | ![工匠](docs/media/v8.2/zh-CN/rig-engineer.png) | ![维修无人机](docs/media/v8.2/zh-CN/order-repair.png) |
-| 天隼 · 分翼与长枪 | ![天隼](docs/media/v8.2/zh-CN/rig-scout.png) | ![电磁脉冲](docs/media/v8.2/zh-CN/order-emp.png) |
+| 泰坦 · 挺盾重步与开炮后坐 | ![泰坦](docs/media/v8.3/zh-CN/rig-assault.png) | ![轨道打击](docs/media/v8.3/zh-CN/order-strike.png) |
+| 工匠 · 吊臂摆动与机械钳放电 | ![工匠](docs/media/v8.3/zh-CN/rig-engineer.png) | ![维修无人机](docs/media/v8.3/zh-CN/order-repair.png) |
+| 天隼 · 展翼喷射与落地缓冲 | ![天隼](docs/media/v8.3/zh-CN/rig-scout.png) | ![电磁脉冲](docs/media/v8.3/zh-CN/order-emp.png) |
 
-![同屏机甲在化石发掘场推进的两秒实机片段](docs/media/v8.2/zh-CN/gameplay.gif)
+![三款机甲在化石发掘场交战的两秒实机片段](docs/media/v8.3/zh-CN/gameplay.gif)
 
-![流沙前哨：井架遗迹与团队歼灭](docs/media/v8.2/zh-CN/desert.png)
+![流沙前哨：井架遗迹与团队歼灭](docs/media/v8.3/zh-CN/desert.png)
 
-![极地裂谷：冰封中继站与攻城排位](docs/media/v8.2/zh-CN/frost.png)
+![极地裂谷：冰封中继站与攻城排位](docs/media/v8.3/zh-CN/frost.png)
 
-![矮人熔炉：锻锤与熔岩池](docs/media/v8.2/zh-CN/dwarf.png)
+![矮人熔炉：锻锤与熔岩池](docs/media/v8.3/zh-CN/dwarf.png)
 
-![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v8.2/zh-CN/arcade.png)
+![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v8.3/zh-CN/arcade.png)
 
-![霓虹雨城：芯片阵列与占点突围](docs/media/v8.2/zh-CN/cyber.png)
+![霓虹雨城：芯片阵列与占点突围](docs/media/v8.3/zh-CN/cyber.png)
 
-![手机横屏：雨城中继点](docs/media/v8.2/zh-CN/mobile.png)
+![手机横屏：雨城中继点](docs/media/v8.3/zh-CN/mobile.png)
 
-![联机房间：建房与加入入口](docs/media/v8.2/zh-CN/room.png)
+![联机房间：建房与加入入口](docs/media/v8.3/zh-CN/room.png)
 
-![装甲足球：结算与二维码战绩卡](docs/media/v8.2/zh-CN/report.png)
+![装甲足球：结算与二维码战绩卡](docs/media/v8.3/zh-CN/report.png)
 
 </details>
 
 ## 界面与视觉
 
-首页可以预览地形和座驾。战斗顶部显示当前目标的比分和时间，右栏显示小地图、车体状态与防御塔。地表先绘制，再绘制单位、炮弹和目标标记；草丛内的视野仍受游戏规则约束。
+首页可以预览地形和座驾。战斗顶部显示比分和时间，右栏显示小地图、车体状态与防御塔。进入植被时，战场不变暗。双人同屏对战中，当一方成功藏身时，两侧各自保留完整战场。
 
 ## 多语言与分享 · v2.5.0
 
@@ -225,7 +225,7 @@ steel-frontier/
 ├── vendor/
 ├── desktop/
 ├── server/
-├── docs/media/v8.2/{zh-CN,en}/
+├── docs/media/v8.3/{zh-CN,en}/
 ├── release/
 ├── README.md / README.en.md
 └── LICENSE.txt / EULA.md

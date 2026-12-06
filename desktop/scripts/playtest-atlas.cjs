@@ -2,7 +2,9 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const out=process.env.SF_TEST_OUT||'/private/tmp/sf8-atlas',url=process.env.SF_TEST_URL||'http://127.0.0.1:8168/';
 (async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
-try{const p=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(url);
+try{const p=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));
+if(url.startsWith('file:'))await p.route(/^https?:/,r=>{external.push(r.request().url());return r.abort();});
+await p.goto(url);
 const lang=p.locator('#ic-lang'),pick=(group,value)=>p.locator(`[data-pick="${group}"][data-value="${value}"]`).click();
 const languages=await lang.locator('option').evaluateAll(opts=>opts.map(o=>o.value));assert.equal(languages.length,10);
 for(const l of languages){await lang.selectOption(l);assert.equal(await p.locator('html').getAttribute('lang'),l);
@@ -23,10 +25,28 @@ for(const rule of ['siege','ranked','deathmatch','football','zone']){await pick(
     await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.energy[0]=100;__IRON.state.tanks[0].actionCd=0;});await p.keyboard.press('c');
     await p.waitForFunction(()=>__IRON.state.orders.some(o=>o.team===0));await p.waitForFunction(()=>__IRON.state.effects.some(e=>e.type==='order-strike'));
   }
-  if(rule==='zone'){await p.evaluate(()=>{const a=__IRON,s=a.state,b=s.patches.find(p=>p.type==='brush');s.tanks[0].x=b.points.reduce((n,v)=>n+v[0],0)/b.points.length;s.tanks[0].y=b.points.reduce((n,v)=>n+v[1],0)/b.points.length;a.paused=true;a.render();});await p.waitForTimeout(160);await p.screenshot({path:path.join(out,'brush.png')});}
+  if(rule==='zone'){
+    await p.evaluate(()=>{const a=__IRON,s=a.state,b=s.patches.find(p=>p.type==='brush');s.tanks[0].x=b.points.reduce((n,v)=>n+v[0],0)/b.points.length;s.tanks[0].y=b.points.reduce((n,v)=>n+v[1],0)/b.points.length;a.paused=true;a.render();});
+    await p.waitForTimeout(160);await p.screenshot({path:path.join(out,'brush.png')});
+    const sight=await p.evaluate(()=>{
+      const {state:s,renderer:r}=__IRON,copy=structuredClone(s),[observer,near,,distant]=copy.tanks;
+      copy.patches=[{type:'brush',points:[[150,200],[250,200],[250,300],[150,300]]},
+        {type:'forest',points:[[475,200],[550,200],[550,300],[475,300]]}];
+      copy.terrainRevision++;Object.assign(observer,{x:160,y:240});Object.assign(near,{x:220,y:240});Object.assign(distant,{x:495,y:240});
+      const rendered=[],draw=r.tank;r.tank=function(p,...args){rendered.push(p.id);return draw.call(this,p,...args);};
+      try{
+        r.render(copy,{focus:0});const hidden=rendered.splice(0);
+        const pixel=()=>Array.from(r.ctx.getImageData(700,38,1,1).data);
+        const inBrush=pixel();observer.x=135;r.render(copy,{focus:0});const outOfBrush=pixel();
+        rendered.length=0;distant.x=580;r.render(copy,{focus:0});const open=rendered.slice();
+        return {near: hidden.includes(1),concealed:!hidden.includes(3),open:open.includes(3),inBrush,outOfBrush};
+      }finally{r.tank=draw;r.cache=null;}
+    });
+    assert(sight.near&&sight.concealed&&sight.open);assert.deepEqual(sight.inBrush,sight.outOfBrush);
+  }
   if(rule==='football'){await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.score[0]=1;Object.assign(__IRON.state.ball,{x:480,y:60});});await p.locator('#ic-again').waitFor();
     await p.locator('#ic-over [data-share="result"]').click();assert((await d.locator('textarea').inputValue()).includes('2 : 0'));await p.screenshot({path:path.join(out,'report.png')});await d.getByText('关闭',{exact:true}).click();await p.locator('#ic-again').click();}
   else await p.locator('#ic-exit').click();}
 await p.setViewportSize({width:390,height:844});await lang.selectOption('ar');assert(await p.evaluate(()=>__IRON.root.scrollWidth<=innerWidth));
-assert.deepEqual(errors,[]);console.log(JSON.stringify({url,languages,objectives:5,qrAndCard:'PNG',crew:'P1 scout / P2 engineer',errors}));
+assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(JSON.stringify({url,languages,objectives:5,qrAndCard:'PNG',crew:'P1 scout / P2 engineer',foliage:'near concealed and distant open tanks visible; no map shading',errors,external}));
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

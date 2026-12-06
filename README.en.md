@@ -8,11 +8,11 @@
 
 Three chassis · Humanoid mecha · 33 items up to LV5 · Five objectives · **Seven biomes** · **Six tower types** · Local versus · 2–4 player rooms · **Ten languages** · **QR codes and scorecards**
 
-**v8.2.0** · **Three mech rigs · Terrain cells and concealment · Command support** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
+**v8.3.0** · **Three articulated combat rigs · Denser battlefields · Close-range detection** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v8.2.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0) · [Gameplay guide](#how-a-battle-unfolds) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v8.3.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0) · [Gameplay guide](#how-a-battle-unfolds) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Local deployment console and Primeval Wilds preview](docs/media/v8.2/en/menu.png)
+![Local deployment console and Primeval Wilds preview](docs/media/v8.3/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -20,15 +20,15 @@ Designed & developed by **Hublot Cheung**
 
 Steel Frontier is a noncommercial tank combat game. Deploy solo, share a keyboard or join an online room, then choose a core assault, elimination, football or relay objective. Every rule uses the same three chassis, six towers and between-round upgrades.
 
-New battlefields drop the twin roads. Water, lava, brush, trees, mushroom groves and walls form local clusters of terrain cells. Break individual bricks with shells, shatter reinforced alloy with the Titan, or go around an indestructible bunker. Entering foliage hides tanks from hostile vehicles and turrets even at close range. Blind shots can still hit. Resumed saves retain their original geometry.
+The seven battlefields use dense, staggered terrain formations inspired by v2.11.0. Break individual bricks with shells, shatter reinforced alloy with the Titan, or drive around an indestructible bunker. Brush, trees and mushroom groves conceal tanks until enemies approach within 112 field units. The map and enemies in the open stay visible. Blind shots can still hit, and resumed saves retain their original geometry.
 
-Canvas renders the artwork locally. The two galleries were captured after switching the game language, using matching seeds. See the [Chinese edition](README.md), [release notes](release/NOTES_v8.2.0.md) and [license](LICENSE.txt).
+Canvas renders the artwork locally. The two galleries were captured after switching the game language, using matching seeds. See the [Chinese edition](README.md), [release notes](release/NOTES_v8.3.0.md) and [license](LICENSE.txt).
 
 ## Start playing
 
 ### Windows portable build
 
-1. Download the Windows x64 portable ZIP from the [release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.2.0).
+1. Download the Windows x64 portable ZIP from the [release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0).
 2. Extract the entire folder to a writable location.
 3. Run `SteelFrontier.exe`. No Node.js installation is needed. Keep the adjacent `SteelFrontierData` folder when updating or moving saves.
 
@@ -50,42 +50,42 @@ The [optional v2 backend](server/README.md) remains in the repository. Current r
 
 **Select deployment → objective → biome and chassis → support → deploy.** Prepare for 10 seconds, fight for 75 seconds and refit for 5 seconds between rounds. Build near allied pads, collect equipment from reinforcements and advance when it serves your objective.
 
-![Iron foundry: valve manifold and core siege](docs/media/v8.2/en/foundry.png)
+![Iron foundry: valve manifold and core siege](docs/media/v8.3/en/foundry.png)
 
-![Primeval wilds: local siege, theropod excavation and mech](docs/media/v8.2/en/jurassic.png)
+![Primeval wilds: local siege, theropod excavation and mech](docs/media/v8.3/en/jurassic.png)
 
 <details>
 <summary><strong>View the other biomes, objectives and scorecard</strong></summary>
 
 | Ultimate | Mech preview | Support example (independently selectable) |
 |---|---|---|
-| Titan: shield and recoil cannon | ![Titan](docs/media/v8.2/en/rig-assault.png) | ![Orbital strike](docs/media/v8.2/en/order-strike.png) |
-| Artificer: crane and manipulator | ![Artificer](docs/media/v8.2/en/rig-engineer.png) | ![Repair drones](docs/media/v8.2/en/order-repair.png) |
-| Falcon: split wings and lance | ![Falcon](docs/media/v8.2/en/rig-scout.png) | ![EMP](docs/media/v8.2/en/order-emp.png) |
+| Titan: heavy strides, braced shield and cannon recoil | ![Titan](docs/media/v8.3/en/rig-assault.png) | ![Orbital strike](docs/media/v8.3/en/order-strike.png) |
+| Artificer: swinging crane and extended arc claw | ![Artificer](docs/media/v8.3/en/rig-engineer.png) | ![Repair drones](docs/media/v8.3/en/order-repair.png) |
+| Falcon: flared wings, jet boost and cushioned landing | ![Falcon](docs/media/v8.3/en/rig-scout.png) | ![EMP](docs/media/v8.3/en/order-emp.png) |
 
-![Two seconds of mech combat at the fossil excavation](docs/media/v8.2/en/gameplay.gif)
+![Two seconds of combat with all three mechs at the fossil excavation](docs/media/v8.3/en/gameplay.gif)
 
-![Dune outpost: pumpjack ruins and team elimination](docs/media/v8.2/en/desert.png)
+![Dune outpost: pumpjack ruins and team elimination](docs/media/v8.3/en/desert.png)
 
-![Polar rift: frozen relay station in ranked siege](docs/media/v8.2/en/frost.png)
+![Polar rift: frozen relay station in ranked siege](docs/media/v8.3/en/frost.png)
 
-![Dwarven forge: stamping hammer and lava pools](docs/media/v8.2/en/dwarf.png)
+![Dwarven forge: stamping hammer and lava pools](docs/media/v8.3/en/dwarf.png)
 
-![Mushroom works: cap garden and armored football](docs/media/v8.2/en/arcade.png)
+![Mushroom works: cap garden and armored football](docs/media/v8.3/en/arcade.png)
 
-![Neon rain: circuit board and relay control](docs/media/v8.2/en/cyber.png)
+![Neon rain: circuit board and relay control](docs/media/v8.3/en/cyber.png)
 
-![Mobile landscape: neon relay](docs/media/v8.2/en/mobile.png)
+![Mobile landscape: neon relay](docs/media/v8.3/en/mobile.png)
 
-![Room lobby: create or join a session](docs/media/v8.2/en/room.png)
+![Room lobby: create or join a session](docs/media/v8.3/en/room.png)
 
-![Football result and QR scorecard](docs/media/v8.2/en/report.png)
+![Football result and QR scorecard](docs/media/v8.3/en/report.png)
 
 </details>
 
 ## Interface and visual design
 
-Preview the map and vehicles in the hangar. During play, scores and time appear above the field; the side panel holds the minimap, armor and tower blueprints. Units and objective markings are drawn above the scenery. Brush still limits vision.
+Preview the map and vehicles in the hangar. During play, scores and time appear above the field; the side panel holds the minimap, armor and tower blueprints. Entering foliage never darkens the map. In local versus, each side retains a full view of the map while one player is concealed.
 
 ## Languages and sharing · v2.5.0
 
@@ -225,7 +225,7 @@ steel-frontier/
 ├── vendor/
 ├── desktop/
 ├── server/
-├── docs/media/v8.2/{zh-CN,en}/
+├── docs/media/v8.3/{zh-CN,en}/
 ├── release/
 ├── README.md / README.en.md
 └── LICENSE.txt / EULA.md
