@@ -1,0 +1,14 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "ruleThemes": 15,
+  "localMovement": 15,
+  "localFireAndDraft": 5,
+  "buildSupportSave": "real keys, reload and continue passed",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "mobileTouch": "passed; 390x844 and 844x390",
+  "errors": [],
+  "externalRequestsBlocked": 0
+}

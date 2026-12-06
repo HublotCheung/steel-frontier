@@ -1,0 +1,17 @@
+{
+  "url": "https://hublotcheung.github.io/steel-frontier/",
+  "contexts": 2,
+  "rule": "zone",
+  "theme": "frost",
+  "connections": [
+    "connected"
+  ],
+  "remoteMovement": {
+    "before": 480,
+    "host": 418.00000000000045,
+    "guest": 418.00000000000045
+  },
+  "hostLeave": "notified",
+  "recoveredLoads": 0,
+  "errors": []
+}
