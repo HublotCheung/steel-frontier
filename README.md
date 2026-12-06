@@ -6,29 +6,29 @@
 
 **驾驶专属战车，守住指挥核心。**
 
-三种座驾 · 人形机甲 · 33 件 LV5 装备 · 五种作战规则 · **七种主题地貌** · **六种防御塔** · 同屏对战 · 2–4 人联机 · **十种语言** · **二维码与战绩卡**
+六种座驾 · 人形机甲 · 33 件 LV5 装备 · 五种作战规则 · **七种主题地貌** · **六种防御塔** · 同屏对战 · 2–4 人联机 · **十种语言** · **二维码与战绩卡**
 
-**v8.3.0** · **三款机甲战斗动作 · 加密单元地形 · 植被近距侦测** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
+**v9.0.0** · **竖版战场 · 自选塔位 · 动态改装图鉴** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v8.3.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[在线游玩](https://hublotcheung.github.io/steel-frontier/) · [下载 v9.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.0.0) · [玩法手册](#一局战斗如何进行) · [开发与部署](docs/DEVELOPMENT.md) · [版本记录](CHANGELOG.md) · [最终用户许可协议](EULA.md) · [反馈问题](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![双人战备台与远古雨林预览](docs/media/v8.3/zh-CN/menu.png)
+![双人战备台与远古雨林预览](docs/media/v9.0/zh-CN/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
 </div>
 
-《钢铁前线》是一款非商业坦克对抗游戏。选择单人、同屏或联机，再决定本局是拆核心、打歼灭、推球还是守点。三种底盘、六种防御塔和轮间改装共用同一套战斗系统。
+《钢铁前线》是一款非商业坦克对抗游戏。选择单人、同屏或联机，再决定本局是拆核心、打歼灭、推球还是守点。破城者、筑垒师、游隼和新增的堡垒、工蜂、迅猎均可参战。
 
-七张地图参考 v2.11.0 的单元阵列，加入成簇砖墙与主题地貌。砖墙可逐块击碎，泰坦能震碎强化合金，钢制堡垒不可摧毁。草丛、树林与蘑菇丛能藏身，靠近至 112 战场单位内即可发现其中的敌车。地图和空地上的敌车始终可见，盲射仍可命中。旧存档保留原有地形。
+七张竖版地图以 v2.8.0 的单元布局为参考。主炮两发拆砖，碎屑按入射方向飞散；钢制堡垒不可摧毁。草丛、树林与蘑菇丛能藏身，靠近至 112 战场单位内即可发现其中的敌车。地图和空地上的敌车始终可见，盲射仍可命中。
 
-游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v8.3.0.md)与[许可](LICENSE.txt)。
+游戏画面由 Canvas 本地绘制。两套截图来自同版游戏的实际语言切换，战场使用相同种子。查看[英文版](README.en.md)、[发布说明](release/NOTES_v9.0.0.md)与[许可](LICENSE.txt)。
 
 ## 开始游戏
 
 ### Windows 便携版
 
-1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v8.3.0) 下载 Windows x64 便携 ZIP。
+1. 在 [Release](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.0.0) 下载 Windows x64 便携 ZIP。
 2. 完整解压到可写目录，保留整个文件夹。
 3. 运行 `SteelFrontier.exe`。无需安装 Node.js；更新或迁移前保留旁边的 `SteelFrontierData`。
 
@@ -44,42 +44,44 @@ http://localhost:8000/
 
 ### 排行榜服务器（可选）
 
-仓库保留 v2 的[可选后端](server/README.md)。当前排位只在本机结算，运行该服务不会将 v8 段位上传；联机房间使用 PeerJS / WebRTC。
+仓库保留 v2 的[可选后端](server/README.md)。当前排位只在本机结算；联机房间使用 PeerJS / WebRTC。
 
 ## 一局战斗如何进行
 
-**选择部署方式 → 作战规则 → 地图与座驾 → 指挥支援 → 出击。** 首轮准备 10 秒，交战 75 秒，轮间整备 5 秒。靠近己方建造位发展防线；击破增援取得装备，按本局目标决定何时推进。
+**选择部署方式 → 作战规则 → 地图与座驾 → 指挥支援 → 出击。** 首轮准备 10 秒，交战 75 秒，轮间整备 5 秒。在坦克附近选空地建塔；击破增援取得装备，按本局目标决定何时推进。
 
-![钢铁铸造厂：阀门井与装甲攻城](docs/media/v8.3/zh-CN/foundry.png)
+![钢铁铸造厂：阀门井与装甲攻城](docs/media/v9.0/zh-CN/foundry.png)
 
-![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v8.3/zh-CN/jurassic.png)
+![远古雨林：同屏攻城、兽脚类化石与机甲](docs/media/v9.0/zh-CN/jurassic.png)
+
+![包含动态粒子预览的改装图鉴](docs/media/v9.0/zh-CN/codex.png)
 
 <details>
 <summary><strong>查看其他主题、模式与战绩卡</strong></summary>
 
 | 座驾大招 | 机甲预览 | 指挥支援示例（可独立选择） |
 |---|---|---|
-| 泰坦 · 挺盾重步与开炮后坐 | ![泰坦](docs/media/v8.3/zh-CN/rig-assault.png) | ![轨道打击](docs/media/v8.3/zh-CN/order-strike.png) |
-| 工匠 · 吊臂摆动与机械钳放电 | ![工匠](docs/media/v8.3/zh-CN/rig-engineer.png) | ![维修无人机](docs/media/v8.3/zh-CN/order-repair.png) |
-| 天隼 · 展翼喷射与落地缓冲 | ![天隼](docs/media/v8.3/zh-CN/rig-scout.png) | ![电磁脉冲](docs/media/v8.3/zh-CN/order-emp.png) |
+| 泰坦 · 挺盾重步与开炮后坐 | ![泰坦](docs/media/v9.0/zh-CN/rig-assault.png) | ![轨道打击](docs/media/v9.0/zh-CN/order-strike.png) |
+| 工匠 · 吊臂摆动与机械钳放电 | ![工匠](docs/media/v9.0/zh-CN/rig-engineer.png) | ![维修无人机](docs/media/v9.0/zh-CN/order-repair.png) |
+| 天隼 · 展翼喷射与落地缓冲 | ![天隼](docs/media/v9.0/zh-CN/rig-scout.png) | ![电磁脉冲](docs/media/v9.0/zh-CN/order-emp.png) |
 
-![三款机甲在化石发掘场交战的两秒实机片段](docs/media/v8.3/zh-CN/gameplay.gif)
+![三款机甲在化石发掘场交战的两秒实机片段](docs/media/v9.0/zh-CN/gameplay.gif)
 
-![流沙前哨：井架遗迹与团队歼灭](docs/media/v8.3/zh-CN/desert.png)
+![流沙前哨：井架遗迹与团队歼灭](docs/media/v9.0/zh-CN/desert.png)
 
-![极地裂谷：冰封中继站与攻城排位](docs/media/v8.3/zh-CN/frost.png)
+![极地裂谷：冰封中继站与攻城排位](docs/media/v9.0/zh-CN/frost.png)
 
-![矮人熔炉：锻锤与熔岩池](docs/media/v8.3/zh-CN/dwarf.png)
+![矮人熔炉：锻锤与熔岩池](docs/media/v9.0/zh-CN/dwarf.png)
 
-![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v8.3/zh-CN/arcade.png)
+![蘑菇机械岛：伞盖花园与装甲足球](docs/media/v9.0/zh-CN/arcade.png)
 
-![霓虹雨城：芯片阵列与占点突围](docs/media/v8.3/zh-CN/cyber.png)
+![霓虹雨城：芯片阵列与占点突围](docs/media/v9.0/zh-CN/cyber.png)
 
-![手机横屏：雨城中继点](docs/media/v8.3/zh-CN/mobile.png)
+![手机竖屏：雨城中继点](docs/media/v9.0/zh-CN/mobile.png)
 
-![联机房间：建房与加入入口](docs/media/v8.3/zh-CN/room.png)
+![联机房间：建房与加入入口](docs/media/v9.0/zh-CN/room.png)
 
-![装甲足球：结算与二维码战绩卡](docs/media/v8.3/zh-CN/report.png)
+![装甲足球：结算与二维码战绩卡](docs/media/v9.0/zh-CN/report.png)
 
 </details>
 
@@ -114,7 +116,7 @@ http://localhost:8000/
 
 ### 存档与继续
 
-单人和同屏可从首页继续。v8 可导入 v7 对局，保留原件；联机房间不支持续局或主机迁移。
+单人和同屏的 v9 对局可从首页继续。旧横版存档原件保留，须用旧版继续；设置和本机段位沿用。联机房间不支持续局或主机迁移。
 
 ### 本地双人对战（最多 2 人）
 
@@ -138,11 +140,11 @@ http://localhost:8000/
 
 ### 防御塔
 
-机枪、迫击炮、维修、冰霜、电弧和喷火六种塔都在己方建造位使用零件建造。靠近已有塔可维修或升级。
+每队开局有四座固定塔，前后各两座。真人还可用零件自建两座，每队共享额度。切换塔型后点「选塔位」并选择附近空地，或按 `E` 快速建造。靠近己方塔可维修或升级。
 
 ### 阵营识别与装甲
 
-青队在南，金队在北；炮弹和装甲色带区分阵营。敌对炮弹可相消，同阵营炮弹不会相消。
+青队在南，用圆徽；金队在北，用棱形徽记。炮弹和装甲色带也区分阵营。敌对炮弹可相消，同阵营炮弹不会相消。
 
 ### 五种游戏模式
 
@@ -195,7 +197,7 @@ P2 默认用方向键与 Enter，也可接第二个手柄。
 
 ## 本地数据
 
-`sf.siege.save.v8` 保存对局，`sf.rank.v1` 保存本机段位，`sf.input.v7` 保存输入配置。清除站点数据会影响浏览器存档。
+`sf.siege.save.v9` 保存对局，`sf.rank.v1` 保存本机段位，`sf.input.v7` 保存输入配置。清除站点数据会影响浏览器存档。
 
 ## 从源码构建
 
@@ -225,7 +227,7 @@ steel-frontier/
 ├── vendor/
 ├── desktop/
 ├── server/
-├── docs/media/v8.3/{zh-CN,en}/
+├── docs/media/v9.0/{zh-CN,en}/
 ├── release/
 ├── README.md / README.en.md
 └── LICENSE.txt / EULA.md

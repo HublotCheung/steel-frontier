@@ -12,6 +12,31 @@ for(const l of languages){await lang.selectOption(l);assert.equal(await p.locato
   assert.equal(await p.locator('html').getAttribute('dir'),l==='ar'?'rtl':'ltr');}
 await p.reload();assert.equal(await lang.inputValue(),'ar');await lang.selectOption('zh-CN');
 assert((await p.locator('h1').textContent()).startsWith('钢铁前线'));
+assert.equal(await p.locator('[data-pick="chassis"]').count(),6);
+await p.locator('[data-codex]').click();
+const codex=p.locator('.ic-codex');
+assert.equal(await codex.locator('article').count(),33);
+const preview=codex.locator('canvas').first(),pixels=await preview.evaluate(c=>c.toDataURL());
+await p.waitForFunction(pixels=>document.querySelector('.ic-codex canvas').toDataURL()!==pixels,pixels);
+await p.screenshot({path:path.join(out,'codex.png')});
+await codex.locator('[data-tab="paths"]').click();assert.equal(await codex.locator('article').count(),3);
+await codex.locator('[data-tab="skills"]').click();assert.equal(await codex.locator('article').count(),9);
+await p.keyboard.press('Escape');
+await p.locator('#ic-solo').click();await pick('theme','foundry');await p.locator('#ic-launch-config').click();
+await p.locator('#ic-place').click();
+const tower=await p.evaluate(()=>{
+  const {state:s,renderer:r}=__IRON,{W,H,SiegeSim}=Ironclash,t=s.tanks[0];
+  Object.assign(t,{x:W/2,y:H-178,vx:0,vy:0,actionCd:0});s.parts[0]=999;
+  const q=Array.from({length:16},(_,i)=>({x:t.x+Math.cos(i*Math.PI/8)*88,y:t.y+Math.sin(i*Math.PI/8)*88})).find(q=>{const site=SiegeSim.buildSite(s,t,q);return site.ok&&!site.tower;});
+  const b=r.canvas.getBoundingClientRect(),k=Math.min(b.width/W,b.height/H);
+  return {q,W,H,screen:{x:b.left+(b.width-W*k)/2+q.x*k,y:b.top+(b.height-H*k)/2+q.y*k}};
+});
+assert.deepEqual([tower.W,tower.H],[576,864]);
+await p.mouse.move(tower.screen.x,tower.screen.y);await p.mouse.click(tower.screen.x,tower.screen.y);
+const placed=await p.evaluate(()=>__IRON.state.towers.filter(t=>!t.fixed));
+assert.equal(placed.length,1);assert.equal(placed[0].team,0);assert(Math.hypot(placed[0].x-tower.q.x,placed[0].y-tower.q.y)<3,JSON.stringify({placed,tower}));
+await p.screenshot({path:path.join(out,'portrait-field.png')});
+await p.locator('#ic-exit').click();
 await p.locator('.ic-rig-switch').click();assert.equal(await p.locator('.ic-rig-switch').getAttribute('aria-pressed'),'true');
 await p.locator('#ic-local').click();await p.locator('[data-crew="1"]').click();await pick('chassis2','engineer');await pick('support2','emp');await p.locator('[data-crew="0"]').click();await pick('chassis','scout');
 await pick('theme','jurassic');await pick('rule','ranked');assert(await p.locator('[data-value="ranked"] .ic-rank').isVisible());await p.evaluate(()=>__IRON.root.scrollTop=0);await p.screenshot({path:path.join(out,'menu.png')});
@@ -36,7 +61,7 @@ for(const rule of ['siege','ranked','deathmatch','football','zone']){await pick(
       const rendered=[],draw=r.tank;r.tank=function(p,...args){rendered.push(p.id);return draw.call(this,p,...args);};
       try{
         r.render(copy,{focus:0});const hidden=rendered.splice(0);
-        const pixel=()=>Array.from(r.ctx.getImageData(700,38,1,1).data);
+        const pixel=()=>Array.from(r.ctx.getImageData(530,38,1,1).data);
         const inBrush=pixel();observer.x=135;r.render(copy,{focus:0});const outOfBrush=pixel();
         rendered.length=0;distant.x=580;r.render(copy,{focus:0});const open=rendered.slice();
         return {near: hidden.includes(1),concealed:!hidden.includes(3),open:open.includes(3),inBrush,outOfBrush};
@@ -44,7 +69,7 @@ for(const rule of ['siege','ranked','deathmatch','football','zone']){await pick(
     });
     assert(sight.near&&sight.concealed&&sight.open);assert.deepEqual(sight.inBrush,sight.outOfBrush);
   }
-  if(rule==='football'){await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.score[0]=1;Object.assign(__IRON.state.ball,{x:480,y:60});});await p.locator('#ic-again').waitFor();
+  if(rule==='football'){await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.score[0]=1;Object.assign(__IRON.state.ball,{x:Ironclash.W/2,y:60});});await p.locator('#ic-again').waitFor();
     await p.locator('#ic-over [data-share="result"]').click();assert((await d.locator('textarea').inputValue()).includes('2 : 0'));await p.screenshot({path:path.join(out,'report.png')});await d.getByText('关闭',{exact:true}).click();await p.locator('#ic-again').click();}
   else await p.locator('#ic-exit').click();}
 await p.setViewportSize({width:390,height:844});await lang.selectOption('ar');assert(await p.evaluate(()=>__IRON.root.scrollWidth<=innerWidth));

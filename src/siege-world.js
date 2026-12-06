@@ -1,6 +1,12 @@
 // © 2026 Hublot Cheung · Original seeded battlefields.
 (function(root){
   'use strict';
+  const W=576,H=864,COLS=W/24,ROWS=H/24;
+  const positions=[
+    {x:136,y:124,type:0},{x:440,y:124,type:2},
+    {x:160,y:292,type:3,generator:true},{x:416,y:292,type:0,generator:true}
+  ];
+  const forts=team=>positions.map(({x,y,...def})=>({x:team?W-x:x,y:team?y:H-y,...def}));
   const THEMES={
     foundry:{zh:'钢铁铸造厂',en:'Iron foundry',ground:'#666556',grain:'#747360',road:'#53594e',edge:'#343d37',top:'#929589',side:'#62685e',light:'#b6b7a1',accent:'#e9af61',material:'steel',terrain:['sand','lava'],title:'IRON FOUNDRY'},
     desert:{zh:'流沙前哨',en:'Dune outpost',ground:'#a58b60',grain:'#b3996b',road:'#8e7857',edge:'#5b5341',top:'#b3a17c',side:'#7b7056',light:'#d1c39a',accent:'#efd195',material:'rock',terrain:['sand','water'],title:'DUNE OUTPOST'},
@@ -29,34 +35,37 @@
       arcade:['mushroom','brush','puddle','mushroom','sand','mushroom'],cyber:['puddle','water','brush','puddle','brush','brush'],
       dwarf:['lava','sand','lava','sand','brush','lava']}[theme];
     const unit=24,rect=(x,y)=>[[x,y],[x+unit,y],[x+unit,y+unit],[x,y+unit]];
-    const occupied=new Set(),protectedSites=[[240,400],[240,464],[816,400],[816,464],
-      [192,440],[240,431],[480,440]];
+    const occupied=new Set(),protectedSites=[...forts(1),{x:W/2,y:178},{x:W/2+36,y:208},{x:W/2-48,y:240}];
     const stamp=(col,row,type)=>{
       // Paired formations give both teams the same terrain; leave space around every spawn,
       // pad and convoy entry. The two-cell gaps between formations are drivable at radius 14.
-      const x=col*unit,y=row*unit,key=row*40+col;
-      if(occupied.has(key)||protectedSites.some(([px,py])=>Math.hypot(x+12-px,y+12-py)<44||
-        Math.hypot(948-x-px,564-y-py)<44))return;
+      const x=col*unit,y=row*unit,key=row*COLS+col;
+      if(col<2||col>21||row>=18||Math.abs(x+12-W/2)<57||occupied.has(key)||
+        protectedSites.some(p=>Math.hypot(x+12-p.x,y+12-p.y)<47))return;
       occupied.add(key);
-      for(const [a,b] of [[x,y],[936-x,552-y]]){
+      for(const [a,b] of [[x,y],[W-unit-x,H-unit-y]]){
         const points=rect(a,b);
         if(SURFACES[type])patches.push({type,unit,points});
         else covers.push({x:a,y:b,w:unit,h:unit,points,material:type,permanent:type==='bunker',
-          armored:type==='alloy',hp:96,maxHp:96,unit});
+          armored:type==='alloy',hp:type==='brick'?2:96,maxHp:type==='brick'?2:96,unit});
       }
       return true;
     };
     const walls=[[[0,0],[1,0],[2,0],[0,1],[1,1]],[[0,0],[0,1],[0,2],[1,2],[2,2]],
       [[0,0],[1,0],[0,1],[1,1],[1,2]],[[0,0],[1,0],[2,0],[1,1],[2,1],[2,2]]];
     const offset=Math.floor(random()*ecology.length);
-    for(let i=0;i<6;i++){
-      const col=3+(i%2)*7,row=2+Math.floor(i/2)*7+Math.floor(random()*2);
+    const groves=[];
+    for(let i=0;i<8;i++){
+      const col=i%2?15:3,row=2+Math.floor(i/2)*4+Math.floor(random()*2);
       const flip=random()<.5,wall=walls[Math.floor(random()*walls.length)];
       const type=ecology[(i+offset)%ecology.length];
       let special=i%3===0?'bunker':i%3===1?'alloy':null;
       for(const [dx,dy] of wall){
         if(stamp(col+(flip?4-dx:dx),row+dy,special||'brick'))special=null;
       }
+      groves.push({col,row,type,flip});
+    }
+    for(const [i,{col,row,type,flip}] of groves.entries()){
       for(let dy=0;dy<4;dy++)for(let dx=0;dx<3;dx++){
         if((dy===0&&dx!==0)||(dx===2&&dy>=2&&random()<.35))continue;
         stamp(col+(flip?dx:4-dx),row+dy+1,type);
@@ -67,7 +76,7 @@
       }
     }
     covers.forEach((b,i)=>b.id='cover'+i);
-    for(let i=0;i<28;i++)props.push({x:40+random()*875,y:i%2?30+random()*32:510+random()*30,variant:Math.floor(random()*3)});
+    for(let i=0;i<28;i++)props.push({x:40+random()*(W-80),y:i%2?30+random()*32:H-62+random()*30,variant:Math.floor(random()*3)});
     return {theme,covers,patches,props,bridges,routes,terrainRevision:0};
   }
   function contains(points,x,y){
@@ -93,10 +102,10 @@
     if(!list)return;
     if(cellIndex.has(list))return cellIndex.get(list);
     const grid=list.every(b=>b.unit===24&&b.points[0][0]%24===0&&b.points[0][1]%24===0)
-      ?new Map(list.map(b=>[b.points[0][1]/24*40+b.points[0][0]/24,b])):null;
+      ?new Map(list.map(b=>[b.points[0][1]/24*COLS+b.points[0][0]/24,b])):null;
     cellIndex.set(list,grid);return grid;
   }
-  const tile=(grid,col,row)=>col>=0&&col<40&&row>=0&&row<24?grid.get(row*40+col):undefined;
+  const tile=(grid,col,row)=>col>=0&&col<COLS&&row>=0&&row<ROWS?grid.get(row*COLS+col):undefined;
   const patchAt=(s,p)=>{
     const grid=index(s.patches);
     return grid?tile(grid,Math.floor(p.x/24),Math.floor(p.y/24)):(s.patches||[]).find(b=>contains(b.points,p.x,p.y));
@@ -121,7 +130,7 @@
     if(!target.chassis&&!target.raider)return true;
     return !inBrush(s,target)||Math.hypot(viewer.x-target.x,viewer.y-target.y)<=sight;
   }
-  const api={THEMES,SURFACES,generate,surface,contains,intersects,hazard,solid,onBridge,inBrush,visible,sight,foliage};
+  const api={W,H,COLS,ROWS,forts,THEMES,SURFACES,generate,surface,contains,intersects,hazard,solid,onBridge,inBrush,visible,sight,foliage};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.SiegeWorld=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -30,7 +30,7 @@ fs.mkdirSync(out,{recursive:true});
     await p.locator('#ic-settings-close').click();
     await launch(p);assert.equal(await p.evaluate(()=>__IRON.state.tanks[1].chassis),'scout');
     await p.keyboard.down('d');await p.keyboard.down('ArrowLeft');await p.waitForTimeout(300);await p.keyboard.up('d');await p.keyboard.up('ArrowLeft');
-    assert(await p.evaluate(()=>__IRON.state.tanks[0].x>500&&__IRON.state.tanks[1].x<460));
+    assert(await p.evaluate(()=>__IRON.state.tanks[0].x>Ironclash.W/2+20&&__IRON.state.tanks[1].x<Ironclash.W/2-20));
     await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.tanks[0].cd=0;__IRON.state.tanks[0].autoFire=false;});
     await p.keyboard.down('g');await p.waitForTimeout(50);await p.keyboard.up('g');assert(await p.evaluate(()=>__IRON.state.bullets.some(b=>b.owner===0)));
     await p.locator('#ic-exit').click();await p.reload();
@@ -43,7 +43,7 @@ fs.mkdirSync(out,{recursive:true});
       await p.screenshot({path:path.join(out,theme+'.png')});await p.locator('#ic-exit').click();
     }
     assert.equal(seeds.size,7);results.biomes=7;
-    for(const chassis of ['assault','engineer','scout']){
+    for(const chassis of ['assault','engineer','scout','bulwark','warden','raptor']){
       await pick(p,'chassis',chassis);await launch(p);
       await p.evaluate(()=>{__IRON.sim.nextPhase();__IRON.state.tanks[0].ult=100;});
       await p.keyboard.press('x');await p.waitForFunction(()=>__IRON.state.tanks[0].mech>0);
@@ -78,7 +78,7 @@ fs.mkdirSync(out,{recursive:true});
     await p.waitForTimeout(60);assert.deepEqual(await p.evaluate(()=>__IRON.controls.input(0)),{x:0,y:0,fire:false});
     await p.locator('#ic-settings-close').click();await p.evaluate(()=>{fakePads=[];});await p.waitForTimeout(60);
     await p.keyboard.press('p');await p.locator('#ic-save-exit').click();await p.reload();await p.locator('#ic-continue').click();
-    assert(await p.evaluate(()=>__IRON.state.version===8));results.keyboardSaveMech='passed';
+    assert(await p.evaluate(()=>__IRON.state.version===Ironclash.VERSION));results.keyboardSaveMech='passed';
     await p.locator('#ic-exit').click();
     for(const quality of ['low','high']){
       await p.locator('#ic-quality').selectOption(quality);await launch(p);

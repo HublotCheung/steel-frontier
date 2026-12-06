@@ -9,25 +9,25 @@ const arena=(chassis='assault')=>{
   const sim=new SiegeSim({seed:72,chassis,humans:[0,1,2,3]});sim.s.phase='battle';sim.s.waveClock=100;
   sim.s.tanks.forEach(p=>{p.inv=0;p.autoFire=false;});return sim;
 };
-test('seven biomes: dense paired formations preserve build pads and ground routes',()=>{
+test('seven biomes: paired formations preserve fixed forts and ground routes',()=>{
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
     const a=World.generate(seed,theme),b=World.generate(seed,theme);
     assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
     assert(a.patches.every(p=>p.points.length===4&&p.unit===24&&!('w' in p)));
     assert(a.covers.every(c=>c.points?.length===4&&c.unit===24));
-    assert(a.covers.length>=30&&a.patches.length>=65&&a.covers.some(b=>b.permanent)&&a.covers.some(b=>b.armored));
+    assert(a.covers.length>=30&&a.patches.length>=45&&a.covers.some(b=>b.permanent)&&a.covers.some(b=>b.armored));
     const cells=[...a.patches,...a.covers].map(b=>b.points[0].join(','));
     assert.equal(new Set(cells).size,cells.length);
     assert.equal(a.bridges.length,0);assert(!a.patches.some(p=>p.river));
     const sim=new SiegeSim({seed,theme});
     for(const p of sim.s.tanks)assert(!sim.blocked(p.x,p.y,p.r),'spawn must be usable');
-    for(const p of sim.s.pads)assert(!sim.blocked(p.x,p.y,18),`${theme}/${seed} usable pad`);
+    for(const p of sim.s.towers)assert(!sim.blocked(p.x,p.y,18),`${theme}/${seed} usable fort`);
     // Both starting flanks must be able to reach the objective without traversal.
-    const p=sim.s.tanks[0];sim.navigate(p,{x:480,y:136},0,0);
-    assert(p.path.length&&Math.hypot(p.path.at(-1).x-480,p.path.at(-1).y-136)<35,`${theme}/${seed} route`);
+    const p=sim.s.tanks[0];sim.navigate(p,sim.s.tanks[1],0,0);
+    assert(p.path.length&&World.visible(sim.s,p,sim.s.tanks[1]),`${theme}/${seed} route`);
     for(const q of sim.s.tanks.slice(2)){
       sim.navigate(q,sim.s.relay,0,0);
-      assert(q.path.length&&Math.hypot(q.path.at(-1).x-480,q.path.at(-1).y-288)<30,`${theme}/${seed} flank`);
+      assert(q.path.length&&Math.hypot(q.path.at(-1).x-World.W/2,q.path.at(-1).y-World.H/2)<30,`${theme}/${seed} flank`);
     }
   }
 });
@@ -40,7 +40,7 @@ test('water and lava block ground movement while projectiles cross',()=>{
 });
 test('each chassis traverses terrain; scout lands safely; reinforced rock resists fire but breaks under Titan ultimate',()=>{
   for(const chassis of ['assault','engineer','scout']){
-    const sim=arena(chassis),p=sim.s.tanks[0];p.x=480;p.y=370;p.dir=-Math.PI/2;
+    const sim=arena(chassis),p=sim.s.tanks[0];p.x=288;p.y=370;p.dir=-Math.PI/2;
     assert(sim.action(0,'dash').ok);
     if(chassis==='scout'){assert(p.leap);for(let i=0;i<40;i++)sim.tick();assert(!p.leap);assert(p.y<240);assert(!sim.blocked(p.x,p.y,p.r));}
     else assert(sim.s.bridges.some(b=>b.team===0));
@@ -59,7 +59,8 @@ test('mech cost, duration, class combat bonus and safe expiry',()=>{
 test('mech cues are driven by actual movement, firing, damage and landing',()=>{
   for(const chassis of ['assault','engineer','scout']){
     const sim=arena(chassis),s=sim.s,p=s.tanks[0];s.covers=[];s.patches=[];s.towers=[];
-    Object.assign(p,{x:480,y:380,dir:-Math.PI/2,ult:100});
+    for(const unit of s.tanks.slice(1)){unit.hp=0;unit.dead=20;}
+    Object.assign(p,{x:288,y:380,dir:-Math.PI/2,ult:100});
     assert(sim.action(0,'ultimate').ok);
     if(chassis==='scout'){
       assert(p.leap);for(let i=0;i<40;i++)sim.tick();
@@ -75,6 +76,23 @@ test('mech cues are driven by actual movement, firing, damage and landing',()=>{
     assert.equal(p.stride,stride);assert.equal(p.motion,0);
     assert.deepEqual(SiegeSim.restore(sim.save()).s.tanks[0],p);
   }
+});
+test('each team has four forts and only humans can place two more',()=>{
+  const sim=new SiegeSim({seed:12,humans:[0,1]}),{s}=sim;
+  for(let team=0;team<2;team++){
+    const forts=s.towers.filter(t=>t.team===team&&t.fixed);
+    assert.equal(forts.length,4);assert.equal(new Set(forts.map(t=>t.y)).size,2);
+    assert.equal(forts.filter(t=>t.generator).length,2);
+  }
+  s.covers=[];s.patches=[];s.parts=[1e4,1e4];
+  const p=s.tanks[0],reset=()=>Object.assign(p,{x:288,y:679,actionCd:0});
+  reset();assert.equal(sim.action(2,'build',{x:240,y:610}).reason,'player');
+  assert.equal(sim.action(0,'build',{x:288,y:120}).reason,'site');
+  for(const x of [247,333]){reset();assert(sim.action(0,'build',{x,y:610}).ok);}
+  reset();assert.equal(sim.action(0,'build',{x:290,y:570}).reason,'limit');
+  assert.equal(sim.action(0,'build',{x:247,y:610}).mode,'upgrade');
+  s.towers.find(t=>!t.fixed).hp=0;
+  reset();assert(sim.action(0,'build',{x:290,y:570}).ok);
 });
 test('friendly cores immune, shield gate enforced, only core destruction wins after round six',()=>{
   const sim=arena();sim.hurt(sim.s.cores[0],9999,0);assert.equal(sim.s.cores[0].hp,5000);
@@ -110,6 +128,7 @@ test('all 33 items have a strict LV5 cap and functional themed effects',()=>{
   for(const gear of Object.values(GEAR)){
     const sim=arena(),p=sim.s.tanks[0];
     for(let i=0;i<5;i++)assert(sim.upgrade(p,gear.id));
+    assert(sim.s.effects.some(e=>e.type==='gear'&&e.key===gear.id));
     assert(!sim.upgrade(p,gear.id));assert.equal(p.mods[gear.id],5);
     for(const key in gear.effects)assert(sim.mod(p,key)>=gear.effects[key]*5);
   }
@@ -131,14 +150,14 @@ test('three restored rules score independently of core HP',()=>{
   for(const rule of ['football','zone','deathmatch']){
     const sim=new SiegeSim({rule,humans:[0,1,2,3]}),s=sim.s;s.phase='battle';s.waveClock=99;
     sim.hurt(s.cores[1],1e5,0);assert.equal(s.cores[1].hp,5000);
-    if(rule==='football'){s.score[0]=1;Object.assign(s.ball,{x:480,y:60});}
+    if(rule==='football'){s.score[0]=1;Object.assign(s.ball,{x:World.W/2,y:60});}
     if(rule==='zone'){s.score[0]=44.99;Object.assign(s.tanks[0],s.relay);s.tanks[0].id=0;}
     if(rule==='deathmatch'){s.kills[0]=19;s.tanks[1].inv=0;sim.hurt(s.tanks[1],1e5,0,0);}
     sim.tick();assert.equal(s.phase,'over',rule);assert.equal(s.winner,0);
   }
 });
 test('foliage conceals distant tanks while exposing nearby and open targets',()=>{
-  const sim=arena(),s=sim.s,[a,b]=s.tanks;s.towers=[];s.covers=[];s.tanks.slice(2).forEach(p=>p.hp=0);
+  const sim=arena(),s=sim.s,[a,b]=s.tanks;s.rule='deathmatch';s.towers=[];s.covers=[];s.tanks.slice(2).forEach(p=>p.hp=0);
   s.patches=[{type:'brush',points:[[295,210],[330,210],[330,270],[295,270]]}];
   Object.assign(a,{x:140,y:240,autoFire:true});Object.assign(b,{x:310,y:240});
   assert(!World.visible(s,a,b));assert(World.visible(s,b,a));sim.autoAttack(a,false);assert.equal(a.autoTarget,null);
@@ -149,8 +168,11 @@ test('foliage conceals distant tanks while exposing nearby and open targets',()=
 });
 test('shells break brick units, bunker survives mech breach; forest and mushroom concealment has the same range',()=>{
   const sim=arena(),s=sim.s,brick=s.covers.find(b=>b.material==='brick'),wall=s.covers.find(b=>b.permanent);
-  const b={x:brick.x+12,y:brick.y+12,vx:0,vy:0,ttl:1,damage:100,team:0,owner:0,id:155};
-  s.bullets=[b];sim.tick();assert.equal(brick.hp,0);assert(!sim.blocked(b.x,b.y,1,false,true));
+  const b={x:brick.x+12,y:brick.y+4,vx:0,vy:430,ttl:1,damage:100,team:0,owner:0,id:155,blast:6};
+  s.bullets=[b];sim.tick();assert.equal(brick.hp,1);
+  assert.equal(brick.impact,Math.PI/2);assert(s.effects.some(e=>e.type==='brick'&&e.angle===Math.PI/2&&!e.broken));
+  s.bullets=[{...b,id:156,ttl:1}];sim.tick();assert.equal(brick.hp,0);assert(!sim.blocked(b.x,b.y,1,false,true));
+  assert(s.effects.some(e=>e.type==='brick'&&e.broken));
   sim.damageCover(wall,9999,0,0,true);assert(wall.hp>0);assert(sim.blocked(wall.x+12,wall.y+12,1));
   for(const [theme,type] of [['jurassic','forest'],['arcade','mushroom']]){
     const w=World.generate(17,theme),patch=w.patches.find(p=>p.type===type),[x,y]=patch.points[0];

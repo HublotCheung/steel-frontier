@@ -8,9 +8,9 @@ test('700 maps are deterministic, symmetric and keep the central route, spawns a
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=100;seed++){
     const s=new SiegeSim({seed,theme}),world=World.generate(seed,theme);
     assert.deepEqual(world,World.generate(seed,theme));
-    for(const b of world.covers)assert.ok(world.covers.some(q=>q.x===960-b.x-b.w&&q.y===576-b.y-b.h&&q.w===b.w&&q.h===b.h));
-    for(let y=40;y<540;y+=8)assert.equal(s.blocked(480,y),false,`${theme}/${seed}/480,${y}`);
-    for(const p of [...s.s.pads,...s.s.tanks])assert.equal(s.blocked(p.x,p.y,18),false);
+    for(const b of world.covers)assert.ok(world.covers.some(q=>q.x===World.W-b.x-b.w&&q.y===World.H-b.y-b.h&&q.material===b.material));
+    for(let y=40;y<World.H-40;y+=8)assert.equal(s.blocked(World.W/2,y),false,`${theme}/${seed}/center,${y}`);
+    for(const p of [...s.s.towers,...s.s.tanks])assert.equal(s.blocked(p.x,p.y,18),false);
     assert.notDeepEqual(world.covers,World.generate(seed+1,theme).covers);
   }
 });
@@ -40,11 +40,11 @@ test('Terrain changes actual movement; a bridge clears the hazard and slow effec
   }
 });
 test('Six towers build, cycle, upgrade; cryo/flame/tesla effects change combat',()=>{
-  const s=new SiegeSim({humans:[0,1,2,3],autoFire:false});s.s.parts=[9999,9999];s.s.covers=[];s.s.patches=[];
+  const s=new SiegeSim({humans:[0,1,2,3],autoFire:false});s.s.parts=[9999,9999];s.s.covers=[];s.s.patches=[];s.s.towers=[];
   for(let i=0;i<TOWERS.length;i++){
-    const p=s.s.tanks[0],pad=s.s.pads[i];Object.assign(p,{x:pad.x,y:pad.y,actionCd:0});
-    assert.ok(s.action(0,'tower',i).ok);assert.ok(s.action(0,'build').ok);assert.equal(s.s.towers.at(-1).type,i);
-    p.actionCd=0;assert.equal(s.action(0,'build').mode,'upgrade');
+    const p=s.s.tanks[0],point={x:280,y:630};Object.assign(p,{x:280,y:693,actionCd:0});
+    assert.ok(s.action(0,'tower',i).ok);assert.ok(s.action(0,'build',point).ok);assert.equal(s.s.towers.at(-1).type,i);
+    p.actionCd=0;assert.equal(s.action(0,'build',point).mode,'upgrade');s.s.towers=[];
   }
   assert.equal(s.action(0,'tower',6).ok,false);
   s.s.towers=[];const p=s.s.tanks[1],q=s.s.tanks[3];Object.assign(p,{x:480,y:270,inv:0});Object.assign(q,{x:510,y:270,inv:0});
@@ -57,9 +57,9 @@ test('Six towers build, cycle, upgrade; cryo/flame/tesla effects change combat',
   s.s.phase='battle';s.s.waveClock=100;const hp=p.hp;s.tick();assert.ok(p.hp<hp);
   q.x=600;const x=p.x;s.move(p,1,0,.1,100);assert.ok(Math.abs(p.x-x-5.5)<1e-8);
 });
-test('10 second opening, 5 second intermission, old saves migrate without changing geometry',()=>{
+test('10 second opening, 5 second intermission, portrait saves restore exact geometry',()=>{
   const s=new SiegeSim({seed:9});assert.equal(s.s.remaining,10);s.nextPhase();assert.equal(s.s.remaining,75);s.nextPhase();assert.equal(s.s.remaining,5);
-  const old=s.save();delete old.s.patches;delete old.s.props;delete old.s.terrainRevision;for(const b of old.s.covers){delete b.hp;delete b.maxHp;delete b.material;delete b.id;}
-  const restored=SiegeSim.restore(old);assert.deepEqual(restored.s.covers.map(b=>[b.x,b.y,b.w,b.h]),old.s.covers.map(b=>[b.x,b.y,b.w,b.h]));assert.ok(restored.s.covers.every(b=>b.hp===120));
+  const saved=s.save(),restored=SiegeSim.restore(saved);assert.deepEqual(restored.save(),saved);
+  assert.throws(()=>SiegeSim.restore({...saved,version:8}));
 });
 console.log(`${suites} frontier suites passed`);

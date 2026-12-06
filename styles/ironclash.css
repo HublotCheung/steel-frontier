@@ -16,7 +16,7 @@ body.iron-active{display:block;background:#131d1b;overflow:hidden;padding:0}
 .ic-hero h1 span{display:block;font:18px/2 ui-monospace,monospace;letter-spacing:.33em;color:#a4b4a2}
 .ic-lead{color:#bec6b1;font-size:16px;margin:14px 0 22px}
 .ic-preview{border:1px solid #63705b;position:relative;background:#3c493e;padding:5px}
-.ic-preview canvas{width:100%;height:auto;aspect-ratio:960/576}
+.ic-preview canvas{width:100%;height:auto;aspect-ratio:2/3}
 .ic-preview>span{position:absolute;bottom:16px;left:16px;font:9px ui-monospace,monospace;letter-spacing:.1em;background:#19271fdd;padding:7px;color:#c1c7ac}
 .ic-loop{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:11px;color:#b9c3ab}
 .ic-loop span b{font:14px ui-monospace,monospace;color:#e3bf7d;margin-right:12px}.ic-loop i{font-style:normal;color:#6e826e}
@@ -43,7 +43,7 @@ body.iron-active{display:block;background:#131d1b;overflow:hidden;padding:0}
 .ic-phase{text-align:center;min-width:175px}.ic-phase b{display:block;font-size:11px;color:#dfd7bb}.ic-phase span{font:21px ui-monospace,monospace;color:#e6bf7c}
 #ironclash .ic-hud button{font-size:11px;padding:6px 10px}
 .ic-field-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1816;overflow:hidden}
-#ironclash #ic-field{height:100%;width:100%;max-width:100%;max-height:100%;aspect-ratio:960/576;object-fit:contain}
+#ironclash #ic-field{height:100%;width:100%;max-width:100%;max-height:100%;aspect-ratio:2/3;object-fit:contain}
 .ic-footer{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:10px 24px;background:#17251e;border-top:1px solid #4d5d48}
 #ic-player-status{display:flex;gap:22px;font:12px/1.8 ui-monospace,monospace}.ic-actions{display:flex;gap:8px}#ironclash .ic-actions button{padding:7px 10px;font-size:11px}
 .ic-footer>small{display:block;width:100%;color:#9bae95;font-size:10px}#ironclash kbd{font:10px monospace;color:#cabb96}
@@ -196,6 +196,27 @@ body.iron-active{display:block;background:#131d1b;overflow:hidden;padding:0}
 .ic-tree{border-top:1px solid #65765c;margin-top:12px;padding-top:6px}.ic-tree p{display:flex;gap:8px;margin:5px 0}.ic-tree span{color:#697e69}.ic-tree .unlocked{color:#f0ce8b}.ic-tree small{font-size:9px;color:#9aaa91}
 .ic-hud button{white-space:nowrap;flex-shrink:0}
 .ic-field-wrap{position:relative}
+.ic-preview{max-width:335px;margin-inline:auto}
+#ironclash #ic-minimap{display:block;width:auto;height:148px;max-width:100%;margin:8px auto;float:none}
+#ironclash #ic-place[aria-pressed=true]{background:#c6e6ac;color:#182722;border-color:#d1f4ac}
+.ic-codex{width:min(820px,94vw);max-height:min(850px,90dvh);padding:0;color:#e8e3cc;background:#1a2a25;border:1px solid #ad996d;overflow:hidden}
+.ic-codex::backdrop{background:#0a1415d9}
+.ic-codex[open]{display:flex;flex-direction:column}
+.ic-codex header,.ic-codex nav{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #5e6852;background:#23342b}
+.ic-codex header{justify-content:space-between}
+.ic-codex h2{margin:3px 0 0;color:#f6dca7}
+.ic-codex small{font:10px monospace;color:#c4b082;letter-spacing:.05em}
+.ic-codex nav{flex-wrap:wrap}
+.ic-codex-body{overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;overscroll-behavior:contain}
+.ic-codex article{border:1px solid #536659;background:#15231f;padding:9px;min-width:0}
+.ic-codex article canvas{display:block;width:100%;height:auto;background:radial-gradient(ellipse,#314638,#182821 68%);border-bottom:1px solid #536659;margin-bottom:6px}
+.ic-codex h3{font-size:14px;color:#f6dca7;margin:5px 0}
+.ic-codex p{font-size:12px;color:#c3d4be;margin:0}
+@media(max-width:600px) and (orientation:portrait){
+  .ic-battle-layout .ic-field-wrap{flex:0 0 auto;height:min(61dvh,150vw);min-height:235px}
+  #ironclash .ic-battle-layout #ic-field{max-height:none}
+  .ic-actions{flex-wrap:wrap;justify-content:center}
+}
 #ironclash #ic-touch{display:none;position:absolute;inset:0;padding:0;background:none;pointer-events:none;z-index:3}
 #ironclash #ic-touch button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #dac89480;background:#1b342ba6;color:#ede7c4;opacity:.85;padding:4px;pointer-events:auto;touch-action:none;font-size:10px}
 #ic-touch [data-touch=stick]{display:grid;place-items:center}

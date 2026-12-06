@@ -1,6 +1,10 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v8.3.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v9.0.0**
+
+## v9.0.0 纵向战线
+
+世界坐标为 576×864，固定塔位与北南两侧的基地镜像布局；附加塔位由房主模拟统一校验真人席位、距离、碰撞、零件和在役数量。`test-frontiers.cjs` 验证七主题地图和两发拆砖，`test-mech.cjs` 覆盖战术和改装触发。`playtest-atlas.cjs` 验证鼠标坐标逆变换和图鉴动态预览。图鉴与实际战斗共用 `ArmoryArt.gear`。存档版本 9，联机协议 12。
 
 v8.1 地图绘制：`siege-landmarks.js` 提供原项目地标画法，`siege-scenery.js` 编排主题、车辙附近地表和液体材质；不写入模拟。使用本地服务器和 `desktop/scripts/capture-field-atlas.cjs` 重采双语画廊；可选 `SF_FRAME_DIR` 输出动图帧。
 
