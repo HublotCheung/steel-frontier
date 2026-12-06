@@ -1,7 +1,7 @@
 // © 2026 Hublot Cheung · Host-authoritative WebRTC room transport.
 (function(){
   'use strict';
-  const PROTOCOL=7; // v6 seeded terrain, destruction and six tower types.
+  const PROTOCOL=8; // Organic terrain, equipment loot and chassis transformation.
   class SiegeNet{
     constructor(onEvent){this.onEvent=onEvent;this.peer=null;this.peers=new Map();this.slot=0;this.host=false;this.closed=false;this.started=false;this.seq=0;this.lastState=-1;}
     emit(type,data={}){if(!this.closed)this.onEvent(type,data);}
@@ -23,7 +23,9 @@
     }
     async join(code,options={}){
       this.host=false;await this.open(options);
-      const c=this.peer.connect(code,{reliable:true,serialization:'json'});
+      // PeerJS JSON rejects packets >=16,300 bytes. Organic worlds exceed that.
+      // Binary serialization supplies bounded chunking/reassembly for full snapshots.
+      const c=this.peer.connect(code,{reliable:true,serialization:'binary'});
       this.upstream=c;
       this.joinTimer=setTimeout(()=>{this.emit('error',{message:'Room timeout'});this.close();},15000);
       c.on('open',()=>c.send({type:'hello',version:PROTOCOL,loadout:this.loadout}));
@@ -31,7 +33,7 @@
         if(!this.valid(data,180000))return;
         if(data.type==='welcome'){clearTimeout(this.joinTimer);this.slot=data.slot;this.config=data.config;this.emit('room',{code,slots:data.slots,config:data.config});}
         else if(data.type==='lobby')this.emit('room',{code,slots:data.slots,config:data.config});
-        else if(data.type==='state'&&Number.isInteger(data.seq)&&data.seq>this.lastState&&data.state?.version===5){
+        else if(data.type==='state'&&Number.isInteger(data.seq)&&data.seq>this.lastState&&data.state?.version===7){
           this.lastState=data.seq;this.started=true;this.emit('state',{state:data.state,slot:this.slot});
         }else if(data.type==='reject'){clearTimeout(this.joinTimer);this.emit('error',{message:data.reason});this.close();}
         else if(data.type==='result')this.emit('result',data);
@@ -59,7 +61,7 @@
         }else if(data.type==='input'&&Number.isInteger(data.seq)&&data.seq>lastInputSeq){
           lastInputSeq=data.seq;const p=this.peers.get(c.peer);if(p)p.last=now;
           this.emit('input',{slot,input:data.input});
-        }else if(data.type==='action'&&['build','cycle','tower','dash','choose','support','autofire'].includes(data.kind)){
+        }else if(data.type==='action'&&['build','cycle','tower','dash','choose','support','autofire','ultimate'].includes(data.kind)){
           this.emit('action',{slot,kind:data.kind,value:data.value});
         }
       });

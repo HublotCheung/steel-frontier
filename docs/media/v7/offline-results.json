@@ -1,0 +1,11 @@
+{
+  "url": "file:///Users/bytedance/Documents/Personal/Projects/TRAE/steel-frontier/desktop/app/index.html",
+  "gamepads": "simulated standard API devices; physical hardware not tested",
+  "biomes": 7,
+  "keyboardSaveMech": "passed",
+  "lowFps": 30,
+  "highFps": 60,
+  "mobile": "portrait / landscape + analog touch movement passed",
+  "errors": [],
+  "externalRequests": 0
+}

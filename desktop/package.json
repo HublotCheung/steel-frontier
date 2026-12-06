@@ -1,9 +1,9 @@
 {
   "name": "steel-frontier-desktop",
   "productName": "Steel Frontier",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
-  "description": "钢铁前线：统一战线，五种规则、多人对抗、塔防与随机改装。| Steel Frontier: United Front. Five rules, multiplayer, tower defense and roguelite upgrades. © 2026 Hublot Cheung.",
+  "description": "钢铁前线：机甲边境，自然随机战场、机甲变身与核心攻城。| Steel Frontier: Mech Frontier. Organic terrain, transforming mechs and core siege. © 2026 Hublot Cheung.",
   "author": {
     "name": "Hublot Cheung",
     "email": "hublot_zhang@163.com"
@@ -12,6 +12,7 @@
   "copyright": "Copyright © 2026 Hublot Cheung. All rights reserved. Noncommercial use only.",
   "main": "app/main.js",
   "scripts": {
+    "test:mech": "node scripts/test-mech.cjs",
     "test:united": "node scripts/test-united.cjs",
     "test:assist": "node scripts/test-assist.cjs",
     "test:frontiers": "node scripts/test-frontiers.cjs",

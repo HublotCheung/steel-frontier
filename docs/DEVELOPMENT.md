@@ -1,8 +1,26 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v6.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v7.0.0**
 
-## v6 当前构建与验证
+## v7 当前验证入口
+
+新增 `siege-controls.js` 管理键盘、Gamepad、触控布局与设置。模拟状态版本 7、联机协议 8。地图为连续多边形，AI 导航采样不可见；两种规则均以核心摧毁结算。装备、掉落、机甲与地形使用房主权威状态。
+
+```sh
+python3 -m http.server 8000
+node desktop/scripts/test-mech.cjs
+SF_TEST_URL=http://127.0.0.1:8000/ node desktop/scripts/playtest-mech.cjs
+npm ci --prefix desktop
+npm run build:app --prefix desktop
+SF_TEST_URL=file:///absolute/project/desktop/app/index.html node desktop/scripts/playtest-mech.cjs
+npm run build:win --prefix desktop
+node desktop/scripts/package-portable.cjs
+node desktop/scripts/verify-deployment.cjs
+```
+
+`PLAYWRIGHT_MODULE` 可指向已有 Playwright。`SF_SKIP_NET=1` 跳过联机；`SF_ONLY_NET=1` 只验证联机。Gamepad 使用明确标记的模拟 API fixture。截图与结果写入 `SF_TEST_OUT`（默认系统临时目录）。旧版本脚本在对应 Git 标签运行。
+
+## v6 历史构建与验证
 
 `index.html` 仅加载 utils、engine（固定步长）、siege-profile、audio、siege-world/sim/render/net/app、boot 与本地 PeerJS。旧 Game/Input/UI/地图与翻译文件留作历史源码，不进入新版运行时。
 

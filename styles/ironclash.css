@@ -132,3 +132,50 @@ body.iron-active{display:block;background:#131d1b;overflow:hidden;padding:0}
 }
 @media(max-height:520px) and (orientation:landscape){.ic-intel{width:170px;padding:7px}.ic-intel summary{font-size:8px}#ic-minimap{margin:6px 0}.ic-intel .ic-stat{font-size:9px}.ic-battle-layout{min-height:0}.ic-battle-layout .ic-field-wrap{min-height:0}#ic-touch{right:170px}}
 @media(prefers-reduced-motion:reduce){#ironclash *{animation:none!important;transition:none!important}}
+
+/* Mech Frontier: mode first, side tools, individual crews and configurable touch HUD. */
+.ic-mast{flex-wrap:wrap;gap:12px}.ic-utility{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.ic-utility .ic-community{border:0;padding:0;gap:6px}.ic-utility label{display:flex;align-items:center;gap:5px}
+#ironclash .ic-utility input{width:85px;padding:0;accent-color:#d4ba80}
+#ironclash .ic-utility button{font-size:10px;padding:7px}
+.ic-deployment{border-top:0;border-bottom:1px solid #6b775e;padding:0 0 14px}
+#ironclash .ic-deploy,#ironclash .ic-deploy:first-of-type{background:#1c2c25;color:#e5e5d0;border-color:#53664f;box-shadow:none}
+#ironclash .ic-deploy[aria-pressed=true]{border-bottom-color:#bfa36f}
+#ironclash .ic-deploy:hover{background:#38513e;border-color:#e5c990;transform:translateY(-3px)}
+.ic-deploy b{font-size:16px}.ic-deploy small{font-size:10px}
+.ic-rank{display:flex;gap:13px;align-items:center;padding:5px 0 13px}
+.ic-rank i{display:grid;place-items:center;width:48px;height:48px;color:var(--rank);border:2px solid var(--rank);font:32px Georgia;clip-path:polygon(50% 0,95% 23%,85% 80%,50% 100%,15% 80%,5% 23%);background:#263a31;animation:rank-breathe 3s infinite}
+.ic-rank span{font-size:12px;color:#d3d3b7}.ic-rank b{display:block;font:9px/1.8 monospace;color:#9ead97}
+.tier-0{--rank:#b99474}.tier-1{--rank:#c4d8d7}.tier-2{--rank:#eed085}.tier-3{--rank:#a1e3d9}.tier-4{--rank:#d2b7ff}
+.tier-1 i{animation:rank-silver 3s infinite}.tier-2 i{animation:rank-gold 4s infinite}.tier-3 i{animation:rank-platinum 3s infinite}.tier-4 i{animation:rank-legend 2s infinite}
+@keyframes rank-breathe{50%{opacity:.65}}
+@keyframes rank-silver{50%{filter:brightness(1.7);transform:translateY(-2px)}}
+@keyframes rank-gold{50%{transform:rotate(12deg);filter:brightness(1.4)}}
+@keyframes rank-platinum{50%{transform:scale(1.12);filter:drop-shadow(0 0 9px #8edcc2)}}
+@keyframes rank-legend{50%{transform:rotate(-8deg) scale(1.16);filter:hue-rotate(35deg) brightness(1.6)}}
+.ic-rule.ic-picks{grid-template-columns:repeat(2,1fr)}
+.ic-hangar{background:radial-gradient(ellipse at center,#4c615044,transparent 65%),#15261f;height:130px}
+.ic-hangar canvas{width:100%;height:112px}.ic-hangar span{bottom:4px;right:8px;font-size:9px}
+#ic-p2-loadout{padding:10px;border:1px solid #b19b6e;margin-bottom:14px}
+#ic-p2-loadout h3{font:11px monospace;color:#e5bd7e}.ic-support2{margin-top:8px}
+#ic-support-preview{width:100%;height:65px;background:#13251d;margin-top:6px;border-bottom:1px solid #4e624c}
+#ironclash .ic-launch{width:100%;margin:18px 0;background:#d3b77d;color:#1c2e22;border-bottom:4px solid #877247;padding:16px;font-weight:700;letter-spacing:.06em}
+.ic-settings{width:min(920px,95vw);max-height:90vh;overflow:auto;background:#1c2e25;color:#e1dfc5;border:1px solid #d3b882;padding:20px}
+.ic-settings::backdrop{background:#08140de8}.ic-settings header{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ic-settings h2{font-size:20px}.ic-settings h3{font:12px monospace;color:#d7c290}.ic-settings p{font-size:11px;color:#b0bda6}
+.ic-binding-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.ic-binding-grid label{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:7px 0;font-size:10px}
+#ironclash .ic-binding-grid button{font:10px monospace;padding:5px 8px;max-width:140px}.ic-binding-grid input{width:70px}
+#ic-layout-preview{height:230px;position:relative;background:radial-gradient(ellipse at center,#3e594644,#101f18);border:1px dashed #738168;overflow:hidden;margin:10px 0;touch-action:none}
+#ironclash [data-layout]{position:absolute;transform:translate(-50%,-50%);border-radius:50%;font-size:9px;padding:0;background:#395647aa;touch-action:none}
+.ic-settings>label{font-size:12px;display:flex;align-items:center;gap:10px;margin:15px 0}
+.ic-tree{border-top:1px solid #65765c;margin-top:12px;padding-top:6px}.ic-tree p{display:flex;gap:8px;margin:5px 0}.ic-tree span{color:#697e69}.ic-tree .unlocked{color:#f0ce8b}.ic-tree small{font-size:9px;color:#9aaa91}
+.ic-hud button{white-space:nowrap;flex-shrink:0}
+.ic-field-wrap{position:relative}
+#ironclash #ic-touch{display:none;position:absolute;inset:0;padding:0;background:none;pointer-events:none;z-index:3}
+#ironclash #ic-touch button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #dac89480;background:#1b342ba6;color:#ede7c4;opacity:.85;padding:4px;pointer-events:auto;touch-action:none;font-size:10px}
+#ic-touch [data-touch=stick]{display:grid;place-items:center}
+#ic-touch i{width:38%;height:38%;background:#b4c3a780;border:1px solid #e1d5a277;border-radius:50%}
+@media(pointer:coarse){#ironclash #ic-touch{display:block}}
+@media(max-width:800px){.ic-deployment>div:last-child{grid-template-columns:repeat(3,1fr);gap:7px}#ironclash .ic-deploy{padding:10px 8px;gap:5px}.ic-deploy>span,.ic-deploy em{display:none}.ic-deploy b{font-size:12px}.ic-deploy small{font-size:9px}.ic-utility{gap:7px}.ic-rank{padding-top:9px}}
+@media(max-width:600px){.ic-utility{width:100%;justify-content:space-between}.ic-utility .ic-community{width:auto}.ic-utility .ic-community button{font-size:9px!important}.ic-binding-grid{grid-template-columns:1fr}.ic-settings header{position:sticky;top:-20px;background:#1c2e25;z-index:2}.ic-settings{padding:14px}.ic-hero h1{font-size:46px}.ic-deployment{margin-bottom:0}}
+@media(max-height:520px) and (orientation:landscape){.ic-core{min-width:74px}.ic-phase{min-width:100px}.ic-hud{gap:8px}#ironclash .ic-hud button{padding:5px 7px}.ic-intel:has(details:not([open])){width:42px}.ic-intel:has(details:not([open])) summary{writing-mode:vertical-rl;gap:10px}}

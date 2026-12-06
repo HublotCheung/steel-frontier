@@ -2,7 +2,7 @@
 'use strict';
 const SiegeProfile={
   read(key,fallback){try{return JSON.parse(Store.get(key,'null'))??fallback;}catch{return fallback;}},
-  saveKey:'sf.siege.save.v5',
+  saveKey:'sf.siege.save.v7',
   save(app){
     if(!app.sim||!['solo','local'].includes(app.mode)||app.state.phase==='over')return;
     Store.set(this.saveKey,JSON.stringify({mode:app.mode,matchId:app.matchId,sim:app.sim.save()}));

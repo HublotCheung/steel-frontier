@@ -1,0 +1,103 @@
+// Deterministic contracts for Mech Frontier; run with node.
+'use strict';
+const assert=require('node:assert/strict');
+const {SiegeSim,CARDS,GEAR}=require('../../src/siege-sim.js');
+const World=require('../../src/siege-world.js');
+let checks=0;
+const test=(name,fn)=>{fn();checks++;console.log('PASS '+name);};
+const arena=(chassis='assault')=>{
+  const sim=new SiegeSim({seed:72,chassis,humans:[0,1,2,3]});sim.s.phase='battle';sim.s.waveClock=100;
+  sim.s.tanks.forEach(p=>{p.inv=0;p.autoFire=false;});return sim;
+};
+test('seven biomes: reproducible organic polygons, random seeds and connected safe bridges',()=>{
+  for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
+    const a=World.generate(seed,theme),b=World.generate(seed,theme);
+    assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
+    assert(a.patches.every(p=>p.points.length>=12&&!('w' in p)));
+    assert(a.covers.every(c=>c.points?.length>=12));
+    for(const bridge of a.bridges)for(let y=210;y<=366;y+=4)assert(!World.hazard(a,bridge.x,y,14));
+    const sim=new SiegeSim({seed,theme});
+    for(const p of sim.s.tanks)assert(!sim.blocked(p.x,p.y,p.r),'spawn must be usable');
+    // A complete 24px navigation path must exist through a bridge in every generated map.
+    const p=sim.s.tanks[0];sim.navigate(p,{x:480,y:136},0,0);
+    assert(p.path.length&&Math.hypot(p.path.at(-1).x-480,p.path.at(-1).y-136)<35,`${theme}/${seed} route`);
+  }
+});
+test('water and lava block ground movement while projectiles cross',()=>{
+  for(const theme of ['jurassic','dwarf']){
+    const sim=arena();Object.assign(sim.s,World.generate(99,theme));sim.s.covers=[];
+    const b=sim.s.patches[0],x=b.points[5][0],y=(b.points[5][1]+b.points.at(-6)[1])/2;
+    assert(World.hazard(sim.s,x,y,14));assert(sim.blocked(x,y,14));assert(!sim.blocked(x,y,2,false,true));
+  }
+});
+test('each chassis traverses terrain; scout lands safely; destroyed dam creates bridge',()=>{
+  for(const chassis of ['assault','engineer','scout']){
+    const sim=arena(chassis),p=sim.s.tanks[0];p.x=480;p.y=370;p.dir=-Math.PI/2;
+    assert(sim.action(0,'dash').ok);
+    if(chassis==='scout'){assert(p.leap);for(let i=0;i<40;i++)sim.tick();assert(!p.leap);assert(p.y<240);assert(!sim.blocked(p.x,p.y,p.r));}
+    else assert(sim.s.bridges.some(b=>b.team===0));
+  }
+  const sim=arena(),dam=sim.s.covers.find(c=>c.crossing),n=sim.s.bridges.length;sim.damageCover(dam,999,0);
+  assert.equal(sim.s.bridges.length,n+1);assert(!World.hazard(sim.s,dam.x+dam.w/2,288,14));
+});
+test('mech cost, duration, class combat bonus and safe expiry',()=>{
+  for(const chassis of ['assault','engineer','scout']){
+    const sim=arena(chassis),p=sim.s.tanks[0];assert(!sim.action(0,'ultimate').ok);
+    p.ult=100;assert(sim.action(0,'ultimate').ok);assert.equal(p.ult,0);assert.equal(p.mech,12);
+    sim.s.covers=[];p.x=100;p.y=288;p.mech=.001;sim.tick();
+    assert.equal(p.mech,0);assert(!sim.blocked(p.x,p.y,p.r));
+    p.mech=10;sim.shoot(p);assert(sim.s.bullets.at(-1).damage>24);
+  }
+});
+test('friendly cores immune, shield gate enforced, only core destruction wins after round six',()=>{
+  const sim=arena();sim.hurt(sim.s.cores[0],9999,0);assert.equal(sim.s.cores[0].hp,5000);
+  sim.hurt(sim.s.cores[1],9999,0);assert.equal(sim.s.cores[1].hp,5000);
+  sim.s.round=9;sim.s.kills=[999,0];sim.s.remaining=0;sim.tick();assert.equal(sim.s.phase,'build');
+  sim.hurt(sim.s.towers.find(t=>t.team===1&&t.generator),9999,0);
+  sim.hurt(sim.s.cores[1],9999,0);sim.tick();assert.equal(sim.s.phase,'over');assert.equal(sim.s.winner,0);
+});
+test('opposing fast shells cancel; same-team shells survive',()=>{
+  for(const same of [false,true]){
+    const sim=arena();sim.s.covers=[];sim.s.towers=[];
+    sim.s.bullets=[{id:100,x:460,y:100,vx:2400,vy:0,team:0,ttl:1,damage:1},{id:101,x:500,y:100,vx:-2400,vy:0,team:same?0:1,ttl:1,damage:1}];
+    sim.tick();assert.equal(sim.s.bullets.length,same?2:0);
+  }
+});
+test('boss guarantees exactly 3 items; elite/normal probabilities and loot affiliation',()=>{
+  const sim=arena(),counts={normal:0,elite:0,legend:0};
+  for(let i=0;i<2000;i++){
+    sim.s.loot=[];sim.drop({rank:'boss',x:400,y:200},0);
+    assert.equal(sim.s.loot.length,3);assert.deepEqual(sim.s.loot.slice(0,2).map(l=>l.rarity),['epic','epic']);
+    assert(['epic','legendary'].includes(sim.s.loot[2].rarity));counts.legend+=sim.s.loot[2].rarity==='legendary';
+    assert(sim.s.loot.every(l=>l.team===0&&(!GEAR[l.key].theme||GEAR[l.key].theme===sim.s.theme)));
+    sim.s.loot=[];sim.drop({rank:'elite',x:400,y:200},1);
+    assert(sim.s.loot.length<=2);assert(sim.s.loot.every(l=>['epic','legendary'].includes(l.rarity)));counts.elite+=!!sim.s.loot.length;
+    sim.s.loot=[];sim.drop({x:400,y:200},0);assert(sim.s.loot.every(l=>l.rarity==='rare'));counts.normal+=!!sim.s.loot.length;
+  }
+  assert(counts.normal>150&&counts.normal<330);assert(counts.elite>1150&&counts.elite<1450);assert(counts.legend>650&&counts.legend<950);
+  sim.s.loot=[];const boss={id:99,hp:1,maxHp:1,x:500,y:200,team:1,raider:true,rank:'boss'};
+  sim.hurt(boss,9,0,0);assert.equal(sim.s.loot.length,3);
+});
+test('all 33 items have a strict LV5 cap and functional themed effects',()=>{
+  assert.equal(CARDS.length,33);
+  for(const gear of Object.values(GEAR)){
+    const sim=arena(),p=sim.s.tanks[0];
+    for(let i=0;i<5;i++)assert(sim.upgrade(p,gear.id));
+    assert(!sim.upgrade(p,gear.id));assert.equal(p.mods[gear.id],5);
+    for(const key in gear.effects)assert(sim.mod(p,key)>=gear.effects[key]*5);
+  }
+  const sim=arena(),p=sim.s.tanks[0];p.mods={bore:5,loader:1};assert.equal(sim.branch(p,'fire'),6);assert(sim.mod(p,'bore')>5);
+});
+test('loot pickup respects teams and maxed equipment converts to parts',()=>{
+  const sim=arena(),p=sim.s.tanks[0],enemy=sim.s.tanks[1];
+  sim.s.loot=[{id:999,x:enemy.x,y:enemy.y,team:0,key:'bore',rarity:'epic',ttl:90}];sim.tick();assert.equal(sim.s.loot.length,1);
+  Object.assign(sim.s.loot[0],{x:p.x,y:p.y});sim.tick();assert.equal(p.mods.bore,1);
+  p.mods.bore=5;const parts=sim.s.parts[0];sim.s.loot=[{id:1000,x:p.x,y:p.y,team:0,key:'bore',rarity:'epic',ttl:90}];sim.tick();assert.equal(sim.s.parts[0],parts+30);
+});
+test('save/restore preserves deterministic simulation and rejects incompatible saves',()=>{
+  const a=arena('engineer');a.action(0,'dash');a.s.tanks[0].mods.cyber1=3;for(let i=0;i<400;i++)a.tick();
+  const b=SiegeSim.restore(a.save());
+  for(let i=0;i<800;i++){a.tick();b.tick();}assert.deepEqual(a.save(),b.save());
+  assert.throws(()=>SiegeSim.restore({version:5,s:{version:5}}));
+});
+console.log(`${checks} Mech Frontier contract suites passed`);

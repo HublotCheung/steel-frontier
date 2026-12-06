@@ -1,0 +1,11 @@
+PASS seven biomes: reproducible organic polygons, random seeds and connected safe bridges
+PASS water and lava block ground movement while projectiles cross
+PASS each chassis traverses terrain; scout lands safely; destroyed dam creates bridge
+PASS mech cost, duration, class combat bonus and safe expiry
+PASS friendly cores immune, shield gate enforced, only core destruction wins after round six
+PASS opposing fast shells cancel; same-team shells survive
+PASS boss guarantees exactly 3 items; elite/normal probabilities and loot affiliation
+PASS all 33 items have a strict LV5 cap and functional themed effects
+PASS loot pickup respects teams and maxed equipment converts to parts
+PASS save/restore preserves deterministic simulation and rejects incompatible saves
+10 Mech Frontier contract suites passed
