@@ -3,7 +3,8 @@
 (function(root){
   'use strict';
   const World=typeof module!=='undefined'&&module.exports?require('./siege-world.js'):root.SiegeWorld;
-  const {W,H,COLS,ROWS}=World, CX=W/2,CY=H/2,STEP=1/60,VERSION=9;
+  const {W,H,TILE,COLS,ROWS}=World, CX=W/2,CY=H/2,STEP=1/60,VERSION=10;
+  const LOOT_LEVELS={rare:1,epic:2,legendary:3};
   const chassisIds=['assault','engineer','scout','bulwark','warden','raptor'];
   const CARDS=[
     ['bore','钨芯弹','Tungsten shells','伤害 +25%','Damage +25%','fire'],
@@ -34,11 +35,11 @@
     return ({bore:`每级伤害 +${pct(.25*w)}`,loader:`每级射击间隔 −${pct(1-Math.pow(.88,w))}`,ultimate:`每级大招充能 +${(.25*w).toFixed(2)}/秒`,engine:`每级移速 +${pct(.12*w)}`,blast:`每级爆炸范围 +${(28*w).toFixed(1)}（总上限 100）`,regen:`每级每秒修复 +${(2*w).toFixed(1)}`,plate:`每级耐久 +${(45*w).toFixed(1)}`,slow:'减速时间：1.5 + 0.3×等级 秒',leech:`每级吸血 +${pct(.12*w)}（总上限 50%）`,dash:`每级地形技能冷却 −${pct(1-Math.pow(.8,w))}`,chain:'连锁伤害：35% + 10%×等级',discount:`每级建造成本 −${pct(1-Math.pow(.8,w))}`})[key];
   };
   const GEAR={};
-  CARDS.forEach((c,i)=>GEAR[c[0]]={id:c[0],fx:c[0],rarity:i%3===0?'epic':'rare',branch:c[5],effects:{[c[0]]:1}});
+  CARDS.forEach(c=>GEAR[c[0]]={id:c[0],fx:c[0],branch:c[5],effects:{[c[0]]:1}});
   for(const [theme,items] of Object.entries(BIOME_GEAR))items.forEach(([zh,en,key,weight],i)=>{
     const id=theme+i,branch=['plate','regen','engine','dash'].includes(key)?'guard':['discount','ultimate','chain'].includes(key)?'engineer':'fire';
     CARDS.push([id,zh,en,effectText(key,weight),effectText(key,weight,true),branch]);
-    GEAR[id]={id,fx:id,theme,branch,rarity:i===2?'legendary':'epic',effects:{[key]:weight}};
+    GEAR[id]={id,fx:id,theme,branch,effects:{[key]:weight}};
   });
   const TOWERS=[
     {id:'gun',zh:'机枪塔',en:'Gun tower',cost:65,hp:180,range:224,damage:10,cd:.28},
@@ -111,15 +112,17 @@
       const bonus={bore:['fire',6,.4],loader:['fire',12,.5],regen:['guard',6,1],engine:['guard',12,.5],discount:['engineer',6,1],ultimate:['engineer',12,1]}[k];
       return Object.entries(p.mods||{}).reduce((sum,[id,lv])=>sum+Math.min(5,lv)*(GEAR[id]?.effects[k]||0),0)+(bonus&&this.branch(p,bonus[0])>=bonus[1]?bonus[2]:0);
     }
-    pool(p,rarity){return Object.values(GEAR).filter(g=>(!g.theme||g.theme===this.s.theme)&&(!rarity||g.rarity===rarity)&&(!p||(p.mods[g.id]||0)<5));}
-    upgrade(p,key){
+    pool(p){return Object.values(GEAR).filter(g=>(!g.theme||g.theme===this.s.theme)&&(!p||(p.mods[g.id]||0)<5));}
+    upgrade(p,key,levels=1){
       if(!Object.hasOwn(GEAR,key)||(p.mods[key]||0)>=5)return false;
+      if(!Number.isInteger(levels)||levels<1||levels>3)return false;
       const branch=GEAR[key].branch,level=this.branch(p,branch);
-      const before=this.mod(p,'plate');p.mods[key]=(p.mods[key]||0)+1;
+      const before=this.mod(p,'plate'),addedLevels=Math.min(levels,5-(p.mods[key]||0));p.mods[key]=(p.mods[key]||0)+addedLevels;
       const added=(this.mod(p,'plate')-before)*45;p.maxHp+=added;p.hp=Math.min(p.maxHp,p.hp+added);
-      if(key==='income')this.s.parts[p.team]+=90;
-      this.gearEffect(p,GEAR[key].fx,70);
-      if(level+1===6||level+1===12)this.gearEffect(p,({fire:['bore','loader'],guard:['regen','engine'],engineer:['discount','ultimate']})[branch][level+1===6?0:1],88);
+      if(key==='income')this.s.parts[p.team]+=90*addedLevels;
+      this.gearEffect(p,GEAR[key].fx,70,true);
+      for(const [i,threshold] of [6,12].entries())if(level<threshold&&level+addedLevels>=threshold)
+        this.gearEffect(p,({fire:['bore','loader'],guard:['regen','engine'],engineer:['discount','ultimate']})[branch][i],88);
       return true;
     }
     shielded(core){return this.s.towers.filter(t=>t.generator&&t.team===core.team&&t.hp>0).length===2;}
@@ -130,14 +133,16 @@
       else if(target.rank==='elite'&&this.random()<.65)rarities=Array.from({length:this.random()<.45?2:1},()=>this.random()<.2?'legendary':'epic');
       else if(!target.rank&&this.random()<.12)rarities=['rare'];
       for(const [i,rarity] of rarities.entries()){
-        const pool=this.pool(null,rarity),gear=pool[Math.floor(this.random()*pool.length)];
-        this.s.loot.push({id:this.nextId++,x:target.x+(i-1)*20,y:target.y,team,key:gear.id,rarity,ttl:90});
+        const pool=this.pool(null),gear=pool[Math.floor(this.random()*pool.length)];
+        const level=LOOT_LEVELS[rarity],x=clamp(target.x+(i-(rarities.length-1)/2)*36,30,W-30),y=clamp(target.y,30,H-30);
+        this.s.loot.push({id:this.nextId++,x,y,team,key:gear.id,rarity,level,ttl:90});
+        Object.assign(this.effect(x,y,'equipment',team),{key:gear.id,level,rarity,ttl:.9,size:38});
       }
     }
     teamMod(team,k){return this.s.tanks.filter(p=>p.team===team).reduce((n,p)=>n+this.mod(p,k),0);}
     effect(x,y,type='hit',team=-1){const e={id:this.nextId++,x,y,type,team,ttl:type.startsWith('order-')?.65:type==='boom'?.55:.2};this.s.effects.push(e);return e;}
     gearVariant(p,key){return Object.keys(p?.mods||{}).find(id=>GEAR[id]?.theme&&GEAR[id].effects[key])||key;}
-    gearEffect(p,key,size=36){Object.assign(this.effect(p.x,p.y,'gear',p.team),{key:this.gearVariant(p,key),size,ttl:.64,owner:p.id});}
+    gearEffect(p,key,size=36,exact=false){Object.assign(this.effect(p.x,p.y,'gear',p.team),{key:exact?key:this.gearVariant(p,key),size,ttl:.64,owner:p.id});}
     landingClear(p,x,y){return !this.blocked(x,y,p.r)&&![...this.s.towers,...this.s.tanks].some(t=>t!==p&&t.hp>0&&Math.hypot(t.x-x,t.y-y)<p.r+(t.r||16));}
     static buildSite(s,p,value){return SiegeSim.prototype.buildSite.call({s,blocked:SiegeSim.prototype.blocked,nearest:SiegeSim.prototype.nearest},p,value);}
     buildSite(p,value){
@@ -322,9 +327,9 @@
       const cx=b.x+b.w/2,cy=b.y+b.h/2;
       if(b.material==='brick'&&shell){
         const dx=shell.mortar?cx-shell.x:shell.vx,dy=shell.mortar?cy-shell.y:shell.vy;
-        const angle=Math.atan2(dy||0,dx||0),ux=Math.cos(angle),uy=Math.sin(angle);
-        b.hp--;b.impact=angle;
-        Object.assign(this.effect(cx-ux*10,cy-uy*10,'brick',team),{angle,broken:b.hp===0,ttl:.52});
+        const angle=Math.atan2(dy||0,dx||0);
+        b.hp--;if(b.hp===1)b.impact=angle;
+        Object.assign(this.effect(cx,cy,'brick',team),{angle,broken:b.hp===0,ttl:.52,size:b.w});
       }else b.hp=Math.max(0,b.hp-damage);
       if(b.hp>0)return;
       this.s.terrainRevision++;if(b.material!=='brick'||!shell)this.effect(cx,cy,'boom',team);
@@ -337,22 +342,22 @@
       }
     }
     navigate(p,dest,dt,speed){
-      // Deterministic 24px grid routing handles both raised cover and constructed towers.
+      // Deterministic V2-sized grid routing handles cover and constructed towers.
       p.navCd=(p.navCd||0)-dt;
       if(p.navCd<=0||!p.path?.length){
         p.navCd=.7;
-        const cell=o=>clamp(Math.floor(o.y/24),1,ROWS-2)*COLS+clamp(Math.floor(o.x/24),1,COLS-2);
+        const cell=o=>clamp(Math.floor(o.y/TILE),1,ROWS-2)*COLS+clamp(Math.floor(o.x/TILE),1,COLS-2);
         const start=cell(p),goal=cell(dest),queue=[start],seen=new Map([[start,-1]]);let end=start,best=Infinity;
         for(let q=0;q<queue.length;q++){
-          const n=queue[q],x=(n%COLS)*24+12,y=Math.floor(n/COLS)*24+12,d=Math.hypot(x-dest.x,y-dest.y);
+          const n=queue[q],x=(n%COLS)*TILE+TILE/2,y=Math.floor(n/COLS)*TILE+TILE/2,d=Math.hypot(x-dest.x,y-dest.y);
           if(d<best){best=d;end=n;}if(n===goal)break;
           for(const v of [n-COLS,n+COLS,n-1,n+1]){
-            const xx=(v%COLS)*24+12,yy=Math.floor(v/COLS)*24+12;
+            const xx=(v%COLS)*TILE+TILE/2,yy=Math.floor(v/COLS)*TILE+TILE/2;
             if(seen.has(v)||this.blocked(xx,yy,p.r,p.mech>0)||this.s.towers.some(t=>t.hp>0&&Math.hypot(t.x-xx,t.y-yy)<30))continue;
             seen.set(v,n);queue.push(v);
           }
         }
-        p.path=[];while(end!==start&&end!==-1){p.path.unshift({x:(end%COLS)*24+12,y:Math.floor(end/COLS)*24+12});end=seen.get(end);}
+        p.path=[];while(end!==start&&end!==-1){p.path.unshift({x:(end%COLS)*TILE+TILE/2,y:Math.floor(end/COLS)*TILE+TILE/2});end=seen.get(end);}
       }
       while(p.path?.length&&dist(p,p.path[0])<8)p.path.shift();
       const to=p.path?.[0]||dest;this.move(p,to.x-p.x,to.y-p.y,dt,speed);
@@ -550,7 +555,14 @@
         for(const loot of s.loot){
           loot.ttl-=dt;
           const collector=this.nearest(loot,s.tanks.filter(p=>p.hp>0&&p.team===loot.team&&(p.human||!s.tanks.some(t=>t.team===p.team&&t.human))),38);
-          if(collector){if(!this.upgrade(collector,loot.key))s.parts[loot.team]+=30;loot.ttl=0;}
+          if(collector){
+            const levels=LOOT_LEVELS[loot.rarity]||1,before=collector.mods[loot.key]||0;
+            this.upgrade(collector,loot.key,levels);
+            const added=(collector.mods[loot.key]||0)-before,overflow=levels-added;
+            s.parts[loot.team]+=30*overflow;
+            Object.assign(this.effect(collector.x,collector.y,'equipment',loot.team),{key:loot.key,level:levels,rarity:loot.rarity,ttl:.9,size:58,pickup:true,owner:collector.id,added,overflow});
+            loot.ttl=0;
+          }
         }
         s.loot=s.loot.filter(l=>l.ttl>0);
       }
@@ -559,7 +571,7 @@
   }
   function coreRule(rule){return rule==='siege'||rule==='ranked';}
   function scores(s){return coreRule(s.rule)?s.cores.map(c=>c.hp):s.rule==='deathmatch'?s.kills:s.score;}
-  const api={SiegeSim,CARDS,GEAR,TOWERS,RULES,CHASSIS,COMBAT,W,H,VERSION,STEP,dist,rig,coreRule,scores};
+  const api={SiegeSim,CARDS,GEAR,LOOT_LEVELS,TOWERS,RULES,CHASSIS,COMBAT,W,H,VERSION,STEP,dist,rig,coreRule,scores};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.Ironclash=api;
 })(typeof window==='undefined'?globalThis:window);

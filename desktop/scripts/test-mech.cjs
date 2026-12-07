@@ -13,9 +13,9 @@ test('seven biomes: paired formations preserve fixed forts and ground routes',()
   for(const theme of Object.keys(World.THEMES))for(let seed=1;seed<=30;seed++){
     const a=World.generate(seed,theme),b=World.generate(seed,theme);
     assert.deepEqual(a,b);assert.notDeepEqual(a,World.generate(seed+1,theme));
-    assert(a.patches.every(p=>p.points.length===4&&p.unit===24&&!('w' in p)));
-    assert(a.covers.every(c=>c.points?.length===4&&c.unit===24));
-    assert(a.covers.length>=30&&a.patches.length>=45&&a.covers.some(b=>b.permanent)&&a.covers.some(b=>b.armored));
+    assert(a.patches.every(p=>p.points.length===4&&p.unit===World.TILE&&!('w' in p)));
+    assert(a.covers.every(c=>c.points?.length===4&&c.unit===World.TILE));
+    assert(a.covers.length>=30&&a.patches.length>=35&&a.covers.some(b=>b.permanent)&&a.covers.some(b=>b.armored));
     const cells=[...a.patches,...a.covers].map(b=>b.points[0].join(','));
     assert.equal(new Set(cells).size,cells.length);
     assert.equal(a.bridges.length,0);assert(!a.patches.some(p=>p.river));
@@ -85,14 +85,14 @@ test('each team has four forts and only humans can place two more',()=>{
     assert.equal(forts.filter(t=>t.generator).length,2);
   }
   s.covers=[];s.patches=[];s.parts=[1e4,1e4];
-  const p=s.tanks[0],reset=()=>Object.assign(p,{x:288,y:679,actionCd:0});
-  reset();assert.equal(sim.action(2,'build',{x:240,y:610}).reason,'player');
+  const p=s.tanks[0],reset=()=>Object.assign(p,{x:336,y:530,actionCd:0});
+  reset();assert.equal(sim.action(2,'build',{x:295,y:470}).reason,'player');
   assert.equal(sim.action(0,'build',{x:288,y:120}).reason,'site');
-  for(const x of [247,333]){reset();assert(sim.action(0,'build',{x,y:610}).ok);}
-  reset();assert.equal(sim.action(0,'build',{x:290,y:570}).reason,'limit');
-  assert.equal(sim.action(0,'build',{x:247,y:610}).mode,'upgrade');
+  for(const x of [280,390]){reset();assert(sim.action(0,'build',{x,y:510}).ok);}
+  reset();assert.equal(sim.action(0,'build',{x:400,y:570}).reason,'limit');
+  assert.equal(sim.action(0,'build',{x:280,y:510}).mode,'upgrade');
   s.towers.find(t=>!t.fixed).hp=0;
-  reset();assert(sim.action(0,'build',{x:290,y:570}).ok);
+  reset();assert(sim.action(0,'build',{x:400,y:570}).ok);
 });
 test('friendly cores immune, shield gate enforced, only core destruction wins after round six',()=>{
   const sim=arena();sim.hurt(sim.s.cores[0],9999,0);assert.equal(sim.s.cores[0].hp,5000);
@@ -137,8 +137,8 @@ test('all 33 items have a strict LV5 cap and functional themed effects',()=>{
 test('loot pickup respects teams and maxed equipment converts to parts',()=>{
   const sim=arena(),p=sim.s.tanks[0],enemy=sim.s.tanks[1];
   sim.s.loot=[{id:999,x:enemy.x,y:enemy.y,team:0,key:'bore',rarity:'epic',ttl:90}];sim.tick();assert.equal(sim.s.loot.length,1);
-  Object.assign(sim.s.loot[0],{x:p.x,y:p.y});sim.tick();assert.equal(p.mods.bore,1);
-  p.mods.bore=5;const parts=sim.s.parts[0];sim.s.loot=[{id:1000,x:p.x,y:p.y,team:0,key:'bore',rarity:'epic',ttl:90}];sim.tick();assert.equal(sim.s.parts[0],parts+30);
+  Object.assign(sim.s.loot[0],{x:p.x,y:p.y});sim.tick();assert.equal(p.mods.bore,2);
+  p.mods.bore=5;const parts=sim.s.parts[0];sim.s.loot=[{id:1000,x:p.x,y:p.y,team:0,key:'bore',rarity:'epic',ttl:90}];sim.tick();assert.equal(sim.s.parts[0],parts+60);
 });
 test('save/restore preserves deterministic simulation and rejects incompatible saves',()=>{
   const a=arena('engineer');a.action(0,'dash');a.s.tanks[0].mods.cyber1=3;for(let i=0;i<400;i++)a.tick();

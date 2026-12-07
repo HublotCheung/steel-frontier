@@ -307,7 +307,7 @@
           if(!['puddle','water','lava','ice'].includes(b.type))continue;
           c.save();this.path(b.points);c.clip();
           c.globalAlpha=.3;c.fillStyle=b.type==='lava'?'#ffc86a':'#dbebd3';
-          for(let i=0;i<(b.unit?3:35);i++){const x=b.unit?b.points[0][0]+(i*7+s.time*6)%24:(i*29+s.time*14)%W,y=b.unit?b.points[0][1]+(i*11)%24:CY-38+(i*17)%76;c.fillRect(x,y,9,1);}
+          for(let i=0;i<(b.unit?3:35);i++){const x=b.unit?b.points[0][0]+(i*7+s.time*6)%b.unit:(i*29+s.time*14)%W,y=b.unit?b.points[0][1]+(i*11)%b.unit:CY-38+(i*17)%76;c.fillRect(x,y,9,1);}
           c.restore();
         }
       }
@@ -335,9 +335,7 @@
       }else if(o.kind==='tower'){this.tower(o,p);if(o.fixed){c.fillStyle='#e9db97';c.font='9px monospace';c.textAlign='center';c.fillText(o.generator&&Ironclash.coreRule(s.rule)?'SHIELD':'FORT',o.x,o.y-31);}}
       else this.tank({...o,animTime:s.time},o.rank==='boss'?1.5:o.raider?.8:1);}
       for(const loot of s.loot||[]){
-        const color=loot.rarity==='legendary'?'#ffd47b':loot.rarity==='epic'?'#c49af6':'#83cbe8',bob=Math.sin(s.time*4+loot.id)*3;
-        c.fillStyle=color+'33';c.beginPath();c.arc(loot.x,loot.y,15,0,Math.PI*2);c.fill();
-        this.polygon(color,[[loot.x,loot.y-10+bob],[loot.x+8,loot.y+bob],[loot.x,loot.y+10+bob],[loot.x-8,loot.y+bob]]);
+        ArmoryArt.equipment(c,loot.key,loot.x,loot.y,s.time,{level:Ironclash.LOOT_LEVELS[loot.rarity],size:25,detail:Controls.data.quality==='high'});
       }
       const player=s.tanks[focus],locked=player?.autoFire&&player.hp>0&&s.phase==='battle'&&Number.isInteger(player.autoTarget)?s.tanks[player.autoTarget]:null;
       if(locked?.hp>0&&SiegeWorld.visible(s,player,locked)){
@@ -366,6 +364,13 @@
       }
       for(const e of s.effects){
         if(e.type==='brick'){ArmoryArt.brick(c,e,Controls.data.quality==='high');continue;}
+        if(e.type==='equipment'){
+          if(e.pickup&&e.team!==player?.team&&!SiegeWorld.visible(s,player,{...s.tanks[e.owner],x:e.x,y:e.y}))continue;
+          c.save();c.globalAlpha=Math.min(1,e.ttl*3);
+          ArmoryArt.equipment(c,e.key,e.x,e.y-(e.pickup?(1-e.ttl/.9)*30:0),s.time,{level:e.level,size:e.size,detail:Controls.data.quality==='high',label:!e.pickup,burst:1-e.ttl/.9});
+          if(e.pickup){c.fillStyle='#fff0b9';c.textAlign='center';c.font='bold 12px monospace';c.fillText(e.added?`+${e.added} LV${e.overflow?' / +'+e.overflow*30+' ⚙':''}`:`+${e.overflow*30} ⚙`,e.x,e.y-42-(1-e.ttl/.9)*30);}
+          c.restore();continue;
+        }
         if(e.type==='gear'){
           const owner=e.team===player?.team?null:[...s.tanks,...s.raiders].find(t=>t.id===e.owner&&t.team===e.team);
           if(owner&&!SiegeWorld.visible(s,player,{...owner,x:e.x,y:e.y}))continue;

@@ -8,11 +8,11 @@
 
 Six chassis · Humanoid mecha · 33 items up to LV5 · Five objectives · **Seven biomes** · **Six tower types** · Local versus · 2–4 player rooms · **Ten languages** · **QR codes and scorecards**
 
-**v9.0.0** · **Portrait battlefields · Player-placed towers · Animated Upgrade Codex** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
+**v9.1.0** · **V2 arena proportions · Half-brick destruction · Graded equipment drops** · HTML5 Canvas / Web Audio · PolyForm Noncommercial 1.0.0 · Windows x64 · GitHub Pages
 
-[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v9.0.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.0.0) · [Gameplay guide](#how-a-battle-unfolds) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
+[Play now](https://hublotcheung.github.io/steel-frontier/) · [Download v9.1.0](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.1.0) · [Gameplay guide](#how-a-battle-unfolds) · [Development & deployment (中文)](docs/DEVELOPMENT.md) · [Changelog (中文)](CHANGELOG.md) · [EULA](EULA.md) · [Report an issue](https://github.com/HublotCheung/steel-frontier/issues/new/choose)
 
-![Local deployment console and Primeval Wilds preview](docs/media/v9.0/en/menu.png)
+![Local deployment console and Primeval Wilds preview](docs/media/v9.1/en/menu.png)
 
 Designed & developed by **Hublot Cheung**
 
@@ -20,15 +20,15 @@ Designed & developed by **Hublot Cheung**
 
 Steel Frontier is a noncommercial tank combat game. Deploy solo, share a keyboard or join an online room, then choose a core assault, elimination, football or relay objective. Bulwark, Warden and Raptor join the original three chassis.
 
-The seven portrait battlefields draw on the tile layouts of v2.8.0. A brick takes two direct hits; debris follows the incoming shot. Bunkers remain indestructible. Brush, trees and mushroom groves conceal tanks until enemies approach within 112 field units. The map and enemies in the open stay visible, and blind shots can still hit.
+Restores v2.8.0's 24×24 tiles and 672×672 square arena: enemies above, allies below, with tactical information on the right. The first shell removes the incoming half of a brick and leaves a jagged edge; the second clears the tile. Bunkers remain indestructible. Brush, trees and mushroom groves conceal tanks until enemies approach within 112 field units. The map and enemies in the open stay visible, and blind shots can still hit.
 
-Canvas renders the artwork locally. The two galleries were captured after switching the game language, using matching seeds. See the [Chinese edition](README.md), [release notes](release/NOTES_v9.0.0.md) and [license](LICENSE.txt).
+Canvas renders the artwork locally. The two galleries were captured after switching the game language, using matching seeds. See the [Chinese edition](README.md), [release notes](release/NOTES_v9.1.0.md) and [license](LICENSE.txt).
 
 ## Start playing
 
 ### Windows portable build
 
-1. Download the Windows x64 portable ZIP from the [release](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.0.0).
+1. Download the Windows x64 portable ZIP from the [release](https://github.com/HublotCheung/steel-frontier/releases/tag/v9.1.0).
 2. Extract the entire folder to a writable location.
 3. Run `SteelFrontier.exe`. No Node.js installation is needed. Keep the adjacent `SteelFrontierData` folder when updating or moving saves.
 
@@ -50,38 +50,38 @@ The [optional v2 backend](server/README.md) remains in the repository. Current r
 
 **Select deployment → objective → biome and chassis → support → deploy.** Prepare for 10 seconds, fight for 75 seconds and refit for 5 seconds between rounds. Build on open ground within reach of your tank, collect equipment from reinforcements and advance when it serves your objective.
 
-![Iron foundry: valve manifold and core siege](docs/media/v9.0/en/foundry.png)
+![Iron foundry: valve manifold and core siege](docs/media/v9.1/en/foundry.png)
 
-![Primeval wilds: local siege, theropod excavation and mech](docs/media/v9.0/en/jurassic.png)
+![Primeval wilds: local siege, theropod excavation and mech](docs/media/v9.1/en/jurassic.png)
 
-![Upgrade Codex with animated particle previews](docs/media/v9.0/en/codex.png)
+![Upgrade Codex shares equipment art and particles with drops](docs/media/v9.1/en/codex.png)
 
 <details>
 <summary><strong>View the other biomes, objectives and scorecard</strong></summary>
 
 | Ultimate | Mech preview | Support example (independently selectable) |
 |---|---|---|
-| Titan: heavy strides, braced shield and cannon recoil | ![Titan](docs/media/v9.0/en/rig-assault.png) | ![Orbital strike](docs/media/v9.0/en/order-strike.png) |
-| Artificer: swinging crane and extended arc claw | ![Artificer](docs/media/v9.0/en/rig-engineer.png) | ![Repair drones](docs/media/v9.0/en/order-repair.png) |
-| Falcon: flared wings, jet boost and cushioned landing | ![Falcon](docs/media/v9.0/en/rig-scout.png) | ![EMP](docs/media/v9.0/en/order-emp.png) |
+| Titan: heavy strides, braced shield and cannon recoil | ![Titan](docs/media/v9.1/en/rig-assault.png) | ![Orbital strike](docs/media/v9.1/en/order-strike.png) |
+| Artificer: swinging crane and extended arc claw | ![Artificer](docs/media/v9.1/en/rig-engineer.png) | ![Repair drones](docs/media/v9.1/en/order-repair.png) |
+| Falcon: flared wings, jet boost and cushioned landing | ![Falcon](docs/media/v9.1/en/rig-scout.png) | ![EMP](docs/media/v9.1/en/order-emp.png) |
 
-![Two seconds of combat with all three mechs at the fossil excavation](docs/media/v9.0/en/gameplay.gif)
+![Two seconds of combat with all three mechs at the fossil excavation](docs/media/v9.1/en/gameplay.gif)
 
-![Dune outpost: pumpjack ruins and team elimination](docs/media/v9.0/en/desert.png)
+![Dune outpost: pumpjack ruins and team elimination](docs/media/v9.1/en/desert.png)
 
-![Polar rift: frozen relay station in ranked siege](docs/media/v9.0/en/frost.png)
+![Polar rift: frozen relay station in ranked siege](docs/media/v9.1/en/frost.png)
 
-![Dwarven forge: stamping hammer and lava pools](docs/media/v9.0/en/dwarf.png)
+![Dwarven forge: stamping hammer and lava pools](docs/media/v9.1/en/dwarf.png)
 
-![Mushroom works: cap garden and armored football](docs/media/v9.0/en/arcade.png)
+![Mushroom works: cap garden and armored football](docs/media/v9.1/en/arcade.png)
 
-![Neon rain: circuit board and relay control](docs/media/v9.0/en/cyber.png)
+![Neon rain: circuit board and relay control](docs/media/v9.1/en/cyber.png)
 
-![Mobile portrait: neon relay](docs/media/v9.0/en/mobile.png)
+![Mobile portrait: neon relay](docs/media/v9.1/en/mobile.png)
 
-![Room lobby: create or join a session](docs/media/v9.0/en/room.png)
+![Room lobby: create or join a session](docs/media/v9.1/en/room.png)
 
-![Football result and QR scorecard](docs/media/v9.0/en/report.png)
+![Football result and QR scorecard](docs/media/v9.1/en/report.png)
 
 </details>
 
@@ -116,7 +116,7 @@ Share the game or source from the menu, or share a match report in battle and af
 
 ### Save and resume
 
-Resume v9 solo or local matches from the menu. Older landscape saves remain intact and require their original version. Settings and local ratings carry over. Online rooms do not support resume or host migration.
+Resume v9.1 solo or local matches from the menu. Older saves remain intact and require their original version. Settings and local ratings carry over. Online rooms do not support resume or host migration.
 
 ### Local versus · up to two players
 
@@ -172,6 +172,8 @@ Main tanks respawn after five seconds. This does not reset the match score.
 
 The 33 items cap at LV5 across firepower, survival and engineering. Each match draws from 12 common items and three biome items. Branch totals of 6 and 12 levels unlock passives.
 
+Rare / epic / legendary drops grant 1 / 2 / 3 upgrade levels. Stack identical items to LV5; each excess level converts to 30 parts. Item identity and quality are independent. Switch quality in the Upgrade Codex to preview the same equipment animation used by world drops and pickups.
+
 ### Difficulty and training
 
 The current deployment console has no v2 four-level difficulty selector. Solo training enables auto-fire by default; it can be disabled.
@@ -197,7 +199,7 @@ P2 uses arrows and Enter by default, or a second gamepad.
 
 ## Local data
 
-`sf.siege.save.v9` stores matches, `sf.rank.v1` stores rating and `sf.input.v7` stores bindings. Clearing site data affects browser saves.
+`sf.siege.save.v10` stores matches, `sf.rank.v1` stores rating and `sf.input.v7` stores bindings. Clearing site data affects browser saves.
 
 ## Build from source
 
@@ -227,7 +229,7 @@ steel-frontier/
 ├── vendor/
 ├── desktop/
 ├── server/
-├── docs/media/v9.0/{zh-CN,en}/
+├── docs/media/v9.1/{zh-CN,en}/
 ├── release/
 ├── README.md / README.en.md
 └── LICENSE.txt / EULA.md

@@ -122,10 +122,16 @@ fs.mkdirSync(out,{recursive:true});
       await g.keyboard.press('x');await p.waitForFunction(()=>__IRON.state.tanks[1].mech>0);
       await p.evaluate(()=>__IRON.sim.damageCover(__IRON.state.covers.find(b=>b.material==='brick'),999,0));
       for(const g of guests)await g.waitForFunction(()=>__IRON.state.covers.some(b=>b.hp===0));
+      await p.evaluate(()=>{
+        const a=__IRON,t=a.state.tanks[1];a.state.raiders=[];
+        a.state.loot=[{id:99999,x:t.x,y:t.y,team:t.team,key:'engine',rarity:'legendary',level:3,ttl:90}];
+      });
+      await p.waitForFunction(()=>__IRON.state.tanks[1].mods.engine===3);
+      for(const peer of guests)await peer.waitForFunction(()=>__IRON.state.tanks[1].mods.engine===3);
       await p.screenshot({path:path.join(out,'network.png')});
       await guests[2].locator('#ic-exit').click();await p.waitForFunction(()=>!__IRON.state.tanks[3].human);
       await p.locator('#ic-exit').click();for(const g of guests.slice(0,2))await g.waitForFunction(()=>__IRON.paused);
-      for(const g of guests)await g.close();results.webrtc='4 real peers: binary terrain snapshots, movement, ultimate, destruction, disconnect takeover';
+      for(const g of guests)await g.close();results.webrtc='4 real peers: terrain snapshots, movement, ultimate, destruction, LV3 equipment pickup, disconnect takeover';
     }
     assert.deepEqual(errors,[]);assert.equal(external,0);results.errors=errors;results.externalRequests=external;
     fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));

@@ -1,6 +1,14 @@
 # 开发与发布指南
 
-[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v9.0.0**
+[返回项目首页](../README.md) · [贡献指南](../CONTRIBUTING.md) · 当前版本 **v9.1.0**
+
+## v9.1.0 经典战场与分级掉落
+
+对照 `v2.8.0:index.html` 的 `FIELD`、`drawBrickTile` 与 `destroyBrick`：恢复 24×24 个 28px 单元和 672×672 战场。`SiegeWorld.brickShape` 使用历史锯齿多边形，按炮弹方向保留远端半块；与 v2 相同，残砖在第二次命中前仍占据整个碰撞格。
+
+品质是实例属性，`LOOT_LEVELS` 统一定义 1／2／3 级强化，`upgrade` 处理多级加成与跨分支阈值；拾取循环将 LV5 以外的强化兑换成零件。`ArmoryArt.equipment` 统一图鉴、掉落和拾取，底座品质色与等级刻度共用同一份定义，装备主体按效果类型绘制。`test-classic-equipment.cjs` 覆盖 99 种品质／装备组合、半砖四向轮廓、溢出、阈值和存档；`playtest-classic.cjs` 验证真实页面渲染与拾取。
+
+状态和存档版本 10、联机协议 13；旧档不转换坐标也不覆盖，本机段位和输入设置沿用。
 
 ## v9.0.0 纵向战线
 

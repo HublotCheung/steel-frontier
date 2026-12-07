@@ -42,7 +42,7 @@ test('Terrain changes actual movement; a bridge clears the hazard and slow effec
 test('Six towers build, cycle, upgrade; cryo/flame/tesla effects change combat',()=>{
   const s=new SiegeSim({humans:[0,1,2,3],autoFire:false});s.s.parts=[9999,9999];s.s.covers=[];s.s.patches=[];s.s.towers=[];
   for(let i=0;i<TOWERS.length;i++){
-    const p=s.s.tanks[0],point={x:280,y:630};Object.assign(p,{x:280,y:693,actionCd:0});
+    const p=s.s.tanks[0],point={x:280,y:430};Object.assign(p,{x:280,y:493,actionCd:0});
     assert.ok(s.action(0,'tower',i).ok);assert.ok(s.action(0,'build',point).ok);assert.equal(s.s.towers.at(-1).type,i);
     p.actionCd=0;assert.equal(s.action(0,'build',point).mode,'upgrade');s.s.towers=[];
   }

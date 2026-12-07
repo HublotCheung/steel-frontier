@@ -1,7 +1,7 @@
 // © 2026 Hublot Cheung · Host-authoritative WebRTC room transport.
 (function(){
   'use strict';
-  const PROTOCOL=12; // Portrait battlefield, free tower sites and expanded chassis set.
+  const PROTOCOL=13; // V2 field proportions and graded equipment drops.
   class SiegeNet{
     constructor(onEvent){this.onEvent=onEvent;this.peer=null;this.peers=new Map();this.slot=0;this.host=false;this.closed=false;this.started=false;this.seq=0;this.lastState=-1;}
     emit(type,data={}){if(!this.closed)this.onEvent(type,data);}

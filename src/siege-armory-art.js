@@ -221,9 +221,54 @@ const ArmoryArt=(()=>{
     }
     c.restore();
   }
+  // The same equipment silhouette and effect recipe are used by the codex, drops and pickups.
+  function equipment(c,id,x,y,time,{level=1,size=32,detail=true,label=true,burst=0}={}){
+    const item=Ironclash.GEAR[id];if(!item)return;
+    const key=Object.keys(item.effects)[0],color=['','#83cbe8','#c49af6','#ffd47b'][level]||'#83cbe8';
+    const phase=((time%1.35)+1.35)%1.35/1.35,accent=item.theme?SiegeWorld.THEMES[item.theme].accent:recipes[key][0];
+    gear(c,id,x,y,.12+phase*.62,size*(1+burst*.5),detail,7);
+    c.save();c.translate(x,y-Math.sin(time*3)*2);c.scale(size/32,size/32);
+    c.fillStyle='#0d211ec9';c.strokeStyle=color;c.lineWidth=1.2;
+    c.beginPath();c.ellipse(0,12,18,6,0,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle='#2c4543';c.strokeStyle=accent;c.lineWidth=1.5;
+    const box=(x,y,w,h)=>{c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h);};
+    const line=pts=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();};
+    if(['bore','blast','slow'].includes(key)){
+      for(const dx of [-7,3]){box(dx,-5,5,16);c.fillStyle=accent;c.beginPath();c.moveTo(dx,-5);c.lineTo(dx+2.5,-12);c.lineTo(dx+5,-5);c.fill();c.fillStyle='#2c4543';}
+      if(key==='blast'){c.strokeStyle=color;line([[-13,-9],[-17,-13]]);line([[12,-10],[17,-14]]);}
+      if(key==='slow'){line([[-13,0],[13,0]]);line([[0,-15],[0,12]]);}
+    }else if(key==='plate'){
+      c.beginPath();for(const [i,p] of [[-11,-10],[0,-14],[11,-10],[8,6],[0,13],[-8,6]].entries())i?c.lineTo(...p):c.moveTo(...p);c.closePath();c.fill();c.stroke();
+      line([[0,-10],[0,8]]);line([[-7,-6],[7,-6]]);
+    }else if(['engine','loader','dash'].includes(key)){
+      box(-12,-8,24,18);c.beginPath();c.arc(0,1,6,0,Math.PI*2);c.stroke();
+      for(let i=0;i<5;i++){const a=time*2+i*Math.PI*2/5;line([[0,1],[Math.cos(a)*5,1+Math.sin(a)*5]]);}
+      for(const dx of [-9,5])box(dx,-13,4,5);
+      if(key==='engine'){c.fillStyle=color;c.fillRect(-9,12,4,4+phase*4);c.fillRect(5,12,4,4+phase*4);}
+    }else if(['regen','leech','medic'].includes(key)){
+      box(-11,-9,22,20);c.fillStyle=accent;c.fillRect(-2,-6,4,13);c.fillRect(-6,-2,12,4);
+      if(key==='leech'){c.strokeStyle=color;line([[-15,4],[-15,-13],[3,-13]]);}
+      if(key==='medic'){box(-18,-3,5,5);box(13,-3,5,5);}
+    }else if(['chain','ultimate'].includes(key)){
+      box(-7,-12,14,23);for(const dx of [-13,10])box(dx,-8,3,16);
+      c.strokeStyle='#fff4cf';line([[2,-10],[-4,0],[4,-1],[-2,9]]);
+    }else if(key==='income'){
+      box(-12,-9,24,20);line([[-12,-3],[12,-3]]);c.fillStyle=accent;c.fillRect(-3,-6,6,7);
+    }else if(key==='turret'){
+      box(-12,2,24,9);box(-7,-6,14,11);box(-2,-16,4,13);
+      c.beginPath();c.arc(0,-2,16,-2.8,-.3);c.stroke();
+    }else{
+      box(-10,-10,20,20);box(-5,-5,10,10);
+      for(const dx of [-15,12])for(const dy of [-6,3])box(dx,dy,3,3);
+    }
+    if(item.theme){c.fillStyle=accent;c.fillRect(-12,13,24,2);}
+    c.fillStyle=color;for(let i=0;i<level;i++)c.fillRect(-level*4+i*8,18,6,2);
+    if(label){c.font='bold 9px monospace';c.textAlign='center';c.fillStyle='#13231e';c.fillRect(-15,23,30,11);c.fillStyle=color;c.fillText('LV'+level,0,32);}
+    c.restore();
+  }
   function brick(c,e,detail){
     const t=1-e.ttl/.52,n=e.broken?(detail?24:12):(detail?13:7);
-    c.save();c.translate(e.x,e.y);c.rotate(e.angle);c.globalAlpha=1-t;
+    c.save();c.translate(e.x,e.y);c.rotate(e.angle);c.translate(e.broken?0:-(e.size||28)/4,0);c.globalAlpha=1-t;
     for(let i=0;i<n;i++){
       const a=(i%9-4)*.18,r=(6+i*3%39)*(e.broken?1:.54);
       c.save();c.translate(Math.cos(a)*r*t,Math.sin(a)*r*t+(i%3-1)*t*8);c.rotate(i+t*6);
@@ -233,5 +278,5 @@ const ArmoryArt=(()=>{
     if(e.broken){c.fillStyle='#d5ad8560';for(let i=0;i<5;i++){c.beginPath();c.ellipse(17+t*(i+1)*7,i*6-12,3+t*8,4+t*6,0,0,Math.PI*2);c.fill();}}
     c.restore();
   }
-  return {rig,command,gear,brick};
+  return {rig,command,gear,equipment,brick};
 })();

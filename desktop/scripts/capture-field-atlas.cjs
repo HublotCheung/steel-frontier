@@ -1,7 +1,7 @@
 // Paired in-engine captures. Seed and fixed-step input are identical across locales.
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const out=path.resolve(__dirname,'../../docs/media/v9.0'),scenes=[
+const out=path.resolve(__dirname,'../../docs/media/v9.1'),scenes=[
   ['foundry','siege','solo'],['desert','deathmatch','solo'],['frost','ranked','solo'],
   ['jurassic','siege','local'],['arcade','football','solo'],['cyber','zone','solo'],['dwarf','siege','solo']
 ];

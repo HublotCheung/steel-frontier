@@ -102,17 +102,27 @@ const FieldScenery=(()=>{
     const {x,y,w,h}=b,brick=b.material==='brick',steel=b.permanent;
     const r=(col,a,d,w,h)=>{c.fillStyle=col;c.fillRect(x+a,y+d,w,h);};
     if(!b.hp){const a=b.impact||0;for(let i=0;i<11;i++)r(i%2?'#a87f65':'#66594b',8+Math.cos(a)*(i*2)+(i*7)%14-7,8+Math.sin(a)*(i*2)+(i*11)%14-7,3+i%3,2);return;}
-    r('#19252370',3,4,w,h);r(brick?'#523c35':'#353e42',0,-3,w,h+3);
-    if(brick){for(let row=0;row<3;row++)for(let col=-1;col<2;col++){
-      const left=col*12+(row%2)*6,start=Math.max(left,0),width=Math.min(w,left+11)-start;if(width<=0)continue;
-      r((row+col)%2?'#b47c58':'#9e654e',start,row*8-2,width,7);r('#dca582',start,row*8-2,width,1);}
-      if(b.hp<b.maxHp){
-        c.save();c.translate(x+w/2,y+h/2);c.rotate(b.impact||0);
-        c.fillStyle='#392722';c.fillRect(-12,-3,5,7);c.strokeStyle='#492c29';c.lineWidth=1.6;
-        c.beginPath();c.moveTo(-11,0);c.lineTo(-5,-2);c.lineTo(-2,3);c.lineTo(5,1);c.lineTo(11,4);
-        c.moveTo(-5,-2);c.lineTo(-2,-7);c.lineTo(4,-10);c.moveTo(-2,3);c.lineTo(-5,8);c.stroke();c.restore();
+    if(brick){
+      const broken=b.hp<b.maxHp,shape=broken?SiegeWorld.brickShape(b):null;
+      const path=pts=>{c.beginPath();pts.forEach(([a,d],i)=>i?c.lineTo(a,d):c.moveTo(a,d));};
+      c.save();
+      if(shape){path(shape);c.closePath();c.clip();}
+      r('#392b25',0,0,w,h);r('#a56e4d',1,1,w-2,h-2);
+      const rowH=(h-2)/3;
+      for(let row=0;row<3;row++){
+        const yy=1+row*rowH;r(row%2?'#a56e4d':'#946044',1,yy,w-2,rowH-1.2);
+        r('#dca582',1,yy,w-2,1.1);r('#674530',1,yy+rowH-2.1,w-2,.9);
+        for(let xx=(row%2?4.5:8.5);xx<w-3;xx+=9.5)r('#392b25',1+xx,yy,1.1,rowH-1.2);
+      }
+      c.strokeStyle='#e4b78e40';c.lineWidth=1;c.strokeRect(x+1.5,y+1.5,w-3,h-3);c.restore();
+      if(shape){
+        path(shape.slice(2));c.strokeStyle='#30291de0';c.lineWidth=1.2;c.stroke();
+        // Scatter rubble in the missing, incoming half, as in the V2 tile sprite.
+        const a=b.impact||0,ux=Math.cos(a),uy=Math.sin(a);
+        for(let i=0;i<4;i++)r(i%2?'#8b573f':'#b47c58',w/2-ux*(6+i%2*4)-uy*(i*5-7),h/2-uy*(6+i%2*4)+ux*(i*5-7),2.4,1.8);
       }
     }else{
+      r('#19252370',3,4,w,h);r('#353e42',0,-3,w,h+3);
       r(steel?'#66767b':'#877f67',1,-3,w-2,h-1);r(steel?'#b5c8c3':'#d1bc8d',2,-3,w-4,3);
       r('#424d50',4,3,16,12);for(let k=0;k<3;k++)r(steel?'#91a4a5':'#beab75',6,5+k*3,12,1);
       for(const a of [2,19])for(const d of [1,17])r('#d9d6b9',a,d,2,2);

@@ -31,7 +31,7 @@ const tower=await p.evaluate(()=>{
   const b=r.canvas.getBoundingClientRect(),k=Math.min(b.width/W,b.height/H);
   return {q,W,H,screen:{x:b.left+(b.width-W*k)/2+q.x*k,y:b.top+(b.height-H*k)/2+q.y*k}};
 });
-assert.deepEqual([tower.W,tower.H],[576,864]);
+assert.deepEqual([tower.W,tower.H],[672,672]);
 await p.mouse.move(tower.screen.x,tower.screen.y);await p.mouse.click(tower.screen.x,tower.screen.y);
 const placed=await p.evaluate(()=>__IRON.state.towers.filter(t=>!t.fixed));
 assert.equal(placed.length,1);assert.equal(placed[0].team,0);assert(Math.hypot(placed[0].x-tower.q.x,placed[0].y-tower.q.y)<3,JSON.stringify({placed,tower}));

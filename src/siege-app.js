@@ -43,7 +43,7 @@
       SiegeProfile.save(this);this.cleanup();this.show();this.mode='menu';Sound.setMusicScene('menu');document.documentElement.lang=this.lang;document.documentElement.dir=this.lang==='ar'?'rtl':'ltr';
       if(this.deployMode!=='local')this.crew=0;
       const suffix=this.crew?'2':'';
-      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 09 · VERTICAL FRONT</span>
+      this.root.innerHTML=`<header class="ic-mast"><b>STEEL FRONTIER<span>© HUBLOT CHEUNG</span></b><span>OPERATION 09.1 · CLASSIC FIELD</span>
         <select id="ic-lang" aria-label="Language">${Object.entries(languages).map(([code,name])=>`<option value="${code}" ${code===this.lang?'selected':''}>${name}</option>`).join('')}</select></header>
         <main class="ic-menu"><section class="ic-hero"><div class="ic-kicker">TANK WARFARE / TOWER DEFENSE / ROGUELITE</div>
           <h1>${({'zh-CN':'钢铁前线','zh-TW':'鋼鐵前線',yue:'鋼鐵前線'}[this.lang]||'Steel Frontier')}<span>TRAVERSE. TRANSFORM. CONQUER.</span></h1><p class="ic-lead">${this.t('潜入林地，展开机甲，选择你的战场目标。','Slip into cover. Deploy your mech. Choose your objective.')}</p>
@@ -68,7 +68,7 @@
           <button class="ic-quiet" id="ic-continue" ${SiegeProfile.load()?'':'hidden'}>${this.t('继续离线对局','Continue offline match')} →</button>
           <button class="ic-quiet" id="ic-menu-sound">${this.t('声音开关','Toggle sound')} ♪</button>
           <details class="ic-help"><summary>${this.t('操作与规则','Controls & rules')}</summary>${this.help()}</details>
-          <small class="ic-legal">V9.0.0 · POLYFORM NONCOMMERCIAL</small>
+          <small class="ic-legal">V9.1.0 · POLYFORM NONCOMMERCIAL</small>
         </aside>
         <div class="ic-community"><button data-share="game">${this.t('分享游戏','Share game')} ↗</button><button data-share="source">${this.t('分享源码 · 加入开发','Share source · Contribute')} ⌘</button><span>${this.t('非商业源码许可 · 欢迎贡献','Noncommercial source license · Contributions welcome')}</span></div>
         <section class="ic-deployment"><div class="ic-kicker">05 / ${this.t('配置完成，即刻出击','READY TO DEPLOY')}</div><div>
@@ -189,15 +189,18 @@
     codex(){
       const d=document.createElement('dialog');d.className='ic-codex';d.setAttribute('aria-labelledby','ic-codex-title');
       d.innerHTML=`<header><div><small>FIELD MANUAL / 09</small><h2 id="ic-codex-title">${this.t('改装图鉴','Upgrade Codex')}</h2></div><button aria-label="${this.t('关闭','Close')}">✕</button></header>
-        <nav aria-label="${this.t('图鉴分类','Codex sections')}"><button data-tab="gear">${this.t('强化改装','Upgrades')} · 33</button><button data-tab="paths">${this.t('组合成长','Branch bonuses')}</button><button data-tab="skills">${this.t('战术技能','Tactical skills')}</button></nav><section class="ic-codex-body"></section>`;
+        <nav aria-label="${this.t('图鉴分类','Codex sections')}"><button data-tab="gear">${this.t('强化改装','Upgrades')} · 33</button><button data-tab="paths">${this.t('组合成长','Branch bonuses')}</button><button data-tab="skills">${this.t('战术技能','Tactical skills')}</button>
+          <select aria-label="${this.t('掉落品质','Drop quality')}" data-grade><option value="1">${this.t('稀有 · 1级','Rare · LV1')}</option><option value="2">${this.t('史诗 · 2级','Epic · LV2')}</option><option value="3">${this.t('传说 · 3级','Legendary · LV3')}</option></select></nav>
+        <p class="ic-codex-note">${this.t('品质决定拾取强化量：+1 / +2 / +3 级。相同装备叠加至 LV5，溢出每级转为 30 零件。下方数值按每级计算。','Quality grants +1 / +2 / +3 upgrade levels. Stack to LV5; each excess level yields 30 parts. Values below are per level.')}</p><section class="ic-codex-body"></section>`;
       let previewFrame=0;
       const body=d.querySelector('section');
       const tabs=[...d.querySelectorAll('[data-tab]')];
       const render=tab=>{
         tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
-        const card=(id,title,copy,tag)=>`<article><canvas data-fx="${id}" width="158" height="76" aria-hidden="true"></canvas><small>${tag}</small><h3>${title}</h3><p>${copy}</p></article>`;
+        d.querySelector('[data-grade]').hidden=tab!=='gear';
+        const card=(id,title,copy,tag)=>`<article><canvas data-fx="${id}" data-equipment="${tab==='gear'}" width="158" height="96" aria-hidden="true"></canvas><small>${tag}</small><h3>${title}</h3><p>${copy}</p></article>`;
         if(tab==='gear')body.innerHTML=Ironclash.CARDS.map(([id,zh,en,cn,english,branch])=>{
-          const g=Ironclash.GEAR[id];return card(id,this.t(zh,en),this.t(cn,english),`${g.theme?this.themeTitle(g.theme):'STANDARD'} · ${branch.toUpperCase()} · LV5`);
+          const g=Ironclash.GEAR[id];return card(id,this.t(zh,en),this.t(cn,english),`${g.theme?this.themeTitle(g.theme):'STANDARD'} · ${branch.toUpperCase()} · ${this.t('上限 LV5','CAP LV5')}`);
         }).join('');
         else if(tab==='paths')body.innerHTML=[
           card('bore',this.t('火力分支','Fire branch'),this.t('总等级 6：额外伤害 +10%；12：额外装填效率。','Level 6: +10% damage. Level 12: additional reload speed.'),'06 / 12'),
@@ -221,6 +224,7 @@
             c.save();c.translate(79,41);c.scale(.83,.83);
             ArmoryArt.rig(c,Ironclash.rig({chassis:id}),{stripe:'#8fe7c5'},f,{mech:11.5,dir:0,shotAt:0,shotDir:0,motion:.9,stride:f*100},true);c.restore();
           }else if(['strike','repair','emp'].includes(id))ArmoryArt.command(c,id,79,46,f,.92,true);
+          else if(a.dataset.equipment==='true')ArmoryArt.equipment(c,id,79,40,reduced?.48:now/1000,{level:Number(d.querySelector('[data-grade]').value),size:32,detail:true});
           else ArmoryArt.gear(c,id,79,39,.11+f*.64,43,true,7);
         }
         previewFrame=requestAnimationFrame(tick);
@@ -462,7 +466,12 @@
       }
       if(performance.now()>this.toastUntil)this.root.querySelector('#ic-toast')?.classList.remove('visible');
       const latest=s.effects.filter(e=>e.id>this.lastFx);
-      if(latest.some(e=>e.type==='boom'||(e.type==='brick'&&e.broken)))Sound.explode(false);
+      const pickups=latest.filter(e=>e.type==='equipment'&&e.pickup&&e.team===s.tanks[this.slot].team);
+      if(pickups.length)this.toast(pickups.map(e=>{
+        const item=Ironclash.CARDS.find(c=>c[0]===e.key);
+        return `${this.t(item[1],item[2])} · LV${e.level} → ${e.added?'+'+e.added+' LV':''}${e.overflow?' +'+e.overflow*30+' ⚙':''}`;
+      }).join(' / '));
+      if(latest.some(e=>e.type==='boom'))Sound.explode(false);
       else if(latest.some(e=>e.type==='brick'))Sound.hitBrick?.();
       else if(latest.some(e=>e.type==='hit'))Sound.armorImpact(false);
       this.lastFx=Math.max(this.lastFx,...latest.map(e=>e.id));
